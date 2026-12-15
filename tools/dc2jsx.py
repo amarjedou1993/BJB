@@ -90,6 +90,39 @@ def fonts(s):
     return s
 
 # ---------------------------------------------------------------- CSS
+# Boards drawn only at 1440px get these rules on phones, so their content stacks and fits.
+PHONE_PATCH = """
+@media (max-width:640px){
+.wrap{padding:0 18px!important}
+h1.d,h1 .d{font-size:clamp(34px,10.5vw,46px)!important;line-height:1.04!important;letter-spacing:-0.02em!important}
+h2.d,h2 .d,.h2{font-size:clamp(28px,8.4vw,36px)!important;line-height:1.08!important}
+h3.d{font-size:22px!important}
+[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+[style*="grid-column"]{grid-column:auto!important}
+[style*="grid-row"]{grid-row:auto!important}
+section{padding-top:56px!important;padding-bottom:56px!important}
+[style*="padding: 56px"],[style*="padding: 64px"],[style*="padding: 72px"],[style*="padding: 80px"],[style*="padding: 48px"]{padding:28px 20px!important}
+[style*="position: sticky"]{position:static!important}
+img,svg,video{max-width:100%}
+[style*="width: 5"],[style*="width: 6"],[style*="width: 7"],[style*="width: 8"],[style*="width: 9"]{max-width:100%}
+[style*="min-width"]{min-width:0!important}
+[style*="height: 6"],[style*="height: 5"],[style*="height: 7"]{height:auto!important}
+.svc{flex-direction:column;height:auto}
+.pnl{flex:none!important;height:78px;width:100%}
+.pnl.on{height:auto}
+.pnl .lbl{bottom:auto;top:26px;inset-inline:22px 80px}
+.pnl .tp{left:auto;inset-inline-end:16px;top:16px}
+.pnl.on .in{position:relative;inset:auto;padding:28px 22px}
+.pnl:not(.on) .in{display:none}
+.pstage{width:1100px;height:660px!important;zoom:.33}
+.pkst{min-height:0;grid-template-columns:minmax(0,1fr)!important}
+.pkx{grid-template-columns:minmax(0,1fr)!important}
+.pkseg,.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.vbox{grid-template-columns:minmax(0,1fr)!important;height:auto}
+.vbox>*{height:440px;min-width:0}
+.ft-form{max-width:100%;min-width:0}
+}
+"""
 
 
 def scope_css(css, root):
@@ -398,7 +431,7 @@ class Gen:
         return "<%s%s>%s</%s>" % (jtag, at, inner, jtag)
 
 
-def compile_board(src, out, idp="", root_cls="pg", rtl_root=False):
+def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=False):
     raw = open(src, encoding="utf-8").read()
     raw = recolour(raw)
     m = re.search(r"<helmet>(.*?)</helmet>", raw, re.S)
@@ -429,6 +462,8 @@ def compile_board(src, out, idp="", root_cls="pg", rtl_root=False):
         rc = (dict(root_el.attrs).get("class") or "").split()
         rc = rc[0] if rc and "{{" not in rc[0] else None
     scope_root = rc or root_cls
+    if phone_patch:
+        css += PHONE_PATCH
     css = scope_css(css, scope_root)
     if idp:
         css = css.replace("url(#", "url(#" + idp)
@@ -490,5 +525,6 @@ if __name__ == "__main__":
         idp = args[k + 1]
         del args[k:k + 2]
     rtl = "--rtl-root" in args
-    args = [a for a in args if a != "--rtl-root"]
-    compile_board(args[0], args[1], idp, rtl_root=rtl)
+    ph = "--phone" in args
+    args = [a for a in args if a not in ("--rtl-root", "--phone")]
+    compile_board(args[0], args[1], idp, rtl_root=rtl, phone_patch=ph)
