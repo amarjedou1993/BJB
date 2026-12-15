@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EBE7}
+*{box-sizing:border-box}
+.m{font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#EEF0EC;-webkit-font-smoothing:antialiased;font-size:16px;max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow-x:clip}
+.m[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.d{font-family:'Archivo','IBM Plex Sans Arabic',sans-serif;font-stretch:112%;font-weight:760;letter-spacing:-0.025em}
+.m[dir=rtl] .d{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+a{color:#0D5C3F;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;align-items:center}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15.5px;font-weight:600;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.bp{background:#0D5C3F;color:#FFFFFF}.bo{background:#FFFFFF;color:#0E1512;border-color:#D3D7D1}.bg{background:#E0A526;color:#0E1512}
+.box{margin:8px 8px 0;border-radius:28px;background:#FFFFFF;padding:36px 20px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:999px;border:none;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:60;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px -20px rgba(14,21,18,.4);animation:shup .35s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(14,21,18,.45)}
+@keyframes shup{from{transform:translate(-50%,40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.si.ph{max-width:430px;margin:0 auto}
+.ph .foot{max-width:430px;margin:0 auto}
+.si{font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#F3F1EA;min-height:100vh;display:grid;grid-template-columns:1fr;-webkit-font-smoothing:antialiased}
+.si[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.si[dir=rtl] .d{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+.brand{display:none}
+.pane{display:flex;flex-direction:column;padding:0 16px 40px;min-height:100vh}
+.box2{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#E4E2D9}
+.seg button{min-height:44px;border:none;border-radius:999px;background:transparent;font-size:14.5px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:#FFFFFF;box-shadow:0 1px 3px rgba(14,21,18,.12)}
+.lsg{display:flex;gap:2px;padding:3px;border-radius:999px;background:#E4E2D9}
+.lsg button{min-width:44px;min-height:36px;border:none;border-radius:999px;background:transparent;font-size:13px;font-weight:700;cursor:pointer}
+.lsg button[aria-pressed=true]{background:#0E1512;color:#FFFFFF}
+.lbl{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:8px}
+.inp{height:54px;border-radius:14px;border:1px solid #C9CEC7;padding:0 16px;font-size:16px;font-weight:400;background:#FFFFFF;width:100%}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;direction:ltr}
+.code .cell{height:60px;border-radius:14px;border:1px solid #C9CEC7;background:#FFFFFF;display:grid;place-items:center;font-size:24px;font-weight:700;font-family:'Archivo',sans-serif}
+.code.bad span{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.code .cell.cur{border-color:#0D5C3F;box-shadow:0 0 0 2px #0D5C3F}
+.note{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.45}
+.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14.5px;border:none;background:transparent;color:#0D5C3F;cursor:pointer}
+@media (min-width:900px){
+ .si:not(.ph){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .si:not(.ph) .brand{display:flex;position:relative;overflow:hidden;background:linear-gradient(160deg,#0D5C3F 0%,#07140E 100%);color:#FFFFFF;padding:48px;flex-direction:column;justify-content:space-between}
+ .si:not(.ph) .pane{padding:0 48px 48px}
+ .si:not(.ph) .mlogo{visibility:hidden}
+}
+</style>
+</helmet>
+<div class="si {{rootCls}}" dir="{{dir}}" lang="{{lang}}">
+<aside class="brand" aria-hidden="false"><svg width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0"><defs><pattern id="mlat" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 4 40 22 22 40 4 22Z" fill="none" stroke="#FFFFFF" stroke-opacity=".08"></path></pattern></defs><rect width="100%" height="100%" fill="url(#mlat)"></rect></svg>
+<a href="Main.dc.html" class="row" style="position: relative; gap: 10px; color: #FFFFFF"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#FFFFFF"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><b class="d" style="font-size: 20px">BJB</b></a>
+<div style="position: relative; display: flex; flex-direction: column; gap: 18px; max-width: 520px">
+<h2 class="d" style="margin: 0; font-size: 44px; line-height: 1.05">{{t.bh}}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: #D5DED8"><sc-for list="{{t.bl}}" as="b" hint-placeholder-count="3"><li class="row" style="gap: 10px"><span style="width: 24px; height: 24px; border-radius: 999px; background: #E0A526; color: #0E1512; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">✓</span>{{b}}</li></sc-for></ul>
+</div>
+<span style="position: relative; font-size: 13px; color: #C7D3CC">{{t.help}}</span>
+</aside>
+<main class="pane">
+<header class="row" style="height: 72px; gap: 10px"><a href="Main.dc.html" class="row mlogo" style="gap: 10px; color: #0E1512"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><b class="d" style="font-size: 18px">BJB</b></a><span style="flex: 1"></span>
+<div class="lsg" role="group" aria-label="Language"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button aria-pressed="{{l.on}}" onClick="{{l.pick}}" lang="{{l.code}}">{{l.t}}</button></sc-for></div></header>
+<div style="flex: 1; display: flex; align-items: center; padding-top: 12px">
+<div class="box2">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 class="d" style="margin: 0; font-size: 34px; line-height: 1.08">{{heading}}</h1><p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #47504B">{{sub}}</p></div>
+<sc-if value="{{showSeg}}" hint-placeholder-val="{{ true }}"><div class="seg" role="group" aria-label="{{t.who}}"><button aria-pressed="{{isClient}}" onClick="{{pickClient}}">{{t.client}}</button><button aria-pressed="{{isTeam}}" onClick="{{pickTeam}}">{{t.team}}</button></div></sc-if>
+<sc-if value="{{cEmail}}" hint-placeholder-val="{{ true }}">
+<label class="lbl">{{t.email}}<input class="inp" type="email" value="aminata@fleetline.mr" autocomplete="email" dir="ltr"></label>
+<button class="btn bp" onClick="{{sendLink}}" style="min-height: 54px">{{t.sendLink}}</button>
+<button class="lnk" onClick="{{useWa}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg> {{t.waInstead}}</button>
+<div class="note" style="background: #E6F0EA"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F; margin-top: 1px"><path d="{{ic.lock}}"></path></svg><span>{{t.noPass}}</span></div>
+</sc-if>
+<sc-if value="{{cSent}}" hint-placeholder-val="{{ false }}">
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #E6F0EA; color: #0D5C3F; display: grid; place-items: center"><svg class="i" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.inbox}}"></path></svg></div>
+<p role="status" style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B332F">{{t.sentTo}} <b dir="ltr">a••••@fleetline.mr</b>. {{t.valid}}</p>
+<a class="btn bp" href="Client.dc.html" style="min-height: 54px">{{t.openMail}}</a>
+<div class="row" style="justify-content: space-between; flex-wrap: wrap; gap: 4px"><button class="lnk" disabled style="color: #59615C; cursor: default">{{t.resend}}</button><button class="lnk" onClick="{{other}}">{{t.otherEmail}}</button></div>
+<div class="note" style="background: #FCF1DA"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 1px"><path d="{{ic.help}}"></path></svg><span>{{t.spam}}</span></div>
+</sc-if>
+<sc-if value="{{cExpired}}" hint-placeholder-val="{{ false }}">
+<div style="width: 64px; height: 64px; border-radius: 20px; background: #FBE3DF; color: #B3261E; display: grid; place-items: center"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B332F">{{t.expiredP}}</p>
+<button class="btn bp" onClick="{{sendLink}}" style="min-height: 54px">{{t.newLink}}</button>
+<a class="lnk" href="Contact.dc.html">{{t.needHelp}}</a>
+</sc-if><sc-if value="{{tPass}}" hint-placeholder-val="{{ false }}">
+<label class="lbl">{{t.workEmail}}<input class="inp" type="email" value="moussa@bjb.mr" autocomplete="username" dir="ltr"></label>
+<label class="lbl"><span class="row" style="justify-content: space-between"><span>{{t.password}}</span><a href="#reset" style="font-size: 13.5px">{{t.forgot}}</a></span><input class="inp" type="password" value="••••••••••••" autocomplete="current-password"></label>
+<button class="btn bp" onClick="{{toCode}}" style="min-height: 54px">{{t.cont}}</button>
+<div class="note" style="background: #E9EBE7"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 1px"><path d="{{ic.shield}}"></path></svg><span>{{t.teamNote}}</span></div>
+</sc-if>
+<sc-if value="{{tCode}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #2B332F">{{t.codeP}}</p>
+<div class="code {{codeCls}}" role="group" aria-label="{{t.codeL}}"><sc-for list="{{digits}}" as="d" hint-placeholder-count="6"><span class="cell {{d.c}}">{{d.v}}</span></sc-for></div>
+<sc-if value="{{codeBad}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color: #B3261E; font-size: 14px; font-weight: 600">{{t.badCode}}</span></sc-if>
+<a class="btn bp" href="Admin.dc.html" style="min-height: 54px">{{t.verify}}</a>
+<label class="row" style="gap: 10px; font-size: 14px; cursor: pointer"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #0D5C3F; margin: 0">{{t.trust}}</label>
+<button class="lnk" onClick="{{backPass}}">{{t.backup}}</button>
+</sc-if>
+<sc-if value="{{showNew}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding-top: 6px; border-top: 1px solid rgba(14,21,18,.1); font-size: 14.5px; color: #47504B">{{t.newHere}} <a href="StartProject.dc.html" style="font-weight: 600">{{t.start}}</a></p></sc-if>
+</div></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"view":{"type":"enum","options":["client","link sent","link expired","team","team code","wrong code"],"default":"client"},"lang":{"type":"enum","options":["en","fr","ar"],"default":"en"},"phone":{"type":"enum","options":["no","yes"],"default":"no"}}'>
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const IC={
+search:C(11,11,8)+'M21 21l-4.3-4.3',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
+receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11',
+plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',up:'M18 15l-6-6-6 6',
+check:'M20 6L9 17l-5-5',checkc:C(12,12,10)+'M9 12l2 2 4-4',
+spark:'M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z',
+cal:R(3,4,18,18,2)+'M16 2v4M8 2v4M3 10h18',clock:C(12,12,10)+'M12 6v6l4 2',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'+C(9,7,4)+'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+grid:R(3,3,7,7,1)+R(14,3,7,7,1)+R(14,14,7,7,1)+R(3,14,7,7,1),
+brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'+R(2,6,20,14,2),
+globe:C(12,12,10)+'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20',
+upr:'M7 7h10v10M7 17L17 7',arrow:'M5 12h14M12 5l7 7-7 7',
+filter:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+more:C(12,12,1)+C(19,12,1)+C(5,12,1),
+clip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48',
+send:'M22 2l-7 20-4-9-9-4ZM22 2L11 13',
+shield:'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+zap:'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+trend:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+eye:'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'+C(12,12,3),
+pen:'M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z',
+grip:C(9,5,1)+C(9,12,1)+C(9,19,1)+C(15,5,1)+C(15,12,1)+C(15,19,1),
+help:C(12,12,10)+'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+phone:R(5,2,14,20,2)+'M12 18h.01',monitor:R(2,3,20,14,2)+'M8 21h8M12 17v4',
+pentool:'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.59 7.59'+C(11,11,2),
+code:'M16 18l6-6-6-6M8 6l-6 6 6 6',
+db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+lock:R(3,11,18,11,2)+'M7 11V7a5 5 0 0 1 10 0v4',x:'M18 6L6 18M6 6l12 12',
+image:R(3,3,18,18,2)+C(9,9,2)+'M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21',
+card:R(2,5,20,14,2)+'M2 10h20',
+building:R(4,2,16,20,2)+'M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01',
+video:'M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5'+R(2,6,14,12,2),
+layers:'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3',
+settings:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'+C(12,12,3),
+inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+play:'M6 3l14 9-14 9z',
+logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+mic:R(9,2,6,13,3)+'M19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+refresh:'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+kanban:'M6 5v11M12 5v6M18 5v14',target:C(12,12,10)+C(12,12,6)+C(12,12,2),
+dollar:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+smile:C(12,12,10)+'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+quote:'M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z',
+};
+
+const T = {
+ en: { bh: 'Your project, in one place.', bl: ['Approve designs and milestones', 'Message the team in your language', 'Pay invoices with Bankily, Masrvi, Sedad or bank transfer'], help: 'Trouble signing in? WhatsApp +222 [NUMBER]',
+  who: 'Who are you?', client: 'Client', team: 'BJB team',
+  hC: 'Sign in to your client space', sC: 'We email you a link. No password to remember.',
+  hS: 'Check your email', sS: 'Open the link on this phone or computer to sign in.',
+  hE: 'This link has expired', sE: 'Sign-in links work for 15 minutes and only once.',
+  hT: 'Team sign in', sT: 'Password and a 6 digit code from your authenticator app.',
+  hK: 'Enter your 6 digit code', sK: 'From your authenticator app.',
+  email: 'Your email', sendLink: 'Email me a sign-in link', waInstead: 'No email? Get a code on WhatsApp', noPass: 'Only people your project lead invited can sign in. Your space stays private.',
+  sentTo: 'We sent a link to', valid: 'It works for 15 minutes.', openMail: 'Open my email app', resend: 'Send again in 0:42', otherEmail: 'Use another email', spam: 'Not there after 2 minutes? Look in spam or promotions, or ask for a code on WhatsApp.',
+  expiredP: 'No problem. Ask for a new link and use it within 15 minutes.', newLink: 'Send me a new link', needHelp: 'Still stuck? Contact BJB',
+  workEmail: 'Work email', password: 'Password', forgot: 'Forgot?', cont: 'Continue', teamNote: 'Team accounts always need a second step. Lost your phone? Ask an admin to reset it.',
+  codeP: 'Open your authenticator app and type the code for BJB.', codeL: '6 digit code', badCode: 'That code did not work. 2 tries left.', verify: 'Verify and sign in', trust: 'Trust this computer for 30 days', backup: 'Use a backup code instead',
+  newHere: 'New to BJB?', start: 'Start a project' },
+ fr: { bh: 'Votre projet, au même endroit.', bl: ['Validez les maquettes et les étapes', 'Écrivez à l’équipe dans votre langue', 'Payez par Bankily, Masrvi, Sedad ou virement'], help: 'Un souci pour vous connecter ? WhatsApp +222 [NUMÉRO]',
+  who: 'Qui êtes-vous ?', client: 'Client', team: 'Équipe BJB',
+  hC: 'Accédez à votre espace client', sC: 'Nous vous envoyons un lien par e-mail. Aucun mot de passe.',
+  hS: 'Regardez vos e-mails', sS: 'Ouvrez le lien sur ce téléphone ou cet ordinateur.',
+  hE: 'Ce lien a expiré', sE: 'Un lien fonctionne 15 minutes, une seule fois.',
+  hT: 'Connexion équipe', sT: 'Mot de passe et code à 6 chiffres de votre application.',
+  hK: 'Saisissez votre code à 6 chiffres', sK: 'Depuis votre application d’authentification.',
+  email: 'Votre e-mail', sendLink: 'Recevoir un lien de connexion', waInstead: 'Pas d’e-mail ? Recevoir un code sur WhatsApp', noPass: 'Seules les personnes invitées par votre chef de projet peuvent se connecter.',
+  sentTo: 'Nous avons envoyé un lien à', valid: 'Il est valable 15 minutes.', openMail: 'Ouvrir ma messagerie', resend: 'Renvoyer dans 0:42', otherEmail: 'Utiliser un autre e-mail', spam: 'Rien après 2 minutes ? Regardez dans les spams, ou demandez un code WhatsApp.',
+  expiredP: 'Pas de souci. Demandez un nouveau lien et utilisez-le sous 15 minutes.', newLink: 'Recevoir un nouveau lien', needHelp: 'Toujours bloqué ? Contactez BJB',
+  workEmail: 'E-mail professionnel', password: 'Mot de passe', forgot: 'Oublié ?', cont: 'Continuer', teamNote: 'Les comptes équipe demandent toujours une seconde étape.',
+  codeP: 'Ouvrez votre application et saisissez le code BJB.', codeL: 'Code à 6 chiffres', badCode: 'Ce code ne fonctionne pas. 2 essais restants.', verify: 'Vérifier et se connecter', trust: 'Faire confiance à cet ordinateur 30 jours', backup: 'Utiliser un code de secours',
+  newHere: 'Nouveau chez BJB ?', start: 'Démarrer un projet' },
+ ar: { bh: 'مشروعك في مكان واحد.', bl: ['اعتمد التصاميم والمراحل', 'راسل الفريق بلغتك', 'ادفع عبر بنكيلي أو مصرفي أو سداد أو تحويل بنكي'], help: 'مشكلة في الدخول؟ واتساب ‎+222 [الرقم]',
+  who: 'من أنت؟', client: 'عميل', team: 'فريق BJB',
+  hC: 'الدخول إلى فضاء العميل', sC: 'نرسل لك رابطا بالبريد. لا كلمة مرور.',
+  hS: 'تفقد بريدك', sS: 'افتح الرابط على هذا الهاتف أو الحاسوب.',
+  hE: 'انتهت صلاحية الرابط', sE: 'يعمل الرابط 15 دقيقة ومرة واحدة فقط.',
+  hT: 'دخول الفريق', sT: 'كلمة المرور ورمز من 6 أرقام من تطبيق المصادقة.',
+  hK: 'أدخل الرمز المكون من 6 أرقام', sK: 'من تطبيق المصادقة.',
+  email: 'بريدك الإلكتروني', sendLink: 'أرسل لي رابط الدخول', waInstead: 'لا بريد؟ احصل على رمز عبر واتساب', noPass: 'لا يدخل إلا من دعاه مدير مشروعك. فضاؤك خاص.',
+  sentTo: 'أرسلنا رابطا إلى', valid: 'يعمل لمدة 15 دقيقة.', openMail: 'افتح تطبيق البريد', resend: 'إعادة الإرسال بعد 0:42', otherEmail: 'استخدم بريدا آخر', spam: 'لم يصل بعد دقيقتين؟ تفقد الرسائل غير المرغوب فيها أو اطلب رمزا عبر واتساب.',
+  expiredP: 'لا مشكلة. اطلب رابطا جديدا واستخدمه خلال 15 دقيقة.', newLink: 'أرسل لي رابطا جديدا', needHelp: 'ما زلت عالقا؟ تواصل مع BJB',
+  workEmail: 'بريد العمل', password: 'كلمة المرور', forgot: 'نسيتها؟', cont: 'متابعة', teamNote: 'حسابات الفريق تحتاج دائما إلى خطوة ثانية.',
+  codeP: 'افتح تطبيق المصادقة واكتب رمز BJB.', codeL: 'رمز من 6 أرقام', badCode: 'الرمز غير صحيح. بقيت محاولتان.', verify: 'تحقق وادخل', trust: 'الوثوق بهذا الحاسوب 30 يوما', backup: 'استخدم رمزا احتياطيا',
+  newHere: 'جديد في BJB؟', start: 'ابدأ مشروعا' } };
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: null, view: null }; }
+  renderVals() {
+    const s = this.state, P = this.props;
+    const lang = s.lang || P.lang || 'en', t = T[lang];
+    const map = { 'client': 'cEmail', 'link sent': 'cSent', 'link expired': 'cExpired', 'team': 'tPass', 'team code': 'tCode', 'wrong code': 'tCodeBad' };
+    let v = s.view || map[P.view] || 'cEmail';
+    const bad = v === 'tCodeBad'; if (bad) v = 'tCode';
+    const HS = { cEmail: ['hC', 'sC'], cSent: ['hS', 'sS'], cExpired: ['hE', 'sE'], tPass: ['hT', 'sT'], tCode: ['hK', 'sK'] }[v];
+    const go = (x) => () => this.setState({ view: x });
+    const dg = bad ? ['4', '1', '9', '0', '2', '7'] : ['4', '1', '9', '', '', ''];
+    return {
+      rootCls: P.phone === 'yes' ? 'ph' : '', ic: IC, t, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      langs: [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([c, l]) => ({ code: c, t: l, on: lang === c, pick: () => this.setState({ lang: c }) })),
+      heading: t[HS[0]], sub: t[HS[1]],
+      showSeg: v === 'cEmail' || v === 'tPass', isClient: v[0] === 'c', isTeam: v[0] === 't', pickClient: go('cEmail'), pickTeam: go('tPass'),
+      cEmail: v === 'cEmail', cSent: v === 'cSent', cExpired: v === 'cExpired', tPass: v === 'tPass', tCode: v === 'tCode',
+      showNew: v[0] === 'c',
+      sendLink: go('cSent'), other: go('cEmail'), useWa: go('cSent'), toCode: go('tCode'), backPass: go('tPass'),
+      digits: dg.map((x, i) => ({ v: x, c: !bad && i === 3 ? 'cur' : '' })), codeCls: bad ? 'bad' : '', codeBad: bad
+    };
+  }
+}
+</script>
+</body>
+</html>

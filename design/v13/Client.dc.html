@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BJB: client space</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*{box-sizing:border-box}
+.pg{--ink:#0E1512;--g:#5B635E;--ind:#0D5C3F;--ind2:#0A4A33;--indl:#E6F0EA;--sun:#E0A526;--ln:#E3E5E1;--mist:#F3F4F1;--ok:#0D7A50;font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow-x:clip;font-size:16px}
+.pg[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.d{font-family:'Archivo','IBM Plex Sans Arabic',sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-0.028em}
+.pg[dir=rtl] .d,.ar{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+a{color:#0D5C3F;text-decoration:none}a:hover{color:#0A4A33;text-decoration:underline}
+button,input,textarea,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.av{border-radius:999px;flex:none;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background .25s,border-color .25s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s;text-decoration:none;white-space:nowrap}
+.btn:hover{text-decoration:none}.btn:active{transform:scale(.97)}
+.bp{background:#0D5C3F;color:#FFFFFF}.bp:hover{background:#0A4A33;color:#FFFFFF;box-shadow:0 10px 28px -8px rgba(13,92,63,.55)}
+.bo{background:#FFFFFF;color:#0E1512;border-color:#D3D7D1}.bo:hover{border-color:#0E1512;color:#0E1512}
+.bk{background:#0E1512;color:#FFFFFF}.bk:hover{background:#000000;color:#FFFFFF}
+.bw{background:#FFFFFF;color:#0E1512}.bw:hover{background:#EEF0EC;color:#0E1512}
+.bg{background:#E0A526;color:#0E1512}.bg:hover{background:#EBB43C;color:#0E1512;box-shadow:0 10px 30px -8px rgba(224,165,38,.6)}
+.lk{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:16px;min-height:44px}
+.lk svg{transition:transform .25s}.lk:hover svg{transform:translateX(3px)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(14,21,18,.07)}
+.nl{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:none;background:none;font-size:14.5px;font-weight:500;color:#1F2823;cursor:pointer;border-radius:10px;transition:color .2s,background .2s}
+.nl:hover{color:#0E1512;background:#F0F2EE;text-decoration:none}
+.seg{display:inline-flex;padding:4px;background:#ECEEEA;border-radius:999px;gap:2px}
+.seg button{min-height:36px;padding:0 16px;border:none;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:#47504B;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.seg button.on{background:#FFFFFF;color:#0E1512;box-shadow:0 1px 3px rgba(14,21,18,.14),0 1px 1px rgba(14,21,18,.06)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #DDE0DB;background:#FFFFFF;font-size:13.5px;color:#39423D;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:#0D5C3F;color:#0D5C3F;background:#F5FAF7}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.card{background:#FFFFFF;border:1px solid #E3E5E1;border-radius:22px;transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(14,21,18,.35)}
+.mut{color:#5B635E}
+.tile{position:relative;overflow:hidden;border-radius:28px;background:#F3F4F1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 40px 0}
+.tile .art{transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.tile:hover .art{transform:translateY(-8px) scale(1.015)}
+.scr{position:absolute;inset:0;opacity:0;transform:scale(.97) translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.mini{font-size:11px;color:#0E1512}
+.mrow{display:flex;align-items:center;gap:8px}
+.bar{height:6px;border-radius:99px;background:#E9ECE7;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:#0D5C3F}
+.faq{border-bottom:1px solid #E3E5E1}
+.faq button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px;padding:0;border:none;background:none;font-size:20px;font-weight:600;text-align:start;cursor:pointer;color:#0E1512}
+.faq .pl{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.faq.open .pl{transform:rotate(45deg)}
+.lat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3 41 22 22 41 3 22Z M22 13 31 22 22 31 13 22Z M0 0 5 0 0 5Z M44 0 39 0 44 5Z M0 44 5 44 0 39Z M44 44 39 44 44 39Z' fill='none' stroke='%23CDBE9E' stroke-width='1'/%3E%3C/svg%3E")}
+.latd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3 41 22 22 41 3 22Z M22 13 31 22 22 31 13 22Z M0 0 5 0 0 5Z M44 0 39 0 44 5Z M0 44 5 44 0 39Z M44 44 39 44 44 39Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E")}
+.mq{display:flex;gap:80px;width:max-content;animation:mq 50s linear infinite}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rise{animation:rise 1.2s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(12px)}}
+.dev{animation:dev 1.7s .3s cubic-bezier(.16,.8,.1,1) both}
+@keyframes dev{from{opacity:0;transform:translateY(110px) scale(.92)}}
+.bob{animation:bob 7s ease-in-out infinite}
+.bob2{animation:bob 8s 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.2,1.1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:99px;background:#8E978F;animation:dot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.grow{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.7,.1,1) both}
+@keyframes grow{from{transform:scaleY(.05)}}
+.draw{stroke-dasharray:900;animation:draw 2.2s .6s cubic-bezier(.3,.6,.1,1) both}
+@keyframes draw{from{stroke-dashoffset:900}}
+.night{background:#07140E;color:#EEF2EE}
+html{scroll-behavior:smooth}
+a,button{-webkit-tap-highlight-color:transparent}
+.btn{transition:background .35s cubic-bezier(.2,.8,.2,1),color .35s,border-color .35s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.lift,.card{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1),border-color .3s}
+@keyframes srIn{from{opacity:0;transform:translateY(56px) scale(.985);filter:blur(8px)}}
+@supports (animation-timeline:view()){.sr{animation:srIn linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+.wrap{padding:0 20px}
+.g2,.g3,.g4,.split{grid-template-columns:1fr!important}
+.hide-m{display:none!important}
+.h1{font-size:46px!important}
+.h2{font-size:36px!important}
+}
+
+.tru-dot{width:8px;height:8px;border-radius:9px;background:#0D7A50;flex:none;animation:tpulse 2.2s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 rgba(63,208,139,.55)}70%,100%{box-shadow:0 0 0 10px rgba(63,208,139,0)}}
+footer.ft{position:relative;overflow:clip;background:#07140E;color:#C9D3CC;margin:12px;border-radius:40px;font-size:14.5px}
+.ft-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:64px;padding-top:96px;padding-bottom:28px}
+.ft-sun{position:absolute;left:50%;bottom:-420px;width:900px;height:640px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(224,165,38,.42),rgba(224,165,38,.12) 55%,transparent);filter:blur(10px);animation:ftsun 9s ease-in-out infinite alternate}
+@keyframes ftsun{to{transform:translateY(-40px) scale(1.06)}}
+.ft-top{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
+.ft-h{margin:0;font-size:64px;line-height:1.02;color:#FFFFFF;text-wrap:balance}
+.ft-form{border-radius:32px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:26px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(12px)}
+.ft-field{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF}
+.ft-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:0 18px;font-size:15.5px;color:#0E1512}
+.ft-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft-picks a{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.06);color:#EEF2EE;font-weight:600;font-size:14px;text-decoration:none;transition:background .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ft-picks a:hover{background:rgba(255,255,255,.12);color:#FFFFFF;transform:translateY(-2px);text-decoration:none}
+.ft-picks a svg{color:#E0A526}
+.ft-mid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1.3fr;gap:28px;padding-top:44px;border-top:1px solid rgba(255,255,255,.08)}
+.ft-col{display:flex;flex-direction:column;gap:12px}
+.ft-col b{color:#FFFFFF;font-size:13.5px;margin-bottom:4px}
+.ft-col a,.ft-bot a{color:#A9B5AD;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s,background-size .45s cubic-bezier(.2,.8,.2,1);align-self:flex-start}
+.ft-col a:hover,.ft-bot a:hover{color:#FFFFFF;background-size:100% 1px;text-decoration:none}
+.ft-soc{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#DDE5DF;transition:background .3s,transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.ft-soc:hover{background:#E0A526;color:#0E1512;transform:translateY(-3px) rotate(-4deg)}
+.ft-office{border-radius:26px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.ft-ping{transform-box:fill-box;transform-origin:center;animation:ftping 2.4s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes ftping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.ft-word{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:.02em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(160px,27vw,380px);line-height:.78;letter-spacing:-.04em;margin:0 0 -6px;user-select:none;view-timeline-name:--ftw}
+.ft-word span{display:inline-block;background:linear-gradient(180deg,#1E4A35 0%,#0C2419 70%,#07140E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft-mark{position:absolute;width:13%;top:-6%;inset-inline-end:7%;animation:ftspin 18s linear infinite;filter:drop-shadow(0 20px 40px rgba(224,165,38,.35))}
+@keyframes ftspin{to{transform:rotate(360deg)}}
+@supports (animation-timeline:view()){.ft-word span{animation:ftrise linear both;animation-timeline:--ftw;animation-range:entry 0% cover 45%}.ft-word span:nth-child(2){animation-range:entry 8% cover 50%}.ft-word span:nth-child(3){animation-range:entry 16% cover 55%}}
+@keyframes ftrise{from{transform:translateY(60%);opacity:0}}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8E9C93}
+.ft-up{width:42px;height:42px;border-radius:99px;display:grid!important;place-items:center;background:#FFFFFF!important;color:#0E1512!important;transition:transform .45s cubic-bezier(.2,.8,.2,1)!important}
+.ft-up:hover{transform:translateY(-4px)}
+@media (max-width:900px){.ft-top,.ft-mid{grid-template-columns:1fr 1fr}.ft-h{font-size:40px}}
+</style>
+
+<style>
+.app{height:1100px;display:flex;flex-direction:column;background:#F7F8F5;overflow:hidden}
+.top{height:64px;flex:none;background:#FFFFFF;border-bottom:1px solid #E3E5E1;display:flex;align-items:center;gap:6px;padding:0 28px}
+.tb{display:inline-flex;align-items:center;gap:7px;height:64px;padding:0 14px;border:none;background:none;font-size:14px;font-weight:500;color:#47504B;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tb:hover{color:#0E1512}
+.tb.on{color:#0E1512;border-bottom-color:#0D5C3F;font-weight:600}
+.cnt{font-size:10.5px;font-weight:700;color:#FFFFFF;background:#0D5C3F;border-radius:99px;padding:1px 6px}
+.body{flex:1;overflow:auto;padding:28px 32px 40px}
+.pane{background:#FFFFFF;border:1px solid #E6E8E3;border-radius:18px}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #F0F1ED}
+.ph b{font-size:15px}
+.ib{width:38px;height:38px;border-radius:10px;border:none;background:transparent;color:#39423D;display:grid;place-items:center;cursor:pointer;position:relative}
+.ib:hover{background:#F2F3EF}
+.row{display:grid;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid #F0F1ED;font-size:13.5px;transition:background .2s}
+.row:hover{background:#F9FAF7}
+.fade{animation:fd .5s cubic-bezier(.2,.7,.1,1) both}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+.opt{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;border:1.5px solid #E3E5E1;background:#FFFFFF;cursor:pointer;text-align:start;transition:border-color .2s,box-shadow .2s}
+.opt:hover{border-color:#9CC7AE}
+.opt.on{border-color:#0D5C3F;box-shadow:0 0 0 4px #E6F0EA}
+input[type=range]{width:100%;accent-color:#0D5C3F;height:28px}
+textarea{width:100%;border:1.5px solid #DFE2DC;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.5;resize:none;outline:none;transition:border-color .2s}
+textarea:focus{border-color:#0D5C3F}
+.star{border:none;background:none;padding:4px;cursor:pointer;transition:transform .15s}
+.star:hover{transform:scale(1.15)}
+
+/* r11 lift */
+.pane{border:none;border-radius:28px;box-shadow:0 0 0 1px rgba(14,21,18,.045),0 24px 44px -38px rgba(14,21,18,.55);transition:box-shadow .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.pane.lift:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(14,21,18,.05),0 34px 54px -36px rgba(14,21,18,.55)}
+.ph{padding:18px 22px;border-bottom:1px solid #F3F4F0}
+.row{border-top:1px solid #F3F4F0}
+.fade{animation:none}
+.fade>*{animation:fdi .8s cubic-bezier(.2,.8,.2,1) both}
+.fade>*:nth-child(2){animation-delay:0.06s}.fade>*:nth-child(3){animation-delay:0.12s}.fade>*:nth-child(4){animation-delay:0.18s}.fade>*:nth-child(5){animation-delay:0.24s}.fade>*:nth-child(6){animation-delay:0.30s}.fade>*:nth-child(7){animation-delay:0.36s}.fade>*:nth-child(8){animation-delay:0.42s}.fade>*:nth-child(9){animation-delay:0.48s}
+@keyframes fdi{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}}
+.inp,textarea{border-radius:14px}
+.btn{border-radius:999px}
+.lv{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.ldot{width:8px;height:8px;border-radius:9px;background:#3FD08B;flex:none;animation:lping 2.2s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes lping{0%{box-shadow:0 0 0 0 rgba(63,208,139,.6)}70%,100%{box-shadow:0 0 0 9px rgba(63,208,139,0)}}
+.ringd{animation:ringd 1.8s .3s cubic-bezier(.3,.6,.1,1) both}
+@keyframes ringd{from{stroke-dashoffset:452.4}}
+@media (prefers-reduced-motion:reduce){.fade>*{animation:none}}
+
+.app{background:#E7E9E4;padding:12px;gap:12px}
+.top{border-radius:24px;border-bottom:none;height:68px;padding:0 14px 0 22px;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 18px 38px -30px rgba(14,21,18,.5)}
+.top nav{height:auto!important;padding:4px;border-radius:999px;background:#F1F2EE;gap:2px}
+.tb{height:40px;padding:0 14px;border-radius:999px;border-bottom:none;transition:background .45s cubic-bezier(.2,.8,.2,1),color .3s,box-shadow .45s}
+.tb.on{background:#FFFFFF;border-bottom-color:transparent;box-shadow:0 1px 2px rgba(14,21,18,.08),0 8px 20px -12px rgba(14,21,18,.45)}
+.body{padding:8px 4px 28px}
+.cx{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.cx-main{position:relative;overflow:hidden;border-radius:30px;padding:24px;color:#FFFFFF;background:radial-gradient(120% 140% at 100% 0%,#14573C 0%,#0B2A1D 45%,#0E1512 100%);display:flex;flex-direction:column;gap:20px}
+.cx-main .lat{position:absolute;inset:0;opacity:.08}
+.cx-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#E0A526}
+.cx-mid{display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:center}
+.cx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cx-st{border-radius:18px;background:rgba(255,255,255,.06);padding:14px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#9FB0A6}
+.cx-st b{color:#FFFFFF;font-size:14px}
+.cx-st.now{background:rgba(224,165,38,.14);box-shadow:inset 0 0 0 1px rgba(224,165,38,.45)}
+.cx-st .pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.cx-st .pb span{display:block;height:100%;border-radius:9px;background:#E0A526;transform-origin:0 50%;animation:pkgrow 1.6s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pkgrow{from{transform:scaleX(0)}}
+.cx-ck{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:#3FD08B;color:#0E1512}
+.cx-next{border-radius:22px;background:rgba(255,255,255,.08);padding:14px 14px 14px 18px;display:flex;align-items:center;gap:14px}
+.cx-side{border-radius:30px;background:#FFFFFF;padding:20px;display:grid;grid-template-columns:150px 1fr;gap:18px;box-shadow:0 0 0 1px rgba(14,21,18,.045),0 24px 44px -38px rgba(14,21,18,.55)}
+.cx-ph{position:relative;width:150px;height:300px;border-radius:30px;background:#0E1512;padding:6px;box-shadow:0 30px 40px -26px rgba(14,21,18,.6)}
+.cx-scr{position:absolute;inset:6px;border-radius:25px;overflow:hidden;background:#FFFFFF;opacity:0;animation:cxs 12s infinite}
+.cx-scr:nth-child(2){animation-delay:4s}.cx-scr:nth-child(3){animation-delay:8s}
+@keyframes cxs{0%{opacity:0;transform:scale(1.04)}4%,30%{opacity:1;transform:scale(1)}34%,100%{opacity:0;transform:scale(.98)}}
+.cx-av{width:34px;height:34px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#FFFFFF;position:relative;box-shadow:0 0 0 3px #FFFFFF;flex:none}
+.cx-av+.cx-av{margin-inline-start:-8px}
+.cx-av i{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:9px;background:#3FD08B;box-shadow:0 0 0 2px #FFFFFF}
+
+/* round 12 app shell (client and admin) */
+.xdesk{position:relative;height:1100px;overflow:hidden;padding:22px;box-sizing:border-box}
+.xwall{position:absolute;inset:0;width:100%;height:100%}
+.xsunc{animation:xsun 9s ease-in-out infinite alternate}
+@keyframes xsun{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.xwin{position:relative;height:1056px;display:grid;grid-template-columns:252px 1fr;border-radius:22px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.28),0 50px 120px -30px rgba(10,30,20,.6),0 18px 40px -18px rgba(10,30,20,.4);animation:xwin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xwin{from{opacity:0;transform:translateY(24px) scale(.985)}}
+.xsb{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 12px 14px;background:rgba(238,240,234,.74);backdrop-filter:blur(40px) saturate(1.7);-webkit-backdrop-filter:blur(40px) saturate(1.7);border-right:1px solid rgba(14,21,18,.08);overflow:hidden}
+.xsb.dark{background:rgba(9,22,16,.82);color:#E9EEEA;border-right-color:rgba(255,255,255,.06)}
+.xtl{display:flex;align-items:center;gap:8px;height:30px;padding:0 6px 8px}
+.xtl>i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.xsp{flex:1}
+.xib{width:32px;height:32px;border-radius:9px;border:none;background:transparent;color:#47504B;display:inline-grid;place-items:center;cursor:pointer;flex:none;transition:background .2s,color .2s}
+.xib:hover{background:rgba(14,21,18,.07);color:#0E1512}
+.xsb.dark .xib{color:#A9B5AE}.xsb.dark .xib:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.xproj{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:none;background:rgba(255,255,255,.66);box-shadow:0 1px 0 rgba(14,21,18,.05),0 6px 16px -10px rgba(14,21,18,.25);cursor:pointer;text-align:start;color:inherit}
+.xsb.dark .xproj{background:rgba(255,255,255,.07);box-shadow:none}
+.xproj b{display:block;font-size:14px}.xproj small{display:block;font-size:12px;color:#5B635E}
+.xsb.dark .xproj small{color:#8FA097}
+.xproj>span:nth-child(2){flex:1;min-width:0}
+.xapp{width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,#1A8A60,#0A4A33);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.xsearch{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:9px;background:rgba(14,21,18,.06);color:#6B736E;margin:4px 0 2px}
+.xsb.dark .xsearch{background:rgba(255,255,255,.07);color:#8FA097}
+.xsearch input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:13.5px;color:inherit}
+.xsearch kbd{font-family:inherit;font-size:11px;color:#8A928C}
+.xnav{display:flex;flex-direction:column;gap:1px;flex:1;overflow:hidden}
+.xgl{font-size:11.5px;font-weight:650;color:#7A837D;padding:14px 10px 5px}
+.xsb.dark .xgl{color:#6F8077}
+.xit{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:9px;border:none;background:transparent;color:#1F2823;font-size:14px;cursor:pointer;text-align:start;transition:background .2s}
+.xit>svg{color:#0D5C3F}
+.xit span{flex:1}
+.xit em{font-style:normal;font-size:12px;font-weight:600;color:#6B736E;min-width:18px;text-align:end}
+.xit:hover{background:rgba(14,21,18,.05)}
+.xit.on{background:rgba(14,21,18,.085);font-weight:600}
+.xsb.dark .xit{color:#DDE5E0}.xsb.dark .xit>svg{color:#E0A526}.xsb.dark .xit em{color:#8FA097}
+.xsb.dark .xit:hover{background:rgba(255,255,255,.06)}.xsb.dark .xit.on{background:rgba(255,255,255,.12)}
+.xbi{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#FFFFFF;flex:none}
+.xmeb{display:flex;align-items:center;gap:10px;padding:10px 8px 0;border-top:1px solid rgba(14,21,18,.08)}
+.xsb.dark .xmeb{border-top-color:rgba(255,255,255,.08)}
+.xmeb>span{flex:1;min-width:0}.xmeb b{display:block;font-size:13.5px}.xmeb small{display:block;font-size:12px;color:#5B635E}
+.xsb.dark .xmeb small{color:#8FA097}
+.xonl{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.55)}
+.xsb.dark .xonl{background:rgba(255,255,255,.06)}
+.xstack{display:flex}.xstack>span{position:relative;margin-inline-start:-8px;border-radius:50%;box-shadow:0 0 0 2px #EEF0EA}
+.xstack>span:first-child{margin-inline-start:0}
+.xstack>span i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 2px #EEF0EA}
+.xonl small{font-size:12px;line-height:1.35;color:#47504B}
+.xsb.dark .xonl small{color:#A9B5AE}
+.xmain{position:relative;background:#FFFFFF;min-width:0;overflow:hidden}
+.xcnt{font-style:normal;font-size:11.5px;font-weight:700;color:#FFFFFF;background:#0D5C3F;border-radius:99px;padding:1px 7px;margin-inline-start:2px}
+/* phones */
+.xph{position:relative;border-radius:30px;background:#0B100D;padding:5px;box-sizing:border-box;box-shadow:inset 0 0 0 1.5px #2C3530,0 30px 50px -22px rgba(0,0,0,.55);flex:none}
+.xph:after{content:'';position:absolute;left:50%;top:11px;width:44px;height:13px;margin-left:-22px;border-radius:9px;background:#0B100D}
+.xps{position:relative;height:100%;border-radius:25px;overflow:hidden;font-size:10px;color:#0E1512}
+.xmap{position:absolute;inset:0;width:100%;height:100%}
+.xroute{stroke-dasharray:6 0;animation:xroute 3s ease-in-out infinite alternate}
+@keyframes xroute{from{stroke-dasharray:4 7}to{stroke-dasharray:7 4}}
+.xpin{transform-box:fill-box;transform-origin:center;animation:xpin 1.8s ease-in-out infinite}
+@keyframes xpin{50%{transform:scale(1.25)}}
+.xsbar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 18px;font-size:9.5px;z-index:2}
+.xsbar span{display:flex;align-items:flex-end;gap:1.5px}.xsbar span i{width:2.5px;background:currentColor;border-radius:1px}
+.xsbar span i:nth-child(1){height:4px}.xsbar span i:nth-child(2){height:6px}.xsbar span i:nth-child(3){height:8px;margin-inline-end:4px}
+.xpchip{position:absolute;left:10px;top:34px;padding:4px 8px;border-radius:99px;background:#FFFFFF;font-size:9px;font-weight:700;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.xpcard{position:absolute;left:7px;right:7px;bottom:7px;padding:10px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.xpcard small{font-size:8.5px;color:#0D5C3F;font-weight:700}.xpcard b{font-size:12px}.xpcard>span{font-size:8.5px;color:#5B635E}
+.xpbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.xpbtns i{font-style:normal;height:22px;border-radius:8px;background:#EEF0EC;display:grid;place-items:center;font-size:9px;font-weight:700;color:#0E1512}
+.xpbtns i.g{background:#0D5C3F;color:#FFFFFF}
+.xpstop{position:absolute;inset:34px 10px 10px;display:flex;flex-direction:column;gap:5px}
+.xpstop>small{font-size:8.5px;color:#0D5C3F;font-weight:700}.xpstop>b{font-size:14px}.xpstop>span{font-size:8.5px;color:#5B635E;margin-bottom:4px}
+.xprow{display:flex;align-items:center;gap:7px;padding:7px;border-radius:10px;background:#F3F5F1}
+.xprow>i{width:20px;height:20px;border-radius:7px;background:#E6F0EA}.xprow>i.c{background:#FBF1DA}
+.xprow b{display:block;font-size:9.5px}.xprow small{display:block;font-size:8px;color:#5B635E}
+.xpshot{flex:1;margin-top:2px;border-radius:12px;border:1.5px dashed #9CC7AE;background:#F4FAF6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:8.5px;color:#0D5C3F;font-weight:600}
+.xpgo{font-style:normal;height:28px;border-radius:10px;background:#0D5C3F;color:#FFFFFF;display:grid;place-items:center;font-size:10px;font-weight:700}
+.xpar{position:absolute;inset:36px 10px 46px;display:flex;flex-direction:column;gap:6px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.xpar>b{font-size:14px;font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif}.xpar>small{font-size:8.5px;color:#5B635E;margin-bottom:2px}
+.xpao{display:flex;align-items:center;gap:7px;padding:8px;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.xpao>i{width:22px;height:22px;border-radius:8px;background:#E6F0EA}.xpao>span{flex:1}.xpao b{display:block;font-size:10px}.xpao small{display:block;font-size:8px;color:#5B635E}
+.xpao em{font-style:normal;font-size:8px;font-weight:700;padding:2px 6px;border-radius:99px}
+.xptab{position:absolute;left:0;right:0;bottom:0;height:40px;background:rgba(255,255,255,.94);display:flex;justify-content:space-around;align-items:center;border-top:1px solid #ECEEEA}
+.xptab i{width:16px;height:16px;border-radius:5px;background:#D7DBD5}.xptab i.on{background:#0D5C3F}
+/* shared bits */
+.xpill{font-style:normal;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.xbox{background:#FFFFFF;border-radius:24px;box-shadow:0 1px 0 rgba(14,21,18,.04),0 0 0 1px rgba(14,21,18,.05),0 12px 30px -22px rgba(14,21,18,.35)}
+.xin{animation:xin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xin{from{opacity:0;transform:translateY(10px)}}
+.xa{animation:xra .65s cubic-bezier(.2,.8,.2,1) both}.xb{animation:xrb .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xra{from{opacity:0;transform:translateY(14px) scale(.99)}}
+@keyframes xrb{from{opacity:0;transform:translateY(14px) scale(.99)}}
+.xpaper{position:relative;border-radius:18px;background:#FFFFFF;border:1px solid #E7E9E4;padding:22px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(14,21,18,.4)}
+.xpaper:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#0D5C3F,#1FA971 60%,#E0A526)}
+.xpp1{display:flex;align-items:center;gap:12px}.xpp1>span:nth-child(2){flex:1}.xpp1 b{display:block;font-size:17px}.xpp1 small{display:block;font-size:12px;color:#5B635E}
+.xstamp{font-family:'Archivo',sans-serif;font-stretch:116%;font-weight:800;font-size:13px;letter-spacing:.04em;padding:5px 12px;border:2px solid;border-radius:9px;transform:rotate(-6deg);animation:xstamp .6s cubic-bezier(.2,1.6,.4,1) .3s both}
+@keyframes xstamp{from{opacity:0;transform:rotate(-6deg) scale(1.8)}}
+.xpp2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 14px;border-radius:14px;background:#F5F6F3}
+.xpp2 small{display:block;font-size:11.5px;color:#6B736E}.xpp2 b{display:block;font-size:13.5px;margin-top:2px}
+.xpl{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px dashed #E3E5E1;font-size:14px}
+.xpl small{display:block;font-size:12px;color:#6B736E;margin-top:2px}.xpl b{white-space:nowrap}
+.xpp4{display:flex;justify-content:space-between;align-items:baseline}.xpp4 span{font-size:14px;color:#5B635E}.xpp4 b{font-size:28px}
+.xpay{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:#F5F6F3}
+.xpay>b{font-size:15px}
+.xmeth{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.xmt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:14px;border:1.5px solid #E3E5E1;background:#FFFFFF;cursor:pointer;text-align:start;transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.xmt:hover{transform:translateY(-1px)}
+.xmt.on{border-color:#0D5C3F;box-shadow:0 0 0 3px rgba(13,92,63,.12)}
+.xmt i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#FFFFFF;font-weight:800;font-size:13px}
+.xmt b{font-size:13px}.xmt small{font-size:11.5px;color:#6B736E}
+.xhelp{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#39423D;padding:12px 14px;border-radius:12px;background:#FFFFFF}
+.xhelp svg{color:#0D5C3F;margin-top:2px}
+.xok{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#EAF6EF;color:#0A5E3E;font-size:14.5px;line-height:1.45}
+.xok>span{width:36px;height:36px;border-radius:50%;background:#0D7A50;color:#FFFFFF;display:grid;place-items:center;flex:none;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+
+/* client inbox */
+.xinbox{display:grid;grid-template-columns:372px 1fr;height:1056px}
+.xml{display:flex;flex-direction:column;border-right:1px solid #ECEEEA;min-width:0;background:#FFFFFF}
+.xmh{display:flex;flex-direction:column;gap:12px;padding:18px 16px 12px 20px;border-bottom:1px solid #F0F1ED}
+.xmh h1{margin:0;font-size:26px}.xmh small{display:block;font-size:12.5px;color:#6B736E;margin-top:2px}
+.xseg{display:flex}.xseg button{flex:1;min-height:30px;font-size:13px;padding:0 10px}
+.xlist{flex:1;overflow:auto;padding:6px 8px 20px}
+.xmr{position:relative;display:flex;gap:12px;width:100%;padding:13px 12px 13px 22px;border:none;background:transparent;border-radius:16px;text-align:start;cursor:pointer;color:#0E1512;animation:xin .55s cubic-bezier(.2,.8,.2,1) both;transition:background .25s}
+.xmr:after{content:'';position:absolute;left:74px;right:12px;bottom:0;height:1px;background:#F0F1ED}
+.xmr:hover{background:#F6F7F4}
+.xmr.on{background:linear-gradient(160deg,#127251,#0A4A33);color:#FFFFFF;box-shadow:0 14px 28px -18px rgba(10,74,51,.8)}
+.xmr.on:after,.xmr.on+.xmr:after{opacity:0}
+.xud{position:absolute;left:8px;top:28px;width:8px;height:8px;border-radius:50%;background:#0D5C3F}
+.xmr.on .xud{background:#F2C45A}
+.xaiav{width:40px;height:40px;border-radius:13px;background:linear-gradient(150deg,#E0A526,#0D5C3F 70%);color:#FFFFFF;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.xaiav.big{width:48px;height:48px;border-radius:15px}
+.xmrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xmr1{display:flex;align-items:center;gap:6px}.xmr1 b{font-size:14.5px}.xmr1 time{margin-inline-start:auto;font-size:12px;color:#8A928C}
+.xmr.on .xmr1 time{color:rgba(255,255,255,.7)}
+.xmr2{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xmr3{font-size:13px;line-height:1.42;color:#6B736E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.xmr.on .xmr3{color:rgba(255,255,255,.75)}
+.xmr4{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.xatt{font-style:normal;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;background:#F1F2EE;color:#47504B;font-size:11.5px;font-weight:600}
+.xmr.on .xatt{background:rgba(255,255,255,.14);color:#FFFFFF}
+.xempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:60px 20px;color:#6B736E;text-align:center}.xempty span{color:#0D7A50}.xempty b{color:#0E1512;font-size:15px}
+.xrp{display:flex;flex-direction:column;min-width:0;background:#F4F5F2}
+.xrt{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.8);backdrop-filter:blur(20px);border-bottom:1px solid #ECEEEA}
+.xsep{width:1px;height:18px;background:#E3E5E1;margin:0 6px}
+.xrs{flex:1;overflow:auto;padding:22px 28px 20px;display:flex;flex-direction:column;gap:14px}
+.xmc{background:#FFFFFF;border-radius:26px;padding:26px 28px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 20px 50px -34px rgba(14,21,18,.45)}
+.xmch{display:flex;align-items:flex-start;gap:14px}.xmch b{display:block;font-size:16px}.xmch small{display:block;font-size:13px;color:#6B736E;margin-top:1px}.xmch time{font-size:12.5px;color:#8A928C;white-space:nowrap}
+.xsubj{margin:4px 0 0;font-size:27px;line-height:1.15}
+.xp{margin:0;font-size:15px;line-height:1.62;color:#2A332E}
+.xsign{color:#6B736E}
+.xqv{position:relative;height:470px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1C7A55 0%,#0B4430 52%,#06241A 100%)}
+.xqlat{position:absolute;inset:0;opacity:.07}
+.xqvbar{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:center;color:#DDE9E2;font-size:13px;font-weight:600;z-index:3}
+.xlivep{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.xlivep i,.xbchip i{width:7px;height:7px;border-radius:50%;background:#3EDC97;box-shadow:0 0 0 0 rgba(62,220,151,.6);animation:xlive 1.8s infinite}
+@keyframes xlive{to{box-shadow:0 0 0 8px rgba(62,220,151,0)}}
+.xfan{position:absolute;left:0;right:0;top:56px;height:380px;display:flex;justify-content:center;align-items:flex-start}
+.xfan>div{position:absolute;top:0;left:50%}
+.xf1{margin-left:-258px;transform:rotate(-8deg) translateY(26px);animation:xf1 1s cubic-bezier(.2,.8,.2,1) both}
+.xf2{margin-left:-92px;z-index:2;animation:xf2 1s cubic-bezier(.2,.8,.2,1) both}
+.xf3{margin-left:86px;transform:rotate(8deg) translateY(26px);animation:xf3 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xf1{from{opacity:0;transform:rotate(0) translate(120px,60px)}}
+@keyframes xf2{from{opacity:0;transform:translateY(80px)}}
+@keyframes xf3{from{opacity:0;transform:rotate(0) translate(-120px,60px)}}
+.xf2 .xph{box-shadow:inset 0 0 0 1.5px #2C3530,0 40px 60px -20px rgba(0,0,0,.65)}
+.xqvlbl{position:absolute;left:0;right:0;bottom:14px;display:grid;grid-template-columns:repeat(3,172px);justify-content:center;text-align:center;color:rgba(255,255,255,.72);font-size:12.5px;font-weight:600;z-index:3}
+.xatts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xat{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;border:1px solid #ECEEEA;background:#FAFAF8;cursor:pointer;text-align:start;color:#47504B;transition:border-color .2s,background .2s}
+.xat:hover{border-color:#C9D9CF;background:#FFFFFF}
+.xat>i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.xat>span{flex:1;min-width:0}.xat b{display:block;font-size:13.5px;color:#0E1512}.xat small{display:block;font-size:12px;color:#6B736E}
+.xapx{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 18px 18px 16px;border-radius:20px;background:linear-gradient(120deg,#FFF6E0,#FFFBF1);box-shadow:inset 0 0 0 1px #F3DDA2}
+.xapi{width:44px;height:44px;border-radius:14px;background:#E0A526;color:#FFFFFF;display:grid;place-items:center}
+.xapx b{display:block;font-size:15px}.xapx span{font-size:13.5px;line-height:1.5;color:#5E5236}
+.xapb{display:flex;flex-direction:column;gap:6px}.xapb .btn{min-height:40px;padding:0 16px;font-size:14px}
+.xthr{background:#FFFFFF;border-radius:22px;padding:16px 20px 6px;box-shadow:0 0 0 1px rgba(14,21,18,.05)}
+.xthl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#6B736E;margin-bottom:6px}
+.xtm{display:flex;gap:12px;padding:10px 0;border-top:1px solid #F2F3EF}
+.xthl+.xtm{border-top:none}
+.xtm>span{flex:1}.xtm b{font-size:13.5px}.xtm time{font-size:12px;color:#8A928C}.xtm p{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:#39423D}
+.xrep{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:70%}
+.xrb{padding:11px 15px;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,#127251,#0A4A33);color:#FFFFFF;font-size:14px;line-height:1.5}
+.xrep small{font-size:11.5px;color:#8A928C}
+.xcomp{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 28px 18px;background:linear-gradient(180deg,rgba(244,245,242,0),#F4F5F2 30%)}
+.xqk{height:30px;padding:0 12px;border-radius:99px;border:1px solid #DDE3DE;background:#FFFFFF;font-size:12.5px;color:#0D5C3F;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.xqk:hover{background:#EEF6F1;border-color:#9CC7AE}
+.xcbox{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 8px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.07),0 12px 30px -20px rgba(14,21,18,.4)}
+.xcbox textarea{flex:1;border:none!important;padding:8px 6px;min-height:22px;font-size:14.5px;background:transparent;border-radius:0}
+.xsend{width:38px;height:38px;border-radius:50%;border:none;background:#0D5C3F;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.xsend:hover{transform:scale(1.07)}
+.xbuild{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px;border-radius:22px;background:linear-gradient(140deg,#EEF4FA,#F7F8F5)}
+.xbph{position:relative}
+.xbchip{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:99px;background:#0E1512;color:#FFFFFF;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.xbinfo{display:flex;flex-direction:column;gap:12px;min-width:0}
+.xver{font-style:normal;font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px;background:#0E5A8A;color:#FFFFFF}
+.xchg{display:flex;flex-direction:column;gap:7px}
+.xcg{display:flex;gap:9px;font-size:13.5px;line-height:1.4;animation:xin .6s cubic-bezier(.2,.8,.2,1) both}
+.xcg i{width:20px;height:20px;border-radius:50%;background:#0D7A50;color:#FFFFFF;display:grid;place-items:center;flex:none}
+.xbst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xbst span{padding:10px 12px;border-radius:14px;background:#FFFFFF}.xbst b{display:block;font-size:20px}.xbst small{display:block;font-size:11.5px;color:#6B736E;line-height:1.3}
+.xinst{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#FFFFFF}
+.xinst small{font-size:12.5px;line-height:1.4;color:#6B736E}
+.xqr{padding:6px;border-radius:12px;box-shadow:0 0 0 1px #ECEEEA;display:grid;flex:none}
+.xai{position:relative;display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:24px;background:radial-gradient(120% 120% at 100% 0%,#1C6A4B 0%,#0A2C1F 50%,#07140E 100%);color:#FFFFFF;overflow:hidden}
+.xai1{display:flex;gap:20px;align-items:flex-end}
+.xai1>span{display:flex;flex-direction:column;gap:2px;flex:none}.xai1 small{font-size:12.5px;color:#9FB5A9}.xai1 b{font-size:56px;line-height:.95}.xai1 em{font-style:normal;font-size:13px;color:#3EDC97;font-weight:600}
+.xai-ch{flex:1;height:110px}
+.xaiL{stroke-dasharray:800;stroke-dashoffset:800;animation:xdraw 1.6s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes xdraw{to{stroke-dashoffset:0}}
+.xai2{display:flex;flex-direction:column;gap:8px}
+.xair{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(255,255,255,.06);animation:xin .6s cubic-bezier(.2,.8,.2,1) both}
+.xair>i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.xair b{display:block;font-size:14px}.xair small{display:block;font-size:13px;color:#A9BDB2;line-height:1.45;margin-top:2px}
+.xai3{display:flex;flex-direction:column;gap:8px}.xai3>span{font-size:12.5px;color:#9FB5A9;font-weight:600}
+.xaic{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.xaic:hover{background:rgba(255,255,255,.16)}.xaic svg{color:#F2C45A}
+.xai4{font-size:11.5px;color:#7F978A}
+.xpins{position:relative;height:300px;border-radius:22px;overflow:hidden}
+.xpmap{position:absolute;inset:0;width:100%;height:100%}
+.xpn{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);animation:xpn .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes xpn{from{opacity:0;transform:translate(-50%,-140%)}}
+.xpn b{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;padding:6px 12px 0;border-radius:12px 12px 0 0;background:#FFFFFF}
+.xpn small{font-size:11px;color:#5B635E;padding:0 12px 6px;border-radius:0 0 12px 12px;background:#FFFFFF;box-shadow:0 10px 18px -10px rgba(0,0,0,.35)}
+.xpn i{width:14px;height:14px;border-radius:50%;border:3px solid #FFFFFF;margin-top:6px;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.xpinlbl{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:rgba(14,21,18,.72);backdrop-filter:blur(10px);color:#FFFFFF;font-size:12px;font-weight:600}
+.xnote{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:stretch}
+.xdoc{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:#FFFFFF;box-shadow:0 0 0 1px #ECEEEA,6px 6px 0 -1px #F4F5F2,6px 6px 0 0 #E7E9E4,0 20px 30px -24px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.xdoc b{font-size:14px}.xdoc small{font-size:11px;color:#6B736E;margin-bottom:6px}.xdoc>i{height:6px;border-radius:3px;background:#ECEEEA;width:100%}
+.xdoc em{font-style:normal;margin-top:auto;font-size:11px;font-weight:700;color:#B4462F}
+.xgoals{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:#F5F6F3}
+.xgoals>b{font-size:15px;margin-bottom:2px}
+.xgl2{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#FFFFFF}
+.xgl2 i{width:30px;height:30px;border-radius:10px;background:#E6F0EA;color:#0D5C3F;display:grid;place-items:center;flex:none}
+.xgl2 b{display:block;font-size:14px}.xgl2 small{display:block;font-size:12.5px;color:#6B736E}
+/* pages */
+.xpage{height:1056px;overflow:auto;padding:26px 30px 40px;box-sizing:border-box;background:#F4F5F2}
+.xhd{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 20px}
+.xhd small{display:block;font-size:13px;color:#6B736E}.xhd h1{margin:2px 0 0;font-size:34px}
+.xbtn{min-height:40px;padding:0 16px;font-size:14px}
+.xbento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.xhero{position:relative;grid-column:span 4;height:330px;border-radius:28px;overflow:hidden;color:#FFFFFF;background:radial-gradient(90% 120% at 80% 0%,#1D7C57 0%,#0B4330 46%,#07140E 100%);display:grid;grid-template-columns:1fr auto 210px;align-items:center;gap:40px;padding:34px 40px;box-shadow:0 30px 60px -36px rgba(7,20,14,.8)}
+.xhlat{position:absolute;inset:0;opacity:.06}
+.xhl{position:relative;display:flex;flex-direction:column;gap:10px}
+.xhl h2{margin:4px 0 0;font-size:38px;line-height:1}
+.xhm{font-size:14px;color:#A9BDB2}
+.xtrack{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:22px}
+.xtk{display:flex;flex-direction:column;gap:6px}
+.xtk i{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.xtk.done i{background:#1FA971}
+.xtk.now i{background:rgba(255,255,255,.14)}
+.xtk.now i:after{content:'';position:absolute;inset:0;width:72%;border-radius:3px;background:#F2C45A;animation:xgrow 1.4s cubic-bezier(.2,.8,.2,1) .5s both;transform-origin:left}
+@keyframes xgrow{from{transform:scaleX(0)}}
+.xtk b{font-size:12.5px}.xtk small{font-size:11.5px;color:#8FA697}
+.xtk.now b{color:#F2C45A}
+.xring{position:relative;display:grid;place-items:center}
+.xring>span{position:absolute;display:flex;flex-direction:column;align-items:center}.xring b{font-size:38px;line-height:1}.xring small{font-size:12px;color:#A9BDB2}
+.xrgd{stroke-dasharray:0 132;animation:xring 1.6s cubic-bezier(.2,.8,.2,1) .3s forwards}
+@keyframes xring{to{stroke-dasharray:90 132}}
+.xhph{position:relative;justify-self:center;transform:rotate(6deg) translateY(30px);animation:xhph 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xhph{from{opacity:0;transform:rotate(12deg) translateY(120px)}}
+.xwait{grid-column:span 2;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:28px;background:linear-gradient(160deg,#FFF3D6,#FFFFFF 70%);box-shadow:inset 0 0 0 1px #F1DFB0}
+.xwn{min-width:30px;height:30px;padding:0 8px;border-radius:99px;background:#E0A526;color:#FFFFFF;display:grid;place-items:center;font-weight:800;font-size:15px}
+.xwi{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;border:none;background:#FFFFFF;cursor:pointer;text-align:start;box-shadow:0 1px 0 rgba(14,21,18,.05),0 10px 20px -16px rgba(14,21,18,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xwi:hover{transform:translateY(-2px)}
+.xwi>i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.xwi>span{flex:1;min-width:0}.xwi b{display:block;font-size:14px}.xwi small{display:block;font-size:12.5px;color:#6B736E}
+.xwi em{font-style:normal;font-size:12.5px;font-weight:700;color:#0D5C3F;white-space:nowrap}
+.xwi.done{opacity:.6;box-shadow:none;background:rgba(255,255,255,.6)}
+.xwf{margin-top:auto;font-size:12.5px;color:#7A6A43;line-height:1.45}
+.xc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 14px 30px -26px rgba(14,21,18,.4)}
+.xc>small,.xc small{font-size:12.5px;color:#6B736E}
+.xc>b{font-size:16px}
+.xbig{display:flex;align-items:flex-end;gap:10px;margin:4px 0}
+.xbig>b{font-size:54px;line-height:.9}.xbud .xbig{flex-direction:column;align-items:flex-start;gap:2px}.xbud .xbig>b{font-size:36px}.xbud .xbig>span{flex-direction:row;gap:6px;align-items:baseline}
+.xbig>span{font-size:13px;font-weight:600;display:flex;flex-direction:column;padding-bottom:4px}
+.xtime{height:8px;border-radius:4px;background:#EEF0EC;overflow:hidden;margin-top:auto}.xtime i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#0D5C3F,#E0A526);animation:xgrow 1.4s cubic-bezier(.2,.8,.2,1) .4s both;transform-origin:left}
+.xstk{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:3px}.xstk i{display:block;border-radius:3px;animation:xgrow 1.2s cubic-bezier(.2,.8,.2,1) .4s both;transform-origin:left}
+.xleg{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.xleg span{display:flex;align-items:center;gap:8px;font-size:13px;color:#47504B}.xleg i{width:9px;height:9px;border-radius:3px}.xleg b{margin-inline-start:auto;font-size:13px}
+.xchart{grid-column:span 2}
+.xch{width:100%;height:170px;margin-top:4px}
+.xchl{stroke-dasharray:1200;stroke-dashoffset:1200}
+.xchl.cA{animation:xdrawA 1.6s cubic-bezier(.2,.8,.2,1) forwards}.xchl.cB{animation:xdrawB 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes xdrawA{to{stroke-dashoffset:0}}@keyframes xdrawB{to{stroke-dashoffset:0}}
+
+.xlink{border:none;background:none;color:#0D5C3F;font-weight:600;font-size:13px;cursor:pointer;padding:0}
+.xmn{position:relative;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 22px;border:none;border-radius:14px;background:#F6F7F4;cursor:pointer;text-align:start;transition:background .2s}
+.xmn:hover{background:#EEF3EF}.xmn .xud{top:50%;margin-top:-4px}
+.xmn>span:last-child{flex:1;min-width:0}.xmn b{font-size:14px}.xmn time{font-size:12px;color:#8A928C}
+.xmn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#47504B;margin-top:1px}
+.xtr{display:flex;align-items:center;gap:10px}
+.xavw{position:relative;flex:none}.xavw i{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #FFFFFF}
+.xtr>span:nth-child(2){flex:1;min-width:0}.xtr b{display:block;font-size:13.5px}.xtr small{display:block;font-size:12px}
+.xtr em{font-style:normal;font-size:11.5px;color:#6B736E}
+.xfg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xfq{display:flex;flex-direction:column;gap:4px;padding:8px;border:none;border-radius:14px;background:#F6F7F4;cursor:pointer;text-align:start}
+.xfq span{height:58px;border-radius:10px;display:grid;place-items:center}
+.xfq b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xfq small{font-size:11.5px}
+.xprj{display:flex;flex-direction:column;gap:14px}
+.xprj .pane{border:none;background:transparent}
+.xmsl{padding-bottom:8px}
+.xmsr{display:flex;align-items:center;gap:14px;padding:12px 20px;border-top:1px solid #F2F3EF}
+.xmsd{width:22px;height:22px;border-radius:50%;border:2px solid;display:grid;place-items:center;flex:none;box-sizing:border-box}
+.xmsr b{display:block;font-size:14px}.xmsr small{display:block;font-size:12.5px;color:#6B736E}
+.xmsa{display:flex;flex-direction:column;align-items:flex-end;min-width:150px}
+.xfiles{display:grid;grid-template-columns:1fr 330px;height:1056px}
+.xfmain{overflow:auto;padding:26px 28px 40px;background:#F4F5F2}
+.xdrop{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:2px dashed;cursor:pointer;text-align:start;margin-bottom:16px;transition:background .3s,border-color .3s}
+.xdrop>i{width:42px;height:42px;border-radius:13px;background:#FFFFFF;color:#0D5C3F;display:grid;place-items:center;flex:none}
+.xdrop b{display:block;font-size:14.5px}.xdrop small{display:block;font-size:13px;color:#6B736E}
+.xgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.xft{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;border:none;border-radius:20px;background:#FFFFFF;cursor:pointer;text-align:start;animation:xin .55s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 0 1px rgba(14,21,18,.05);transition:box-shadow .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.xft:hover{transform:translateY(-2px)}
+.xft.on{box-shadow:0 0 0 2.5px #0D5C3F,0 16px 30px -20px rgba(13,92,63,.6)}
+.xthumb{position:relative;height:108px;border-radius:14px;display:grid;place-items:center}
+.xthumb em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.85);color:#0E1512}
+.xnew{position:absolute;right:8px;top:8px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#E0A526;color:#FFFFFF}
+.xft b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.xft small{font-size:12px;color:#6B736E;padding:0 4px}
+.xql{display:flex;flex-direction:column;gap:16px;padding:26px 22px;border-left:1px solid #ECEEEA;background:#FFFFFF;overflow:auto}
+.xqlt{position:relative;height:200px;border-radius:20px;display:grid;place-items:center}
+.xqlt em{position:absolute;left:12px;bottom:12px;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.88);color:#0E1512}
+.xqld{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:16px;background:#F5F6F3}
+.xqld small{display:block;font-size:11.5px;color:#6B736E}.xqld b{font-size:13.5px}
+.xqlc{display:flex;flex-direction:column;gap:4px}.xqlc>b{font-size:14px}
+.xwal{display:grid;grid-template-columns:420px 1fr;height:1056px}
+.xwl{overflow:auto;padding:26px 24px 40px 28px;background:#F4F5F2;border-right:1px solid #ECEEEA;display:flex;flex-direction:column;gap:14px}
+.xcardx{position:relative;height:210px;border-radius:24px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;color:#FFFFFF;overflow:hidden;background:linear-gradient(140deg,#1A8A60 0%,#0B4A33 55%,#07140E 100%);box-shadow:0 30px 50px -30px rgba(7,20,14,.8);animation:xin .8s cubic-bezier(.2,.8,.2,1) both}
+.xcardx small{display:block;font-size:12.5px;color:#BFD3C7}.xcardx b{display:block;font-size:36px;margin:2px 0}
+.xwst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xwst span{padding:12px;border-radius:16px;background:#FFFFFF}.xwst small{display:block;font-size:11.5px;color:#6B736E}.xwst b{font-size:15px}
+.xilist{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:20px;background:#FFFFFF}
+.xir{display:flex;align-items:center;gap:12px;padding:10px;border:none;border-radius:14px;background:transparent;cursor:pointer;text-align:start;transition:background .2s}
+.xir:hover{background:#F6F7F4}.xir.on{background:#EEF4F0}
+.xir>i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.xir>span:nth-child(2){flex:1}.xir b{display:block;font-size:14px}.xir small{display:block;font-size:12px;color:#6B736E}
+.xira{display:flex;flex-direction:column;align-items:flex-end}
+.xwr{overflow:auto;padding:26px 30px 40px;display:flex;flex-direction:column;gap:16px;background:#FFFFFF}
+.xsheetbg{background:linear-gradient(180deg,#E9ECE6,#F4F5F2)}
+.xsheet{background:#FFFFFF;border-radius:28px;padding:30px;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 40px 80px -50px rgba(14,21,18,.6);margin-top:10px!important}
+.xsheet .pane{border:none;padding:0!important}
+@media (prefers-reduced-motion:reduce){.xin,.xmr,.xft,.xcg,.xair,.xa,.xb,.xf1,.xf2,.xf3,.xhph,.xwin{animation:none!important}.xrgd{stroke-dasharray:90 132;animation:none}.xchl,.xaiL{stroke-dashoffset:0;animation:none!important}}
+</style>
+</helmet>
+<div class="pg" dir="ltr" lang="en">
+<div class="xdesk">
+<svg class="xwall" viewBox="0 0 1440 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="xsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E3BF"></stop><stop offset=".45" stop-color="#EBC98C"></stop><stop offset="1" stop-color="#C98F45"></stop></linearGradient>
+<radialGradient id="xsun" cx=".72" cy=".3" r=".5"><stop offset="0" stop-color="#FFF6DE" stop-opacity=".95"></stop><stop offset=".25" stop-color="#FBD98C" stop-opacity=".55"></stop><stop offset="1" stop-color="#FBD98C" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="xd1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A75E"></stop><stop offset="1" stop-color="#B07434"></stop></linearGradient>
+<linearGradient id="xd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A7A55"></stop><stop offset="1" stop-color="#0A3F2A"></stop></linearGradient>
+<linearGradient id="xd3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D5C3F"></stop><stop offset="1" stop-color="#062619"></stop></linearGradient>
+</defs>
+<rect width="1440" height="1100" fill="url(#xsky)"></rect>
+<rect width="1440" height="1100" fill="url(#xsun)"></rect>
+<circle class="xsunc" cx="1040" cy="330" r="120" fill="#FFF3D1" opacity=".85"></circle>
+<path d="M0 620 C 220 560 380 600 560 570 S 900 500 1100 560 S 1340 600 1440 560 V1100 H0Z" fill="url(#xd1)" opacity=".9"></path>
+<path d="M0 760 C 260 700 420 760 640 720 S 1000 640 1220 700 S 1400 740 1440 720 V1100 H0Z" fill="url(#xd2)"></path>
+<path d="M0 900 C 300 840 520 900 760 860 S 1160 800 1440 860 V1100 H0Z" fill="url(#xd3)"></path>
+</svg>
+<div class="xwin">
+<aside class="xsb" aria-label="Client space">
+<div class="xtl"><i style="background: #FF5F57"></i><i style="background: #FEBC2E"></i><i style="background: #28C840"></i><span class="xsp"></span><button class="xib" aria-label="Hide sidebar"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.sidebar}}"></path></svg></button></div>
+<button class="xproj" aria-label="Switch project"><span class="xapp"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b>Fleetline</b><small>Driver dispatch app</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.updown}}"></path></svg></button>
+<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" aria-label="Search your project"><kbd>⌘K</kbd></label>
+<nav class="xnav" aria-label="Sections">
+<span class="xgl">Fleetline</span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="xit {{n.cls}}" onClick="{{n.pick}}" aria-current="{{n.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span>{{n.label}}</span><em>{{n.badge}}</em></button></sc-for>
+<span class="xgl">Mailboxes</span>
+<sc-for list="{{boxes}}" as="bx" hint-placeholder-count="5"><button class="xit {{bx.cls}}" onClick="{{bx.pick}}" aria-current="{{bx.cur}}"><i class="xbi" style="background: {{bx.c}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{bx.icon}}"></path></svg></i><span>{{bx.label}}</span><em>{{bx.badge}}</em></button></sc-for>
+<span class="xgl">Ask BJB</span>
+<sc-for list="{{acts}}" as="aq" hint-placeholder-count="2"><button class="xit {{aq.cls}}" onClick="{{aq.pick}}" aria-current="{{aq.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{aq.icon}}"></path></svg><span>{{aq.label}}</span></button></sc-for>
+</nav>
+<div class="xonl"><span class="xstack"><span><svg class="av" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{team0.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{team0.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{team0.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{team0.skin}}"></circle><path d="{{team0.hair}}" fill="{{team0.hc}}"></path></svg><i></i></span><span><svg class="av" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{team1.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{team1.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{team1.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{team1.skin}}"></circle><path d="{{team1.hair}}" fill="{{team1.hc}}"></path></svg><i></i></span><span><svg class="av" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{team2.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{team2.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{team2.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{team2.skin}}"></circle><path d="{{team2.hair}}" fill="{{team2.hc}}"></path></svg></span></span><small><b>Moussa and Aïcha</b> are online now</small></div>
+<div class="xmeb"><svg class="av" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{me.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{me.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{me.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{me.skin}}"></circle><path d="{{me.hair}}" fill="{{me.hc}}"></path></svg><span><b>Aminata S.</b><small>Fleetline, sample client</small></span><button class="xib" aria-label="Settings"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.settings}}"></path></svg></button></div>
+</aside>
+<main class="xmain">
+<sc-if value="{{v.inbox}}" hint-placeholder-val="{{ true }}">
+<div class="xinbox">
+<section class="xml" aria-label="Messages">
+<header class="xmh">
+<div class="mrow" style="justify-content: space-between; align-items: flex-start"><span><h1 class="d">{{boxTitle}}</h1><small>{{boxSub}}</small></span><span class="mrow" style="gap: 2px"><button class="xib" aria-label="Filter"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.filter}}"></path></svg></button><button class="xib" aria-label="New message" onClick="{{go.request}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.compose}}"></path></svg></button></span></div>
+<div class="seg xseg"><sc-for list="{{mfs}}" as="f" hint-placeholder-count="3"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+</header>
+<div class="xlist">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<button class="xmr {{r.cls}}" onClick="{{r.pick}}" style="animation-delay: {{r.d}}">
+<i class="xud" style="opacity: {{r.uo}}"></i>
+<sc-if value="{{r.ai}}" hint-placeholder-val="{{ false }}"><span class="xaiav"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg></span></sc-if>
+<sc-if value="{{r.person}}" hint-placeholder-val="{{ true }}"><svg class="av" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{r.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{r.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{r.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{r.av.skin}}"></circle><path d="{{r.av.hair}}" fill="{{r.av.hc}}"></path></svg></sc-if>
+<span class="xmrb">
+<span class="xmr1"><b>{{r.from}}</b><svg class="xflag" style="display: {{r.fd}}" width="13" height="13" viewBox="0 0 24 24" aria-label="Flagged"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="#E0A526" stroke="#E0A526" stroke-width="1.6" stroke-linejoin="round"></path></svg><time>{{r.time}}</time></span>
+<span class="xmr2">{{r.subj}}</span>
+<span class="xmr3">{{r.prev}}</span>
+<span class="xmr4"><em class="xpill" style="display: {{r.cd}}; background: {{r.cb}}; color: {{r.cf}}">{{r.chip}}</em><em class="xatt" style="display: {{r.ad}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clip}}"></path></svg>{{r.att}}</em></span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div class="xempty"><span><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.checkc}}"></path></svg></span><b>All caught up</b><small>Nothing in this mailbox needs you.</small></div></sc-if>
+</div>
+</section>
+<section class="xrp" aria-label="Message">
+<header class="xrt">
+<span class="mrow" style="gap: 2px"><button class="xib" aria-label="Archive"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.archive}}"></path></svg></button><button class="xib" aria-label="Delete"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg></button><i class="xsep"></i><button class="xib" aria-label="Reply"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.reply}}"></path></svg></button><button class="xib" aria-label="Reply all"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.replyall}}"></path></svg></button><button class="xib" aria-label="Forward"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.fwd}}"></path></svg></button><i class="xsep"></i><button class="xib" aria-label="Flag"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg></button></span>
+<span class="mrow" style="gap: 8px"><span class="xpill" style="background: #F1F2EE; color: #47504B"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.lock}}"></path></svg>Only you and the BJB team</span><button class="xib" aria-label="More"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button></span>
+</header>
+<div class="xrs">
+<article class="xmc {{rpAnim}}">
+<header class="xmch">
+<sc-if value="{{m.ai}}" hint-placeholder-val="{{ false }}"><span class="xaiav big"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg></span></sc-if>
+<sc-if value="{{m.person}}" hint-placeholder-val="{{ true }}"><svg class="av" width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{m.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{m.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{m.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{m.av.skin}}"></circle><path d="{{m.av.hair}}" fill="{{m.av.hc}}"></path></svg></sc-if>
+<span style="flex: 1; min-width: 0"><b>{{m.from}}</b><small>{{m.role}}</small><small>To {{m.to}}</small></span>
+<time>{{m.day}}</time>
+</header>
+<h2 class="d xsubj">{{m.subj}}</h2>
+<p class="xp">{{m.p1}}</p>
+
+<sc-if value="{{k.approve}}" hint-placeholder-val="{{ true }}">
+<div class="xqv">
+<svg class="xqlat" width="100%" height="100%" aria-hidden="true"><defs><pattern id="xqlat" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="#FFFFFF" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#xqlat)"></rect></svg>
+<div class="xqvbar"><span class="mrow" style="gap: 8px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pentool}}"></path></svg>Key screens v3 · 14 screens</span><span class="xlivep"><i></i>Prototype ready</span></div>
+<div class="xfan"><div class="xf1"><div class="xph " style="width: 172px; height: 350px"><div class="xps" style="background: #E7ECE2"><svg class="xmap" viewBox="0 0 140 296" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="140" height="296" fill="#E7ECE2"></rect><rect x="50" y="70" width="34" height="30" rx="5" fill="#D8E4D2"></rect><rect x="6" y="176" width="22" height="40" rx="5" fill="#D8E4D2"></rect><rect x="104" y="186" width="30" height="28" rx="5" fill="#DDE8F0"></rect><rect x="54" y="190" width="28" height="22" rx="5" fill="#EFE6D2"></rect><path d="M-6 58 L146 44 M-6 150 L146 168 M-6 238 L146 224 M30 -6 L44 302 M98 -6 L88 302" stroke="#FFFFFF" stroke-width="9" fill="none"></path><path d="M-6 106 L146 114" stroke="#F6E6C2" stroke-width="12" fill="none"></path><path class="xroute" d="M38 252 L36 164 L92 168 L96 62" stroke="#0D5C3F" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="38" cy="252" r="6" fill="#0D5C3F" stroke="#FFFFFF" stroke-width="2.5"></circle><circle class="xpin" cx="96" cy="62" r="7" fill="#E0A526" stroke="#FFFFFF" stroke-width="2.5"></circle></svg><div class="xsbar"><b>9:41</b><span><i></i><i></i><i></i><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><rect x=".5" y=".5" width="11" height="7" rx="2" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="7" height="4" rx="1" fill="currentColor"></rect></svg></span></div><span class="xpchip">12 stops · 3 left</span><div class="xpcard"><small>Next stop · 4 min</small><b>Boutique Ely</b><span>Tevragh Zeina, street 42</span><span class="xpbtns"><i>Call</i><i class="g">Arrived</i></span></div></div></div></div><div class="xf2"><div class="xph " style="width: 184px; height: 374px"><div class="xps" style="background: #FFFFFF"><div class="xsbar"><b>9:41</b><span><i></i><i></i><i></i><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><rect x=".5" y=".5" width="11" height="7" rx="2" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="7" height="4" rx="1" fill="currentColor"></rect></svg></span></div><div class="xpstop"><small>Stop 3 of 12</small><b>Boutique Ely</b><span>Tevragh Zeina, street 42</span><div class="xprow"><i></i><span><b>2 parcels</b><small>6.4 kg · paid</small></span></div><div class="xprow"><i class="c"></i><span><b>Call the shop</b><small>Number stays private</small></span></div><div class="xpshot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="#0D5C3F" stroke-width="1.8" stroke-linejoin="round"></path></svg><span>Take a photo to confirm</span></div><i class="xpgo">Confirm delivery</i></div></div></div></div><div class="xf3"><div class="xph " style="width: 172px; height: 350px"><div class="xps" style="background: #F6F7F4"><div class="xsbar"><b>9:41</b><span><i></i><i></i><i></i><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><rect x=".5" y=".5" width="11" height="7" rx="2" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="7" height="4" rx="1" fill="currentColor"></rect></svg></span></div><div class="xpar" dir="rtl"><b>طلبات اليوم</b><small>الثلاثاء 15 ديسمبر · 24 طلبًا</small><div class="xpao"><i></i><span><b>متجر عالي</b><small>نواكشوط</small></span><em style="background: #E4F4EC; color: #0A5E3E">في الطريق</em></div><div class="xpao"><i></i><span><b>صيدلية النور</b><small>نواكشوط</small></span><em style="background: #EEF0EC; color: #47504B">تم التسليم</em></div><div class="xpao"><i></i><span><b>مخبز السلام</b><small>نواكشوط</small></span><em style="background: #FBF1DA; color: #8A5E00">قيد التحضير</em></div><div class="xpao"><i></i><span><b>مكتبة المنار</b><small>نواكشوط</small></span><em style="background: #E4F4EC; color: #0A5E3E">في الطريق</em></div></div><div class="xptab"><i class="on"></i><i></i><i></i><i></i></div></div></div></div></div>
+<div class="xqvlbl"><span>Driver map</span><span>Stop card</span><span>Arabic orders</span></div>
+</div>
+<div class="xatts"><button class="xat"><i style="background: #F1ECFB; color: #6B3FA0"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pentool}}"></path></svg></i><span><b>Key screens v3.fig</b><small>14 screens · Figma</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upr}}"></path></svg></button><button class="xat"><i style="background: #0E1512; color: #FFFFFF"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg></i><span><b>Driver flow.mp4</b><small>2:04 · walkthrough</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg></button></div>
+<sc-if value="{{needApprove}}" hint-placeholder-val="{{ true }}">
+<div class="xapx"><span class="xapi"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.eye}}"></path></svg></span><div><b>Your approval moves the project to Beta</b><span>Once you approve, the team starts the Beta build on Monday. If something is off, ask for changes and Moussa will reply today.</span></div><div class="xapb"><button class="btn bp" onClick="{{approve}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>Approve key screens</button><button class="btn bo" onClick="{{askChanges}}">Ask for changes</button></div></div>
+</sc-if>
+<sc-if value="{{approved}}" hint-placeholder-val="{{ false }}">
+<div class="xok pop"><span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><div><b>You approved Key screens v3.</b> Moussa has been told, and the Beta build starts on Monday.</div></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{k.invoice}}" hint-placeholder-val="{{ false }}">
+<div class="xpaper">
+<div class="xpp1"><span class="xapp" style="width: 40px; height: 40px; border-radius: 12px"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b class="d">BJB SUARL</b><small>Nouakchott, Mauritania</small></span><span class="xstamp" style="color: {{ivm.sc}}; border-color: {{ivm.sc}}">{{ivm.state}}</span></div>
+<div class="xpp2"><div><small>Invoice</small><b>{{ivm.id}}</b></div><div><small>Issued</small><b>{{ivm.date}}</b></div><div><small>{{ivm.dueL}}</small><b>{{ivm.due}}</b></div><div><small>Billed to</small><b>Fleetline</b></div></div>
+<div><sc-for list="{{ivm.lines}}" as="PL" hint-placeholder-count="2"><div class="xpl"><span>{{PL.t}}<small>{{PL.d}}</small></span><b>{{PL.a}} MRU</b></div></sc-for></div>
+<div class="xpp4"><span>Total</span><b class="d">{{ivm.total}} MRU</b></div>
+</div>
+<sc-if value="{{dueOpen}}" hint-placeholder-val="{{ true }}"><div class="xpay">
+<b>Pay INV-0043</b>
+<div class="xmeth"><sc-for list="{{methods}}" as="MT" hint-placeholder-count="5"><button class="xmt {{MT.cls}}" onClick="{{MT.pick}}" aria-pressed="{{MT.on}}"><i style="background: {{MT.c}}">{{MT.l}}</i><b>{{MT.n}}</b><small>{{MT.note}}</small></button></sc-for></div>
+<div class="xhelp"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg><span>{{methodHelp}}</span></div>
+<div class="mrow" style="gap: 10px"><button class="btn bp" onClick="{{markSent}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>I have paid, upload the receipt</button><span class="mut" style="font-size: 12.5px">Mariem confirms within one working day.</span></div>
+</div></sc-if>
+<sc-if value="{{paidSent}}" hint-placeholder-val="{{ false }}"><div class="xok pop"><span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><div><b>Receipt received.</b> Mariem will confirm the payment within one working day, and the invoice will show as paid.</div></div></sc-if>
+</sc-if>
+
+<sc-if value="{{k.build}}" hint-placeholder-val="{{ false }}">
+<div class="xbuild">
+<div class="xbph"><div class="xph " style="width: 170px; height: 346px"><div class="xps" style="background: #E7ECE2"><svg class="xmap" viewBox="0 0 140 296" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="140" height="296" fill="#E7ECE2"></rect><rect x="50" y="70" width="34" height="30" rx="5" fill="#D8E4D2"></rect><rect x="6" y="176" width="22" height="40" rx="5" fill="#D8E4D2"></rect><rect x="104" y="186" width="30" height="28" rx="5" fill="#DDE8F0"></rect><rect x="54" y="190" width="28" height="22" rx="5" fill="#EFE6D2"></rect><path d="M-6 58 L146 44 M-6 150 L146 168 M-6 238 L146 224 M30 -6 L44 302 M98 -6 L88 302" stroke="#FFFFFF" stroke-width="9" fill="none"></path><path d="M-6 106 L146 114" stroke="#F6E6C2" stroke-width="12" fill="none"></path><path class="xroute" d="M38 252 L36 164 L92 168 L96 62" stroke="#0D5C3F" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="38" cy="252" r="6" fill="#0D5C3F" stroke="#FFFFFF" stroke-width="2.5"></circle><circle class="xpin" cx="96" cy="62" r="7" fill="#E0A526" stroke="#FFFFFF" stroke-width="2.5"></circle></svg><div class="xsbar"><b>9:41</b><span><i></i><i></i><i></i><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><rect x=".5" y=".5" width="11" height="7" rx="2" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="7" height="4" rx="1" fill="currentColor"></rect></svg></span></div><span class="xpchip">12 stops · 3 left</span><div class="xpcard"><small>Next stop · 4 min</small><b>Boutique Ely</b><span>Tevragh Zeina, street 42</span><span class="xpbtns"><i>Call</i><i class="g">Arrived</i></span></div></div></div><span class="xbchip"><i></i>Live on staging</span></div>
+<div class="xbinfo">
+<span class="mrow" style="gap: 8px"><em class="xver">v0.9.4</em><span class="xpill" style="background: #E4F4EC; color: #0A5E3E">Thursday 18:40</span></span>
+<b class="d" style="font-size: 21px">What changed</b>
+<div class="xchg"><sc-for list="{{changes}}" as="ch" hint-placeholder-count="4"><span class="xcg" style="animation-delay: {{ch.d}}"><i><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></i>{{ch.t}}</span></sc-for></div>
+<div class="xbst"><sc-for list="{{bstats}}" as="bs" hint-placeholder-count="3"><span><b class="d">{{bs.v}}</b><small>{{bs.l}}</small></span></sc-for></div>
+<div class="xinst"><span class="xqr"><svg width="84" height="84" viewBox="0 0 84 84" aria-label="QR code to install the staging app"><path d="M28 0h4v4h-4zM32 0h4v4h-4zM40 0h4v4h-4zM48 0h4v4h-4zM52 0h4v4h-4zM32 4h4v4h-4zM36 4h4v4h-4zM40 4h4v4h-4zM44 4h4v4h-4zM48 4h4v4h-4zM28 8h4v4h-4zM32 8h4v4h-4zM48 8h4v4h-4zM28 12h4v4h-4zM36 12h4v4h-4zM40 12h4v4h-4zM44 12h4v4h-4zM48 12h4v4h-4zM28 16h4v4h-4zM40 16h4v4h-4zM48 16h4v4h-4zM52 16h4v4h-4zM28 20h4v4h-4zM36 20h4v4h-4zM40 20h4v4h-4zM48 20h4v4h-4zM52 20h4v4h-4zM36 24h4v4h-4zM0 28h4v4h-4zM8 28h4v4h-4zM12 28h4v4h-4zM20 28h4v4h-4zM28 28h4v4h-4zM48 28h4v4h-4zM64 28h4v4h-4zM76 28h4v4h-4zM0 32h4v4h-4zM20 32h4v4h-4zM24 32h4v4h-4zM32 32h4v4h-4zM36 32h4v4h-4zM40 32h4v4h-4zM44 32h4v4h-4zM48 32h4v4h-4zM56 32h4v4h-4zM60 32h4v4h-4zM64 32h4v4h-4zM72 32h4v4h-4zM76 32h4v4h-4zM12 36h4v4h-4zM16 36h4v4h-4zM20 36h4v4h-4zM32 36h4v4h-4zM36 36h4v4h-4zM40 36h4v4h-4zM44 36h4v4h-4zM56 36h4v4h-4zM60 36h4v4h-4zM64 36h4v4h-4zM68 36h4v4h-4zM12 40h4v4h-4zM32 40h4v4h-4zM36 40h4v4h-4zM40 40h4v4h-4zM48 40h4v4h-4zM52 40h4v4h-4zM56 40h4v4h-4zM60 40h4v4h-4zM64 40h4v4h-4zM68 40h4v4h-4zM72 40h4v4h-4zM76 40h4v4h-4zM80 40h4v4h-4zM0 44h4v4h-4zM4 44h4v4h-4zM16 44h4v4h-4zM20 44h4v4h-4zM24 44h4v4h-4zM28 44h4v4h-4zM32 44h4v4h-4zM44 44h4v4h-4zM52 44h4v4h-4zM56 44h4v4h-4zM60 44h4v4h-4zM64 44h4v4h-4zM72 44h4v4h-4zM76 44h4v4h-4zM4 48h4v4h-4zM12 48h4v4h-4zM32 48h4v4h-4zM36 48h4v4h-4zM40 48h4v4h-4zM56 48h4v4h-4zM60 48h4v4h-4zM4 52h4v4h-4zM12 52h4v4h-4zM16 52h4v4h-4zM20 52h4v4h-4zM24 52h4v4h-4zM28 52h4v4h-4zM40 52h4v4h-4zM56 52h4v4h-4zM60 52h4v4h-4zM64 52h4v4h-4zM68 52h4v4h-4zM72 52h4v4h-4zM32 56h4v4h-4zM44 56h4v4h-4zM64 56h4v4h-4zM68 56h4v4h-4zM76 56h4v4h-4zM32 60h4v4h-4zM36 60h4v4h-4zM48 60h4v4h-4zM52 60h4v4h-4zM56 60h4v4h-4zM68 60h4v4h-4zM28 64h4v4h-4zM36 64h4v4h-4zM40 64h4v4h-4zM60 64h4v4h-4zM72 64h4v4h-4zM76 64h4v4h-4zM80 64h4v4h-4zM28 68h4v4h-4zM36 68h4v4h-4zM40 68h4v4h-4zM44 68h4v4h-4zM52 68h4v4h-4zM56 68h4v4h-4zM68 68h4v4h-4zM32 72h4v4h-4zM36 72h4v4h-4zM40 72h4v4h-4zM44 72h4v4h-4zM52 72h4v4h-4zM56 72h4v4h-4zM68 72h4v4h-4zM28 76h4v4h-4zM36 76h4v4h-4zM40 76h4v4h-4zM64 76h4v4h-4zM28 80h4v4h-4zM36 80h4v4h-4zM56 80h4v4h-4zM72 80h4v4h-4zM76 80h4v4h-4zM80 80h4v4h-4z" fill="#0E1512"></path><rect x="2.0" y="2.0" width="24" height="24" rx="3" fill="none" stroke="#0E1512" stroke-width="4"></rect><rect x="8" y="8" width="12" height="12" rx="1.5" fill="#0E1512"></rect><rect x="58.0" y="2.0" width="24" height="24" rx="3" fill="none" stroke="#0E1512" stroke-width="4"></rect><rect x="64" y="8" width="12" height="12" rx="1.5" fill="#0E1512"></rect><rect x="2.0" y="58.0" width="24" height="24" rx="3" fill="none" stroke="#0E1512" stroke-width="4"></rect><rect x="8" y="64" width="12" height="12" rx="1.5" fill="#0E1512"></rect></svg></span><span style="display: flex; flex-direction: column; gap: 8px"><small>Scan with your phone camera to install the test app, or open it in your browser.</small><span class="mrow" style="gap: 8px"><button class="btn bp" style="min-height: 38px; padding: 0 14px; font-size: 13.5px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upr}}"></path></svg>Open staging</button><button class="btn bo" style="min-height: 38px; padding: 0 14px; font-size: 13.5px" onClick="{{reportBug}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg>Report a bug</button></span></span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{k.ai}}" hint-placeholder-val="{{ false }}">
+<div class="xai">
+<div class="xai1"><span><small>Project progress</small><b class="d">68%</b><em>+6% this week</em></span><svg class="xai-ch" viewBox="0 0 380 120" preserveAspectRatio="none" aria-label="Work done per week, rising"><defs><linearGradient id="xaig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A526" stop-opacity=".45"></stop><stop offset="1" stop-color="#E0A526" stop-opacity="0"></stop></linearGradient></defs><path d="{{aiChart.fill}}" fill="url(#xaig)"></path><path class="xaiL" d="{{aiChart.line}}" fill="none" stroke="#F2C45A" stroke-width="2.5" stroke-linecap="round"></path><circle cx="{{aiChart.lx}}" cy="{{aiChart.ly}}" r="5" fill="#F2C45A" stroke="#07140E" stroke-width="2"></circle></svg></div>
+<div class="xai2"><sc-for list="{{aiRows}}" as="ar" hint-placeholder-count="3"><div class="xair" style="animation-delay: {{ar.d}}"><i style="background: {{ar.bg}}; color: {{ar.fg}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ar.icon}}"></path></svg></i><span><b>{{ar.t}}</b><small>{{ar.s}}</small></span></div></sc-for></div>
+<div class="xai3"><span>Suggested next steps</span><div class="mrow" style="gap: 8px; flex-wrap: wrap"><sc-for list="{{aiActs}}" as="aa" hint-placeholder-count="3"><button class="xaic" onClick="{{aa.pick}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{aa.icon}}"></path></svg>{{aa.t}}</button></sc-for></div></div>
+<small class="xai4">Written by BJB AI from your project data. A person on the team checks every summary. Sample.</small>
+</div>
+</sc-if>
+
+<sc-if value="{{k.pins}}" hint-placeholder-val="{{ false }}">
+<div class="xpins">
+<svg class="xpmap" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="300" fill="#E9EDE4"></rect><path d="M-10 70 L710 40 M-10 190 L710 220 M120 -10 L170 310 M420 -10 L380 310 M600 -10 L640 310" stroke="#FFFFFF" stroke-width="16" fill="none"></path><path d="M-10 128 L710 136" stroke="#F6E6C2" stroke-width="22" fill="none"></path><rect x="200" y="62" width="150" height="50" rx="10" fill="#D9E5D3"></rect><rect x="450" y="150" width="110" height="44" rx="10" fill="#DDE8F0"></rect><rect x="196" y="160" width="150" height="40" rx="10" fill="#EFE6D2"></rect></svg>
+<sc-for list="{{pins}}" as="pn" hint-placeholder-count="4"><span class="xpn" style="left: {{pn.x}}; top: {{pn.y}}; animation-delay: {{pn.d}}"><b>{{pn.ar}}</b><small>{{pn.fr}}</small><i style="background: {{pn.c}}"></i></span></sc-for>
+<span class="xpinlbl"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.globe}}"></path></svg>Arabic first, French below · Tevragh Zeina</span>
+</div>
+<div class="xatts"><button class="xat"><i style="background: #E6F1F7; color: #0E5A8A"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.image}}"></path></svg></i><span><b>Map pins.png</b><small>2 MB · 2880 × 1800</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg></button><button class="xat"><i style="background: #F1ECFB; color: #6B3FA0"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pentool}}"></path></svg></i><span><b>Pin styles.fig</b><small>Day and night</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upr}}"></path></svg></button></div>
+</sc-if>
+
+<sc-if value="{{k.note}}" hint-placeholder-val="{{ false }}">
+<div class="xnote">
+<div class="xdoc"><b>Kickoff notes</b><small>Fleetline × BJB · 3 November</small><i></i><i></i><i style="width: 70%"></i><i></i><i style="width: 55%"></i><em>PDF · 4 pages</em></div>
+<div class="xgoals"><b>The three goals we agreed on</b><sc-for list="{{goals}}" as="gl" hint-placeholder-count="3"><div class="xgl2"><i><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.target}}"></path></svg></i><span><b>{{gl.t}}</b><small>{{gl.s}}</small></span></div></sc-for></div>
+</div>
+</sc-if>
+
+<p class="xp">{{m.p2}}</p>
+<p class="xp xsign">{{m.sign}}</p>
+</article>
+
+<sc-if value="{{k.approve}}" hint-placeholder-val="{{ true }}">
+<div class="xthr"><span class="xthl"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg>Earlier in this conversation</span><sc-for list="{{thr}}" as="t" hint-placeholder-count="3"><div class="xtm"><svg class="av" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{t.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{t.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{t.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{t.av.skin}}"></circle><path d="{{t.av.hair}}" fill="{{t.av.hc}}"></path></svg><span><span class="mrow" style="justify-content: space-between"><b>{{t.who}}</b><time>{{t.time}}</time></span><p>{{t.t}}</p></span></div></sc-for></div>
+</sc-if>
+<sc-for list="{{reps}}" as="rp" hint-placeholder-count="0"><div class="xrep pop"><span class="xrb">{{rp.t}}</span><small>You · {{rp.time}} · Delivered</small></div></sc-for>
+</div>
+<div class="xcomp">
+<div class="mrow" style="gap: 6px; flex-wrap: wrap"><sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button class="xqk" onClick="{{q.pick}}">{{q.t}}</button></sc-for></div>
+<div class="xcbox"><button class="xib" aria-label="Attach a file"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clip}}"></path></svg></button><textarea rows="1" value="{{draft}}" onChange="{{onDraft}}" placeholder="{{replyPh}}" aria-label="Reply"></textarea><button class="xib" aria-label="Record a voice note"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.mic}}"></path></svg></button><button class="xsend" onClick="{{send}}" aria-label="Send reply"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.send}}"></path></svg></button></div>
+</div>
+</section>
+</div>
+</sc-if><sc-if value="{{v.home}}" hint-placeholder-val="{{ false }}">
+<div class="xpage fade">
+<header class="xhd"><span><small>Tuesday 15 December</small><h1 class="d">Good morning, Aminata.</h1></span><span class="mrow" style="gap: 8px"><button class="btn bo xbtn" onClick="{{go.inbox}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.inbox}}"></path></svg>Inbox<em class="xcnt" style="display: {{ubd}}">{{unread}}</em></button><button class="btn bp xbtn" onClick="{{go.request}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New request</button></span></header>
+<div class="xbento">
+<div class="xhero">
+<svg class="xhlat" width="100%" height="100%" aria-hidden="true"><defs><pattern id="xhlat" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 4 42 23 23 42 4 23Z" fill="none" stroke="#FFFFFF" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#xhlat)"></rect></svg>
+<div class="xhl">
+<span class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A; align-self: flex-start">Phase 3 of 5 · Key screens</span>
+<h2 class="d">Driver dispatch app</h2>
+<span class="xhm">Fleetline · Launch 3 February · 4 people on it</span>
+<div class="xtrack"><sc-for list="{{phases}}" as="ph" hint-placeholder-count="5"><span class="xtk {{ph.cls}}"><i></i><b>{{ph.t}}</b><small>{{ph.s}}</small></span></sc-for></div>
+</div>
+<div class="xring"><svg width="168" height="168" viewBox="0 0 52 52" aria-label="68 percent complete"><defs><linearGradient id="xrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C45A"></stop><stop offset="1" stop-color="#1FA971"></stop></linearGradient></defs><circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"></circle><circle class="xrgd" cx="26" cy="26" r="21" fill="none" stroke="url(#xrg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 132" transform="rotate(-90 26 26)"></circle></svg><span><b class="d">68%</b><small>done</small></span></div>
+<div class="xhph"><div class="xph " style="width: 150px; height: 306px"><div class="xps" style="background: #E7ECE2"><svg class="xmap" viewBox="0 0 140 296" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="140" height="296" fill="#E7ECE2"></rect><rect x="50" y="70" width="34" height="30" rx="5" fill="#D8E4D2"></rect><rect x="6" y="176" width="22" height="40" rx="5" fill="#D8E4D2"></rect><rect x="104" y="186" width="30" height="28" rx="5" fill="#DDE8F0"></rect><rect x="54" y="190" width="28" height="22" rx="5" fill="#EFE6D2"></rect><path d="M-6 58 L146 44 M-6 150 L146 168 M-6 238 L146 224 M30 -6 L44 302 M98 -6 L88 302" stroke="#FFFFFF" stroke-width="9" fill="none"></path><path d="M-6 106 L146 114" stroke="#F6E6C2" stroke-width="12" fill="none"></path><path class="xroute" d="M38 252 L36 164 L92 168 L96 62" stroke="#0D5C3F" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="38" cy="252" r="6" fill="#0D5C3F" stroke="#FFFFFF" stroke-width="2.5"></circle><circle class="xpin" cx="96" cy="62" r="7" fill="#E0A526" stroke="#FFFFFF" stroke-width="2.5"></circle></svg><div class="xsbar"><b>9:41</b><span><i></i><i></i><i></i><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><rect x=".5" y=".5" width="11" height="7" rx="2" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="7" height="4" rx="1" fill="currentColor"></rect></svg></span></div><span class="xpchip">12 stops · 3 left</span><div class="xpcard"><small>Next stop · 4 min</small><b>Boutique Ely</b><span>Tevragh Zeina, street 42</span><span class="xpbtns"><i>Call</i><i class="g">Arrived</i></span></div></div></div><span class="xbchip"><i></i>Staging 0.9.4</span></div>
+</div>
+<div class="xwait">
+<span class="mrow" style="justify-content: space-between"><b class="d" style="font-size: 19px">{{waitTitle}}</b><span class="xwn">{{waitN}}</span></span>
+<sc-for list="{{waits}}" as="w" hint-placeholder-count="2"><button class="xwi {{w.cls}}" onClick="{{w.pick}}"><i style="background: {{w.bg}}; color: {{w.fg}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{w.icon}}"></path></svg></i><span><b>{{w.t}}</b><small>{{w.s}}</small></span><em>{{w.cta}}</em></button></sc-for>
+<span class="xwf">Everything else is on track. Next demo Friday at 11:00.</span>
+</div>
+<div class="xc xms"><small>Next milestone</small><b>Beta release</b><span class="xbig"><b class="d">36</b><span>days to go<small>20 January</small></span></span><span class="xtime"><i style="width: 62%"></i></span><span class="mrow" style="justify-content: space-between; font-size: 12px; color: #6B736E"><span>Key screens</span><span>Beta</span></span></div>
+<div class="xc xbud"><small>Budget</small><span class="xbig"><b class="d">540,000</b><span>MRU billed<small>of 900,000 MRU</small></span></span><span class="xstk"><i style="width: 45%; background: #0D5C3F"></i><i style="width: 15%; background: #E0A526"></i><i style="width: 40%; background: #E6E8E3"></i></span><div class="xleg"><span><i style="background: #0D5C3F"></i>Paid<b>405,000</b></span><span><i style="background: #E0A526"></i>Due 20 Dec<b>135,000</b></span><span><i style="background: #D3D7D1"></i>Not billed yet<b>360,000</b></span></div></div>
+<div class="xc xchart"><span class="mrow" style="justify-content: space-between"><span><small>Work done</small><b>{{chartTotal}} tasks closed</b></span><div class="seg" style="transform: scale(.88); transform-origin: right center"><sc-for list="{{ranges}}" as="rg" hint-placeholder-count="3"><button class="{{rg.cls}}" onClick="{{rg.pick}}">{{rg.label}}</button></sc-for></div></span><svg class="xch" viewBox="0 0 640 170" preserveAspectRatio="none" aria-label="Tasks closed per week"><defs><linearGradient id="xchg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FA971" stop-opacity=".28"></stop><stop offset="1" stop-color="#1FA971" stop-opacity="0"></stop></linearGradient></defs><path d="M0 42 H640 M0 85 H640 M0 128 H640" stroke="#EEF0EC" stroke-width="1"></path><path d="{{chart.fill}}" fill="url(#xchg)"></path><path class="xchl {{chartKey}}" d="{{chart.line}}" fill="none" stroke="#0D5C3F" stroke-width="2.6" stroke-linecap="round"></path><circle cx="{{chart.lx}}" cy="{{chart.ly}}" r="5" fill="#0D5C3F" stroke="#FFFFFF" stroke-width="2.5"></circle></svg><span class="mrow" style="justify-content: space-between; font-size: 11.5px; color: #8A928C"><sc-for list="{{chartLabels}}" as="cl" hint-placeholder-count="6"><span>{{cl.t}}</span></sc-for></span></div>
+<div class="xc xmini"><span class="mrow" style="justify-content: space-between"><b style="font-size: 16px">Inbox</b><button class="xlink" onClick="{{go.inbox}}">Open inbox</button></span><sc-for list="{{mini}}" as="mn" hint-placeholder-count="3"><button class="xmn" onClick="{{mn.pick}}"><i class="xud" style="opacity: {{mn.uo}}"></i><sc-if value="{{mn.ai}}" hint-placeholder-val="{{ false }}"><span class="xaiav" style="width: 34px; height: 34px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg></span></sc-if><sc-if value="{{mn.person}}" hint-placeholder-val="{{ true }}"><svg class="av" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{mn.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{mn.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{mn.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{mn.av.skin}}"></circle><path d="{{mn.av.hair}}" fill="{{mn.av.hc}}"></path></svg></sc-if><span><span class="mrow" style="justify-content: space-between"><b>{{mn.from}}</b><time>{{mn.time}}</time></span><small>{{mn.subj}}</small></span></button></sc-for></div>
+<div class="xc xtm2"><b style="font-size: 16px">Your team</b><sc-for list="{{team}}" as="tm" hint-placeholder-count="4"><div class="xtr"><span class="xavw"><svg class="av" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{tm.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{tm.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{tm.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{tm.av.skin}}"></circle><path d="{{tm.av.hair}}" fill="{{tm.av.hc}}"></path></svg><i style="background: {{tm.dot}}"></i></span><span><b>{{tm.n}}</b><small>{{tm.r}}</small></span><em>{{tm.st}}</em></div></sc-for><button class="btn bo" style="min-height: 38px; font-size: 14px" onClick="{{go.inbox}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg>Message the team</button></div>
+</div>
+</div>
+</sc-if><sc-if value="{{v.project}}" hint-placeholder-val="{{ false }}">
+<div class="xpage fade">
+<header class="xhd"><span><small>Fleetline · Project 1 of 2</small><h1 class="d">Driver dispatch app</h1></span><span class="mrow" style="gap: 8px"><span class="xpill" style="background: #E4F4EC; color: #0A5E3E; height: 30px; padding: 0 12px">On track</span><button class="btn bo xbtn"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Export plan</button></span></header>
+<div class="xprj">
+<div class="xbox" style="padding: 6px 4px 4px"><div class="pane">
+<div class="ph"><b>Timeline</b><span class="mrow mut" style="gap: 16px; font-size: 12.5px"><span class="mrow" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0D7A50"></span>Done</span><span class="mrow" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E0A526"></span>Your review</span><span class="mrow" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0D5C3F"></span>In progress</span></span></div>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; position: relative">
+<div style="display: grid; grid-template-columns: 210px repeat(8, 1fr); font-size: 12px; color: #5B635E; padding-bottom: 8px; border-bottom: 1px solid #F0F1ED"><span></span><span>Oct 27</span><span>Nov 10</span><span>Nov 24</span><span style="color: #0D5C3F; font-weight: 700">Dec 8</span><span>Dec 22</span><span>Jan 5</span><span>Jan 19</span><span>Feb 2</span></div>
+<sc-for list="{{gantt}}" as="g" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 210px 1fr; align-items: center; font-size: 13.5px">
+<span class="mrow" style="gap: 10px"><svg class="av" width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{g.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{g.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{g.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{g.av.skin}}"></circle><path d="{{g.av.hair}}" fill="{{g.av.hc}}"></path></svg>{{g.n}}</span>
+<span style="position: relative; height: 34px"><span style="position: absolute; top: 4px; bottom: 4px; left: {{g.x}}; width: {{g.w}}; border-radius: 9px; background: {{g.bg}}; overflow: hidden"><span style="position: absolute; inset: 0; width: {{g.p}}; background: {{g.c}}"></span><span style="position: relative; font-size: 11.5px; font-weight: 600; padding: 0 10px; line-height: 26px; color: {{g.tf}}">{{g.label}}</span></span></span>
+</div>
+</sc-for>
+<span style="position: absolute; top: 46px; bottom: 16px; left: calc(230px + (100% - 250px) * .44); width: 2px; background: #E0A526"></span>
+</div>
+</div>
+</div>
+<div class="xbox xmsl"><span class="mrow" style="justify-content: space-between; padding: 18px 20px 8px"><b style="font-size: 16px">Milestones and payments</b><span class="mut" style="font-size: 12.5px">Each payment is due when you approve its milestone</span></span>
+<sc-for list="{{ms}}" as="mi" hint-placeholder-count="5"><div class="xmsr"><span class="xmsd" style="border-color: {{mi.ring}}; background: {{mi.dot}}"><svg class="i" style="display: {{mi.ck}}; color: #FFFFFF" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><span style="flex: 1"><b>{{mi.name}}</b><small>{{mi.date}}</small></span><em class="xpill" style="background: {{mi.pb}}; color: {{mi.pf}}">{{mi.state}}</em><span class="xmsa"><b>{{mi.amt}} MRU</b><small style="color: {{mi.payc}}">{{mi.pay}}</small></span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if><sc-if value="{{v.files}}" hint-placeholder-val="{{ false }}">
+<div class="xfiles fade">
+<section class="xfmain">
+<header class="xhd" style="padding: 0 0 18px"><span><small>Shared with BJB</small><h1 class="d">Files</h1></span><button class="btn bp xbtn" onClick="{{fakeUpload}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Upload</button></header>
+<div class="mrow" style="justify-content: space-between; margin-bottom: 16px"><div class="seg"><sc-for list="{{folders}}" as="fo" hint-placeholder-count="5"><button class="{{fo.cls}}" onClick="{{fo.pick}}">{{fo.label}}</button></sc-for></div><span class="mut" style="font-size: 13px">{{fileCount}}</span></div>
+<button class="xdrop" onClick="{{fakeUpload}}" style="border-color: {{drop.bd}}; background: {{drop.bg}}"><i><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{drop.icon}}"></path></svg></i><span><b>{{drop.t}}</b><small>{{drop.s}}</small></span></button>
+<div class="xgrid"><sc-for list="{{files}}" as="fl" hint-placeholder-count="8"><button class="xft {{fl.cls}}" onClick="{{fl.pick}}" style="animation-delay: {{fl.dl}}"><span class="xthumb" style="background: {{fl.bg}}; color: {{fl.fg}}"><svg class="i" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="{{fl.icon}}"></path></svg><em>{{fl.ext}}</em><i class="xnew" style="display: {{fl.nd}}">New</i></span><b>{{fl.n}}</b><small>{{fl.s}} · {{fl.d}}</small></button></sc-for></div>
+</section>
+<aside class="xql" aria-label="File details">
+<div class="xqlt {{qlAnim}}" style="background: {{ql.bg}}; color: {{ql.fg}}"><svg class="i" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ql.icon}}"></path></svg><em>{{ql.ext}}</em></div>
+<b class="d" style="font-size: 20px; word-break: break-word">{{ql.n}}</b>
+<div class="xqld"><span><small>Folder</small><b>{{ql.folder}}</b></span><span><small>Size</small><b>{{ql.s}}</b></span><span><small>Added</small><b>{{ql.d}}</b></span><span><small>Shared by</small><b class="mrow" style="gap: 6px"><svg class="av" width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{ql.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{ql.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{ql.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{ql.av.skin}}"></circle><path d="{{ql.av.hair}}" fill="{{ql.av.hc}}"></path></svg>{{ql.by}}</b></span></div>
+<div class="mrow" style="gap: 8px"><button class="btn bp" style="flex: 1; min-height: 40px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Download</button><button class="btn bo" style="min-height: 40px; padding: 0 14px" aria-label="Share"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.link}}"></path></svg></button></div>
+<div class="xqlc"><b>Comments</b><div class="xtm"><svg class="av" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{team1.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{team1.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{team1.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{team1.skin}}"></circle><path d="{{team1.hair}}" fill="{{team1.hc}}"></path></svg><span><span class="mrow" style="justify-content: space-between"><b>Aïcha B.</b><time>Today</time></span><p>{{ql.note}}</p></span></div></div>
+</aside>
+</div>
+</sc-if><sc-if value="{{v.invoices}}" hint-placeholder-val="{{ false }}">
+<div class="xwal fade">
+<section class="xwl">
+<header class="xhd" style="padding: 0 0 18px"><span><small>Fleetline · Driver dispatch app</small><h1 class="d">Invoices</h1></span></header>
+<div class="xcardx"><svg class="xhlat" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#xhlat2)"></rect><defs><pattern id="xhlat2" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 3 31 17 17 31 3 17Z" fill="none" stroke="#FFFFFF" stroke-width="1"></path></pattern></defs></svg><span class="mrow" style="justify-content: space-between; position: relative"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><small>BJB client account</small></span><span style="position: relative"><small>Due now</small><b class="d">{{dueAmt}} MRU</b><small>{{dueNote}}</small></span></div>
+<div class="xwst"><span><small>Paid</small><b>405,000</b></span><span><small>Billed</small><b>540,000</b></span><span><small>Contract</small><b>900,000</b></span></div>
+<div class="xilist"><sc-for list="{{invoices}}" as="iv" hint-placeholder-count="4"><button class="xir {{iv.cls}}" onClick="{{iv.pick}}"><i style="background: {{iv.pb}}; color: {{iv.pf}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg></i><span><b>{{iv.id}}</b><small>{{iv.what}}</small></span><span class="xira"><b>{{iv.amt}}</b><small style="color: {{iv.pf}}">{{iv.state}}</small></span></button></sc-for></div>
+</section>
+<section class="xwr {{ivAnim}}">
+<div class="xpaper">
+<div class="xpp1"><span class="xapp" style="width: 40px; height: 40px; border-radius: 12px"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b class="d">BJB SUARL</b><small>Nouakchott, Mauritania</small></span><span class="xstamp" style="color: {{ivs.sc}}; border-color: {{ivs.sc}}">{{ivs.state}}</span></div>
+<div class="xpp2"><div><small>Invoice</small><b>{{ivs.id}}</b></div><div><small>Issued</small><b>{{ivs.date}}</b></div><div><small>{{ivs.dueL}}</small><b>{{ivs.due}}</b></div><div><small>Billed to</small><b>Fleetline</b></div></div>
+<div><sc-for list="{{ivs.lines}}" as="PL" hint-placeholder-count="2"><div class="xpl"><span>{{PL.t}}<small>{{PL.d}}</small></span><b>{{PL.a}} MRU</b></div></sc-for></div>
+<div class="xpp4"><span>Total</span><b class="d">{{ivs.total}} MRU</b></div>
+</div>
+<sc-if value="{{selDue}}" hint-placeholder-val="{{ true }}"><div class="xpay">
+<b>Pay INV-0043</b>
+<div class="xmeth"><sc-for list="{{methods}}" as="MT" hint-placeholder-count="5"><button class="xmt {{MT.cls}}" onClick="{{MT.pick}}" aria-pressed="{{MT.on}}"><i style="background: {{MT.c}}">{{MT.l}}</i><b>{{MT.n}}</b><small>{{MT.note}}</small></button></sc-for></div>
+<div class="xhelp"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg><span>{{methodHelp}}</span></div>
+<div class="mrow" style="gap: 10px"><button class="btn bp" onClick="{{markSent}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>I have paid, upload the receipt</button><span class="mut" style="font-size: 12.5px">Mariem confirms within one working day.</span></div>
+</div></sc-if>
+<sc-if value="{{selDone}}" hint-placeholder-val="{{ false }}"><div class="xok"><span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><div>{{sel.doneText}}</div></div></sc-if>
+</section>
+</div>
+</sc-if><sc-if value="{{v.request}}" hint-placeholder-val="{{ false }}">
+<div class="xpage xsheetbg">
+<div class="fade xsheet" style="max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 class="d" style="margin: 0; font-size: 32px">New request</h1><span class="mut" style="font-size: 15px">Tell us what you need. A lead replies within one working day with a scope and a quote.</span></div>
+<div class="mrow" style="gap: 10px">
+<sc-for list="{{stepper}}" as="sp" hint-placeholder-count="3">
+<div class="mrow" style="flex: 1; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 99px; background: {{sp.bg}}; color: {{sp.fg}}; border: 2px solid {{sp.bd}}; display: grid; place-items: center; font-size: 13px; font-weight: 700">{{sp.n}}</span><b style="font-size: 14px; color: {{sp.tc}}">{{sp.t}}</b><span style="flex: 1; height: 2px; border-radius: 2px; background: {{sp.line}}"></span></div>
+</sc-for>
+</div>
+<div class="pane" style="padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{st.s0}}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 18px">
+<b style="font-size: 18px">What kind of work is it?</b>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px">
+<sc-for list="{{kinds}}" as="kd" hint-placeholder-count="4"><button class="opt {{kd.cls}}" onClick="{{kd.pick}}" aria-pressed="{{kd.on}}"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E6F0EA; color: #0D5C3F; display: grid; place-items: center"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kd.icon}}"></path></svg></span><b style="font-size: 15px">{{kd.t}}</b><span class="mut" style="font-size: 13px; line-height: 1.45">{{kd.d}}</span></button></sc-for>
+</div>
+<label for="desc" style="font-size: 14px; font-weight: 600">Describe it in a few sentences</label>
+<textarea id="desc" rows="4" value="{{desc}}" onChange="{{onDesc}}" placeholder="For example: drivers should see the next three stops and confirm each delivery with a photo."></textarea>
+<div class="mrow" style="gap: 8px; flex-wrap: wrap"><span class="mrow" style="gap: 6px; font-size: 12.5px; color: #0D5C3F; font-weight: 600"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg>Add to your description</span><sc-for list="{{aiChips}}" as="ac" hint-placeholder-count="4"><button class="chip" onClick="{{ac.pick}}" style="min-height: 32px; font-size: 13px">+ {{ac.t}}</button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{st.s1}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="mrow" style="justify-content: space-between"><label for="budget" style="font-size: 15px; font-weight: 600">Budget</label><b class="d" style="font-size: 24px">{{budgetLabel}} MRU</b></div><input id="budget" type="range" min="50" max="1500" step="50" value="{{budget}}" onChange="{{onBudget}}"><div class="mrow mut" style="justify-content: space-between; font-size: 12px"><span>50,000</span><span>1,500,000</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 15px; font-weight: 600">When do you need it?</span><div class="seg"><sc-for list="{{whens}}" as="wh" hint-placeholder-count="4"><button class="{{wh.cls}}" onClick="{{wh.pick}}">{{wh.t}}</button></sc-for></div></div>
+<button onClick="{{fakeUpload}}" class="mrow" style="gap: 14px; padding: 16px; border-radius: 16px; border: 2px dashed #D3D7D1; background: #F9FAF7; cursor: pointer; width: 100%; text-align: start"><span style="width: 42px; height: 42px; border-radius: 12px; background: #FFFFFF; color: #0D5C3F; display: grid; place-items: center"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14.5px">Attach requirements</b><span class="mut" style="font-size: 13px">PDF, Word, Figma links or screenshots, up to 50 MB each</span></span><span class="tag" style="display: {{drop.tagd}}; background: #E4F4EC; color: #0A5E3E">1 file attached</span></button>
+</div>
+</sc-if>
+<sc-if value="{{st.s2}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 12px"><b style="font-size: 18px">Your request</b>
+<sc-for list="{{summary}}" as="sm" hint-placeholder-count="4"><div class="mrow" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F0F1ED; font-size: 14px"><span class="mut">{{sm.k}}</span><b style="text-align: end; max-width: 60%">{{sm.v}}</b></div></sc-for>
+</div>
+<div style="border-radius: 18px; background: #0E1512; color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 12px"><span class="mrow" style="gap: 8px; color: #E0A526; font-size: 13px; font-weight: 600"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg>AI first look</span><b style="font-size: 18px; line-height: 1.35">About 3 weeks of work for 2 people, inside your budget.</b><span style="font-size: 13.5px; color: #C7CCC5; line-height: 1.55">Photo confirmation can reuse the camera module from the driver app. Moussa will check this estimate before you get a quote.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{sentReq}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 30px 0"><span style="width: 64px; height: 64px; border-radius: 99px; background: #E4F4EC; color: #0D7A50; display: grid; place-items: center"><svg class="i" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><b class="d" style="font-size: 26px">Request sent</b><span class="mut" style="font-size: 15px">Moussa will reply with a scope and quote by tomorrow, 17:00.</span><button class="btn bo" onClick="{{resetReq}}">Start another request</button></div>
+</sc-if>
+<div class="mrow" style="justify-content: space-between; display: {{navd}}"><button class="btn bo" onClick="{{prevStep}}" style="visibility: {{backVis}}">Back</button><button class="btn bp" onClick="{{nextStep}}">{{nextLabel}}</button></div>
+</div>
+</div>
+</div>
+</sc-if><sc-if value="{{v.feedback}}" hint-placeholder-val="{{ false }}">
+<div class="xpage">
+<div class="fade" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start">
+<div class="pane" style="padding: 30px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{fbOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="tag" style="align-self: flex-start; background: #E4F4EC; color: #0A5E3E">Milestone done: UX and flows</span><h1 class="d" style="margin: 0; font-size: 30px">How was this milestone?</h1><span class="mut" style="font-size: 14.5px">Your review helps the team. You decide if BJB may show it on the website.</span></div>
+<div class="mrow" style="gap: 4px" role="radiogroup" aria-label="Rating">
+<sc-for list="{{stars}}" as="sr" hint-placeholder-count="5"><button class="star" role="radio" aria-checked="{{sr.on}}" aria-label="{{sr.label}}" onClick="{{sr.pick}}"><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{sr.fill}}; stroke: {{sr.stroke}}; stroke-width: 1.4"><path d="{{ic.star}}"></path></svg></button></sc-for>
+<span class="mut" style="font-size: 14px; margin-inline-start: 10px">{{starText}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}" as="as" hint-placeholder-count="3"><button class="opt {{as.cls}}" onClick="{{as.pick}}" aria-pressed="{{as.on}}" style="padding: 12px 14px; flex-direction: row; align-items: center; gap: 10px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F"><path d="{{as.icon}}"></path></svg><span style="font-size: 13.5px; font-weight: 600">{{as.t}}</span></button></sc-for></div>
+<label for="rev" style="font-size: 14px; font-weight: 600">Your review</label>
+<textarea id="rev" rows="5" value="{{review}}" onChange="{{onReview}}" placeholder="What went well? What could be better?"></textarea>
+<label class="mrow" style="gap: 12px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="width: 20px; height: 20px; accent-color: #0D5C3F">BJB may show this review on its website, with my name and company</label>
+<div class="mrow" style="gap: 10px"><button class="btn bp" onClick="{{submitReview}}">Post review</button><span class="mut" style="font-size: 12.5px">BJB checks each review before it goes on the site.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{fbDone}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 50px 0"><span style="width: 64px; height: 64px; border-radius: 99px; background: #FBF1DA; color: #C27A00; display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="#E0A526" aria-hidden="true"><path d="{{ic.star}}"></path></svg></span><b class="d" style="font-size: 26px">Thank you for your review</b><span class="mut" style="font-size: 15px; max-width: 380px">{{fbThanks}}</span><button class="btn bo" onClick="{{editReview}}">Edit review</button></div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="mut" style="font-size: 13px">Preview on the BJB website</span>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 50px -30px rgba(14,21,18,.35)">
+<span class="mrow" style="gap: 2px"><sc-for list="{{stars}}" as="sp2" hint-placeholder-count="5"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{sp2.fill}}"><path d="{{ic.star}}"></path></svg></sc-for></span>
+<p class="d" style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -0.015em">“{{reviewPreview}}”</p>
+<div class="mrow" style="gap: 12px"><svg class="av" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{me.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{me.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{me.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{me.skin}}"></circle><path d="{{me.hair}}" fill="{{me.hc}}"></path></svg><span style="display: flex; flex-direction: column"><b style="font-size: 14px">{{previewName}}</b><span class="mut" style="font-size: 12.5px">{{previewRole}}</span></span></div>
+</div>
+<span class="mut" style="font-size: 12.5px">Sample client and review</span>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const IC={
+search:C(11,11,8)+'M21 21l-4.3-4.3',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
+receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11',
+plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',up:'M18 15l-6-6-6 6',
+check:'M20 6L9 17l-5-5',checkc:C(12,12,10)+'M9 12l2 2 4-4',
+spark:'M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z',
+cal:R(3,4,18,18,2)+'M16 2v4M8 2v4M3 10h18',clock:C(12,12,10)+'M12 6v6l4 2',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'+C(9,7,4)+'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+grid:R(3,3,7,7,1)+R(14,3,7,7,1)+R(14,14,7,7,1)+R(3,14,7,7,1),
+brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'+R(2,6,20,14,2),
+globe:C(12,12,10)+'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20',
+upr:'M7 7h10v10M7 17L17 7',arrow:'M5 12h14M12 5l7 7-7 7',
+filter:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+more:C(12,12,1)+C(19,12,1)+C(5,12,1),
+clip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48',
+send:'M22 2l-7 20-4-9-9-4ZM22 2L11 13',
+shield:'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+zap:'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+trend:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+eye:'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'+C(12,12,3),
+pen:'M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z',
+grip:C(9,5,1)+C(9,12,1)+C(9,19,1)+C(15,5,1)+C(15,12,1)+C(15,19,1),
+help:C(12,12,10)+'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+phone:R(5,2,14,20,2)+'M12 18h.01',monitor:R(2,3,20,14,2)+'M8 21h8M12 17v4',
+pentool:'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.59 7.59'+C(11,11,2),
+code:'M16 18l6-6-6-6M8 6l-6 6 6 6',
+db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+lock:R(3,11,18,11,2)+'M7 11V7a5 5 0 0 1 10 0v4',x:'M18 6L6 18M6 6l12 12',
+image:R(3,3,18,18,2)+C(9,9,2)+'M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21',
+card:R(2,5,20,14,2)+'M2 10h20',
+building:R(4,2,16,20,2)+'M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01',
+video:'M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5'+R(2,6,14,12,2),
+layers:'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3',
+settings:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'+C(12,12,3),
+inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+play:'M6 3l14 9-14 9z',
+logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+mic:R(9,2,6,13,3)+'M19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+refresh:'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+kanban:'M6 5v11M12 5v6M18 5v14',target:C(12,12,10)+C(12,12,6)+C(12,12,2),
+dollar:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+smile:C(12,12,10)+'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+quote:'M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z',
+};
+const AVS=[['#E8EBFF','#C68B5E','#2E3BB8','#2A1A12',0],['#FFF1D6','#8D5A3B','#12142B','#1B120D',1],['#E4F4EC','#E0B48F','#11795A','#3A2A20',0],['#FCE8E4','#A86B45','#B4462F','#20140F',1],['#EAF2FA','#6B4430','#0E5A8A','#120C08',0],['#F1ECFB','#D9A579','#6B3FA0','#2B1D15',1],['#F4F4F6','#B5784F','#3D4054','#18110C',0],['#FFF5E9','#7A4A2F','#C27A00','#140D09',1]];
+const HAIR=['M13 16.5c0-5.2 3.2-8.5 7-8.5s7 3.3 7 8.5c-1.4-2.8-3.6-4-7-4s-5.6 1.2-7 4z','M10.5 19.5c0-6.5 4.2-11 9.5-11s9.5 4.5 9.5 11c0 3.4-1 6-2.3 8.5h-2.6c1.2-2.4 1.9-4.8 1.9-7.6 0-4.3-2.8-7-6.5-7s-6.5 2.7-6.5 7c0 2.8.7 5.2 1.9 7.6H12.8c-1.3-2.5-2.3-5.1-2.3-8.5z'];
+const AV=(i)=>{const a=AVS[i%AVS.length];return {bg:a[0],skin:a[1],shirt:a[2],hc:a[3],hair:HAIR[a[4]]};};
+
+const XI = { sidebar: 'M3 5h18v14H3zM9 5v14', updown: 'M8 9l4-4 4 4M8 15l4 4 4-4', compose: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', archive: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4', reply: 'M9 15L4 10l5-5M4 10h10a6 6 0 0 1 6 6v3', replyall: 'M8 15l-5-5 5-5M12 15l-5-5 5-5M7 10h8a6 6 0 0 1 6 6v3', fwd: 'M15 15l5-5-5-5M20 10H10a6 6 0 0 0-6 6v3' };
+const area = (vals, w, h, pad) => {
+  const max = Math.max(...vals) * 1.1, step = w / (vals.length - 1);
+  const pts = vals.map((v, i) => [i * step, h - pad - (v / max) * (h - pad * 2)]);
+  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx} ${y0.toFixed(1)} ${cx} ${y1.toFixed(1)} ${x1} ${y1.toFixed(1)}`; }
+  const last = pts[pts.length - 1];
+  return { line: d, fill: `${d} L${w} ${h} L0 ${h} Z`, lx: last[0], ly: last[1].toFixed(1) };
+};
+const SERIES = {
+  w4: { v: [14, 22, 18, 26], l: ['Week 47', 'Week 48', 'Week 49', 'Week 50'] },
+  w12: { v: [8, 10, 12, 11, 15, 14, 18, 17, 22, 20, 24, 26], l: ['W39', 'W41', 'W43', 'W45', 'W47', 'W50'] },
+  all: { v: [4, 8, 10, 12, 11, 15, 14, 18, 17, 22, 20, 24, 26, 25], l: ['Sep', 'Oct', 'Nov', 'Dec'] }
+};
+
+const MAIL = [
+  { a: 4, from: 'Moussa K.', role: 'Product lead, BJB', time: '09:12', day: 'Today, 09:12', to: 'you, Aïcha B. and Yahya S.', subj: 'Key screens v3 are ready for your review', prev: 'The 14 key screens are ready. The driver map now keeps the next stop on screen, and Aïcha added Arabic labels to every pin.', kind: 'approve', box: ['design'], flag: 1, chip: ['Needs your approval', '#FBF1DA', '#8A5E00'], att: 'Key screens v3.fig',
+    p1: 'Hi Aminata, the 14 key screens for the driver app are ready. We kept your drivers’ feedback in mind: the map now keeps the next stop on screen while they zoom, and every stop card has a call button so the shop’s number stays private.', p2: 'Tap through the prototype on your phone if you can. It works best in Arabic, the way most of your drivers will use it.', sign: 'Moussa' },
+  { a: -1, from: 'BJB AI', role: 'Your weekly project summary', time: '08:00', day: 'Today, 08:00', to: 'you', subj: 'Your week: 6% closer to the Beta release', prev: 'Key screens were shared for review, staging 0.9.4 went live, and one item needs your eye before Monday.', kind: 'ai', box: ['ai'], flag: 0, chip: ['Weekly summary', '#E6F0EA', '#0D5C3F'], att: '',
+    p1: 'Here is what moved on the driver dispatch app this week, written from the project board, the builds and your messages with the team.', p2: 'Reply to this message to ask a question about the project. Moussa sees every question you ask here.', sign: 'BJB AI, for the Fleetline team' },
+  { a: 6, from: 'Mariem D.', role: 'Finance, BJB', time: 'Fri', day: 'Friday, 15:02', to: 'you', subj: 'Invoice INV-0043 for milestone 3', prev: 'The invoice for milestone 3 is ready. You can pay by Bankily, Masrivi, Sedad or bank transfer, then upload the receipt here.', kind: 'invoice', box: ['billing'], flag: 0, chip: ['135,000 MRU due 20 Dec', '#FDECEC', '#B4462F'], att: 'INV-0043.pdf',
+    p1: 'Hi Aminata, the invoice for milestone 3, Key screens, is ready. It is due on 20 December.', p2: 'Once you upload the receipt, I will confirm the payment within one working day. Thank you!', sign: 'Mariem' },
+  { a: 0, from: 'Yahya S.', role: 'Full-stack engineer, BJB', time: 'Thu', day: 'Thursday, 18:40', to: 'you and the build team', subj: 'Staging 0.9.4 is live with the map fix', prev: 'You can try the new driver map on your phone now. Scan the code to install the test app; the test accounts are in Files.', kind: 'build', box: ['build'], flag: 0, chip: ['Build 0.9.4', '#E6F1F7', '#0E5A8A'], att: '',
+    p1: 'Hi Aminata, version 0.9.4 is on staging. It fixes the map issue your drivers found last week and makes the app much faster on 4G.', p2: 'If something looks wrong, tap Report a bug and record your screen. It comes straight to me with the phone model and the app version.', sign: 'Yahya' },
+  { a: 3, from: 'Aïcha B.', role: 'UI/UX designer, BJB', time: 'Wed', day: 'Wednesday, 11:26', to: 'you and Moussa K.', subj: 'Arabic labels on the map pins', prev: 'Every pin now shows the street name in Arabic first, with French below. Here is how it looks on a busy street in Tevragh Zeina.', kind: 'pins', box: ['design'], flag: 0, chip: ['Design', '#F1ECFB', '#6B3FA0'], att: 'Map pins.png',
+    p1: 'Hi Aminata, as promised, the map pins now show street names in Arabic first, with French below in a lighter weight. Drivers told us they read the Arabic name first, so it is the bigger one.', p2: 'There is a night version too, for the evening shift. I will add it to the next prototype.', sign: 'Aïcha' },
+  { a: 5, from: 'Salma H.', role: 'Project manager, BJB', time: 'Nov 3', day: '3 November, 16:10', to: 'the whole team', subj: 'Kickoff notes and the goals we agreed on', prev: 'Thank you for a great kickoff. Here are the notes, with the three goals we will measure the project against.', kind: 'note', box: [], flag: 0, chip: null, att: 'Kickoff notes.pdf',
+    p1: 'Thank you all for a great kickoff. The notes are attached, with every decision we made and who owns what.', p2: 'We will check these three goals at every demo, so we always know if the project is on track.', sign: 'Salma' }
+];
+const THREAD = [
+  { a: 3, who: 'Aïcha B.', time: 'Mon 16:02', t: 'The Arabic labels on the map pins are in. Tap any pin in the prototype to see them.' },
+  { a: 1, who: 'You', time: 'Mon 16:40', t: 'This looks great. Can drivers also see the shop’s phone number on the stop card?' },
+  { a: 4, who: 'Moussa K.', time: 'Mon 17:05', t: 'Yes. We will add a call button on each stop card, so the number itself stays private.' }
+];
+const QUICK = {
+  approve: ['Looks great, approving now', 'Can we go through it on a call?', 'One change on the stop card'],
+  ai: ['Book a call with Moussa', 'What could delay the Beta?', 'Share this with my team'],
+  invoice: ['Paying today', 'Can you split it in two payments?', 'Please copy our accountant'],
+  build: ['Works well on my phone', 'Drivers will test it tomorrow', 'I found a bug, sending a video'],
+  pins: ['Love it', 'Can the French be a bit bigger?', 'Send me the night version'],
+  note: ['Thanks, all clear', 'Can we add a fourth goal?', 'Share with my team']
+};
+const INVOICES = [
+  { id: 'INV-0043', what: 'Milestone 3 · Key screens', date: '7 Dec', due: '20 Dec', amt: '135,000', st: 'Due', lines: [['Key screens design', '14 screens in Arabic, French and English', '95,000'], ['Clickable prototype', 'Tested with 5 of your drivers', '40,000']] },
+  { id: 'INV-0042', what: 'Milestone 2 · UX and flows', date: '16 Nov', due: '18 Nov', amt: '135,000', st: 'Paid', lines: [['Driver and dispatcher research', '12 interviews and 2 ride-alongs', '60,000'], ['Flows and wireframes', '38 screens', '75,000']] },
+  { id: 'INV-0041', what: 'Milestone 1 · Discovery', date: '27 Oct', due: '29 Oct', amt: '90,000', st: 'Paid', lines: [['Discovery workshops', '2 days with your team', '50,000'], ['Technical plan', 'Architecture and estimate', '40,000']] },
+  { id: 'INV-0040', what: 'Deposit', date: '20 Oct', due: '21 Oct', amt: '180,000', st: 'Paid', lines: [['Project deposit', '20% of the 900,000 MRU contract', '180,000']] }
+];
+const METHODS = [['Bankily', 'Instant', 'B', '#1F6FD1', 'Send 135,000 MRU to BJB SUARL on Bankily, then upload the confirmation screenshot.'], ['Masrivi', 'Instant', 'M', '#D0632F', 'Send 135,000 MRU to BJB SUARL on Masrivi, then upload the confirmation screenshot.'], ['Sedad', 'Instant', 'S', '#0D7A50', 'Pay with Sedad using the reference INV-0043, then upload the receipt.'], ['Transfer', '1 to 2 days', 'T', '#39423D', 'The bank details are on the invoice PDF. Upload the transfer slip once it is sent.'], ['Card', 'Online', 'C', '#6B3FA0', 'Card payment opens the payment page of BJB’s provider [YOUR PROVIDER].']];
+const FILES = [['Key screens v3.fig', 'Designs', 'Aïcha B.', 3, 'Today', '14 screens', 'pentool', '#F1ECFB', '#6B3FA0', 'FIG', 'The Arabic version is on page 2.'], ['Driver flow.mp4', 'Designs', 'Moussa K.', 4, 'Today', '38 MB', 'play', '#0E1512', '#FFFFFF', 'MP4', 'A 2 minute walkthrough of a full delivery.'], ['Staging build 0.9.4', 'Builds', 'Yahya S.', 0, 'Thu', 'Link', 'code', '#E6F0EA', '#0D5C3F', 'APP', 'Install it with the QR code in Yahya’s message.'], ['API spec.yaml', 'Builds', 'Yahya S.', 0, 'Dec 9', '32 KB', 'db', '#E6F1F7', '#0E5A8A', 'YAML', 'For your IT team, if they want to connect the dispatch board.'], ['Brief v2.pdf', 'Requirements', 'You', 1, 'Nov 2', '1.2 MB', 'file', '#FDECEC', '#B4462F', 'PDF', 'The brief we started from.'], ['Brand assets.zip', 'Requirements', 'You', 1, 'Nov 2', '48 MB', 'folder', '#FBF1DA', '#C27A00', 'ZIP', 'Logos and colours, all in use in the app.'], ['Signed contract.pdf', 'Contracts', 'Mariem D.', 6, 'Oct 20', '420 KB', 'shield', '#F2F3EF', '#39423D', 'PDF', 'Signed by both sides on 20 October.'], ['Test plan.xlsx', 'Builds', 'Salma H.', 5, 'Dec 1', '210 KB', 'grid', '#E4F4EC', '#0D7A50', 'XLSX', 'The tests drivers will run in the Beta.']];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 'inbox', box: 'all', mf: 'all', mi: 0, mk: 0, rd: [true, false, false, true, true, true], rep: {}, draft: '', approved: false, sent: false, method: 0, range: 'w12', ck: 0, inv: 0, ik: 0, folder: 'all', fsel: 0, fk: 0, uploaded: false, step: 0, kind: 0, desc: '', budget: 400, when: 1, reqSent: false, stars: 5, aspects: [0, 1], review: '', consent: true, fbDone: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const views = ['home', 'inbox', 'project', 'files', 'invoices', 'request', 'feedback'];
+    const v = {}; views.forEach(k => { v[k] = s.view === k; });
+    const go = {}; views.forEach(k => { go[k] = set(k === 'inbox' ? { view: k, box: 'all' } : { view: k }); });
+    const open = (i) => () => { const rd = s.rd.slice(); rd[i] = true; this.setState({ view: 'inbox', box: 'all', mf: 'all', mi: i, mk: s.mk + 1, rd, draft: '' }); };
+    const needs = (i) => (i === 0 && !s.approved) || (i === 2 && !s.sent);
+    const inBox = (i, b) => b === 'all' || (b === 'needs' ? needs(i) : MAIL[i].box.includes(b));
+    const unread = s.rd.filter(x => !x).length;
+    const boxDefs = [['needs', 'Needs you', IC.flag, '#E0A526'], ['design', 'Design', IC.pentool, '#8C5CC4'], ['build', 'Builds', IC.code, '#2D7FB8'], ['billing', 'Billing', IC.receipt, '#D0632F'], ['ai', 'From BJB AI', IC.spark, '#0D5C3F']];
+    const chipOf = (i) => i === 0 && s.approved ? ['Approved', '#E4F4EC', '#0A5E3E'] : i === 2 && s.sent ? ['Receipt sent', '#E4F4EC', '#0A5E3E'] : MAIL[i].chip;
+    const rows = MAIL.map((m, i) => ({ m, i })).filter(({ i }) => inBox(i, s.box) && (s.mf === 'all' || (s.mf === 'unread' ? !s.rd[i] : needs(i)))).map(({ m, i }, n) => { const c = chipOf(i); return {
+      from: m.from, time: m.time, subj: m.subj, prev: m.prev, av: AV(Math.max(0, m.a)), ai: m.a < 0, person: m.a >= 0, cls: s.mi === i ? 'on' : '', uo: s.rd[i] ? 0 : 1, fd: m.flag && !(i === 0 && s.approved) ? 'block' : 'none',
+      chip: c ? c[0] : '', cb: c ? c[1] : '', cf: c ? c[2] : '', cd: c ? 'inline-flex' : 'none', att: m.att, ad: m.att ? 'inline-flex' : 'none', d: (0.05 + n * 0.05).toFixed(2) + 's', pick: open(i) }; });
+    const M = MAIL[s.mi];
+    const k = {}; ['approve', 'ai', 'invoice', 'build', 'pins', 'note'].forEach(x => { k[x] = M.kind === x; });
+    const reps = (s.rep[s.mi] || []).map(t => ({ t, time: 'now' }));
+    const sendText = (txt) => { const t = (txt || '').trim(); if (!t) return; const rep = { ...s.rep }; rep[s.mi] = [...(rep[s.mi] || []), t]; this.setState({ rep, draft: '' }); };
+    const ser = SERIES[s.range];
+    const paper = (i) => { const I = INVOICES[i]; const due = i === 0 && !s.sent; const chk = i === 0 && s.sent; return { id: I.id, date: I.date, dueL: due ? 'Due' : chk ? 'Due' : 'Paid on', due: I.due, state: due ? 'DUE' : chk ? 'CHECKING' : 'PAID', sc: due ? '#C27A00' : chk ? '#0E5A8A' : '#0D7A50', total: I.amt, lines: I.lines.map(([t, d, a]) => ({ t, d, a })) }; };
+    const invState = (i) => i === 0 && s.sent ? 'Checking' : INVOICES[i].st;
+    const stOf = (st) => st === 'Due' ? ['#FBF1DA', '#8A5E00'] : st === 'Checking' ? ['#E6F1F7', '#0E5A8A'] : ['#E4F4EC', '#0A5E3E'];
+    const folderMap = { all: null, req: 'Requirements', des: 'Designs', bui: 'Builds', con: 'Contracts' };
+    const fAll = (s.uploaded ? [['Delivery photo rules.pdf', 'Requirements', 'You', 1, 'Just now', '640 KB', 'file', '#FDECEC', '#B4462F', 'PDF', 'Thanks, we will use this for the photo step.', 1]] : []).concat(FILES);
+    const fRows = fAll.filter(r => !folderMap[s.folder] || r[1] === folderMap[s.folder]);
+    const fi = Math.min(s.fsel, Math.max(0, fRows.length - 1)), F = fRows[fi] || FILES[0];
+    const kinds = [['New feature', 'Add something to an app we built', IC.plus], ['Change', 'Adjust a screen or a flow', IC.pen], ['Bug', 'Something does not work', IC.flag], ['New project', 'Start something new with us', IC.zap]];
+    const whens = ['As soon as possible', 'This month', 'Next quarter', 'No date yet'];
+    const descFinal = s.desc || 'Drivers confirm each delivery with a photo.';
+    const starTexts = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+    const aspectsList = [['Communication', IC.msg], ['Design quality', IC.pentool], ['On time', IC.clock]];
+    const nWait = (s.approved ? 0 : 1) + (s.sent ? 0 : 1);
+    return {
+      ic: IC, xi: XI, v, go, me: AV(1), team0: AV(4), team1: AV(3), team2: AV(0),
+      nav: [['home', 'Home', IC.home], ['inbox', 'Inbox', IC.inbox, unread ? String(unread) : ''], ['project', 'Project', IC.kanban], ['files', 'Files', IC.folder], ['invoices', 'Invoices', IC.receipt, s.sent ? '' : '1']].map(([key, label, icon, badge]) => { const on = s.view === key && (key !== 'inbox' || s.box === 'all'); return { label, icon, badge: badge || '', cls: on ? 'on' : '', cur: on ? 'page' : 'false', pick: go[key] }; }),
+      boxes: boxDefs.map(([key, label, icon, c]) => { const n = key === 'needs' ? MAIL.filter((_, i) => needs(i)).length : MAIL.filter((m, i) => m.box.includes(key) && !s.rd[i]).length; const on = s.view === 'inbox' && s.box === key; return { label, icon, c, badge: n ? String(n) : '', cls: on ? 'on' : '', cur: on ? 'page' : 'false', pick: set({ view: 'inbox', box: key, mf: 'all' }) }; }),
+      acts: [['request', 'New request', IC.plus], ['feedback', 'Write a review', IC.star]].map(([key, label, icon]) => ({ label, icon, cls: s.view === key ? 'on' : '', cur: s.view === key ? 'page' : 'false', pick: go[key] })),
+      boxTitle: s.box === 'all' ? 'Inbox' : boxDefs.find(b => b[0] === s.box)[1], boxSub: rows.length + (rows.length === 1 ? ' message' : ' messages') + (unread ? ', ' + unread + ' unread' : ''),
+      mfs: [['all', 'All'], ['unread', 'Unread'], ['needs', 'Needs you']].map(([key, label]) => ({ label, cls: s.mf === key ? 'on' : '', pick: set({ mf: key }) })),
+      rows, noRows: rows.length === 0,
+      m: { from: M.from, role: M.role, day: M.day, to: M.to, subj: M.subj, p1: M.p1, p2: M.p2, sign: M.sign, av: AV(Math.max(0, M.a)), ai: M.a < 0, person: M.a >= 0 },
+      k, rpAnim: s.mk % 2 ? 'xa' : 'xb',
+      needApprove: !s.approved, approved: s.approved, approve: set({ approved: true }), askChanges: () => this.setState({ draft: 'Could we change one thing on the stop card? ' }),
+      thr: THREAD.map(t => ({ ...t, av: AV(t.a) })), reps,
+      quick: QUICK[M.kind].map(t => ({ t, pick: () => sendText(t) })), draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }), send: () => sendText(s.draft), replyPh: 'Reply to ' + M.from.split(' ')[0],
+      ivm: paper(0), dueOpen: !s.sent, paidSent: s.sent,
+      methods: METHODS.map(([n, note, l, c], i) => ({ n, note, l, c, on: s.method === i, cls: s.method === i ? 'on' : '', pick: set({ method: i }) })), methodHelp: METHODS[s.method][4], markSent: set({ sent: true }),
+      changes: ['The next stop stays on screen while drivers zoom the map', 'Stop cards have a call button, numbers stay private', 'The app opens in 0.9 s on a 4G phone', 'Arabic street names on every pin'].map((t, i) => ({ t, d: (0.2 + i * 0.1).toFixed(1) + 's' })),
+      bstats: [['0.9 s', 'to open on 4G'], ['99.8%', 'sessions without a crash'], ['212', 'tests passed']].map(([val, l]) => ({ v: val, l })), reportBug: () => this.setState({ draft: 'I found a bug: ' }),
+      aiChart: area([8, 10, 12, 11, 15, 14, 18, 17, 22, 20, 24, 26], 380, 120, 10),
+      aiRows: [[IC.check, '#1FA971', '#FFFFFF', 'Key screens v3 shared for your review', 'Aïcha and Moussa finished all 14 screens, two days early.'], [IC.clock, '#F2C45A', '#07140E', 'One date to watch', 'AI matching starts on 21 December with one day of slack before the Beta.'], [IC.eye, 'rgba(255,255,255,.14)', '#FFFFFF', 'Your approval unlocks the Beta build', 'If you approve the key screens by Friday, the Beta stays on 20 January.']].map(([icon, bg, fg, t, sub], i) => ({ icon, bg, fg, t, s: sub, d: (0.3 + i * 0.12).toFixed(2) + 's' })),
+      aiActs: [[IC.check, 'Review the key screens', open(0)], [IC.receipt, 'Pay INV-0043', open(2)], [IC.code, 'Try staging 0.9.4', open(3)]].map(([icon, t, pick]) => ({ icon, t, pick })),
+      pins: [['شارع الاستقلال', 'Av. de l’Indépendance', '27%', '38%', '#0D5C3F'], ['سوق العاصمة', 'Marché Capitale', '62%', '30%', '#E0A526'], ['متجر عالي', 'Boutique Ely', '44%', '74%', '#B4462F'], ['صيدلية النور', 'Pharmacie Nour', '82%', '68%', '#0E5A8A']].map(([ar, fr, x, y, c], i) => ({ ar, fr, x, y, c, d: (0.2 + i * 0.12).toFixed(2) + 's' })),
+      goals: [['Deliveries 20% faster', 'Within 3 months of launch'], ['Every stop confirmed with a photo', 'No more lost parcels'], ['Arabic and French from day one', 'For drivers, shops and dispatchers']].map(([t, sub]) => ({ t, s: sub })),
+      unread: String(unread), ubd: unread ? 'inline-block' : 'none',
+      phases: [['Discovery', 'Done', 'done'], ['UX and flows', 'Done', 'done'], ['Key screens', s.approved ? 'Approved' : 'Your review', s.approved ? 'done' : 'now'], ['Beta', '20 Jan', s.approved ? 'now' : ''], ['Launch', '3 Feb', '']].map(([t, sub, cls]) => ({ t, s: sub, cls })),
+      waitTitle: nWait ? 'Waiting on you' : 'All clear', waitN: String(nWait),
+      waits: [[IC.eye, '#FBF1DA', '#C27A00', 'Approve key screens v3', 'From Moussa, today 09:12', 'Review', 0, s.approved], [IC.receipt, '#FDECEC', '#B4462F', 'Pay INV-0043', '135,000 MRU, due 20 December', 'Pay', 2, s.sent]].map(([icon, bg, fg, t, sub, cta, i, done]) => ({ icon, bg: done ? '#E4F4EC' : bg, fg: done ? '#0D7A50' : fg, t, s: done ? (i === 0 ? 'Approved today' : 'Receipt sent, being checked') : sub, cta: done ? 'Done' : cta, cls: done ? 'done' : '', pick: open(i) })),
+      ranges: [['w4', '4 weeks'], ['w12', '12 weeks'], ['all', 'All']].map(([key, label]) => ({ label, cls: s.range === key ? 'on' : '', pick: set({ range: key, ck: s.ck + 1 }) })),
+      chart: area(ser.v, 640, 170, 14), chartLabels: ser.l.map(t => ({ t })), chartTotal: ser.v.reduce((a, b) => a + b, 0), chartKey: s.ck % 2 ? 'cA' : 'cB',
+      mini: MAIL.slice(0, 3).map((m, i) => ({ from: m.from, time: m.time, subj: m.subj, av: AV(Math.max(0, m.a)), ai: m.a < 0, person: m.a >= 0, uo: s.rd[i] ? 0 : 1, pick: open(i) })),
+      team: [['Moussa K.', 'Product lead', 4, '#1FA971', 'Online'], ['Aïcha B.', 'UI/UX designer', 3, '#1FA971', 'Online'], ['Yahya S.', 'Full-stack engineer', 0, '#C7CCC5', 'Back at 14:00'], ['Salma H.', 'Project manager', 5, '#E0A526', 'In a call']].map(([n, r, a, dot, st]) => ({ n, r, dot, st, av: AV(a) })),
+      fmini: FILES.slice(0, 4).map(f => ({ n: f[0], s: f[4], icon: IC[f[6]], bg: f[7], fg: f[8] })),
+      ms: [['Discovery', 'Done 27 Oct', 'Done'], ['UX and flows', 'Done 16 Nov', 'Done'], ['Key screens v3', s.approved ? 'Approved today' : 'Sent 14 Dec', s.approved ? 'Done' : 'Your review'], ['Beta release', 'Due 20 Jan', 'In progress'], ['Launch', 'Due 3 Feb', 'Planned']].map(([name, date, state], i) => ({ name, date, state, amt: ['180,000 + 90,000', '135,000', '135,000', '270,000', '90,000'][i], pay: i < 2 ? 'Paid' : i === 2 ? (s.sent ? 'Receipt sent' : 'Due 20 Dec') : 'Not billed yet', payc: i < 2 ? '#0D7A50' : i === 2 ? (s.sent ? '#0E5A8A' : '#8A5E00') : '#8A928C', dot: state === 'Done' ? '#0D7A50' : '#FFFFFF', ring: state === 'Done' ? '#0D7A50' : state === 'Your review' ? '#E0A526' : state === 'In progress' ? '#0D5C3F' : '#D3D7D1', ck: state === 'Done' ? 'block' : 'none', pb: state === 'Done' ? '#E4F4EC' : state === 'Your review' ? '#FBF1DA' : state === 'In progress' ? '#E6F0EA' : '#F2F3EF', pf: state === 'Done' ? '#0A5E3E' : state === 'Your review' ? '#8A5E00' : state === 'In progress' ? '#0D5C3F' : '#5B635E' })),
+      gantt: [['Discovery', 0, '0%', '16%', 100, '#0D7A50', '#E4F4EC', 'Done'], ['UX and flows', 3, '10%', '20%', 100, '#0D7A50', '#E4F4EC', 'Done'], ['Key screens', 3, '24%', '22%', s.approved ? 100 : 90, s.approved ? '#0D7A50' : '#E0A526', '#FBF1DA', s.approved ? 'Approved' : 'Your review'], ['Driver app', 0, '34%', '42%', 50, '#0D5C3F', '#E6F0EA', '50%'], ['Dispatch web board', 0, '38%', '40%', 42, '#0D5C3F', '#E6F0EA', '42%'], ['AI matching', 5, '52%', '24%', 0, '#0D5C3F', '#E6F0EA', 'Starts Dec 21'], ['Beta and launch', 4, '78%', '20%', 0, '#0D5C3F', '#F2F3EF', 'Planned']].map(([n, a, x, w, p, c, bg, label]) => ({ n, x, w, p: p + '%', c, bg, label, av: AV(a), tf: p > 35 ? '#FFFFFF' : '#39423D' })),
+      folders: [['all', 'All'], ['req', 'Requirements'], ['des', 'Designs'], ['bui', 'Builds'], ['con', 'Contracts']].map(([key, label]) => ({ label, cls: s.folder === key ? 'on' : '', pick: set({ folder: key, fsel: 0, fk: s.fk + 1 }) })),
+      fileCount: fRows.length + (fRows.length === 1 ? ' file' : ' files'),
+      fakeUpload: set({ uploaded: true, folder: 'all', fsel: 0, fk: s.fk + 1 }),
+      drop: s.uploaded ? { t: 'Delivery photo rules.pdf uploaded', s: 'The team has been told. Drop more files any time.', icon: IC.check, bd: '#7FCBA6', bg: '#F1FAF5', tagd: 'inline-flex' } : { t: 'Drop files here or click to upload', s: 'Requirements, brand files, screenshots or contracts. Up to 50 MB each.', icon: IC.upload, bd: '#CFE3D7', bg: '#F7FAF8', tagd: 'none' },
+      files: fRows.map((f, i) => ({ n: f[0], d: f[4], s: f[5], icon: IC[f[6]], bg: f[7], fg: f[8], ext: f[9], nd: f[11] ? 'inline-block' : 'none', cls: i === fi ? 'on' : '', dl: (0.04 * i).toFixed(2) + 's', pick: set({ fsel: i, fk: s.fk + 1 }) })),
+      ql: { n: F[0], folder: F[1], by: F[2], av: AV(F[3]), d: F[4], s: F[5], icon: IC[F[6]], bg: F[7], fg: F[8], ext: F[9], note: F[10] }, qlAnim: s.fk % 2 ? 'xa' : 'xb',
+      invoices: INVOICES.map((I, i) => { const st = invState(i), c = stOf(st); return { id: I.id, what: I.what, amt: I.amt, state: st, pb: c[0], pf: c[1], cls: s.inv === i ? 'on' : '', pick: set({ inv: i, ik: s.ik + 1 }) }; }),
+      ivs: paper(s.inv), ivAnim: s.ik % 2 ? 'xa' : 'xb',
+      selDue: s.inv === 0 && !s.sent, selDone: !(s.inv === 0 && !s.sent),
+      sel: { doneText: s.inv === 0 ? 'Receipt received. Mariem will confirm the payment within one working day.' : 'Paid on ' + INVOICES[s.inv].due + '. The receipt is saved in Files under Contracts.' },
+      dueAmt: s.sent ? '0' : '135,000', dueNote: s.sent ? 'Receipt sent, being checked' : 'INV-0043 · due 20 December',
+      stepper: ['Describe', 'Budget and files', 'Review'].map((t, i) => ({ n: i + 1, t, bg: s.step > i || s.reqSent ? '#0D5C3F' : s.step === i ? '#FFFFFF' : '#F2F3EF', fg: s.step > i || s.reqSent ? '#FFFFFF' : s.step === i ? '#0D5C3F' : '#646C67', bd: s.step >= i || s.reqSent ? '#0D5C3F' : '#E3E5E1', tc: s.step >= i ? '#0E1512' : '#646C67', line: s.step > i || s.reqSent ? '#0D5C3F' : '#E3E5E1' })),
+      st: { s0: !s.reqSent && s.step === 0, s1: !s.reqSent && s.step === 1, s2: !s.reqSent && s.step === 2 },
+      kinds: kinds.map(([t, d, icon], i) => ({ t, d, icon, on: s.kind === i, cls: s.kind === i ? 'on' : '', pick: set({ kind: i }) })),
+      desc: s.desc, onDesc: (e) => this.setState({ desc: e.target.value }),
+      aiChips: ['Photo proof of delivery', 'Works offline', 'Arabic first', 'Client signature'].map(t => ({ t, pick: () => this.setState({ desc: (s.desc ? s.desc + ' ' : '') + t + '.' }) })),
+      budget: s.budget, budgetLabel: (s.budget * 1000).toLocaleString('en-US'), onBudget: (e) => this.setState({ budget: Number(e.target.value) }),
+      whens: whens.map((t, i) => ({ t, cls: s.when === i ? 'on' : '', pick: set({ when: i }) })),
+      summary: [['Type', kinds[s.kind][0]], ['Description', descFinal], ['Budget', (s.budget * 1000).toLocaleString('en-US') + ' MRU'], ['When', whens[s.when]], ['Files', s.uploaded ? '1 file attached' : 'None yet']].map(([key, val]) => ({ k: key, v: val })),
+      sentReq: s.reqSent, navd: s.reqSent ? 'none' : 'flex', backVis: s.step ? 'visible' : 'hidden',
+      prevStep: set({ step: Math.max(0, s.step - 1) }), nextStep: s.step < 2 ? set({ step: s.step + 1 }) : set({ reqSent: true }), nextLabel: s.step < 2 ? 'Continue' : 'Send request',
+      resetReq: set({ reqSent: false, step: 0, desc: '' }),
+      fbOpen: !s.fbDone, fbDone: s.fbDone,
+      stars: [1, 2, 3, 4, 5].map(n => ({ on: s.stars === n, label: n + (n === 1 ? ' star' : ' stars'), fill: n <= s.stars ? '#E0A526' : '#FFFFFF', stroke: n <= s.stars ? '#E0A526' : '#C7CCC5', pick: set({ stars: n }) })),
+      starText: starTexts[s.stars],
+      aspects: aspectsList.map(([t, icon], i) => { const on = s.aspects.includes(i); return { t, icon, on, cls: on ? 'on' : '', pick: () => this.setState({ aspects: on ? s.aspects.filter(x => x !== i) : [...s.aspects, i] }) }; }),
+      review: s.review, onReview: (e) => this.setState({ review: e.target.value }),
+      consent: s.consent, toggleConsent: set({ consent: !s.consent }),
+      submitReview: set({ fbDone: true }), editReview: set({ fbDone: false }),
+      fbThanks: s.consent ? 'BJB will check it and may feature it on the website. You can withdraw it at any time.' : 'Your review stays private to the BJB team.',
+      reviewPreview: s.review || 'The team listened to our drivers and it shows. Every screen feels simple in Arabic and French.',
+      previewName: s.consent ? 'Aminata S.' : 'Hidden name', previewRole: s.consent ? 'Operations lead, Fleetline' : 'Shown only to BJB'
+    };
+  }
+}
+</script>
+</body>
+</html>
