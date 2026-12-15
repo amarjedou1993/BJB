@@ -24,6 +24,7 @@ const BOARDS = {
   ai: d(() => import("./gen/ai")),
   "mobile-ai": d(() => import("./gen/mobile-ai")),
   "start-project": d(() => import("./gen/start-project")),
+  "start-live": d(() => import("./gen/start-live")),
   "sign-in": d(() => import("./gen/sign-in")),
   client: d(() => import("./gen/client")),
   "mobile-client": d(() => import("./gen/mobile-client")),

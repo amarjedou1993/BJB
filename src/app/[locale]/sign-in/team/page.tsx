@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Team sign in" };
 export default async function Page({ params }: PageProps<"/[locale]/sign-in/team">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Board name="sign-in" mobile="sign-in" props={{"view": "team"}} mobileProps={{"view": "team", "phone": "yes"}} />;
+  return <Board name="sign-in" props={{"view": "team"}} />;
 }
