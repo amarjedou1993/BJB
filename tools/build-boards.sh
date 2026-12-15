@@ -5,9 +5,11 @@ cd "$(dirname "$0")/.."
 out=src/components/v13/gen
 for f in Main Services Packages HowWeWork About Contact Privacy Terms NotFound WorkIndex ClientSpace AI CaseStudy Client Admin AdminStates SignIn StartProject; do
   k=$(echo $f | sed -E 's/([a-z])([A-Z])/\1-\2/g' | tr A-Z a-z)
-  python3 tools/dc2jsx.py design/v13/$f.dc.html $out/$k.tsx
+  extra=""; case $f in CaseStudy|StartProject) extra="--rtl-root";; esac
+  python3 tools/dc2jsx.py design/v13/$f.dc.html $out/$k.tsx $extra
 done
 for f in MobileHome MobileAI MobileCase MobileClient MobileAdmin; do
   k=$(echo $f | sed -E 's/([a-z])([A-Z])/\1-\2/g' | tr A-Z a-z)
-  python3 tools/dc2jsx.py design/v13/$f.dc.html $out/$k.tsx --idp m-
+  extra=""; case $f in MobileClient|MobileAdmin) ;; *) extra="";; esac
+  python3 tools/dc2jsx.py design/v13/$f.dc.html $out/$k.tsx --idp m- $extra
 done

@@ -398,7 +398,7 @@ class Gen:
         return "<%s%s>%s</%s>" % (jtag, at, inner, jtag)
 
 
-def compile_board(src, out, idp="", root_cls="pg"):
+def compile_board(src, out, idp="", root_cls="pg", rtl_root=False):
     raw = open(src, encoding="utf-8").read()
     raw = recolour(raw)
     m = re.search(r"<helmet>(.*?)</helmet>", raw, re.S)
@@ -418,6 +418,10 @@ def compile_board(src, out, idp="", root_cls="pg"):
     g = Gen(idp)
     tops = [k for k in p.root.kids if isinstance(k, Node)]
     # find the root element to add our root class
+    if rtl_root:
+        first = next((k for k in p.root.kids if isinstance(k, Node)), None)
+        if first is not None:
+            first.attrs = [(a, v) for a, v in first.attrs if a != "dir"] + [("dir", "{{__dir}}")]
     jsx = "".join(g.node(k) for k in p.root.kids if not (isinstance(k, str) and not k.strip()))
     root_el = next((k for k in tops if k.tag not in ("helmet",)), None)
     rc = None
@@ -452,6 +456,7 @@ export default class Board extends Component {
   render() {
     let v = this.renderVals() || {};
     if (this.props.patch) v = this.props.patch(v, this) || v;
+    v.__dir = this.props.lang === "ar" ? "rtl" : "ltr";
     const T = this.props.T || idT;
     return (<>
 <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -484,4 +489,6 @@ if __name__ == "__main__":
         k = args.index("--idp")
         idp = args[k + 1]
         del args[k:k + 2]
-    compile_board(args[0], args[1], idp)
+    rtl = "--rtl-root" in args
+    args = [a for a in args if a != "--rtl-root"]
+    compile_board(args[0], args[1], idp, rtl_root=rtl)

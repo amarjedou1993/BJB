@@ -126,6 +126,7 @@ export default class Board extends Component {
   render() {
     let v = this.renderVals() || {};
     if (this.props.patch) v = this.props.patch(v, this) || v;
+    v.__dir = this.props.lang === "ar" ? "rtl" : "ltr";
     const T = this.props.T || idT;
     return (<>
 <style dangerouslySetInnerHTML={{ __html: CSS }} />

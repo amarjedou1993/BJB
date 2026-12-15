@@ -1,7 +1,8 @@
 import fr from "@/../messages/v13/fr.json";
 import ar from "@/../messages/v13/ar.json";
+import en from "@/../messages/v13/en.json";
 
-const DICTS: Record<string, Record<string, string>> = { fr, ar };
+const DICTS: Record<string, Record<string, string>> = { fr, ar, en };
 const cache: Record<string, (x: unknown) => unknown> = {};
 
 /** Translates the English text written in the v13 boards. Text the boards already
