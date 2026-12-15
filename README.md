@@ -53,7 +53,8 @@ or Authy (choose "enter a setup key") to get the 6-digit codes.
 | --- | --- |
 | Site | http://localhost:3000/fr (also `/ar` and `/en`) |
 | Start a project | http://localhost:3000/fr/start. The brief is saved; the team email shows in the outbox |
-| Client sign-in | http://localhost:3000/fr/sign-in with `client@bjb.local`, then open the link at http://localhost:3000/dev/outbox |
+| Client sign-in | http://localhost:3000/fr/sign-in with `client@bjb.local` (Aminata, project "Driver dispatch app") or `client2@bjb.local` (Khadija, "Pharmacy stock app"), then open the link at http://localhost:3000/dev/outbox |
+| Client space | http://localhost:3000/fr/client after signing in: inbox, approvals, plan, files, invoices with receipt upload, new request and review, all saved in the database. Add `?view=files` (or `home`, `project`, `invoices`, `request`, `feedback`) to open a tab directly |
 | Team sign-in | http://localhost:3000/fr/sign-in/team with the login from `.local/team-2fa.txt` |
 | Emails sent | http://localhost:3000/dev/outbox (only while running `pnpm dev`) |
 | Database | `pnpm db:studio`, opens Prisma Studio in the browser |
@@ -83,6 +84,11 @@ screen, and check there are no errors and nothing sticks out sideways. They also
 through "Start a project", sign in as a client with the email link, and sign in as the team
 with a password and a real authenticator code. They need the database running and seeded.
 
+The client space tests (`client.spec.ts`, `client-phone.spec.ts`) sign in as `e2e@bjb.local`,
+which has its own copy of the sample project. That copy is rebuilt before every run, so
+approving, replying or paying in the tests never touches the project you click through by hand.
+They also check that one client cannot see or upload into another client's project.
+
 ### Useful commands
 
 | Command | What it does |
@@ -90,6 +96,7 @@ with a password and a real authenticator code. They need the database running an
 | `pnpm db:up` / `db:down` | Start or stop the database (Docker) |
 | `pnpm db:migrate` | After changing `prisma/schema.prisma`: makes a migration and applies it |
 | `pnpm db:reset` | Empties the database, makes the tables again and adds the sample data |
+| `SEED_RESET=1 pnpm db:seed` | Puts the sample client projects back as new, keeping everything else (PowerShell: `$env:SEED_RESET=1; pnpm db:seed; Remove-Item Env:SEED_RESET`) |
 | `pnpm typecheck` / `lint` / `build` | Checks |
 | `pnpm boards` | Rebuilds the pages in `src/components/v13/gen` from `design/v13` |
 
@@ -116,6 +123,10 @@ If port 5432 is already used by another PostgreSQL, stop it, or change the left 
 | `tools/dc2jsx.py` | Turns a board into a React component (`pnpm boards`) |
 | `src/components/v13/gen/` | Generated pages; do not edit by hand |
 | `messages/v13/` | French and Arabic text for the boards |
+| `tools/make-client-live.py` | Builds the live client boards (`ClientLive`, `MobileClientLive`) from the v13 client boards, with `tools/client-live*.js` as their logic |
+| `src/lib/client-space.ts` | Loads everything the client space shows, for the signed-in client |
+| `src/app/[locale]/client/actions.ts` | What clients can do: reply, approve, send a receipt, request, review |
+| `src/app/api/files/` | File upload and download, with access checks; files live in `.storage/` |
 | `src/lib/` | Database, sign-in and email |
 | `prisma/` | Database tables, migrations and sample data |
 | `src/components/` | Logo, sign-in gate and shared parts |
@@ -132,5 +143,6 @@ Every file must have the same keys, or the build fails for that language.
 ## Not done yet
 
 - "Draft my scope" uses built-in rules; the Claude version comes next.
-- Client space and admin show the mockup data; wiring them to the database comes after.
+- The admin still shows the mockup data; wiring it to the database comes next.
+- Payment receipts wait in the database for the team to check; the admin screen for that comes with the admin.
 - Contact numbers, the About story and team photos are placeholders in `[BRACKETS]`.

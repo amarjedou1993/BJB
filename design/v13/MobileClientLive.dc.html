@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BJB client space, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EBE7}
+*{box-sizing:border-box}
+.m{font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#EEF0EC;-webkit-font-smoothing:antialiased;font-size:16px;max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow-x:clip}
+.m[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.d{font-family:'Archivo','IBM Plex Sans Arabic',sans-serif;font-stretch:112%;font-weight:760;letter-spacing:-0.025em}
+.m[dir=rtl] .d{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+a{color:#0D5C3F;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;align-items:center}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15.5px;font-weight:600;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.bp{background:#0D5C3F;color:#FFFFFF}.bo{background:#FFFFFF;color:#0E1512;border-color:#D3D7D1}.bg{background:#E0A526;color:#0E1512}
+.box{margin:8px 8px 0;border-radius:28px;background:#FFFFFF;padding:36px 20px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:999px;border:none;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:60;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px -20px rgba(14,21,18,.4);animation:shup .35s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(14,21,18,.45)}
+@keyframes shup{from{transform:translate(-50%,40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:#F3F1EA;position:relative;padding-bottom:96px;font-family:'Instrument Sans',system-ui,sans-serif;color:#0E1512}
+.card{border-radius:24px;background:#FFFFFF;box-shadow:0 1px 2px rgba(14,21,18,.05)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(14,21,18,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px 18px}
+.tb{min-height:54px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;cursor:pointer;color:#59615C;position:relative}
+.tb.on{color:#0D5C3F}
+.sk{background:linear-gradient(90deg,#E9E6DD 0%,#F4F2EC 50%,#E9E6DD 100%);background-size:200% 100%;animation:sk 1.2s linear infinite;border-radius:12px}
+@keyframes sk{to{background-position:-200% 0}}
+
+.mshot{width:100%;height:100%;object-fit:cover;display:block}
+.mxerr{font-size:13px;font-weight:600;color:#8A2A17}
+.mbusy{opacity:.6;pointer-events:none}
+label.btn{cursor:pointer}
+.mrep{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #F0EEE8;font-size:14px;line-height:1.5}
+.mrep small{font-size:12px;color:#59615C}
+.mcomp{display:flex;gap:8px;align-items:flex-end}
+.mcomp textarea{flex:1;min-height:48px;max-height:140px;border-radius:16px;border:1px solid #DDDBD3;padding:12px 14px;font-size:15px;resize:vertical;background:#FFFFFF}
+</style>
+</helmet>
+<div class="app" dir="{{dir}}" lang="{{lang}}">
+<header class="row" style="position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 12px 0 16px; gap: 10px; background: rgba(243,241,234,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button class="ib" onClick="{{back}}" aria-label="Back" style="margin-inline-start: -8px"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
+<b class="d" style="flex: 1; font-size: 22px">{{title}}</b>
+<button class="ib" aria-label="Notifications" style="position: relative" onClick="{{toInbox}}"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.bell}}"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border-radius: 9px; background: #D2452C; box-shadow: 0 0 0 2px #F3F1EA"></span></sc-if></button>
+<span style="width: 36px; height: 36px; border-radius: 999px; background: #0D5C3F; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 700" aria-label="{{meN.name}}">{{meN.ini}}</span>
+</header>
+<sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><div class="row" role="status" style="margin: 0 12px 10px; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #0E1512; color: #FFFFFF; font-size: 13.5px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg><span style="flex: 1">You are offline. You can read what is here. Send your changes again once you are back online.</span></div></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px" aria-busy="true" aria-label="Loading"><span class="sk" style="height: 22px; width: 60%"></span><span class="sk" style="height: 120px"></span><span class="sk" style="height: 56px"></span><span class="sk" style="height: 56px"></span></div></sc-if>
+
+<sc-if value="{{noProject}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 26px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px"><svg width="72" height="72" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="none" stroke="#0D5C3F" stroke-dasharray="2 2"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><b class="d" style="font-size: 22px">No project yet</b><span style="font-size: 14.5px; line-height: 1.5; color: #47504B">When BJB sends your plan, it will appear here with its milestones, files and invoices.</span><a class="btn bp" href="StartProject.dc.html" style="width: 100%; min-height: 52px">Start a project</a><a href="Contact.dc.html" style="font-size: 14.5px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Talk to the team</a></div></sc-if>
+
+<sc-if value="{{showProject}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{firstVisit}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px; background: #FCF1DA"><b class="d" style="font-size: 20px">{{welcome}}</b><span style="font-size: 14.5px; line-height: 1.5; color: #3B423E">This is your project space. Here you approve designs, follow each milestone, message the team and pay invoices.</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{tour}}" as="tr" hint-placeholder-count="3"><li class="row" style="gap: 10px; font-size: 14px"><span style="width: 26px; height: 26px; border-radius: 999px; background: {{tr.bg}}; color: #FFFFFF; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">{{tr.n}}</span><span style="flex: 1">{{tr.t}}</span></li></sc-for></ol><div class="row" style="gap: 8px"><button class="btn bp" onClick="{{nextTour}}" style="flex: 1; min-height: 48px">{{tourBtn}}</button><button class="btn bo" onClick="{{skipTour}}" style="min-height: 48px">Skip</button></div><div class="row" style="gap: 10px; padding-top: 4px; border-top: 1px solid rgba(14,21,18,.08); font-size: 13.5px"><span style="flex: 1">Get updates on WhatsApp</span><button role="switch" aria-checked="{{wa}}" onClick="{{toggleWa}}" aria-label="WhatsApp updates" style="width: 52px; height: 32px; border-radius: 999px; border: none; padding: 3px; background: {{waBg}}; cursor: pointer; display: flex; justify-content: {{waJust}}"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button></div></div></sc-if>
+
+<div class="card" style="padding: 18px; background: linear-gradient(160deg,#0D5C3F 0%,#07140E 100%); color: #FFFFFF; position: relative; overflow: hidden">
+<svg width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0"><defs><pattern id="mlat" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 4 40 22 22 40 4 22Z" fill="none" stroke="#FFFFFF" stroke-opacity=".08"></path></pattern></defs><rect width="100%" height="100%" fill="url(#mlat)"></rect></svg>
+<div style="position: relative; display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 10px"><span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.12); display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 16px">{{P.title}}</b><span style="font-size: 12.5px; color: #B7C4BC">{{heroSub}}</span></span></div>
+<div class="row" style="gap: 16px"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="{{pct}} percent done"><circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"></circle><circle cx="46" cy="46" r="38" fill="none" stroke="#E0A526" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{ringDash}}" transform="rotate(-90 46 46)"></circle><text x="46" y="52" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" font-family="Archivo,sans-serif">{{pct}}%</text></svg>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: 13.5px"><sc-for list="{{stages}}" as="sg" hint-placeholder-count="4"><li class="row" style="gap: 8px; opacity: {{sg.op}}"><span style="width: 18px; height: 18px; border-radius: 999px; background: {{sg.bg}}; display: grid; place-items: center; font-size: 10px; color: #0E1512; flex: none">{{sg.m}}</span>{{sg.t}}</li></sc-for></ol></div>
+</div></div>
+
+<b style="font-size: 15px; padding: 6px 4px 0">Waiting for you</b>
+<sc-for list="{{waiting}}" as="w" hint-placeholder-count="2"><button onClick="{{w.go}}" class="card row" style="width: 100%; border: none; padding: 14px; gap: 12px; text-align: start; cursor: pointer; min-height: 72px"><span style="width: 44px; height: 44px; border-radius: 14px; background: {{w.bg}}; color: {{w.c}}; display: grid; place-items: center; flex: none"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{w.i}}"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">{{w.t}}</b><span style="font-size: 13px; color: #5B635E">{{w.d}}</span></span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for>
+
+<sc-if value="{{bd.on}}" hint-placeholder-val="{{ true }}"><div class="card row" style="padding: 14px; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 12px; background: #FFFFFF; display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 1px #E6E4DC"><svg width="54" height="54" viewBox="{{bd.qrView}}" shape-rendering="crispEdges" role="img" aria-label="QR code to install the staging app"><path d="{{bd.qr}}" fill="#0E1512"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><b style="font-size: 15px">{{bd.t}}</b><span style="font-size: 13px; color: #5B635E">{{bd.when}}</span></span><a class="btn bo" href="{{bd.url}}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 14px; font-size: 14px">Open</a></div></sc-if>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isInboxList}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<div role="group" aria-label="Filter" class="row" style="gap: 6px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: none; font-size: 13.5px; font-weight: 600; cursor: pointer; background: {{f.bg}}; color: {{f.c}}">{{f.t}}</button></sc-for></div>
+<sc-if value="{{inboxEmpty}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 30px 20px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 18px; background: #E6F0EA; color: #0D5C3F; display: grid; place-items: center"><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.inbox}}"></path></svg></span><b class="d" style="font-size: 20px">All caught up</b><span style="font-size: 14px; color: #5B635E; line-height: 1.5">Messages, approvals and invoices from the team will land here.</span></div></sc-if>
+<div class="card" style="overflow: hidden"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="5"><button onClick="{{m.open}}" class="row" style="width: 100%; border: none; background: transparent; padding: 14px; gap: 12px; text-align: start; cursor: pointer; border-bottom: 1px solid #F0EEE8; align-items: flex-start"><span style="width: 42px; height: 42px; border-radius: 999px; background: {{m.av}}; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none">{{m.in}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="row" style="gap: 6px"><b style="flex: 1; font-size: 14.5px">{{m.from}}</b><span style="font-size: 12px; color: #59615C">{{m.time}}</span></span><b style="font-size: 14px; font-weight: {{m.w}}">{{m.subj}}</b><span style="font-size: 13px; color: #5B635E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.prev}}</span><span class="tag" style="align-self: flex-start; background: {{m.tagBg}}; color: {{m.tagC}}; margin-top: 3px">{{m.tag}}</span></span></button></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMsg}}" hint-placeholder-val="{{ false }}">
+<article style="padding: 0 12px 84px; display: flex; flex-direction: column; gap: 10px">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 10px"><span style="width: 42px; height: 42px; border-radius: 999px; background: {{mm.c}}; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 700">{{mm.in}}</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 15px">{{mm.from}}</b><span style="font-size: 12.5px; color: #5B635E">{{mm.role}} · {{mm.day}}</span></span></div>
+<h2 class="d" style="margin: 0; font-size: 24px; line-height: 1.12">{{mm.subj}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B332F; white-space: pre-line">{{mm.p1}}</p>
+<sc-if value="{{mm.pic}}"><a href="{{mm.pic}}" target="_blank" rel="noopener" style="border-radius: 18px; background: linear-gradient(160deg,#0D5C3F,#07140E); height: 170px; display: block; overflow: hidden"><img class="mshot" src="{{mm.pic}}" alt="{{mm.picL}}" loading="lazy"></a></sc-if><sc-if value="{{mm.band}}"><div style="border-radius: 18px; background: linear-gradient(160deg,#0D5C3F,#07140E); height: 170px; display: grid; place-items: center; color: #FFFFFF; font-size: 13.5px; padding: 0 20px; text-align: center">{{mm.bandT}}</div></sc-if>
+<sc-if value="{{mm.p2}}"><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B332F; white-space: pre-line">{{mm.p2}}</p></sc-if>
+<sc-for list="{{mm.atts}}" as="at" hint-placeholder-count="1"><a class="btn bo" href="{{at.href}}" target="_blank" rel="noopener" style="min-height: 48px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{at.icon}}"></path></svg>{{at.n}}</a></sc-for>
+<sc-for list="{{mm.reps}}" as="r" hint-placeholder-count="0"><div class="mrep"><small>{{r.who}} · {{r.time}}</small><span>{{r.t}}</span></div></sc-for>
+<div class="mcomp"><textarea id="mreply" rows="1" value="{{draft}}" onChange="{{onDraft}}" placeholder="{{replyPh}}" aria-label="Reply"></textarea><button class="btn bp" onClick="{{send}}" disabled="{{busyRp}}" aria-busy="{{busyRp}}" aria-label="Send reply" style="min-height: 48px; padding: 0 16px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.send}}"></path></svg></button></div>
+<sc-if value="{{errRp}}" hint-placeholder-val="{{ false }}"><span class="mxerr" role="alert">{{errT}}</span></sc-if>
+</div>
+<sc-if value="{{approved}}" hint-placeholder-val="{{ false }}"><div class="card row" role="status" style="padding: 14px; gap: 10px; background: #E6F0EA; color: #0D5C3F; font-weight: 600; font-size: 14.5px"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg><span>{{ap.doneH}} {{ap.doneS}}</span></div></sc-if>
+</article>
+<sc-if value="{{needsApproval}}" hint-placeholder-val="{{ true }}"><div style="position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; width: 100%; max-width: 430px; z-index: 35; padding: 10px 12px; display: flex; gap: 8px; background: linear-gradient(180deg,rgba(243,241,234,0) 0%,#F3F1EA 30%)"><button class="btn bo" onClick="{{askChanges}}" style="flex: 1; min-height: 52px">Ask for changes</button><button class="btn bp" onClick="{{approve}}" disabled="{{busyAp}}" aria-busy="{{busyAp}}" style="flex: 1.3; min-height: 52px">{{ap.btn}}</button></div></sc-if>
+</sc-if>
+<sc-if value="{{isFiles}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<label class="btn bp {{upCls}}" style="min-height: 52px" aria-busy="{{busyUp}}"><input type="file" hidden multiple onChange="{{onFiles}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>{{upL}}</label>
+<sc-if value="{{upDone}}" hint-placeholder-val="{{ false }}"><div class="card row" role="status" style="padding: 14px; gap: 10px; background: #E6F0EA; color: #0D5C3F; font-weight: 600; font-size: 14px"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg><span>{{upDoneT}}</span></div></sc-if>
+<sc-if value="{{uploadFailed}}" hint-placeholder-val="{{ false }}"><div class="card row" role="alert" style="padding: 14px; gap: 12px; background: #FDECE8; color: #8A2A17; align-items: flex-start"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17v.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px"><b>{{failT}}</b><span style="color: #5E3A31">{{failS}}</span><span class="row" style="gap: 14px; margin-top: 4px"><button onClick="{{retry}}" style="border: none; background: transparent; color: #8A2A17; font-weight: 700; font-size: 14px; min-height: 40px; cursor: pointer; padding: 0">Try again</button><button onClick="{{dismiss}}" style="border: none; background: transparent; color: #5E3A31; font-size: 14px; min-height: 40px; cursor: pointer; padding: 0">Remove</button></span></span></div></sc-if>
+<sc-if value="{{filesEmpty}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 30px 20px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 18px; background: #FCF1DA; color: #7A5A12; display: grid; place-items: center"><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.folder}}"></path></svg></span><b class="d" style="font-size: 20px">No files yet</b><span style="font-size: 14px; color: #5B635E; line-height: 1.5">Designs, builds and documents shared by the team, and files you upload, appear here.</span></div></sc-if>
+<div class="card" style="overflow: hidden"><sc-for list="{{files}}" as="f" hint-placeholder-count="5"><div class="row" style="gap: 12px; padding: 12px 14px; border-bottom: 1px solid #F0EEE8; min-height: 64px"><span style="width: 40px; height: 40px; border-radius: 12px; background: {{f.bg}}; color: {{f.c}}; display: grid; place-items: center; flex: none; font-size: 11px; font-weight: 800">{{f.ext}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.n}}</b><span style="font-size: 12.5px; color: #59615C">{{f.m}}</span></span><a class="ib" href="{{f.href}}" target="_blank" rel="noopener" aria-label="{{f.dl}}" style="color: #0E1512"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{f.icon}}"></path></svg></a></div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{isInvoices}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{rejected}}" hint-placeholder-val="{{ false }}"><div class="card row" role="alert" style="padding: 14px; gap: 12px; background: #FDECE8; color: #8A2A17; align-items: flex-start"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px"><b>Receipt not accepted</b><span style="color: #5E3A31">{{rejT}}</span></span></div></sc-if>
+<sc-if value="{{noInv}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 30px 20px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 18px; background: #E6F0EA; color: #0D5C3F; display: grid; place-items: center"><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg></span><b class="d" style="font-size: 20px">No invoices yet</b><span style="font-size: 14px; color: #5B635E; line-height: 1.5">Invoices appear here when a milestone is billed.</span></div></sc-if>
+<sc-if value="{{hasCur}}" hint-placeholder-val="{{ true }}"><div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div class="row" style="justify-content: space-between"><span style="font-size: 13px; color: #5B635E">{{cur.line}}</span><span class="tag" style="background: {{invTagBg}}; color: {{invTagC}}">{{invTag}}</span></div>
+<b class="d" style="font-size: 34px">{{cur.amt}} MRU</b>
+<span style="font-size: 13.5px; color: #5B635E">{{cur.due}}</span>
+<sc-if value="{{cur.open}}" hint-placeholder-val="{{ true }}"><b style="font-size: 14.5px; margin-top: 4px">Pay with</b>
+<div role="radiogroup" aria-label="Payment method" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{methods}}" as="me" hint-placeholder-count="4"><button role="radio" aria-checked="{{me.on}}" onClick="{{me.pick}}" style="min-height: 56px; border-radius: 16px; border: none; box-shadow: {{me.sh}}; background: #FFFFFF; font-weight: 600; font-size: 14.5px; cursor: pointer">{{me.t}}</button></sc-for></div>
+<div style="border-radius: 16px; background: #F3F1EA; padding: 14px; font-size: 13.5px; line-height: 1.55; color: #3B423E">{{payHelp}}</div>
+<label class="btn bp {{rcCls}}" style="min-height: 54px" aria-busy="{{busyRc}}"><input type="file" hidden accept="image/*,application/pdf" onChange="{{onReceipt}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>{{receiptBtn}}</label>
+<sc-if value="{{errRc}}" hint-placeholder-val="{{ false }}"><span class="mxerr" role="alert">{{errT}}</span></sc-if></sc-if>
+<sc-if value="{{cur.doneT}}"><div style="border-radius: 16px; background: #E6F0EA; padding: 14px; font-size: 13.5px; line-height: 1.55; color: #0D5C3F; font-weight: 600" role="status">{{cur.doneT}}</div></sc-if>
+</div></sc-if>
+<div class="card" style="overflow: hidden"><sc-for list="{{invs}}" as="iv" hint-placeholder-count="3"><div class="row" style="gap: 12px; padding: 14px; border-bottom: 1px solid #F0EEE8"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14.5px">{{iv.n}}</b><span style="font-size: 12.5px; color: #59615C">{{iv.d}}</span></span><b style="font-size: 14.5px">{{iv.a}}</b><span class="tag" style="background: {{iv.bg}}; color: {{iv.c}}">{{iv.st}}</span></div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{isMore}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<div class="card row" style="padding: 16px; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 999px; background: #0D5C3F; color: #FFFFFF; display: grid; place-items: center; font-weight: 700">{{meN.ini}}</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px">{{meN.name}}</b><span style="font-size: 13px; color: #5B635E; overflow: hidden; text-overflow: ellipsis">{{meN.line}}</span></span></div>
+<div class="card" style="padding: 6px 16px"><b style="display: block; font-size: 13px; color: #5B635E; padding: 10px 0 4px">Language</b><div role="radiogroup" aria-label="Language" class="row" style="gap: 6px; padding-bottom: 12px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button role="radio" aria-checked="{{l.on}}" onClick="{{l.pick}}" style="flex: 1; height: 44px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; background: {{l.bg}}; color: {{l.c}}">{{l.t}}</button></sc-for></div></div>
+<div class="card" style="overflow: hidden"><sc-for list="{{prefs}}" as="p" hint-placeholder-count="3"><div class="row" style="gap: 12px; padding: 0 16px; min-height: 60px; border-bottom: 1px solid #F0EEE8"><span style="flex: 1; font-size: 15px">{{p.t}}</span><button role="switch" aria-checked="{{p.on}}" onClick="{{p.flip}}" aria-label="{{p.t}}" style="width: 52px; height: 32px; border-radius: 999px; border: none; padding: 3px; background: {{p.bg}}; cursor: pointer; display: flex; justify-content: {{p.j}}"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button></div></sc-for></div>
+<div class="card" style="overflow: hidden"><sc-for list="{{links}}" as="lk" hint-placeholder-count="3"><a href="{{lk.h}}" class="row" style="gap: 12px; padding: 0 16px; min-height: 56px; border-bottom: 1px solid #F0EEE8; color: #0E1512; font-size: 15px"><span style="flex: 1">{{lk.t}}</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></sc-for></div>
+<button class="btn bo" onClick="{{signOut}}" style="min-height: 52px; color: #8A2A17">Sign out</button>
+</div>
+</sc-if>
+<nav class="tabbar" aria-label="Client space">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5"><button class="tb {{tb.cls}}" onClick="{{tb.go}}" aria-current="{{tb.cur}}"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{tb.i}}"></path></svg>{{tb.t}}<sc-if value="{{tb.badge}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #D2452C; color: #FFFFFF; font-size: 11px; display: grid; place-items: center">{{tb.n}}</span></sc-if></button></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["normal","first visit","empty","loading","offline","upload failed","receipt rejected"],"default":"normal"},"tab":{"editor":"enum","options":["home","inbox","files","invoices","more"],"default":"home"},"$preview":{"width":390,"height":844}}'>
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const IC={
+search:C(11,11,8)+'M21 21l-4.3-4.3',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
+receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11',
+plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',up:'M18 15l-6-6-6 6',
+check:'M20 6L9 17l-5-5',checkc:C(12,12,10)+'M9 12l2 2 4-4',
+spark:'M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z',
+cal:R(3,4,18,18,2)+'M16 2v4M8 2v4M3 10h18',clock:C(12,12,10)+'M12 6v6l4 2',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'+C(9,7,4)+'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+grid:R(3,3,7,7,1)+R(14,3,7,7,1)+R(14,14,7,7,1)+R(3,14,7,7,1),
+brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'+R(2,6,20,14,2),
+globe:C(12,12,10)+'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20',
+upr:'M7 7h10v10M7 17L17 7',arrow:'M5 12h14M12 5l7 7-7 7',
+filter:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+more:C(12,12,1)+C(19,12,1)+C(5,12,1),
+clip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48',
+send:'M22 2l-7 20-4-9-9-4ZM22 2L11 13',
+shield:'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+zap:'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+trend:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+eye:'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'+C(12,12,3),
+pen:'M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z',
+grip:C(9,5,1)+C(9,12,1)+C(9,19,1)+C(15,5,1)+C(15,12,1)+C(15,19,1),
+help:C(12,12,10)+'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+phone:R(5,2,14,20,2)+'M12 18h.01',monitor:R(2,3,20,14,2)+'M8 21h8M12 17v4',
+pentool:'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.59 7.59'+C(11,11,2),
+code:'M16 18l6-6-6-6M8 6l-6 6 6 6',
+db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+lock:R(3,11,18,11,2)+'M7 11V7a5 5 0 0 1 10 0v4',x:'M18 6L6 18M6 6l12 12',
+image:R(3,3,18,18,2)+C(9,9,2)+'M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21',
+card:R(2,5,20,14,2)+'M2 10h20',
+building:R(4,2,16,20,2)+'M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01',
+video:'M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5'+R(2,6,14,12,2),
+layers:'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3',
+settings:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'+C(12,12,3),
+inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+play:'M6 3l14 9-14 9z',
+logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+mic:R(9,2,6,13,3)+'M19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+refresh:'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+kanban:'M6 5v11M12 5v6M18 5v14',target:C(12,12,10)+C(12,12,6)+C(12,12,2),
+dollar:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+smile:C(12,12,10)+'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+quote:'M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z',
+};
+
+
+// ---- shared by ClientLive and MobileClientLive: written by tools/make-client-live.py
+const area = (vals, w, h, pad) => {
+  vals = vals && vals.length > 1 ? vals : [0, 0];
+  const max = Math.max(1, ...vals) * 1.1, step = w / (vals.length - 1);
+  const pts = vals.map((v, i) => [i * step, h - pad - (v / max) * (h - pad * 2)]);
+  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx} ${y0.toFixed(1)} ${cx} ${y1.toFixed(1)} ${x1} ${y1.toFixed(1)}`; }
+  const last = pts[pts.length - 1];
+  return { line: d, fill: `${d} L${w} ${h} L0 ${h} Z`, lx: last[0], ly: last[1].toFixed(1) };
+};
+const MAX_UPLOAD = 50 * 1024 * 1024;
+const noExt = (n) => String(n || '').replace(/\.[^.]+$/, '');
+const EXT_LOOK = (ext, folder) => {
+  const e = String(ext || '').toUpperCase();
+  if (['FIG', 'SKETCH', 'XD', 'AI', 'PSD'].includes(e)) return ['pentool', '#F1ECFB', '#6B3FA0'];
+  if (['MP4', 'MOV', 'WEBM', 'M4V'].includes(e)) return ['play', '#0E1512', '#FFFFFF'];
+  if (['MP3', 'M4A', 'OGG', 'WAV'].includes(e)) return ['mic', '#0E1512', '#FFFFFF'];
+  if (['APK', 'IPA', 'APP'].includes(e)) return ['code', '#E6F0EA', '#0D5C3F'];
+  if (e === 'LINK') return ['link', '#E6F0EA', '#0D5C3F'];
+  if (['YAML', 'YML', 'JSON', 'SQL', 'XML'].includes(e)) return ['db', '#E6F1F7', '#0E5A8A'];
+  if (['PNG', 'JPG', 'JPEG', 'GIF', 'WEBP', 'AVIF', 'SVG', 'HEIC'].includes(e)) return ['image', '#E6F1F7', '#0E5A8A'];
+  if (['ZIP', 'RAR', '7Z'].includes(e)) return ['folder', '#FBF1DA', '#C27A00'];
+  if (['XLSX', 'XLS', 'CSV', 'NUMBERS'].includes(e)) return ['grid', '#E4F4EC', '#0D7A50'];
+  if (folder === 'Contracts') return ['shield', '#F2F3EF', '#39423D'];
+  if (['PDF', 'DOC', 'DOCX', 'TXT', 'RTF', 'PAGES'].includes(e)) return ['file', '#FDECEC', '#B4462F'];
+  return ['file', '#F2F3EF', '#39423D'];
+};
+const PAY_METHODS = [['bankily', 'Bankily', 'Instant', 'B', '#1F6FD1'], ['masrvi', 'Masrvi', 'Instant', 'M', '#D0632F'], ['sedad', 'Sedad', 'Instant', 'S', '#0D7A50'], ['transfer', 'Bank transfer', '1 to 2 days', 'T', '#39423D']];
+const PAY_HELP = {
+  bankily: 'Send {a} MRU to BJB SUARL on Bankily, merchant code {code}, with {n} as the note. Then upload the confirmation screenshot.',
+  masrvi: 'Send {a} MRU to BJB SUARL on Masrvi, number {num}, with {n} as the reference. Then upload the confirmation screenshot.',
+  sedad: 'Pay with Sedad using the reference {n}, then upload the receipt.',
+  transfer: 'Transfer {a} MRU to BJB SUARL, IBAN {iban}, with {n} as the reference. Upload the transfer slip once it is sent.',
+};
+const ERRS = {
+  big: 'Files must be 50 MB or less.',
+  net: 'Something went wrong. Check your connection and try again.',
+  desc: 'Describe it in at least a few words.',
+  mic: 'The microphone is not available on this device.',
+};
+
+class LiveBase extends DCLogic {
+  get d() { return this.props.data || { empty: true, me: { name: '', first: '', a: 0, sub: '' }, threads: [], invoices: [], files: [], team: [] }; }
+  get act() { return this.props.act || {}; }
+  tx(s) { const T = this.props.T; return T ? T(s) : s; }
+  tf(s, o) { return String(this.tx(s)).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : '')); }
+  /** Runs one server call; `key` names the busy button and where an error shows. */
+  async run(key, fn) {
+    this.setState({ busy: key, err: '', errK: '' });
+    try {
+      const r = await fn();
+      if (r && r.ok === false) throw new Error(r.error || 'net');
+      this.setState({ busy: '' });
+      return r || { ok: true };
+    } catch (e) {
+      this.setState({ busy: '', err: e && e.message === 'big' ? 'big' : e && e.message === 'desc' ? 'desc' : 'net', errK: key });
+      return null;
+    }
+  }
+  async put(file, o) {
+    if (file.size > MAX_UPLOAD) throw new Error('big');
+    const r = await this.act.upload(file, o);
+    if (!r || !r.id) throw new Error('net');
+    return r;
+  }
+  errText() { return this.tx(ERRS[this.state.err] || ERRS.net); }
+  invStateL(i) { return !i ? null : this.state.paidL.includes(i.id) && (i.st === 'due' || i.st === 'rejected') ? 'checking' : i.st; }
+  threadNeeds(t) {
+    if (t.kind === 'approve') return t.needs && !this.state.okL.includes(t.id);
+    if (t.kind === 'invoice') { const i = (this.d.invoices || []).find((x) => x.id === t.invoiceId); return ['due', 'rejected'].includes(this.invStateL(i)); }
+    return false;
+  }
+  isRead(t) { return t.read || this.state.readL.includes(t.id); }
+  markRead(id) {
+    if (!id || this.state.readL.includes(id)) return;
+    this.setState((s) => ({ readL: [...s.readL, id] }));
+    const t = (this.d.threads || []).find((x) => x.id === id);
+    if (t && !t.read && this.act.markRead) this.act.markRead(id);
+  }
+  async approveT(t) {
+    if (!t) return;
+    const r = await this.run('ap', () => this.act.approve(t.id));
+    if (r) this.setState((s) => ({ okL: [...s.okL, t.id] }));
+  }
+  async replyT(t, text, changes) {
+    const body = String(text || '').trim();
+    if (!t || !body) return;
+    const key = t.id;
+    this.setState((s) => ({ rep: { ...s.rep, [key]: [...(s.rep[key] || []), body] }, draft: '', chg: false }));
+    const r = await this.run('rp', () => this.act.reply({ threadId: t.id, body, changes: !!changes }));
+    this.setState((s) => { const rep = { ...s.rep }; rep[key] = (rep[key] || []).filter((x) => x !== body); return r ? { rep } : { rep, draft: body }; });
+  }
+  async attachT(t, files) {
+    if (!t || !files || !files.length) return;
+    const list = Array.from(files);
+    await this.run('rp', async () => {
+      for (const f of list) {
+        const up = await this.put(f, { projectId: this.d.P.id, folder: 'Requirements', threadId: t.id, silent: true });
+        const r = await this.act.reply({ threadId: t.id, body: this.tf('Shared a file: {n}', { n: up.name }) });
+        if (r && r.ok === false) throw new Error('net');
+      }
+      return { ok: true };
+    });
+  }
+  async micT(t) {
+    if (this.rec) { this.rec.stop(); return; }
+    if (!t || typeof navigator === 'undefined' || !navigator.mediaDevices || typeof MediaRecorder === 'undefined') { this.setState({ err: 'mic', errK: 'rp' }); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { this.setState({ err: 'mic', errK: 'rp' }); return; }
+    const chunks = [];
+    const rec = new MediaRecorder(stream);
+    this.rec = rec;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach((x) => x.stop());
+      this.rec = null;
+      this.setState({ recOn: false });
+      const type = rec.mimeType || 'audio/webm';
+      const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+      const file = new File(chunks, `voice-note-${stamp}.${ext}`, { type });
+      await this.attachT(t, [file]);
+    };
+    rec.start();
+    this.setState({ recOn: true, err: '' });
+  }
+  async receipt(inv, method, files) {
+    const f = files && files[0];
+    if (!inv || !f) return;
+    const r = await this.run('rc', async () => {
+      const up = await this.put(f, { projectId: this.d.P.id, folder: 'Contracts', silent: true });
+      return this.act.sendReceipt({ invoiceId: inv.id, method, fileId: up.id });
+    });
+    if (r) this.setState((s) => ({ paidL: [...s.paidL, inv.id] }));
+  }
+  async uploadFiles(files, folder) {
+    const list = Array.from(files || []);
+    if (!list.length) return;
+    this.setState({ upl: { k: 'busy', n: list.length === 1 ? list[0].name : String(list.length) } });
+    const r = await this.run('up', async () => {
+      for (const f of list) await this.put(f, { projectId: this.d.P.id, folder: folder || 'Requirements' });
+      return { ok: true };
+    });
+    this.setState({ upl: r ? { k: 'done', n: list.length === 1 ? list[0].name : String(list.length), many: list.length > 1 } : { k: 'fail', n: list[0].name }, fsel: 0, fk: this.state.fk + 1 });
+    if (r && this.act.refresh) this.act.refresh();
+  }
+  async signOut() {
+    try { if (this.props.authClient) await this.props.authClient.signOut(); } catch (e) {}
+    window.location.assign('/' + (this.props.lang || 'fr') + '/sign-in');
+  }
+  baseState(p) {
+    const d = (p && p.data) || {};
+    const th = d.threads || [];
+    const first = th.find((t) => t.needs) || th[0];
+    const rv = d.fb && d.fb.review;
+    const ASP = ['communication', 'design', 'on_time'];
+    return {
+      busy: '', err: '', errK: '', readL: [], okL: [], paidL: [], gone: [], flagL: {}, rep: {}, draft: '', chg: false, recOn: false,
+      tid: first ? first.id : '', mk: 0, method: 'bankily', upl: null, fsel: 0, fk: 0,
+      stars: rv ? rv.stars : 5, aspects: rv ? rv.aspects.map((a) => ASP.indexOf(a)).filter((i) => i >= 0) : [0, 1], review: rv ? rv.text : '', consent: rv ? rv.publicOk : true, fbDone: !!rv,
+    };
+  }
+}
+
+// ---- phone client space: written by tools/make-client-live.py
+const TABS = [['home', 'Home', 'home'], ['inbox', 'Inbox', 'inbox'], ['files', 'Files', 'folder'], ['invoices', 'Invoices', 'receipt'], ['more', 'More', 'more']];
+const M_TAG = { approve: ['#FBF1DA', '#7A5A12'], ok: ['#E6F0EA', '#0D5C3F'], due: ['#FDECE8', '#8A2A17'], build: ['#E8F1F7', '#0E5A8A'], design: ['#EEE8F7', '#4D2B78'], summary: ['#EEE8F7', '#4D2B78'] };
+const M_AV = ['#0E5A8A', '#B57A0E', '#0D7A50', '#B4462F', '#0D5C3F', '#6B3FA0', '#39423D', '#C27A00'];
+const M_INV = { due: ['#FBF1DA', '#7A5A12'], checking: ['#E8F1F7', '#0E5A8A'], paid: ['#E6F0EA', '#0D5C3F'], rejected: ['#FDECE8', '#8A2A17'] };
+const PREFS = ['WhatsApp updates', 'Email updates', 'Weekly AI summary'];
+const ini = (n) => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const store = (k, v) => { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } return null; };
+
+class Component extends LiveBase {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.baseState(p), tab: null, msg: false, filt: 0, tour: 0, tourDone: true, wa: true, prefs: [true, true, true], offline: false };
+    this.lastFiles = null;
+  }
+  componentDidMount() {
+    const prefs = store('bjb-prefs');
+    this.setState({ tourDone: store('bjb-tour') === '1', offline: typeof navigator !== 'undefined' && navigator.onLine === false, prefs: prefs ? JSON.parse(prefs) : [true, true, true] });
+    this.onNet = () => this.setState({ offline: !navigator.onLine });
+    window.addEventListener('online', this.onNet);
+    window.addEventListener('offline', this.onNet);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('online', this.onNet);
+    window.removeEventListener('offline', this.onNet);
+  }
+  endTour(tab) { store('bjb-tour', '1'); this.setState({ tourDone: true, ...(tab ? { tab } : {}) }); }
+  setPrefs(p) { store('bjb-prefs', JSON.stringify(p)); this.setState({ prefs: p }); }
+
+  renderVals() {
+    const s = this.state, d = this.d, set = (o) => () => this.setState(o), tx = (x) => this.tx(x), tf = (a, o) => this.tf(a, o);
+    const lang = this.props.lang || d.lang || 'fr';
+    const tab = s.tab || 'home';
+    const empty = !!d.empty;
+    const P = d.P || {};
+    const TH = (d.threads || []).filter((t) => !s.gone.includes(t.id));
+    const invs = d.invoices || [];
+    const invOf = (id) => invs.find((i) => i.id === id);
+    const needs = (t) => this.threadNeeds(t);
+    const msgs = TH.filter((t) => s.filt === 0 || (s.filt === 1 && !this.isRead(t)) || (s.filt === 2 && needs(t)));
+    const openT = (t) => () => {
+      if (t.kind === 'invoice' && t.invoiceId) { this.markRead(t.id); this.setState({ tab: 'invoices', msg: false }); return; }
+      this.setState({ tab: 'inbox', msg: true, tid: t.id, draft: '', chg: false, err: '' }); this.markRead(t.id); window.scrollTo(0, 0);
+    };
+    const M = s.msg ? TH.find((t) => t.id === s.tid) : null;
+    const mile = M && M.milestone;
+    const approvedNow = !!(M && M.kind === 'approve' && (s.okL.includes(M.id) || (mile && mile.status === 'approved')));
+    const pic = M ? M.atts.find((a) => a.img) : null;
+    const C = 2 * Math.PI * 38, pct = P.pct || 0;
+    const team = d.team || [];
+    const avC = (a) => (a < 0 ? '#6B3FA0' : M_AV[a % M_AV.length]);
+    const chipOf = (t) => (t.kind === 'approve' && s.okL.includes(t.id) ? { k: 'ok', t: 'Approved' } : t.kind === 'invoice' && s.paidL.includes(t.invoiceId) ? { k: 'ok', t: 'Receipt sent' } : t.chip);
+    // invoice shown on the invoices tab: the first one still open, else the newest
+    const openInv = invs.find((i) => ['due', 'rejected'].includes(this.invStateL(i))) || invs.find((i) => this.invStateL(i) === 'checking');
+    const cur = openInv || invs[0];
+    const cst = this.invStateL(cur);
+    const pay = d.pay || {};
+    const method = PAY_METHODS.find((m) => m[0] === s.method) || PAY_METHODS[0];
+    const lastBuild = TH.find((t) => t.kind === 'build' && t.build);
+    const B = lastBuild ? lastBuild.build : null;
+    const waits = (d.waits || []).filter((w) => !(w.done || (w.k === 'approve' && s.okL.includes(w.tid)) || (w.k === 'pay' && s.paidL.includes(w.iid))));
+    const up = s.upl;
+    const busy = (x) => s.busy === x;
+    const errOn = (x) => !!s.err && s.errK === x;
+    const unread = TH.filter((t) => !this.isRead(t)).length;
+    const nDue = invs.filter((i) => ['due', 'rejected'].includes(this.invStateL(i))).length;
+    const titles = { home: P.client || 'Home', inbox: 'Inbox', files: 'Files', invoices: 'Invoices', more: 'More' };
+    const lead = (mile && mile.lead) || (d.ap && d.ap.lead) || 'BJB';
+    return {
+      ic: IC, lang, dir: lang === 'ar' ? 'rtl' : 'ltr', P,
+      meN: { name: d.me ? d.me.name : '', ini: ini(d.me ? d.me.name : ''), line: [d.me && d.me.sub, d.me && d.me.email].filter(Boolean).join(' · ') },
+      title: s.msg && tab === 'inbox' ? 'Message' : empty && tab === 'home' ? 'Your projects' : titles[tab],
+      showBack: s.msg && tab === 'inbox', back: set({ msg: false }), hasUnread: unread > 0, toInbox: set({ tab: 'inbox', msg: false }),
+      offline: s.offline, loading: false, noProject: empty, showProject: !empty,
+      firstVisit: !empty && !s.tourDone, welcome: tf('Welcome, {n}', { n: d.me ? d.me.first : '' }),
+      tour: ['Approve designs and builds from your inbox', 'Follow each milestone on this home screen', 'Pay invoices and upload receipts'].map((t, i) => ({ n: i + 1, t, bg: i <= s.tour ? '#0D5C3F' : '#B8BDB8' })),
+      tourBtn: s.tour >= 2 ? 'Open my inbox' : 'Next', nextTour: () => (s.tour >= 2 ? this.endTour('inbox') : this.setState({ tour: s.tour + 1 })), skipTour: () => this.endTour(),
+      wa: s.prefs[0], waBg: s.prefs[0] ? '#0D5C3F' : '#C9CDC7', waJust: s.prefs[0] ? 'flex-end' : 'flex-start', toggleWa: () => { const p = s.prefs.slice(); p[0] = !p[0]; this.setPrefs(p); },
+      isHome: tab === 'home', pct, ringDash: `${((C * pct) / 100).toFixed(1)} ${C.toFixed(1)}`,
+      heroSub: d.nm ? tf('Next: {m}, {d}', { m: d.nm.t, d: d.nm.date }) : P.metaLine,
+      stages: (d.phases || []).map((ph) => ({ t: ph.t, m: ph.cls === 'done' ? '✓' : '', bg: ph.cls === 'done' ? '#E0A526' : ph.cls === 'now' ? '#FFFFFF' : 'rgba(255,255,255,.2)', op: ph.cls ? 1 : 0.55 })),
+      waiting: waits.map((w) => (w.k === 'pay'
+        ? { t: w.t, d: w.s, i: IC.receipt, bg: '#FDECE8', c: '#8A2A17', go: set({ tab: 'invoices', msg: false }) }
+        : { t: w.t, d: w.s, i: IC.check, bg: '#FBF1DA', c: '#7A5A12', go: () => { const t = TH.find((x) => x.id === w.tid); if (t) openT(t)(); } })),
+      bd: B ? { on: true, t: tf('Test build {v}', { v: B.ver }), when: B.when, url: B.url || '#', qr: B.qr, qrView: B.qrView } : { on: false },
+      isInboxList: tab === 'inbox' && !s.msg, isMsg: tab === 'inbox' && !!M, inboxEmpty: msgs.length === 0,
+      filters: ['All', 'Unread', 'Needs you'].map((t, i) => ({ t, on: s.filt === i, bg: s.filt === i ? '#0E1512' : '#FFFFFF', c: s.filt === i ? '#FFFFFF' : '#0E1512', pick: set({ filt: i }) })),
+      msgs: msgs.map((t) => { const c = chipOf(t), cc = c ? M_TAG[c.k] || M_TAG.summary : ['transparent', 'transparent']; return { from: t.from, in: t.a < 0 ? 'AI' : ini(t.from), av: avC(t.a), time: t.time, subj: t.subj, prev: t.prev, tag: c ? c.t : '', tagBg: cc[0], tagC: cc[1], w: this.isRead(t) ? 500 : 700, open: openT(t) }; }),
+      mm: M ? {
+        in: M.a < 0 ? 'AI' : ini(M.from), c: avC(M.a), from: M.from, role: M.role, day: M.day, subj: M.subj, p1: M.p1, p2: M.p2,
+        pic: pic ? pic.view : '', picL: pic ? noExt(pic.n) : '', band: !pic && !!(M.meta && M.meta.title), bandT: (M.meta && M.meta.title) || '',
+        atts: M.atts.filter((a) => a !== pic).map((a) => ({ n: noExt(a.n), href: a.link ? a.url : a.view, icon: IC[a.ext === 'MP4' ? 'play' : a.link ? 'upr' : 'download'] })),
+        reps: [...M.replies.map((r) => ({ who: r.who, time: r.time, t: r.t })), ...(s.rep[M.id] || []).map((t) => ({ who: tx('You'), time: tx('Sending'), t }))],
+      } : {},
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value, chg: s.chg && !!e.target.value }), send: () => this.replyT(M, s.draft, s.chg),
+      replyPh: M ? tf('Reply to {n}', { n: M.from.split(' ')[0] }) : '', busyRp: busy('rp'), errRp: errOn('rp') || errOn('ap'), errT: this.errText(),
+      approved: approvedNow, needsApproval: !!(M && M.kind === 'approve' && mile && !approvedNow), approve: () => this.approveT(M), busyAp: busy('ap'),
+      askChanges: () => { this.setState({ draft: tx('Could we change this: '), chg: true }); setTimeout(() => { const el = document.getElementById('m-mreply'); if (el) el.focus(); }, 30); },
+      ap: { btn: tf(d.apL ? d.apL.btn : 'Approve {m}', { m: mile ? mile.title : '' }), doneH: tf(d.apL ? d.apL.doneH : '', { m: mile ? mile.title : '' }), doneS: d.apL ? d.apL.doneS : tf('{w} has been told.', { w: lead }) },
+      isFiles: tab === 'files', filesEmpty: (d.files || []).length === 0,
+      onFiles: (e) => { const f = Array.from(e.target.files || []); this.lastFiles = f; this.uploadFiles(f, 'Requirements'); e.target.value = ''; },
+      upCls: busy('up') ? 'mbusy' : '', busyUp: busy('up'), upL: busy('up') ? tf('Uploading {n}…', { n: up ? up.n : '' }) : tx('Upload a file'),
+      upDone: !!(up && up.k === 'done' && !busy('up')), upDoneT: up ? (up.many ? tf('{n} files uploaded', { n: up.n }) : tf('{n} uploaded', { n: up.n })) + ' ' + tx('The team has been told.') : '',
+      uploadFailed: !!(up && up.k === 'fail'), failT: up ? tf('{n} did not upload', { n: up.n }) : '', failS: this.errText() + ' ' + tx('Your file is safe on your phone.'),
+      retry: () => { if (this.lastFiles) this.uploadFiles(this.lastFiles, 'Requirements'); }, dismiss: set({ upl: null }),
+      files: (d.files || []).map((f) => { const [, bg, c] = EXT_LOOK(f.ext, f.folder); return { n: f.n, ext: f.ext.slice(0, 4), bg, c, m: `${f.by} · ${f.d}`, href: f.ext === 'LINK' ? f.url : f.url, dl: tf('Download {n}', { n: f.n }), icon: f.ext === 'LINK' ? IC.upr : IC.download }; }),
+      isInvoices: tab === 'invoices', noInv: !cur, hasCur: !!cur,
+      rejected: cst === 'rejected', rejT: cur && cst === 'rejected' ? cur.rejWhy || cur.rcptLine : '',
+      cur: cur ? {
+        line: `${cur.no} · ${cur.what}`, amt: cur.amt, due: cst === 'paid' ? tf('Paid on {d}', { d: cur.paidOn }) : tf('Due {d}', { d: cur.due }), open: ['due', 'rejected'].includes(cst),
+        doneT: cst === 'checking' ? `${pay.rcpt} ${pay.rcptS}` : cst === 'paid' ? cur.doneText : '',
+      } : {},
+      invTag: cst === 'checking' ? tx('Receipt sent, checking') : cur ? (cst === cur.st ? cur.stL : tx('Checking')) : '', invTagBg: (M_INV[cst] || M_INV.due)[0], invTagC: (M_INV[cst] || M_INV.due)[1],
+      methods: PAY_METHODS.map(([key, n]) => ({ t: n, on: s.method === key, sh: s.method === key ? 'inset 0 0 0 2px #0D5C3F' : 'inset 0 0 0 1px #DDDBD3', pick: set({ method: key }) })),
+      payHelp: cur ? tf(PAY_HELP[method[0]], { a: cur.amt, n: cur.no, code: pay.bankily, num: pay.masrvi, iban: pay.iban }) : '',
+      receiptBtn: busy('rc') ? tx('Sending the receipt…') : cst === 'rejected' ? tx('Upload a new receipt') : tx('Upload the receipt'),
+      onReceipt: (e) => { const f = e.target.files; this.receipt(cur, s.method, f); e.target.value = ''; }, rcCls: busy('rc') ? 'mbusy' : '', busyRc: busy('rc'), errRc: errOn('rc'),
+      invs: invs.filter((i) => i !== cur).map((i) => { const st = this.invStateL(i), c = M_INV[st] || M_INV.due; return { n: `${i.no} · ${i.what}`, d: st === 'paid' ? tf('Paid on {d}', { d: i.paidOn }) : tf('Due {d}', { d: i.due }), a: `${i.amt} MRU`, st: i.stL, bg: c[0], c: c[1] }; }),
+      isMore: tab === 'more',
+      langs: [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']].map(([code, t]) => ({ t, on: lang === code, bg: lang === code ? '#0E1512' : '#F3F1EA', c: lang === code ? '#FFFFFF' : '#0E1512', pick: () => {} })),
+      prefs: PREFS.map((t, i) => ({ t, on: s.prefs[i], bg: s.prefs[i] ? '#0D5C3F' : '#C9CDC7', j: s.prefs[i] ? 'flex-end' : 'flex-start', flip: () => { const p = s.prefs.slice(); p[i] = !p[i]; this.setPrefs(p); } })),
+      links: [['Team and contacts', 'Contact.dc.html'], ['Privacy', 'Privacy.dc.html'], ['Help', 'Contact.dc.html']].map(([t, h]) => ({ t, h })),
+      signOut: () => this.signOut(),
+      tabs: TABS.map(([key, t, i]) => ({ t, i: IC[i], cls: tab === key ? 'on' : '', cur: tab === key ? 'page' : 'false', go: set({ tab: key, msg: false }), badge: !empty && ((key === 'inbox' && unread > 0) || (key === 'invoices' && nDue > 0)), n: key === 'inbox' ? unread : nDue })),
+      team,
+    };
+  }
+}
+</script>
+</body>
+</html>
