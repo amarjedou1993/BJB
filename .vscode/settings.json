@@ -2,10 +2,21 @@
   "typescript.tsdk": "node_modules/typescript/lib",
   "editor.formatOnSave": false,
   "eslint.useFlatConfig": true,
-  "files.exclude": { "src/generated": true, ".next": true },
-  "search.exclude": { "src/components/v13/gen": true, "src/generated": true, "playwright-report": true, "test-results": true },
-  "i18n-ally.localesPaths": ["messages"],
+  "files.exclude": {
+    "src/generated": true,
+    ".next": true
+  },
+  "search.exclude": {
+    "src/components/v13/gen": true,
+    "src/generated": true,
+    "playwright-report": true,
+    "test-results": true
+  },
+  "i18n-ally.localesPaths": [
+    "messages"
+  ],
   "i18n-ally.keystyle": "nested",
   "i18n-ally.sourceLanguage": "fr",
-  "playwright.reuseBrowser": true
+  "playwright.reuseBrowser": true,
+  "npm.packageManager": "pnpm"
 }

@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-/** Opens a page and waits until React has taken over, so typing is not lost (matters with `npm run dev`). */
+/** Opens a page and waits until React has taken over, so typing is not lost (matters with `pnpm dev`). */
 export async function open(page: Page, url: string) {
   const res = await page.goto(url);
   await page.waitForLoadState("networkidle");

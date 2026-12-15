@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
-    "setup": "npm run db:up && npm run db:deploy && npm run db:seed",
+    "db:setup": "pnpm db:up && pnpm db:deploy && pnpm db:seed",
     "db:up": "docker compose up -d --wait db",
     "db:down": "docker compose down",
     "db:migrate": "prisma migrate dev",
@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
-    "boards": "bash tools/build-boards.sh"
+    "boards": "bash tools/build-boards.sh",
+    "test:install": "playwright install chromium"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -45,17 +46,22 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@better-auth/utils": "0.5.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^22",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^5"
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.12"
   }
 }
