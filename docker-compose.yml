@@ -1,4 +1,4 @@
-# Local database for development. Start it with `npm run db:up` (needs Docker Desktop).
+# Local database for development. Start it with `pnpm db:up` (needs Docker Desktop).
 services:
   db:
     image: postgres:16-alpine

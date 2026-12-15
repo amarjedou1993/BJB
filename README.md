@@ -10,24 +10,42 @@ and a 6-digit code from an authenticator app.
 
 You need, once:
 
-1. **Node.js 22** (https://nodejs.org, the LTS installer)
-2. **Docker Desktop** (https://www.docker.com/products/docker-desktop), running
-3. **VS Code**, then open this folder and click **Install** when it suggests the
-   recommended extensions (ESLint, Tailwind, Prisma, Playwright, Docker, i18n Ally)
+1. **Node.js 22 LTS or newer** (https://nodejs.org)
+2. **pnpm**: in a terminal run `npm install -g pnpm`, or `corepack enable pnpm`
+3. **A database**, either:
+   - **Docker Desktop** (https://www.docker.com/products/docker-desktop). On Windows choose
+     "All-users installation" so it can turn on the Windows features it needs, then restart.
+   - or a free **Neon** database (https://neon.tech), if Docker will not install. Copy its
+     connection string into `DATABASE_URL` in `.env` and `.env.local` (see below).
+4. **VS Code**. Open this folder and click **Install** when it suggests the recommended
+   extensions (ESLint, Tailwind, Prisma, Playwright, Docker, i18n Ally).
 
-Then, in the VS Code terminal (**Terminal > New Terminal**):
+Then, in the VS Code terminal (**Terminal > New Terminal**), one line at a time:
 
 ```bash
-npm install                       # also prepares the database client
+pnpm install                      # also prepares the database client
 cp .env.example .env              # settings for the Prisma tools
 cp .env.example .env.local        # settings for the app (same values)
-npm run setup                     # starts the database, makes the tables, adds sample data
-npm run dev                       # http://localhost:3000
+pnpm db:setup                     # starts the database, makes the tables, adds sample data
+pnpm dev                          # http://localhost:3000
 ```
 
-`npm run setup` prints the team login and writes it to `.local/team-2fa.txt` (kept out of git):
+With Neon instead of Docker, replace `pnpm db:setup` by `pnpm db:deploy` then `pnpm db:seed`.
+
+`pnpm db:setup` prints the team login and writes it to `.local/team-2fa.txt` (kept out of git):
 an email, a password and an authenticator key. Add the key to Google Authenticator, 1Password
 or Authy (choose "enter a setup key") to get the 6-digit codes.
+
+### Windows notes
+
+- If PowerShell says "running scripts is disabled", run this once:
+  `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Or pick "Command Prompt" from the
+  ˅ next to + in the terminal panel (there, use `copy` instead of `cp`).
+- Windows PowerShell 5 does not understand `&&`: run commands one by one.
+- Install with pnpm only. Do not run `npm install` in this folder: it ignores `pnpm-lock.yaml`
+  and can pull other versions. If that happened, run `git checkout -- package.json`,
+  delete `node_modules`, and run `pnpm install` again.
+- `pnpm boards` needs Git Bash and Python; you only need it when the mockup boards change.
 
 ### Try it
 
@@ -37,8 +55,8 @@ or Authy (choose "enter a setup key") to get the 6-digit codes.
 | Start a project | http://localhost:3000/fr/start. The brief is saved; the team email shows in the outbox |
 | Client sign-in | http://localhost:3000/fr/sign-in with `client@bjb.local`, then open the link at http://localhost:3000/dev/outbox |
 | Team sign-in | http://localhost:3000/fr/sign-in/team with the login from `.local/team-2fa.txt` |
-| Emails sent | http://localhost:3000/dev/outbox (only while running `npm run dev`) |
-| Database | `npm run db:studio`, opens Prisma Studio in the browser |
+| Emails sent | http://localhost:3000/dev/outbox (only while running `pnpm dev`) |
+| Database | `pnpm db:studio`, opens Prisma Studio in the browser |
 
 No email leaves your computer unless you put a Resend key in `.env.local`.
 
@@ -54,9 +72,10 @@ No email leaves your computer unless you put a Resend key in `.env.local`.
 ### Tests
 
 ```bash
-npm run test:e2e        # starts the app if it is not running, then runs every test
-npm run test:e2e:ui     # same, in a window where you can watch each step
-npm run test:e2e:report # opens the last report
+pnpm test:install       # once: downloads the browser the tests use
+pnpm test:e2e           # starts the app if it is not running, then runs every test
+pnpm test:e2e:ui        # same, in a window where you can watch each step
+pnpm test:e2e:report    # opens the last report
 ```
 
 The tests open every page in French, Arabic and English, on a desktop screen and a phone
@@ -68,11 +87,11 @@ with a password and a real authenticator code. They need the database running an
 
 | Command | What it does |
 | --- | --- |
-| `npm run db:up` / `db:down` | Start or stop the database (Docker) |
-| `npm run db:migrate` | After changing `prisma/schema.prisma`: makes a migration and applies it |
-| `npm run db:reset` | Empties the database, makes the tables again and adds the sample data |
-| `npm run typecheck` / `lint` / `build` | Checks |
-| `npm run boards` | Rebuilds the pages in `src/components/v13/gen` from `design/v13` |
+| `pnpm db:up` / `db:down` | Start or stop the database (Docker) |
+| `pnpm db:migrate` | After changing `prisma/schema.prisma`: makes a migration and applies it |
+| `pnpm db:reset` | Empties the database, makes the tables again and adds the sample data |
+| `pnpm typecheck` / `lint` / `build` | Checks |
+| `pnpm boards` | Rebuilds the pages in `src/components/v13/gen` from `design/v13` |
 
 If port 5432 is already used by another PostgreSQL, stop it, or change the left number in
 `docker-compose.yml` (for example `"5433:5432"`) and in `DATABASE_URL`.
@@ -94,7 +113,7 @@ If port 5432 is already used by another PostgreSQL, stop it, or change the left 
 | --- | --- |
 | `src/app/[locale]/` | One folder per page |
 | `design/v13/` | The approved mockup boards the pages are built from |
-| `tools/dc2jsx.py` | Turns a board into a React component (`npm run boards`) |
+| `tools/dc2jsx.py` | Turns a board into a React component (`pnpm boards`) |
 | `src/components/v13/gen/` | Generated pages; do not edit by hand |
 | `messages/v13/` | French and Arabic text for the boards |
 | `src/lib/` | Database, sign-in and email |

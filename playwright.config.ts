@@ -1,9 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * End-to-end tests. `npm run test:e2e` starts the app on port 3000 (or reuses one already running)
+ * End-to-end tests. `pnpm test:e2e` starts the app on port 3000 (or reuses one already running)
  * and runs every test in tests/e2e. Set BASE_URL to test another address.
- * Needs the database running and seeded: `npm run db:up && npm run db:migrate && npm run db:seed`.
+ * Needs the database running and seeded: `pnpm db:setup`.
  */
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 
@@ -13,12 +13,17 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
-  use: { baseURL, trace: "off" },
+  use: {
+    baseURL,
+    trace: "off",
+    // Only to point at a browser installed somewhere else; leave unset on your computer.
+    launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /pages|start/ },
   ],
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "npm run dev", url: `${baseURL}/fr`, reuseExistingServer: true, timeout: 180_000 },
+    : { command: "pnpm dev", url: `${baseURL}/fr`, reuseExistingServer: true, timeout: 180_000 },
 });

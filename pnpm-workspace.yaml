@@ -1,0 +1,15 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/engines': true
+  '@swc/core': true
+  esbuild: true
+  prisma: true
+minimumReleaseAgeExclude:
+  - '@next/eslint-plugin-next@16.5.2'
+  - eslint-config-next@16.5.2
+  - lucide-react@1.92.0
+# eslint-config-next's React, a11y and import plugins have not listed ESLint 10 yet; they work with it.
+overrides:
+  'eslint-plugin-react>eslint:peer': '>=9'
+  'eslint-plugin-jsx-a11y>eslint:peer': '>=9'
+  'eslint-plugin-import>eslint:peer': '>=9'

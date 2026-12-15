@@ -5,7 +5,7 @@
       "name": "Next.js: debug server",
       "type": "node-terminal",
       "request": "launch",
-      "command": "npm run dev -- --inspect"
+      "command": "pnpm dev --inspect"
     },
     {
       "name": "Next.js: debug in Chrome",
@@ -32,8 +32,8 @@
       "name": "Seed: debug",
       "type": "node",
       "request": "launch",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["tsx", "prisma/seed.ts"],
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "tsx", "prisma/seed.ts"],
       "console": "integratedTerminal"
     }
   ]

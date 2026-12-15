@@ -1,5 +1,5 @@
 /**
- * Local sample data: `npm run db:seed`.
+ * Local sample data: `pnpm db:seed`.
  *
  * Makes:
  *  - a team admin who signs in with a password and a 6-digit authenticator code
