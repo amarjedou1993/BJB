@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* BJB identity: navy and red from the logo. Change colours here only. */
+@theme {
+  --color-ink: #14132e;
+  --color-navy: #29275f;
+  --color-navy-700: #201e4d;
+  --color-navy-50: #e9e9f3;
+  --color-night: #15143a;
+  --color-red: #ca2228;
+  --color-red-600: #b01d22;
+  --color-red-bright: #ef3b42;
+  --color-red-50: #fbe9ea;
+  /* Red for small text on night backgrounds (contrast 5.4:1 or more). */
+  --color-red-soft: #ff7a7f;
+  --color-danger: #b3261e;
+  --color-cloud: #f4f4f7;
+  --color-paper: #ffffff;
+  --color-line: #d6d6e0;
+  --color-muted: #4a4964;
+  --color-subtle: #5d5c75;
+  --color-success: #13795b;
+
+  --font-sans: "Instrument Sans Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Instrument Sans Variable", sans-serif;
+  --font-arabic-display: "Reem Kufi Variable", "IBM Plex Sans Arabic", sans-serif;
+
+  --radius-card: 1.75rem;
+  --container-site: 76rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cloud text-ink font-sans;
+  }
+  [dir="rtl"] body,
+  body:where([dir="rtl"] *) {
+    font-family: var(--font-arabic);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 2px;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  &:where([dir="rtl"] *) {
+    font-family: var(--font-arabic-display);
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility paused {
+  & *,
+  & {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

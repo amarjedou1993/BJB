@@ -1,0 +1,716 @@
+{
+  "meta": {
+    "title": "BJB | Web apps, mobile apps and AI in Nouakchott",
+    "description": "BJB designs, builds and runs web apps, mobile apps and AI tools in Nouakchott, in Arabic, French and English."
+  },
+  "nav": {
+    "home": "BJB home",
+    "main": "Main",
+    "work": "Work",
+    "services": "Services",
+    "ai": "AI tools",
+    "how": "How we work",
+    "about": "About",
+    "client": "Client space",
+    "cta": "Start a project",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "tagline": "Software engineering, UI/UX and AI solutions, built in Nouakchott for teams across Africa and beyond.",
+    "studio": "Studio",
+    "help": "Help",
+    "contact": "Contact",
+    "packages": "Packages",
+    "place": "Nouakchott, Mauritania",
+    "placeSub": "Meetings by appointment. Local time GMT.",
+    "rights": "© {year} BJB SUARL. All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "common": {
+    "sample": "Sample content. Real projects and figures will replace it before launch.",
+    "pause": "Pause animations",
+    "play": "Play animations",
+    "timeline": "Timeline",
+    "team": "Team",
+    "get": "What you get",
+    "seeAllWork": "See all work",
+    "whatsapp": "Message us on WhatsApp",
+    "learnMore": "Learn more"
+  },
+  "home": {
+    "badgeNew": "New",
+    "badge": "AI tools in three languages",
+    "h1": "From first sketch to a product people love.",
+    "sub": "BJB designs, builds and runs web apps, mobile apps and AI tools in Nouakchott, in Arabic, French and English.",
+    "work": "See our work",
+    "heroCard": {
+      "title": "Fleetline dispatch",
+      "today": "Deliveries today",
+      "todayV": "248",
+      "todayD": "+12% vs last Tuesday",
+      "onTime": "On time",
+      "onTimeV": "96%",
+      "alert": "Reassign order 2479 to Yahya, 3 min away?",
+      "reassign": "Reassign",
+      "label": "Sample dispatch dashboard"
+    },
+    "trustedK": "Teams who trusted us",
+    "trustedH": "Teams across Mauritania run their day on what we build.",
+    "logos": [
+      "Fleetline",
+      "Kitab",
+      "Sihha",
+      "Saltpan Energy",
+      "Medina Bank",
+      "Atlas Telecom",
+      "Sahel Foods",
+      "Port Autonome"
+    ],
+    "stats": [
+      [
+        "48",
+        "products shipped since 2019"
+      ],
+      [
+        "31",
+        "clients we work with today"
+      ],
+      [
+        "94%",
+        "milestones on time"
+      ],
+      [
+        "4.9",
+        "average client rating"
+      ]
+    ],
+    "workH": "Selected work",
+    "works": [
+      {
+        "slug": "fleetline",
+        "client": "Fleetline",
+        "line": "Dispatch app that finds a driver in under a minute.",
+        "kind": "Mobile app",
+        "k": "47s",
+        "kl": "to assign a driver"
+      },
+      {
+        "slug": "kitab",
+        "client": "Kitab",
+        "line": "Lessons that keep working without a connection.",
+        "kind": "Web platform",
+        "k": "92%",
+        "kl": "finish a course"
+      },
+      {
+        "slug": "sihha",
+        "client": "Sihha",
+        "line": "Patient booking for 12 clinics, in three languages.",
+        "kind": "Mobile app",
+        "k": "−40%",
+        "kl": "no-shows"
+      }
+    ],
+    "svcH": "One studio for the whole product.",
+    "svcSub": "Design, engineering and AI under one roof, so nothing gets lost between teams.",
+    "services": [
+      {
+        "t": "Product design",
+        "d": "Research, flows and a design system in your colours, tested with real users.",
+        "tags": [
+          "Research",
+          "UX flows",
+          "UI design",
+          "Prototypes"
+        ]
+      },
+      {
+        "t": "Engineering",
+        "d": "Web and mobile apps that are fast on 4G and built to last.",
+        "tags": [
+          "Web apps",
+          "Mobile apps",
+          "APIs",
+          "Payments"
+        ]
+      },
+      {
+        "t": "AI solutions",
+        "d": "Assistants, document readers, forecasts and automations on your own data.",
+        "tags": [
+          "Assistants",
+          "Documents",
+          "Forecasts",
+          "Automations"
+        ]
+      },
+      {
+        "t": "Run and grow",
+        "d": "Hosting, monitoring, support and new features after launch.",
+        "tags": [
+          "Hosting",
+          "Support",
+          "Analytics",
+          "New features"
+        ]
+      }
+    ],
+    "aiK": "AI tools",
+    "aiH": "AI that speaks your customers’ language.",
+    "aiSub": "Arabic, French and English. It also understands Hassaniya. Built on your own data, with a person in charge.",
+    "ais": [
+      [
+        "Customer assistant",
+        "WhatsApp and web chat"
+      ],
+      [
+        "Document reader",
+        "Arabic and French scans"
+      ],
+      [
+        "Forecasts",
+        "Demand, stock and cash"
+      ],
+      [
+        "Automations",
+        "Invoices, orders, reports"
+      ]
+    ],
+    "aiBtn": "Try the AI tools",
+    "pkK": "Sample packages",
+    "pkH": "Start from a package.",
+    "pkSub": "Clear scope, timeline and team. No prices: you get a written plan after a first call.",
+    "pkAll": "See all 8 packages",
+    "pkStart": "Start with this package",
+    "howH": "From first call to launch.",
+    "howSub": "Four clear steps, a plan you approve before we build, and a demo every week.",
+    "howMore": "How we work",
+    "steps": [
+      [
+        "Discover",
+        "1 to 2 weeks",
+        "We meet your team and users and agree on a clear scope and plan."
+      ],
+      [
+        "Design",
+        "2 to 4 weeks",
+        "Every screen designed and tested as a prototype you can try."
+      ],
+      [
+        "Build",
+        "6 to 12 weeks",
+        "Short sprints, a demo every week in your client space."
+      ],
+      [
+        "Launch and grow",
+        "Ongoing",
+        "We launch, watch the numbers and keep improving."
+      ]
+    ],
+    "stK": "Client stories, sample",
+    "stH": "Clients tell it best.",
+    "stories": [
+      {
+        "n": "Aminata S.",
+        "r": "Operations lead, Fleetline",
+        "q": "Our drivers stopped calling the office. Orders now find a driver in under a minute."
+      },
+      {
+        "n": "Dr. Brahim O.",
+        "r": "Director, Sihha",
+        "q": "Patients book in Arabic at night. The front desk finally has time to breathe."
+      },
+      {
+        "n": "Khadija M.",
+        "r": "Product manager, Kitab",
+        "q": "One call with their lead settled the plan in half an hour."
+      }
+    ],
+    "faqH": "Questions clients ask us",
+    "faqs": [
+      [
+        "How much does a project cost?",
+        "It depends on scope. After a first call we send a written plan with scope, timeline and price, and nothing starts until you approve it."
+      ],
+      [
+        "Do you build in Arabic?",
+        "Yes. Arabic, French and English from the first sketch, right to left included."
+      ],
+      [
+        "How do I pay?",
+        "By Bankily, Masrvi, Sedad or bank transfer, per milestone, from your client space."
+      ],
+      [
+        "Who owns the code?",
+        "You do. Code, designs and accounts are in your name from day one."
+      ]
+    ],
+    "endH": "Have a product in mind? Let us build it with you.",
+    "endSub": "Send a short brief. We reply within one working day with questions, a first plan and the team who would build it."
+  },
+  "packages": {
+    "list": [
+      {
+        "t": "Delivery app for shops and restaurants",
+        "cat": "Mobile app",
+        "w": "8 weeks",
+        "team": "3 people",
+        "get": [
+          "iOS and Android app",
+          "Admin dashboard",
+          "Mobile money",
+          "Three languages",
+          "Store release"
+        ]
+      },
+      {
+        "t": "School portal with grades and fees",
+        "cat": "Web platform",
+        "w": "7 weeks",
+        "team": "3 people",
+        "get": [
+          "Responsive web app",
+          "Admin space",
+          "Fee payments",
+          "Three languages",
+          "Hosting"
+        ]
+      },
+      {
+        "t": "WhatsApp assistant in Hassaniya and French",
+        "cat": "AI assistant",
+        "w": "4 weeks",
+        "team": "2 people",
+        "get": [
+          "WhatsApp assistant",
+          "Answers from your documents",
+          "Hand-off to your team",
+          "Weekly reports"
+        ]
+      },
+      {
+        "t": "Brand identity and design system",
+        "cat": "Design",
+        "w": "3 weeks",
+        "team": "2 people",
+        "get": [
+          "Logo and brand guide",
+          "Colour and type",
+          "Component library",
+          "Design files"
+        ]
+      },
+      {
+        "t": "Clinic booking with reminders",
+        "cat": "Mobile app",
+        "w": "8 weeks",
+        "team": "3 people",
+        "get": [
+          "Patient app",
+          "Staff day list",
+          "WhatsApp reminders",
+          "Three languages"
+        ]
+      },
+      {
+        "t": "Company website in three languages",
+        "cat": "Website",
+        "w": "4 weeks",
+        "team": "2 people",
+        "get": [
+          "Arabic, French and English",
+          "Content editing",
+          "Contact and WhatsApp",
+          "Search friendly"
+        ]
+      },
+      {
+        "t": "Operations dashboard",
+        "cat": "Web platform",
+        "w": "6 weeks",
+        "team": "3 people",
+        "get": [
+          "Live numbers",
+          "Roles and access",
+          "Exports",
+          "Alerts"
+        ]
+      },
+      {
+        "t": "Document reader for scanned files",
+        "cat": "AI",
+        "w": "5 weeks",
+        "team": "2 people",
+        "get": [
+          "Reads Arabic and French scans",
+          "Fills your forms",
+          "A person checks",
+          "Audit log"
+        ]
+      }
+    ],
+    "h": "Packages",
+    "sub": "Starting points with a clear scope, timeline and team. We shape the exact plan with you on a first call. No prices online: every plan is written for your project."
+  },
+  "pages": {
+    "work": {
+      "k": "Work",
+      "h": "Products we designed, built and still run.",
+      "sub": "Sample projects with fictional clients, shown while real case studies are prepared.",
+      "all": "All",
+      "filters": [
+        "All",
+        "Mobile app",
+        "Web platform",
+        "AI",
+        "Design"
+      ],
+      "items": [
+        {
+          "slug": "fleetline",
+          "client": "Fleetline",
+          "line": "Dispatch app that finds a driver in under a minute.",
+          "kind": "Mobile app",
+          "k": "47s",
+          "kl": "to assign a driver"
+        },
+        {
+          "slug": "kitab",
+          "client": "Kitab",
+          "line": "Lessons that keep working without a connection.",
+          "kind": "Web platform",
+          "k": "92%",
+          "kl": "finish a course"
+        },
+        {
+          "slug": "sihha",
+          "client": "Sihha",
+          "line": "Patient booking for 12 clinics, in three languages.",
+          "kind": "Mobile app",
+          "k": "−40%",
+          "kl": "no-shows"
+        },
+        {
+          "slug": "saltpan",
+          "client": "Saltpan Energy",
+          "line": "AI alerts that catch solar faults before the morning shift.",
+          "kind": "AI",
+          "k": "18%",
+          "kl": "faults caught early"
+        },
+        {
+          "slug": "medina",
+          "client": "Medina UI",
+          "line": "One design system for four banking apps.",
+          "kind": "Design",
+          "k": "4",
+          "kl": "apps share it"
+        },
+        {
+          "slug": "atlas",
+          "client": "Atlas Telecom",
+          "line": "A WhatsApp assistant that answers in Hassaniya and French.",
+          "kind": "AI",
+          "k": "82%",
+          "kl": "answered without an agent"
+        }
+      ]
+    },
+    "services": {
+      "k": "Services",
+      "h": "Design, engineering and AI under one roof.",
+      "sub": "One team from the first sketch to the weekly release, in Arabic, French and English."
+    },
+    "how": {
+      "k": "How we work",
+      "h": "A plan you approve, then a demo every week.",
+      "sub": "Four steps, fixed milestones, and everything visible in your client space.",
+      "promises": [
+        [
+          "Written plan with a fixed price",
+          "Nothing starts until you approve scope, timeline and price."
+        ],
+        [
+          "A demo every week",
+          "You see real progress, not reports."
+        ],
+        [
+          "You own everything",
+          "Code, designs and accounts are yours from day one."
+        ],
+        [
+          "Pay per milestone",
+          "Bankily, Masrvi, Sedad or bank transfer."
+        ]
+      ]
+    },
+    "about": {
+      "k": "About",
+      "h": "A product studio in Nouakchott.",
+      "sub": "BJB SUARL brings designers, engineers and AI specialists together to build software that works for people here first.",
+      "storyH": "Our story",
+      "story": "[YOUR STORY: when BJB started, why, and what you are proud of. Two or three short paragraphs.]",
+      "valuesH": "What we care about",
+      "values": [
+        [
+          "Local first",
+          "Arabic, French and English, weak networks and local payments are the starting point, not an afterthought."
+        ],
+        [
+          "Clear",
+          "Plain words, written plans and no surprises on the invoice."
+        ],
+        [
+          "Built to last",
+          "Clean code, documented, and handed over to you."
+        ]
+      ],
+      "teamH": "The team",
+      "teamNote": "Team photos and names will be added before launch."
+    },
+    "contact": {
+      "k": "Contact",
+      "h": "Talk to the team.",
+      "sub": "For a new project, the project form gets you a draft scope faster.",
+      "form": "Start a project",
+      "wa": "WhatsApp",
+      "waV": "+222 [NUMBER]",
+      "waD": "Fastest, every day",
+      "phone": "Phone",
+      "phoneV": "+222 [NUMBER]",
+      "phoneD": "Sunday to Thursday, 9:00 to 17:00",
+      "email": "Email",
+      "emailV": "[EMAIL]",
+      "emailD": "We reply within one working day",
+      "office": "Office",
+      "officeV": "Nouakchott, Mauritania",
+      "officeD": "By appointment"
+    },
+    "privacy": {
+      "h": "Privacy notice",
+      "updated": "Draft, to be reviewed before launch.",
+      "body": [
+        [
+          "What we collect",
+          "The details you send us in the project form or in your client space: name, phone or WhatsApp number, email, company and project details."
+        ],
+        [
+          "Why",
+          "To answer you, prepare a plan, run your project and send invoices. We do not sell your data."
+        ],
+        [
+          "Where it is stored",
+          "On servers we control, with backups. Files and receipts are stored encrypted."
+        ],
+        [
+          "Your rights",
+          "You can ask us to see, correct or delete your data at any time by WhatsApp or email."
+        ]
+      ]
+    },
+    "terms": {
+      "h": "Terms of use",
+      "updated": "Draft, to be reviewed before launch.",
+      "body": [
+        [
+          "Using this website",
+          "The content on this site is for information. Packages are examples, not offers."
+        ],
+        [
+          "Projects",
+          "Every project is governed by its own written plan and agreement, signed by both sides."
+        ],
+        [
+          "Payments",
+          "Invoices are paid per milestone by Bankily, Masrvi, Sedad or bank transfer, as set out in the plan."
+        ],
+        [
+          "Contact",
+          "BJB SUARL, Nouakchott, Mauritania."
+        ]
+      ]
+    },
+    "notFound": {
+      "h": "This page went for a walk in the dunes.",
+      "sub": "The link may be old, or the page has moved.",
+      "home": "Back to home",
+      "work": "See our work"
+    },
+    "ai": {
+      "k": "AI tools",
+      "h": "AI that works in Arabic, French and English.",
+      "h2": "It also understands Hassaniya.",
+      "sub": "We build assistants, document readers, forecasts and automations on your own data. A person at your company always stays in charge.",
+      "tools": [
+        [
+          "Customer assistant",
+          "Answers your customers on WhatsApp and your website, from your own documents, and hands over to your team when needed."
+        ],
+        [
+          "Document reader",
+          "Reads scanned Arabic and French documents, fills your forms and flags what needs a person."
+        ],
+        [
+          "Forecasts",
+          "Predicts demand, stock and cash a few weeks ahead, with a likely range you can trust."
+        ],
+        [
+          "Automations",
+          "Sends invoices, follows up orders and writes weekly reports so your team can do real work."
+        ]
+      ],
+      "trustH": "Built to be trusted",
+      "trust": [
+        [
+          "Your data stays yours",
+          "Hosted on servers you control. Never used to train public models."
+        ],
+        [
+          "A person decides",
+          "The AI drafts and suggests. Your team approves anything that matters."
+        ],
+        [
+          "Measured",
+          "Every answer is logged, so you can see what it said and why."
+        ]
+      ],
+      "cta": "Describe your AI idea"
+    },
+    "client": {
+      "k": "Client space",
+      "h": "Your project, in one place.",
+      "sub": "Approve designs, follow each milestone, message the team and pay invoices. The client space opens with your first project.",
+      "points": [
+        "Approve designs and milestones",
+        "Message the team in your language",
+        "Pay with Bankily, Masrvi, Sedad or bank transfer"
+      ],
+      "soon": "Client sign in arrives in the next release. Your project lead sends you an invitation.",
+      "contact": "Talk to the team"
+    }
+  },
+  "start": {
+    "metaTitle": "Start a project",
+    "stepOf": "Step {n} of 4",
+    "saveLeave": "Save and leave",
+    "saved": "Saved on this device",
+    "back": "Back",
+    "continue": "Continue",
+    "send": "Send my project",
+    "sending": "Sending…",
+    "steps": [
+      [
+        "What are you building",
+        "Tell us your idea",
+        "Two or three sentences are enough. BJB AI turns them into a first scope you can check."
+      ],
+      [
+        "About you",
+        "A little about your business",
+        "This helps us bring the right people and examples to the call."
+      ],
+      [
+        "How we reach you",
+        "Where should we reply?",
+        "We reply within one working day, on the channel you choose."
+      ],
+      [
+        "Check and send",
+        "Check your project",
+        "Nothing to pay and nothing to sign yet."
+      ]
+    ],
+    "idea": "Describe your idea in your own words",
+    "ideaHint": "Arabic, French or English.",
+    "ideaPh": "For example: a booking app for our 3 clinics, with WhatsApp reminders.",
+    "kindsL": "Or pick what fits (any number)",
+    "kinds": [
+      "Website",
+      "Mobile app",
+      "Client portal",
+      "AI assistant",
+      "Booking system",
+      "Dashboard",
+      "Automation",
+      "Not sure yet"
+    ],
+    "draftK": "BJB AI · draft scope",
+    "draftSoon": "After you send, BJB AI drafts a first scope from your idea and a person at BJB checks it before we reply.",
+    "business": "Business or organisation name",
+    "fieldL": "Your field",
+    "fields": [
+      "Logistics",
+      "Health",
+      "Education",
+      "Retail",
+      "Energy and mining",
+      "Public sector",
+      "Other"
+    ],
+    "langsL": "Languages your users need",
+    "langs": [
+      "Arabic",
+      "French",
+      "English",
+      "Hassaniya (voice)"
+    ],
+    "whenL": "When do you want to launch?",
+    "whens": [
+      "As soon as possible",
+      "In 1 to 3 months",
+      "In 3 to 6 months",
+      "Just exploring"
+    ],
+    "noBudget": "We do not ask for a budget here. After the call we send a written plan with a fixed price.",
+    "name": "Your full name",
+    "phone": "WhatsApp number",
+    "phoneErr": "Enter the 8 digits of your WhatsApp number.",
+    "email": "Email (optional)",
+    "emailErr": "This email does not look right.",
+    "replyL": "Reply to me in",
+    "reachL": "Best way to reach you",
+    "reach": [
+      "WhatsApp",
+      "Phone call",
+      "Email"
+    ],
+    "consent": "BJB may contact me about this project. See the privacy notice.",
+    "consentErr": "Please accept so we can contact you.",
+    "required": "This field is needed.",
+    "sumIdea": "Your idea",
+    "sumBusiness": "Business",
+    "sumContact": "Contact",
+    "edit": "Edit",
+    "nextH": "What happens next",
+    "next": [
+      [
+        "We read it today",
+        "A person at BJB checks your idea and the draft scope."
+      ],
+      [
+        "A 30 minute call",
+        "In your language, by WhatsApp or phone, within 2 working days."
+      ],
+      [
+        "A written plan with a fixed price",
+        "Milestones, team and timeline, within 3 days of the call."
+      ],
+      [
+        "You decide",
+        "Nothing to pay until you sign."
+      ]
+    ],
+    "sentH": "Thank you, {name}. Your project is with us.",
+    "sentP": "We will contact you by {channel} within one working day.",
+    "ref": "Your reference",
+    "sentClient": "See similar projects while you wait",
+    "home": "Back to home",
+    "talkH": "Prefer to talk first?",
+    "talkP": "Message us on WhatsApp and we fill this in with you.",
+    "error": "Something went wrong. Your answers are safe on this device. Please try again."
+  }
+}
