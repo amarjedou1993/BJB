@@ -378,7 +378,7 @@ class Gen:
         if len(paths) < 2 or not dict(paths[0].attrs).get("d", "").startswith("M16 1 31 16"):
             return None
         fill = dict(paths[0].attrs).get("fill", "").upper()
-        dark = any(re.search(r"(^|[\s-])(ft|hz|dark|night|foot|side|sb|nv)", c or "") for c in self.anc)
+        dark = any(re.search(r"(^|[\s-])(ft|hz|dark|night|foot|side|sb|nv|xapp|xcardx)", c or "") for c in self.anc)
         tone = "onDark" if fill in ("#FFFFFF", "#FFF") or dark else "color"
         return '<LogoMark tone="%s" size={%s} />' % (tone, a.get("width", "30"))
 
@@ -425,7 +425,10 @@ class Gen:
         if tag in VOID:
             return "<%s%s />" % (jtag, at)
         ispre = pre or tag == "pre"
-        self.anc.append(dict(n.attrs).get("class") or "")
+        _a = dict(n.attrs)
+        # class names, plus a marker when the element paints a dark navy background inline
+        _dark_bg = re.search(r"background[^;]*#(29275F|15143A|14132E|201E4D|1B193C|363371)", _a.get("style") or "", re.I)
+        self.anc.append((_a.get("class") or "") + (" dark" if _dark_bg else ""))
         inner = "".join(self.node(k, ispre) for k in n.kids)
         self.anc.pop()
         return "<%s%s>%s</%s>" % (jtag, at, inner, jtag)
@@ -456,6 +459,19 @@ def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=F
         if first is not None:
             first.attrs = [(a, v) for a, v in first.attrs if a != "dir"] + [("dir", "{{__dir}}")]
     jsx = "".join(g.node(k) for k in p.root.kids if not (isinstance(k, str) and not k.strip()))
+    # Logo: the name "BJB" is the logo, drawn as SVG (LogoMark). Where the board writes "BJB"
+    # in text beside the old mark, that text becomes the SVG wordmark at the same letter height;
+    # "BJB SUARL" becomes the wordmark followed by "SUARL". Elsewhere (badges, app sidebars) the
+    # wordmark takes the old mark's place.
+    jsx = re.sub(r'<LogoMark (tone="\w+") size=\{\d+\} />(?:\{" "\})?<b className="d" style=\{\{"fontSize": "(\d+)px"[^}]*\}\}>\{T\("BJB"\)\}</b>',
+                 r'<LogoMark \1 cap={\2} />', jsx)
+    jsx = re.sub(r'<LogoMark (tone="\w+") size=\{\d+\} />(<b className="d" style=\{\{"fontSize": "(\d+)px"[^}]*\}\}>)\{T\("BJB SUARL"\)\}</b>',
+                 r'<LogoMark \1 cap={\3} />\2{"SUARL"}</b>', jsx)
+    # Inside the dark app badges the wordmark is white.
+    jsx = re.sub(r'(<span className="xapp"[^>]*>|<span style=\{\{[^}]*"background": "#14132E"[^}]*\}\}>)<LogoMark tone="color"',
+                 r'\1<LogoMark tone="onDark"', jsx)
+    # The giant footer word already spells B J B: the small mark after it goes.
+    jsx = re.sub(r'(<span>\{T\("B"\)\}</span>)<LogoMark tone="\w+" size=\{\d+\} />', r'\1', jsx)
     root_el = next((k for k in tops if k.tag not in ("helmet",)), None)
     rc = None
     if root_el is not None:

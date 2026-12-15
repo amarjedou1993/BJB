@@ -1,7 +1,7 @@
 "use client";
+import { LogoMark as Mark } from "@/components/logo";
 import * as React from "react";
 import { Link } from "@/i18n/navigation";
-import { LogoMark as Mark } from "@/components/logo";
 
 /** Stand-in for the design canvas base class: a plain React class component. */
 export class DCLogic<P = Record<string, unknown>, S = Record<string, unknown>> extends React.Component<P, S> {}
@@ -33,8 +33,25 @@ export function L({ href = "#", ...rest }: LProps) {
   return <a href={href} {...rest} />;
 }
 
-export function LogoMark({ tone = "color", size = 30 }: { tone?: "color" | "onDark"; size?: number }) {
-  return <Mark tone={tone} title="" className="" style={{ height: size, width: "auto", display: "block" }} />;
+/**
+ * The BJB logo is the name itself, drawn as SVG. `cap` replaces a "BJB" the board wrote in text
+ * (its font size in px); `named` means the board already writes a longer name such as
+ * "BJB SUARL", so nothing extra is drawn; otherwise the wordmark takes the old mark's place.
+ */
+export function LogoMark({
+  tone = "color",
+  size = 30,
+  cap,
+  named = false,
+}: {
+  tone?: "color" | "onDark";
+  size?: number;
+  cap?: number;
+  named?: boolean;
+}) {
+  if (named) return null;
+  const h = cap ? Math.round(cap * 0.72) : Math.round(size * 0.45);
+  return <Mark tone={tone} title={cap ? "BJB" : ""} className="" style={{ height: h, width: "auto", display: "block" }} />;
 }
 
 export const idT = (x: unknown) => x;
