@@ -1,0 +1,275 @@
+// BJB web app database.
+// Auth tables (User, Session, Account, Verification, TwoFactor) follow Better Auth 1.7
+// with the magic-link and two-factor plugins. The rest is the BJB domain.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  client
+  team
+  admin
+}
+
+model User {
+  id               String    @id
+  name             String
+  email            String    @unique
+  emailVerified    Boolean   @default(false)
+  image            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  twoFactorEnabled Boolean?  @default(false)
+  role             String    @default("client") // client | team | admin
+  phone            String?
+  locale           String    @default("fr")
+  clientId         String?
+  client           Client?   @relation(fields: [clientId], references: [id])
+  sessions         Session[]
+  accounts         Account[]
+  twoFactors       TwoFactor[]
+  messages         Message[]
+  leadsOwned       Lead[]    @relation("LeadOwner")
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model TwoFactor {
+  id                      String    @id
+  secret                  String
+  backupCodes             String
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime?
+
+  @@index([userId])
+  @@map("twoFactor")
+}
+
+// ---------------------------------------------------------------- BJB domain
+
+/// A company or organisation BJB works for.
+model Client {
+  id        String    @id @default(cuid())
+  name      String
+  field     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  users     User[]
+  projects  Project[]
+  leads     Lead[]
+}
+
+enum LeadStatus {
+  new
+  contacted
+  call_booked
+  plan_sent
+  won
+  lost
+}
+
+/// A brief sent from "Start a project".
+model Lead {
+  id        String     @id @default(cuid())
+  ref       String     @unique
+  status    LeadStatus @default(new)
+  idea      String
+  kinds     Int[]
+  business  String
+  field     Int
+  langs     Int[]
+  launchIn  Int
+  name      String
+  phone     String
+  email     String?
+  replyIn   String
+  reach     Int
+  locale    String
+  draft     Json?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  ownerId   String?
+  owner     User?      @relation("LeadOwner", fields: [ownerId], references: [id])
+  clientId  String?
+  client    Client?    @relation(fields: [clientId], references: [id])
+
+  @@index([status, createdAt])
+}
+
+enum ProjectStatus {
+  discovery
+  design
+  build
+  launch
+  run
+  paused
+  done
+}
+
+model Project {
+  id         String        @id @default(cuid())
+  clientId   String
+  client     Client        @relation(fields: [clientId], references: [id])
+  title      String
+  status     ProjectStatus @default(discovery)
+  startedAt  DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  milestones Milestone[]
+  messages   Message[]
+  files      FileAsset[]
+  invoices   Invoice[]
+}
+
+enum MilestoneStatus {
+  later
+  in_progress
+  in_review
+  approved
+}
+
+model Milestone {
+  id         String          @id @default(cuid())
+  projectId  String
+  project    Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  position   Int
+  title      String
+  dueOn      DateTime?
+  status     MilestoneStatus @default(later)
+  approvedAt DateTime?
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model FileAsset {
+  id         String   @id @default(cuid())
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name       String
+  size       Int
+  mime       String
+  storageKey String
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+}
+
+enum InvoiceStatus {
+  draft
+  sent
+  receipt_uploaded
+  paid
+  rejected
+}
+
+model Invoice {
+  id        String        @id @default(cuid())
+  number    String        @unique
+  projectId String
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  amountMru Int
+  dueOn     DateTime
+  status    InvoiceStatus @default(draft)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  receipts  Receipt[]
+}
+
+enum ReceiptStatus {
+  waiting
+  accepted
+  rejected
+}
+
+model Receipt {
+  id         String        @id @default(cuid())
+  invoiceId  String
+  invoice    Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  method     String // bankily | masrvi | sedad | transfer
+  storageKey String
+  status     ReceiptStatus @default(waiting)
+  note       String?
+  createdAt  DateTime      @default(now())
+  checkedAt  DateTime?
+}
+
+/// Every email and WhatsApp message the app sends. In development nothing leaves:
+/// open /dev/outbox to read them.
+model Outbox {
+  id        String   @id @default(cuid())
+  channel   String // email | whatsapp
+  to        String
+  subject   String?
+  body      String
+  link      String?
+  sentAt    DateTime?
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

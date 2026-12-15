@@ -1,0 +1,532 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T12:50:00Z"
+ },
+ "title": "BJB web app mockups v13",
+ "launch": {
+  "view": "canvas",
+  "page": "desktop"
+ },
+ "pages": [
+  {
+   "id": "desktop",
+   "name": "Desktop"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile"
+  },
+  {
+   "id": "flows",
+   "name": "Flows and states"
+  },
+  {
+   "id": "pages",
+   "name": "New pages"
+  }
+ ],
+ "boards": {
+  "Admin.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "title": "Admin space",
+   "w": 1440,
+   "x": 4560,
+   "y": 0,
+   "page": "desktop"
+  },
+  "CaseStudy.dc.html": {
+   "expand": "fill",
+   "h": 5000,
+   "is_interactive": true,
+   "title": "Public site: case study",
+   "w": 1440,
+   "x": 1520,
+   "y": 0,
+   "page": "desktop"
+  },
+  "Client.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "title": "Client space",
+   "w": 1440,
+   "x": 3040,
+   "y": 0,
+   "page": "desktop"
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 7000,
+   "is_interactive": true,
+   "title": "Public site: home",
+   "w": 1440,
+   "x": 0,
+   "y": 0,
+   "page": "desktop"
+  },
+  "AI.dc.html": {
+   "expand": "fill",
+   "h": 5600,
+   "is_interactive": true,
+   "title": "Public site: AI tools",
+   "w": 1440,
+   "x": 6080,
+   "y": 0,
+   "page": "desktop"
+  },
+  "WorkIndex.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3600,
+   "title": "New page: Work",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Services.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "title": "New page: Services",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HowWeWork.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5200,
+   "title": "New page: How we work",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "title": "New page: About",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClientSpace.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "title": "New page: Client space (public)",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Packages.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "title": "New page: Packages",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Contact.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "New page: Contact",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Privacy.dc.html": {
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "New page: Privacy",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Terms.dc.html": {
+   "x": 12160,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "New page: Terms",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NotFound.dc.html": {
+   "x": 13680,
+   "y": 0,
+   "w": 1440,
+   "h": 1400,
+   "title": "New page: 404",
+   "page": "pages",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 6200,
+   "title": "Mobile: home (EN, switch to FR or AR)",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileHomeAr.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 6200,
+   "title": "Mobile: home (Arabic)",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileAI.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 5200,
+   "title": "Mobile: AI tools (EN, FR, AR)",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileCase.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 4200,
+   "title": "Mobile: case study",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileClient.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile: client space (tweak demo state)",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientFirst.dc.html": {
+   "x": 0,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: first visit",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientInbox.dc.html": {
+   "x": 470,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: inbox",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientPay.dc.html": {
+   "x": 940,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: pay an invoice",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientEmpty.dc.html": {
+   "x": 1410,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: no project yet",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientLoading.dc.html": {
+   "x": 1880,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: loading",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientOffline.dc.html": {
+   "x": 2350,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: offline",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientUpload.dc.html": {
+   "x": 2820,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: upload failed",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MClientRejected.dc.html": {
+   "x": 3290,
+   "y": 1830,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile client space: receipt rejected",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileAdmin.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile: admin (team, Today/Inbox/Leads)",
+   "page": "mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StartProject.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Start a project (tweak step)",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StartReview.dc.html": {
+   "x": 1540,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Start a project: check and send",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MStart1.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: idea, before the AI draft",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MStart3.dc.html": {
+   "x": 3550,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: contact, with an error",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MStartSent.dc.html": {
+   "x": 4020,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: sent",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignIn.dc.html": {
+   "x": 4590,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign in (tweak view and language)",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignInTeam.dc.html": {
+   "x": 6130,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign in: team, wrong code",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MSignIn.dc.html": {
+   "x": 7670,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: sign-in link sent",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MSignInAr.dc.html": {
+   "x": 8140,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone: Arabic, link expired",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStates.dc.html": {
+   "x": 0,
+   "y": 3230,
+   "w": 1440,
+   "h": 900,
+   "title": "Admin: empty, loading, error and receipt check",
+   "page": "flows",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "AI.dc.html",
+  "CaseStudy.dc.html",
+  "Client.dc.html",
+  "Admin.dc.html",
+  "WorkIndex.dc.html",
+  "Services.dc.html",
+  "HowWeWork.dc.html",
+  "About.dc.html",
+  "ClientSpace.dc.html",
+  "Packages.dc.html",
+  "Contact.dc.html",
+  "Privacy.dc.html",
+  "Terms.dc.html",
+  "NotFound.dc.html",
+  "MobileHome.dc.html",
+  "MobileHomeAr.dc.html",
+  "MobileAI.dc.html",
+  "MobileCase.dc.html",
+  "MobileClient.dc.html",
+  "MClientFirst.dc.html",
+  "MClientInbox.dc.html",
+  "MClientPay.dc.html",
+  "MClientEmpty.dc.html",
+  "MClientLoading.dc.html",
+  "MClientOffline.dc.html",
+  "MClientUpload.dc.html",
+  "MClientRejected.dc.html",
+  "MobileAdmin.dc.html",
+  "StartProject.dc.html",
+  "StartReview.dc.html",
+  "MStart1.dc.html",
+  "MStart3.dc.html",
+  "MStartSent.dc.html",
+  "SignIn.dc.html",
+  "SignInTeam.dc.html",
+  "MSignIn.dc.html",
+  "MSignInAr.dc.html",
+  "AdminStates.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "kind": "title1",
+   "maxW": 7400,
+   "text": "BJB web app v13: desktop",
+   "x": 0,
+   "y": -320,
+   "page": "desktop"
+  },
+  "placeholder": {
+   "fill": "orange",
+   "size": 24,
+   "text": "Every name, project, quote, figure and invoice on these screens is placeholder content. None of it is a real BJB client or result.",
+   "w": 520,
+   "x": -640,
+   "y": 0,
+   "page": "desktop"
+  },
+  "t_pages": {
+   "kind": "title1",
+   "maxW": 15120,
+   "text": "BJB web app v13: new pages",
+   "x": 0,
+   "y": -320,
+   "page": "pages"
+  },
+  "t_mobile": {
+   "kind": "title1",
+   "maxW": 4000,
+   "text": "BJB web app v13: mobile (390 px)",
+   "x": 0,
+   "y": -320,
+   "page": "mobile"
+  },
+  "t_states": {
+   "kind": "title1",
+   "maxW": 3700,
+   "text": "Client space on a phone: first visit and states",
+   "x": 0,
+   "y": 1500,
+   "page": "flows"
+  },
+  "t_start": {
+   "kind": "title1",
+   "maxW": 8600,
+   "text": "Start a project and sign in",
+   "x": 0,
+   "y": -320,
+   "page": "flows"
+  },
+  "t_admin": {
+   "kind": "title1",
+   "maxW": 3000,
+   "text": "Admin: states",
+   "x": 0,
+   "y": 2900,
+   "page": "flows"
+  },
+  "changes": {
+   "fill": "yellow",
+   "size": 20,
+   "w": 520,
+   "x": -640,
+   "y": 420,
+   "page": "desktop",
+   "text": "Changes in v13\n\n1. Phone layouts for home (EN, FR, AR), AI tools, case study, client space and admin.\n2. Home trimmed from 16 to 10 sections, with pause buttons on everything that moves.\n3. One nav and one footer on every page.\n4. New pages: Work, Services, Packages, How we work, About, Contact, Privacy, Terms, 404.\n5. Start a project in 4 steps with a BJB AI draft scope and no budget question.\n6. Sign in: email link for clients, password and 6 digit code for the team.\n7. Client space states: first visit, empty, loading, offline, upload failed, receipt rejected.\n8. Case study side card shows what we built, not packages.\n9. AI page: Arabic, French and English, also Hassaniya; hero switches to FR and AR."
+  }
+ },
+ "designSystems": []
+}

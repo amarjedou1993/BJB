@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, localeDir } from "@/i18n/routing";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/reem-kufi";
@@ -46,9 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           >
             {t("skip")}
           </a>
-          <SiteHeader />
           <main id="main">{children}</main>
-          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

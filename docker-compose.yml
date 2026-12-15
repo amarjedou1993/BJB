@@ -1,0 +1,21 @@
+# Local database for development. Start it with `npm run db:up` (needs Docker Desktop).
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bjb
+      POSTGRES_PASSWORD: bjb
+      POSTGRES_DB: bjb
+    ports:
+      - "5432:5432"
+    volumes:
+      - bjb-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bjb -d bjb"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  bjb-db:

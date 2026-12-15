@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BJB: AI tools</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*{box-sizing:border-box}
+.pg{--ink:#0E1512;--g:#5B635E;--ind:#0D5C3F;--ind2:#0A4A33;--indl:#E6F0EA;--sun:#E0A526;--ln:#E3E5E1;--mist:#F3F4F1;--ok:#0D7A50;font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow-x:clip;font-size:16px}
+.pg[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.d{font-family:'Archivo','IBM Plex Sans Arabic',sans-serif;font-stretch:116%;font-weight:760;letter-spacing:-0.028em}
+.pg[dir=rtl] .d,.ar{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+a{color:#0D5C3F;text-decoration:none}a:hover{color:#0A4A33;text-decoration:underline}
+button,input,textarea,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.av{border-radius:999px;flex:none;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background .25s,border-color .25s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s;text-decoration:none;white-space:nowrap}
+.btn:hover{text-decoration:none}.btn:active{transform:scale(.97)}
+.bp{background:#0D5C3F;color:#FFFFFF}.bp:hover{background:#0A4A33;color:#FFFFFF;box-shadow:0 10px 28px -8px rgba(13,92,63,.55)}
+.bo{background:#FFFFFF;color:#0E1512;border-color:#D3D7D1}.bo:hover{border-color:#0E1512;color:#0E1512}
+.bk{background:#0E1512;color:#FFFFFF}.bk:hover{background:#000000;color:#FFFFFF}
+.bw{background:#FFFFFF;color:#0E1512}.bw:hover{background:#EEF0EC;color:#0E1512}
+.bg{background:#E0A526;color:#0E1512}.bg:hover{background:#EBB43C;color:#0E1512;box-shadow:0 10px 30px -8px rgba(224,165,38,.6)}
+.lk{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:16px;min-height:44px}
+.lk svg{transition:transform .25s}.lk:hover svg{transform:translateX(3px)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(14,21,18,.07)}
+.nl{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:none;background:none;font-size:14.5px;font-weight:500;color:#1F2823;cursor:pointer;border-radius:10px;transition:color .2s,background .2s}
+.nl:hover{color:#0E1512;background:#F0F2EE;text-decoration:none}
+.seg{display:inline-flex;padding:4px;background:#ECEEEA;border-radius:999px;gap:2px}
+.seg button{min-height:36px;padding:0 16px;border:none;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:#47504B;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.seg button.on{background:#FFFFFF;color:#0E1512;box-shadow:0 1px 3px rgba(14,21,18,.14),0 1px 1px rgba(14,21,18,.06)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #DDE0DB;background:#FFFFFF;font-size:13.5px;color:#39423D;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:#0D5C3F;color:#0D5C3F;background:#F5FAF7}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.card{background:#FFFFFF;border:1px solid #E3E5E1;border-radius:22px;transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(14,21,18,.35)}
+.mut{color:#5B635E}
+.tile{position:relative;overflow:hidden;border-radius:28px;background:#F3F4F1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 40px 0}
+.tile .art{transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.tile:hover .art{transform:translateY(-8px) scale(1.015)}
+.scr{position:absolute;inset:0;opacity:0;transform:scale(.97) translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.mini{font-size:11px;color:#0E1512}
+.mrow{display:flex;align-items:center;gap:8px}
+.bar{height:6px;border-radius:99px;background:#E9ECE7;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:#0D5C3F}
+.faq{border-bottom:1px solid #E3E5E1}
+.faq button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px;padding:0;border:none;background:none;font-size:20px;font-weight:600;text-align:start;cursor:pointer;color:#0E1512}
+.faq .pl{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.faq.open .pl{transform:rotate(45deg)}
+.lat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3 41 22 22 41 3 22Z M22 13 31 22 22 31 13 22Z M0 0 5 0 0 5Z M44 0 39 0 44 5Z M0 44 5 44 0 39Z M44 44 39 44 44 39Z' fill='none' stroke='%23CDBE9E' stroke-width='1'/%3E%3C/svg%3E")}
+.latd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3 41 22 22 41 3 22Z M22 13 31 22 22 31 13 22Z M0 0 5 0 0 5Z M44 0 39 0 44 5Z M0 44 5 44 0 39Z M44 44 39 44 44 39Z' fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E")}
+.mq{display:flex;gap:80px;width:max-content;animation:mq 50s linear infinite}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rise{animation:rise 1.2s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(12px)}}
+.dev{animation:dev 1.7s .3s cubic-bezier(.16,.8,.1,1) both}
+@keyframes dev{from{opacity:0;transform:translateY(110px) scale(.92)}}
+.bob{animation:bob 7s ease-in-out infinite}
+.bob2{animation:bob 8s 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.2,1.1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:99px;background:#8E978F;animation:dot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.grow{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.7,.1,1) both}
+@keyframes grow{from{transform:scaleY(.05)}}
+.draw{stroke-dasharray:900;animation:draw 2.2s .6s cubic-bezier(.3,.6,.1,1) both}
+@keyframes draw{from{stroke-dashoffset:900}}
+.night{background:#07140E;color:#EEF2EE}
+html{scroll-behavior:smooth}
+a,button{-webkit-tap-highlight-color:transparent}
+.btn{transition:background .35s cubic-bezier(.2,.8,.2,1),color .35s,border-color .35s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.lift,.card{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1),border-color .3s}
+@keyframes srIn{from{opacity:0;transform:translateY(56px) scale(.985);filter:blur(8px)}}
+@supports (animation-timeline:view()){.sr{animation:srIn linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+.wrap{padding:0 20px}
+.g2,.g3,.g4,.split{grid-template-columns:1fr!important}
+.hide-m{display:none!important}
+.h1{font-size:46px!important}
+.h2{font-size:36px!important}
+}
+
+.tru-dot{width:8px;height:8px;border-radius:9px;background:#0D7A50;flex:none;animation:tpulse 2.2s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 rgba(63,208,139,.55)}70%,100%{box-shadow:0 0 0 10px rgba(63,208,139,0)}}
+footer.ft{position:relative;overflow:clip;background:#07140E;color:#C9D3CC;margin:12px;border-radius:40px;font-size:14.5px}
+.ft-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:64px;padding-top:96px;padding-bottom:28px}
+.ft-sun{position:absolute;left:50%;bottom:-420px;width:900px;height:640px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(224,165,38,.42),rgba(224,165,38,.12) 55%,transparent);filter:blur(10px);animation:ftsun 9s ease-in-out infinite alternate}
+@keyframes ftsun{to{transform:translateY(-40px) scale(1.06)}}
+.ft-top{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
+.ft-h{margin:0;font-size:64px;line-height:1.02;color:#FFFFFF;text-wrap:balance}
+.ft-form{border-radius:32px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:26px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(12px)}
+.ft-field{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF}
+.ft-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:0 18px;font-size:15.5px;color:#0E1512}
+.ft-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft-picks a{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.06);color:#EEF2EE;font-weight:600;font-size:14px;text-decoration:none;transition:background .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ft-picks a:hover{background:rgba(255,255,255,.12);color:#FFFFFF;transform:translateY(-2px);text-decoration:none}
+.ft-picks a svg{color:#E0A526}
+.ft-mid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1.3fr;gap:28px;padding-top:44px;border-top:1px solid rgba(255,255,255,.08)}
+.ft-col{display:flex;flex-direction:column;gap:12px}
+.ft-col b{color:#FFFFFF;font-size:13.5px;margin-bottom:4px}
+.ft-col a,.ft-bot a{color:#A9B5AD;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s,background-size .45s cubic-bezier(.2,.8,.2,1);align-self:flex-start}
+.ft-col a:hover,.ft-bot a:hover{color:#FFFFFF;background-size:100% 1px;text-decoration:none}
+.ft-soc{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#DDE5DF;transition:background .3s,transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.ft-soc:hover{background:#E0A526;color:#0E1512;transform:translateY(-3px) rotate(-4deg)}
+.ft-office{border-radius:26px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.ft-ping{transform-box:fill-box;transform-origin:center;animation:ftping 2.4s cubic-bezier(.2,.7,.1,1) infinite}
+@keyframes ftping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.ft-word{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:.02em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(160px,27vw,380px);line-height:.78;letter-spacing:-.04em;margin:0 0 -6px;user-select:none;view-timeline-name:--ftw}
+.ft-word span{display:inline-block;background:linear-gradient(180deg,#1E4A35 0%,#0C2419 70%,#07140E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft-mark{position:absolute;width:13%;top:-6%;inset-inline-end:7%;animation:ftspin 18s linear infinite;filter:drop-shadow(0 20px 40px rgba(224,165,38,.35))}
+@keyframes ftspin{to{transform:rotate(360deg)}}
+@supports (animation-timeline:view()){.ft-word span{animation:ftrise linear both;animation-timeline:--ftw;animation-range:entry 0% cover 45%}.ft-word span:nth-child(2){animation-range:entry 8% cover 50%}.ft-word span:nth-child(3){animation-range:entry 16% cover 55%}}
+@keyframes ftrise{from{transform:translateY(60%);opacity:0}}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8E9C93}
+.ft-up{width:42px;height:42px;border-radius:99px;display:grid!important;place-items:center;background:#FFFFFF!important;color:#0E1512!important;transition:transform .45s cubic-bezier(.2,.8,.2,1)!important}
+.ft-up:hover{transform:translateY(-4px)}
+@media (max-width:900px){.ft-top,.ft-mid{grid-template-columns:1fr 1fr}.ft-h{font-size:40px}}
+</style>
+
+<style>
+.lnav{position:sticky;top:0;z-index:20;background:rgba(7,20,14,.86);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+.lnav a.ll{color:#B7C2BA;font-size:13.5px;font-weight:500;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;text-decoration:none;transition:color .2s}
+.lnav a.ll:hover{color:#FFFFFF}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.fl{position:absolute;border-radius:20px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:bob 7s ease-in-out infinite}
+.tool{padding:120px 0;border-top:1px solid #E3E5E1}
+.tool.alt{background:#F3F4F1}
+.th2{margin:0;font-size:58px;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0;font-size:20px;line-height:1.55;color:#47504B;max-width:560px}
+.stage{border-radius:32px;background:#FFFFFF;box-shadow:0 1px 0 rgba(14,21,18,.04),0 50px 100px -50px rgba(14,21,18,.35),inset 0 0 0 1px #E6E8E3;overflow:hidden}
+.qchip{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 18px;border-radius:16px;border:1px solid #E3E5E1;background:#FFFFFF;font-size:15px;color:#0E1512;cursor:pointer;text-align:start;transition:border-color .2s,background .2s,transform .2s}
+.qchip:hover{transform:translateY(-2px);border-color:#9DC3AE}
+.qchip.on{border-color:#0D5C3F;background:#F1F7F3}
+.bub{max-width:82%;padding:14px 18px;font-size:15.5px;line-height:1.55;animation:popA .45s cubic-bezier(.2,.8,.2,1) both}
+.bub.a2{animation-name:popB}
+@keyframes popA{from{opacity:0;transform:translateY(16px) scale(.96)}}@keyframes popB{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.fld{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid #E6E8E3;background:#FFFFFF;cursor:pointer;text-align:start;font-size:14.5px;transition:border-color .2s,background .2s}
+.fld.on{border-color:#E0A526;background:#FFF8E8}
+.scanA,.scanB{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,rgba(224,165,38,0),#E0A526,rgba(224,165,38,0));box-shadow:0 0 24px 6px rgba(224,165,38,.35)}
+.scanA{animation:scanA 1.6s cubic-bezier(.4,0,.2,1) 1 both}.scanB{animation:scanB 1.6s cubic-bezier(.4,0,.2,1) 1 both}
+@keyframes scanA{from{top:0;opacity:1}to{top:100%;opacity:0}}@keyframes scanB{from{top:0;opacity:1}to{top:100%;opacity:0}}
+.box{position:absolute;border-radius:6px;transition:background .3s,outline-color .3s,box-shadow .3s}
+.node{display:flex;flex-direction:column;align-items:center;gap:12px;width:150px;text-align:center}
+.nic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;transition:background .4s,color .4s,box-shadow .4s,transform .4s}
+.pulseA,.pulseB{animation-duration:3.2s;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:both}
+.pulseA{animation-name:flowA}.pulseB{animation-name:flowB}
+@keyframes flowA{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes flowB{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+.logl{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF0EC;font-size:14px;animation:rise .5s ease both}
+.sg{border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8E3;padding:22px;display:flex;flex-direction:column;gap:14px;transition:opacity .4s,transform .4s}
+.safe{border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px;min-height:260px}
+.typ{align-self:flex-start;display:inline-flex;gap:5px;padding:16px 18px;max-height:60px;border-radius:20px 20px 20px 6px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E8E3;overflow:hidden;animation:tyA 1.25s ease .3s both}
+.typ.a2{animation-name:tyB}
+.typ i{width:8px;height:8px;border-radius:99px;background:#9AA59D;animation:dot 1s ease-in-out infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes tyA{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}82%{opacity:1;max-height:60px}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-14px}}
+@keyframes tyB{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}82%{opacity:1;max-height:60px}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-14px}}
+@media (max-width:900px){.two{grid-template-columns:1fr!important}.th2{font-size:40px}.fl{display:none}}
+
+.pg{background:#E7E8E3;padding-bottom:12px}
+.pg>section{margin:12px 12px 0;border-radius:40px;overflow:clip;position:relative;border-top:none}
+.pg>section:not(.night):not([style*="background"]){background:#FFFFFF}
+.pg>.nav{margin:12px 12px 0;top:12px;border-radius:22px;border-bottom:none;box-shadow:0 0 0 1px rgba(14,21,18,.06),0 12px 34px -22px rgba(14,21,18,.4)}
+.pg>.lnav{margin:8px 12px 0;top:80px;border-radius:20px;border-bottom:none}
+</style>
+</helmet>
+<div class="pg" dir="{{hx.dir}}" lang="{{hx.lang}}">
+<header class="nav">
+<div class="wrap" style="display: flex; align-items: center; gap: 12px; height: 56px">
+<a href="Main.dc.html" aria-label="BJB home" style="display: inline-flex; align-items: center; gap: 10px; color: #0E1512; margin-inline-end: 16px; text-decoration: none"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><b class="d" style="font-size: 21px; letter-spacing: -0.01em">BJB</b></a>
+<nav aria-label="Main" class="hide-m" style="display: flex; gap: 2px"><a class="nl" href="WorkIndex.dc.html">Work</a><a class="nl" href="Services.dc.html">Services</a><a class="nl" href="AI.dc.html" aria-current="page" style="color: #0E1512; font-weight: 600">AI tools</a><a class="nl" href="HowWeWork.dc.html">How we work</a><a class="nl" href="About.dc.html">About</a></nav>
+<div style="flex: 1"></div>
+<div class="seg hide-m" role="group" aria-label="Language" style="padding: 3px"><sc-for list="{{pgLangs}}" as="pl" hint-placeholder-count="3"><button class="{{pl.cls}}" aria-pressed="{{pl.on}}" onClick="{{pl.pick}}" lang="{{pl.code}}" style="min-height: 34px; min-width: 42px; padding: 0 12px; font-size: 13px; line-height: 1">{{pl.t}}</button></sc-for></div>
+<a class="nl hide-m" href="SignIn.dc.html">Client space</a>
+<a class="btn bp" href="StartProject.dc.html" style="min-height: 38px; padding: 0 16px; font-size: 13.5px">Start a project</a>
+</div>
+</header>
+
+<!-- local nav -->
+<div class="lnav">
+<div class="wrap mrow" style="height: 56px; gap: 6px">
+<span class="mrow" style="gap: 8px; color: #FFFFFF; font-weight: 600; font-size: 15px; margin-inline-end: 18px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="color: #E0A526"><path d="{{ic.spark}}"></path></svg>BJB AI</span>
+<a class="ll" href="#assistant">Assistant</a><a class="ll" href="#reader">Document reader</a><a class="ll" href="#forecast">Forecasts</a><a class="ll" href="#auto">Automations</a><a class="ll" href="#inapp">In your client space</a>
+<div style="flex: 1"></div>
+<a class="btn" href="#idea" style="min-height: 36px; padding: 0 16px; font-size: 13.5px; background: #E0A526; color: #0E1512">Talk to us</a>
+</div>
+</div>
+
+<!-- hero -->
+<section id="top" class="night" style="position: relative; overflow: hidden; padding: 120px 0 150px">
+<div class="glow" style="left: 50%; top: 40px; width: 760px; height: 760px; margin-left: -380px; background: radial-gradient(closest-side, rgba(224,165,38,.28), rgba(13,92,63,.18) 55%, rgba(7,20,14,0))"></div>
+<div class="glow" style="left: -200px; bottom: -300px; width: 700px; height: 700px; background: radial-gradient(closest-side, rgba(13,92,63,.45), rgba(7,20,14,0))"></div>
+<div class="wrap" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<span class="tag rise" style="height: 32px; padding: 0 14px; font-size: 13px; background: rgba(224,165,38,.14); color: #F3D28B">{{hx.tag}}</span>
+<h1 class="d h1 rise" style="margin: 0; font-size: 96px; line-height: .96; max-width: 1080px; color: #FFFFFF; letter-spacing: -.015em; text-wrap: balance; animation-delay: .08s">{{hx.h}}</h1>
+<p class="rise" style="margin: -10px 0 0; font-size: 22px; font-weight: 600; color: #F3D28B; animation-delay: .12s">{{hx.h2}}</p>
+<p class="rise" style="margin: 0; font-size: 21px; line-height: 1.55; color: #B7C2BA; max-width: 660px; animation-delay: .16s">{{hx.p}}</p>
+<div class="mrow rise" style="gap: 12px; animation-delay: .24s"><a class="btn" href="#assistant" style="min-height: 54px; padding: 0 28px; font-size: 16px; background: #FFFFFF; color: #0E1512">{{hx.c1}}</a><a class="btn" href="#idea" style="min-height: 54px; padding: 0 26px; font-size: 16px; border-color: rgba(255,255,255,.3); color: #FFFFFF">{{hx.c2}}</a></div>
+<div style="position: relative; width: 100%; height: 420px; margin-top: 30px">
+<svg class="pop" width="200" height="200" viewBox="0 0 32 32" aria-hidden="true" style="position: absolute; left: 50%; top: 110px; margin-left: -100px; filter: drop-shadow(0 0 60px rgba(224,165,38,.55)); animation-delay: .3s"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg>
+<div class="fl" style="left: 40px; top: 20px; width: 330px; padding: 18px; text-align: start; display: flex; flex-direction: column; gap: 10px">
+<span class="mrow" style="gap: 8px; font-size: 12.5px; color: #9AA59D"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg>Customer assistant</span>
+<span dir="rtl" style="align-self: flex-end; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: #0D5C3F; color: #FFFFFF; font-size: 14px">كيف أدفع عبر بنكيلي؟</span>
+<span dir="rtl" style="padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: rgba(255,255,255,.1); color: #EEF2EE; font-size: 14px; line-height: 1.5">افتح بنكيلي، اختر الدفع للتاجر، وأدخل الرمز 4417.</span>
+</div>
+<div class="fl" style="right: 40px; top: 0; width: 300px; padding: 18px; text-align: start; display: flex; flex-direction: column; gap: 10px; animation-delay: -2s">
+<span class="mrow" style="gap: 8px; font-size: 12.5px; color: #9AA59D"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chart}}"></path></svg>Forecast, next 8 weeks</span>
+<svg viewBox="0 0 260 90" width="100%" height="90" aria-hidden="true"><path d="M0 70 C 30 66 50 52 80 58 S 130 40 160 44" stroke="#7FD1A8" stroke-width="3" fill="none"></path><path d="M160 44 C 190 30 220 34 260 16 L260 46 C 220 56 190 60 160 44Z" fill="rgba(224,165,38,.25)"></path><path d="M160 44 C 190 40 220 42 260 30" stroke="#E0A526" stroke-width="3" stroke-dasharray="5 5" fill="none"></path></svg>
+<span style="font-size: 13px; color: #F3D28B">Demand peak expected in week 6</span>
+</div>
+<div class="fl" style="left: 120px; bottom: 0; width: 290px; padding: 18px; text-align: start; display: flex; gap: 14px; animation-delay: -4s">
+<span style="width: 64px; height: 82px; flex: none; border-radius: 6px; background: #F7F3EA; padding: 10px 8px; display: flex; flex-direction: column; gap: 5px"><span style="height: 3px; background: #CFC6B4"></span><span style="height: 8px; background: rgba(224,165,38,.35); outline: 1px solid #E0A526"></span><span style="height: 3px; background: #CFC6B4"></span><span style="height: 8px; width: 70%; background: rgba(127,209,168,.35); outline: 1px solid #7FD1A8"></span></span>
+<span style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #DDE3DD"><span style="color: #9AA59D; font-size: 12.5px">Document reader</span><b style="color: #FFFFFF">Contract ends 11 Mar 2027</b>Found in article 7, page 2</span>
+</div>
+<div class="fl" style="right: 110px; bottom: 30px; width: 300px; padding: 18px; text-align: start; display: flex; flex-direction: column; gap: 12px; animation-delay: -5.5s">
+<span class="mrow" style="gap: 8px; font-size: 12.5px; color: #9AA59D"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.zap}}"></path></svg>Automation, ran 2 min ago</span>
+<span class="mrow" style="gap: 8px"><span style="width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.1); display: grid; place-items: center; color: #FFFFFF"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.inbox}}"></path></svg></span><span style="width: 20px; height: 2px; background: #7FD1A8"></span><span style="width: 34px; height: 34px; border-radius: 10px; background: rgba(127,209,168,.2); display: grid; place-items: center; color: #7FD1A8"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><span style="width: 20px; height: 2px; background: #E0A526"></span><span style="width: 34px; height: 34px; border-radius: 10px; background: #E0A526; display: grid; place-items: center; color: #0E1512"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.send}}"></path></svg></span></span>
+<span style="font-size: 13px; color: #DDE3DD">12 invoices matched, 1 sent to a person</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #7E8A82">All companies, documents and figures on this page are samples.</p>
+</div>
+</section>
+
+<!-- assistant -->
+<section id="assistant" class="tool">
+<div class="wrap two" style="display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 22px; position: sticky; top: 140px">
+<span class="mrow" style="gap: 10px; color: #0D5C3F; font-weight: 600; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 11px; background: #E6F0EA; display: grid; place-items: center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg></span>Customer assistant</span>
+<h2 class="d th2 sr">Answers your customers, from your own documents.</h2>
+<p class="lead">On WhatsApp, your website or your app. It shows where each answer comes from, and passes the chat to your team when it isn't sure.</p>
+<div class="seg" role="group" aria-label="Assistant language"><sc-for list="{{aLangs}}" as="al" hint-placeholder-count="3"><button class="{{al.cls}}" onClick="{{al.pick}}">{{al.t}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="mut" style="font-size: 14px">Ask a sample question</span>
+<sc-for list="{{aQs}}" as="aq" hint-placeholder-count="3"><button class="qchip {{aq.cls}}" onClick="{{aq.pick}}" dir="{{aq.dir}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F; flex: none"><path d="{{ic.spark}}"></path></svg>{{aq.t}}</button></sc-for>
+</div>
+</div>
+<div class="stage sr">
+<div class="mrow" style="gap: 12px; padding: 18px 22px; border-bottom: 1px solid #EEF0EC">
+<span style="width: 42px; height: 42px; border-radius: 13px; background: #0E1512; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15.5px">Assurances Nour (sample)</b><span class="mrow" style="gap: 6px; font-size: 13px; color: #0D7A50"><span style="width: 7px; height: 7px; border-radius: 99px; background: #1FA971"></span>Assistant online, replies in seconds</span></span>
+<span class="tag" style="background: #F2F3EF; color: #47504B">WhatsApp</span>
+</div>
+<div dir="{{chat.dir}}" style="min-height: 520px; padding: 26px; display: flex; flex-direction: column; gap: 14px; background: #FAFBF9">
+<span class="bub" style="align-self: flex-start; border-radius: 20px 20px 20px 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E8E3">{{chat.hello}}</span>
+<sc-if value="{{chat.has}}" hint-placeholder-val="{{ true }}">
+<span class="bub {{chat.k}}" style="align-self: flex-end; border-radius: 20px 20px 6px 20px; background: #0D5C3F; color: #FFFFFF">{{chat.q}}</span>
+<span class="typ {{chat.k}}" aria-hidden="true"><i></i><i></i><i></i></span>
+<span class="bub {{chat.k}}" style="align-self: flex-start; border-radius: 20px 20px 20px 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E8E3; animation-delay: 1.55s">{{chat.a}}</span>
+<span class="mrow bub {{chat.k}}" style="gap: 8px; flex-wrap: wrap; max-width: none; padding: 0; animation-delay: 1.85s"><span class="mut" style="font-size: 12.5px">{{chat.srcL}}</span><sc-for list="{{chat.src}}" as="sr" hint-placeholder-count="2"><span class="tag" style="height: 28px; background: #E6F0EA; color: #0D5C3F"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.file}}"></path></svg>{{sr.t}}</span></sc-for></span>
+</sc-if>
+<sc-if value="{{chat.handed}}" hint-placeholder-val="{{ false }}"><span class="mrow pop" style="gap: 10px; align-self: center; padding: 10px 16px; border-radius: 999px; background: #FBF1DA; color: #8A5E00; font-size: 13.5px; font-weight: 600"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.users}}"></path></svg>{{chat.handT}}</span></sc-if>
+<div style="flex: 1"></div>
+<div class="mrow" style="gap: 10px"><span style="flex: 1; height: 50px; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E3E5E1; display: flex; align-items: center; padding: 0 18px; color: #646C67; font-size: 14.5px">{{chat.ph}}</span><button class="btn bo" onClick="{{handOver}}" style="min-height: 50px; padding: 0 18px; font-size: 14px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.users}}"></path></svg>{{chat.handB}}</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- document reader -->
+<section id="reader" class="tool alt">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 22px"><span class="mrow" style="gap: 10px; color: #8A5E00; font-weight: 600; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 11px; background: #FBF1DA; display: grid; place-items: center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.file}}"></path></svg></span>Document reader</span><h2 class="d th2 sr">Reads Arabic and French scans the way your team does.</h2></div>
+<p class="lead">Contracts, invoices, ID forms and letters. It pulls out the fields you need, shows where it found each one, and answers questions about the document.</p>
+</div>
+<div class="stage two sr" style="display: grid; grid-template-columns: 560px minmax(0, 1fr)">
+<div style="position: relative; background: #E9E5DA; padding: 40px; display: grid; place-items: center; border-inline-end: 1px solid #E3E5E1">
+<div dir="rtl" style="position: relative; width: 440px; height: 600px; background: #FFFDF7; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(14,21,18,.45); padding: 40px 36px; display: flex; flex-direction: column; gap: 12px; font-family: 'IBM Plex Sans Arabic', sans-serif; overflow: hidden">
+<b style="text-align: center; font-size: 20px; color: #0E1512">عقد توريد</b>
+<span style="text-align: center; font-size: 12px; color: #646C67">نموذج للتوضيح</span>
+<sc-for list="{{docLines}}" as="dl" hint-placeholder-count="9"><span style="height: 9px; width: {{dl.w}}; border-radius: 3px; background: #DCD5C5; margin-top: {{dl.m}}"></span></sc-for>
+<sc-for list="{{boxes}}" as="bx" hint-placeholder-count="5"><span class="box" style="left: {{bx.x}}; top: {{bx.y}}; width: {{bx.w}}; height: {{bx.h}}; background: {{bx.bg}}; outline: 2px solid {{bx.ol}}; box-shadow: {{bx.sh}}"></span></sc-for>
+<span class="{{scanCls}}" style="display: {{scanShow}}"></span>
+</div>
+</div>
+<div style="padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<div class="mrow" style="justify-content: space-between; gap: 12px"><span style="display: flex; flex-direction: column; gap: 3px"><b style="font-size: 17px">Supply contract, 2 pages</b><span class="mut" style="font-size: 13.5px">{{docStatus}}</span></span><button class="btn bp" onClick="{{scan}}" style="min-height: 44px; padding: 0 18px; font-size: 14px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg>{{scanBtn}}</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{fields}}" as="fd" hint-placeholder-count="5"><button class="fld {{fd.cls}}" onClick="{{fd.pick}}"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{fd.c}}"></span><span style="display: flex; flex-direction: column; gap: 2px"><span class="mut" style="font-size: 12.5px">{{fd.k}}</span><b style="font-weight: 600">{{fd.v}}</b></span><span class="mut" style="font-size: 12.5px">{{fd.conf}}</span></button></sc-for></div>
+<div style="border-radius: 18px; background: #0E1512; color: #EEF2EE; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<button class="mrow" onClick="{{askDoc}}" style="gap: 10px; border: none; background: rgba(255,255,255,.08); color: #FFFFFF; border-radius: 12px; min-height: 46px; padding: 0 14px; font-size: 14.5px; cursor: pointer; text-align: start"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="color: #E0A526"><path d="{{ic.search}}"></path></svg>When can either side end this contract?</button>
+<sc-if value="{{docAns}}" hint-placeholder-val="{{ true }}"><span class="pop" style="font-size: 14.5px; line-height: 1.55; color: #DDE3DD">Either side can end it with 60 days’ written notice, under article 7. The contract ends on its own on 11 March 2027 unless both sides renew it.</span><span class="tag" style="background: rgba(224,165,38,.16); color: #F3D28B">Article 7, page 2</span></sc-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- forecasts -->
+<section id="forecast" class="tool">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 22px"><span class="mrow" style="gap: 10px; color: #0E5A8A; font-weight: 600; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 11px; background: #E6F1F7; display: grid; place-items: center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trend}}"></path></svg></span>Forecasts</span><h2 class="d th2 sr">See next month’s demand before it arrives.</h2></div>
+<p class="lead">Built on your own sales, stock and seasons, including Ramadan and the rainy season. It tells you what to order and warns you early.</p>
+</div>
+<div class="stage sr" style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div class="mrow" style="justify-content: space-between; gap: 16px; flex-wrap: wrap"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px">Rice sold per week, 5 shops (sample)</b><span class="mut" style="font-size: 14px">History in green, forecast in gold with its likely range</span></span><div class="seg" role="group" aria-label="Forecast horizon"><sc-for list="{{hzs}}" as="hz" hint-placeholder-count="3"><button class="{{hz.cls}}" onClick="{{hz.pick}}">{{hz.t}}</button></sc-for></div></div>
+<svg viewBox="0 0 1200 360" width="100%" height="360" aria-label="Sales history and forecast chart">
+<sc-for list="{{grid}}" as="gl" hint-placeholder-count="5"><path d="M0 {{gl.y}} H1200" stroke="#EEF0EC"></path></sc-for>
+<path d="{{fc.band}}" fill="rgba(224,165,38,.18)"></path>
+<path d="{{fc.hist}}" stroke="#0D5C3F" stroke-width="3.5" fill="none" stroke-linecap="round"></path>
+<path d="{{fc.line}}" stroke="#E0A526" stroke-width="3.5" fill="none" stroke-dasharray="8 8" stroke-linecap="round"></path>
+<path d="M{{fc.nx}} 10 V340" stroke="#B3B9B3" stroke-dasharray="4 6"></path>
+<circle cx="{{fc.px}}" cy="{{fc.py}}" r="9" fill="#E0A526" stroke="#FFFFFF" stroke-width="3"></circle>
+</svg>
+<div class="mrow" style="justify-content: space-between; font-size: 13px; color: #646C67; margin-top: -10px"><span>12 weeks ago</span><span>Today</span><span>{{fc.endL}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{alerts}}" as="alr" hint-placeholder-count="3"><div class="rise" style="border-radius: 20px; background: {{alr.bg}}; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="mrow" style="gap: 8px; color: {{alr.fg}}; font-weight: 600; font-size: 14px"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{alr.icon}}"></path></svg>{{alr.k}}</span><span style="font-size: 15px; line-height: 1.5; color: #0E1512">{{alr.t}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- automations -->
+<section id="auto" class="tool night" style="border-top: none">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 22px"><span class="mrow" style="gap: 10px; color: #E0A526; font-weight: 600; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 11px; background: rgba(224,165,38,.16); display: grid; place-items: center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.zap}}"></path></svg></span>Automations</span><h2 class="d th2 sr" style="color: #FFFFFF">Repetitive work, done before your team arrives.</h2></div>
+<p class="lead" style="color: #B7C2BA">Each automation follows the steps your team already uses. When something looks wrong, it stops and asks a person.</p>
+</div>
+<div style="border-radius: 32px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); padding: 40px; display: flex; flex-direction: column; gap: 32px">
+<div class="mrow" style="justify-content: space-between; gap: 16px"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; color: #FFFFFF">Supplier invoices to accounting</b><span style="font-size: 14px; color: #9AA59D">{{runStatus}}</span></span><button class="btn" onClick="{{run}}" style="min-height: 48px; padding: 0 22px; font-size: 15px; background: #E0A526; color: #0E1512"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>{{runBtn}}</button></div>
+<div style="position: relative; height: 190px">
+<svg viewBox="0 0 1100 190" width="100%" height="190" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M120 60 H980" stroke="rgba(255,255,255,.14)" stroke-width="2"></path><path class="{{flowCls}}" d="M120 60 H980" stroke="#E0A526" stroke-width="3" stroke-dasharray="900" stroke-dashoffset="{{flowOff}}"></path><path d="M770 60 C 800 60 820 150 860 150 H980" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-dasharray="6 6"></path></svg>
+<div style="position: relative; display: flex; justify-content: space-between; padding: 0 30px">
+<sc-for list="{{nodes}}" as="nd" hint-placeholder-count="5"><div class="node" style="margin-top: {{nd.mt}}"><span class="nic" style="background: {{nd.bg}}; color: {{nd.fg}}; box-shadow: {{nd.sh}}"><svg class="i" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="{{nd.icon}}"></path></svg></span><b style="font-size: 14.5px; color: #FFFFFF">{{nd.t}}</b><span style="font-size: 12.5px; color: #9AA59D; line-height: 1.4">{{nd.s}}</span></div></sc-for>
+</div>
+</div>
+<div style="border-radius: 20px; background: #FFFFFF; padding: 8px 22px; color: #0E1512">
+<sc-for list="{{log}}" as="lg" hint-placeholder-count="5"><div class="logl" style="animation-delay: {{lg.d}}"><span class="mut" style="font-size: 13px">{{lg.time}}</span><span>{{lg.t}}</span><span class="tag" style="background: {{lg.bg}}; color: {{lg.fg}}">{{lg.st}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- in the client space -->
+<section id="inapp" class="tool">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 22px"><span class="mrow" style="gap: 10px; color: #6B3FA0; font-weight: 600; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 11px; background: #F1ECFB; display: grid; place-items: center"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg></span>In your BJB client space</span><h2 class="d th2 sr">AI that helps you run your own project with us.</h2></div>
+<p class="lead">Suggestions appear next to your project. You decide: accept one and it becomes a task for our team, or dismiss it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{sugg}}" as="sg" hint-placeholder-count="3"><div class="sg" style="opacity: {{sg.op}}"><span class="mrow" style="gap: 8px; font-size: 13px; color: #6B3FA0; font-weight: 600"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{sg.icon}}"></path></svg>{{sg.k}}</span><b style="font-size: 18px; line-height: 1.3">{{sg.t}}</b><span class="mut" style="font-size: 14.5px; line-height: 1.5">{{sg.s}}</span><div style="flex: 1"></div>
+<sc-if value="{{sg.open}}" hint-placeholder-val="{{ true }}"><div class="mrow" style="gap: 8px"><button class="btn bp" onClick="{{sg.accept}}" style="min-height: 40px; padding: 0 16px; font-size: 14px">Accept</button><button class="btn bg" onClick="{{sg.dismiss}}" style="min-height: 40px; padding: 0 14px; font-size: 14px">Dismiss</button></div></sc-if>
+<sc-if value="{{sg.done}}" hint-placeholder-val="{{ false }}"><span class="mrow pop" style="gap: 8px; font-size: 14px; font-weight: 600; color: {{sg.dc}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{sg.dIcon}}"></path></svg>{{sg.dt}}</span></sc-if>
+</div></sc-for>
+</div>
+</div>
+</section>
+
+<!-- safety -->
+<section class="tool alt">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<h2 class="d th2 sr" style="max-width: 820px">Built to be trusted, not just to impress.</h2>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px">
+<div class="safe" style="background: #0E1512; color: #EEF2EE; grid-row: span 2"><svg class="i" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="color: #E0A526"><path d="{{ic.lock}}"></path></svg><b class="d" style="font-size: 34px; line-height: 1.08; color: #FFFFFF">Your data stays yours.</b><span style="font-size: 16px; line-height: 1.55; color: #B7C2BA">We host on servers you choose, keep your documents out of public model training, and you can delete everything at any time.</span><div style="flex: 1"></div><div style="border-radius: 18px; background: rgba(255,255,255,.06); padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="mrow" style="gap: 8px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A8"><path d="{{ic.check}}"></path></svg>Access by role, logged</span><span class="mrow" style="gap: 8px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A8"><path d="{{ic.check}}"></path></svg>Encrypted at rest and in transit</span><span class="mrow" style="gap: 8px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A8"><path d="{{ic.check}}"></path></svg>Export or delete in one step</span></div></div>
+<div class="safe" style="background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E8E3"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F"><path d="{{ic.users}}"></path></svg><b class="d" style="font-size: 26px; line-height: 1.1">A person approves what matters.</b><span class="mut" style="font-size: 15px; line-height: 1.55">Payments, refunds and anything sent to a customer wait for someone on your team.</span></div>
+<div class="safe" style="background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E8E3"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F"><path d="{{ic.chart}}"></path></svg><b class="d" style="font-size: 26px; line-height: 1.1">Measured before launch.</b><span class="mut" style="font-size: 15px; line-height: 1.55">We test each tool on your real cases and share the results before it goes live.</span><span class="mrow" style="gap: 10px"><span class="d" style="font-size: 44px; line-height: 1">96%</span><span class="mut" style="font-size: 13px; line-height: 1.4">sample: fields read correctly on 500 test scans</span></span></div>
+<div class="safe" style="background: #FBF1DA; grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: 28px"><svg class="i" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="color: #8A5E00; flex: none"><path d="{{ic.phone}}"></path></svg><span style="display: flex; flex-direction: column; gap: 6px"><b class="d" style="font-size: 26px; line-height: 1.1">Works on weak connections.</b><span style="font-size: 15px; line-height: 1.55; color: #5C4A1E">Light answers, voice notes and offline queues, so the tools keep working outside the capital.</span></span></div>
+</div>
+</div>
+</section>
+
+<!-- idea -->
+<section id="idea" class="night" style="position: relative; overflow: hidden; padding: 140px 0">
+<div class="glow" style="left: 50%; top: -200px; width: 900px; height: 600px; margin-left: -450px; background: radial-gradient(closest-side, rgba(224,165,38,.25), rgba(7,20,14,0))"></div>
+<div class="wrap" style="position: relative; max-width: 860px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
+<h2 class="d" style="margin: 0; font-size: 72px; line-height: 1; color: #FFFFFF; text-wrap: balance">Tell us the work you want AI to take on.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #B7C2BA">One or two sentences is enough. We reply within one working day with what is possible and a first plan.</p>
+<sc-if value="{{ideaOpen}}" hint-placeholder-val="{{ true }}"><div class="mrow" style="width: 100%; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16)"><input type="text" value="{{idea}}" onChange="{{onIdea}}" placeholder="For example: answer our customers on WhatsApp in Hassaniya" aria-label="Your AI idea" style="flex: 1; min-height: 52px; border: none; background: transparent; outline: none; color: #FFFFFF; font-size: 16px; padding: 0 18px"><button class="btn" onClick="{{sendIdea}}" style="min-height: 52px; padding: 0 26px; font-size: 15.5px; background: #E0A526; color: #0E1512">Send idea</button></div></sc-if>
+<sc-if value="{{ideaSent}}" hint-placeholder-val="{{ false }}"><div class="mrow pop" style="gap: 12px; padding: 18px 24px; border-radius: 20px; background: rgba(127,209,168,.14); color: #CFEBDD; font-size: 16px"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A8"><path d="{{ic.check}}"></path></svg>Idea received. We’ll reply within one working day.</div></sc-if>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="ft" aria-label="Footer">
+<div class="ft-sun" aria-hidden="true"></div>
+<div class="lat" aria-hidden="true" style="position: absolute; inset: 0; opacity: .07"></div>
+<div class="wrap ft-in">
+<div class="ft-top">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="mrow" style="gap: 10px; font-size: 14px; font-weight: 600; color: #8FD3AE"><span class="tru-dot" style="background: #3FD08B"></span>A BJB lead reads every brief</span>
+<h2 class="d ft-h">Have a product in mind? Let us build it with you.</h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #A9B5AD">Send a short brief. We reply within one working day with questions, a first plan and the team who would build it.</p>
+<p class="ar" lang="ar" dir="rtl" style="margin: 0; font-size: 26px; color: #E0A526">لنبنِ مشروعك معًا</p>
+</div>
+<div class="ft-form">
+<label for="ftmail" style="font-size: 13.5px; font-weight: 600; color: #DDE5DF">Work email</label>
+<div class="ft-field"><input id="ftmail" type="email" placeholder="you@company.mr" autocomplete="email"><a class="btn bg" href="#scope" style="min-height: 48px">Start a project<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<span style="font-size: 13px; color: #8E9C93">Or pick what you need</span>
+<div class="ft-picks"><a href="#scope"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.phone}}"></path></svg>Mobile app</a><a href="#scope"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.grid}}"></path></svg>Web platform</a><a href="#scope"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg>AI assistant</a><a href="#scope"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pentool}}"></path></svg>Design</a></div>
+</div>
+</div>
+<div class="ft-mid">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span class="mrow" style="gap: 10px; color: #FFFFFF"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg><b class="d" style="font-size: 20px">BJB SUARL</b></span>
+<span style="line-height: 1.6; max-width: 270px; color: #A9B5AD">Software engineering, UI/UX and AI solutions, built in Nouakchott for teams across Africa and beyond.</span>
+<span class="mrow" style="gap: 8px"><a class="ft-soc" href="#top" aria-label="LinkedIn"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5M10 9v9"></path></svg></a><a class="ft-soc" href="#top" aria-label="Instagram"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.5 6.5v.01"></path></svg></a><a class="ft-soc" href="#top" aria-label="GitHub"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg></a><a class="ft-soc" href="#top" aria-label="Behance"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5a2.5 2.5 0 0 1 0 5H3zM3 12h5.5a2.5 2.5 0 0 1 0 5H3zM3 7v10M14 13h7a3.5 3.5 0 0 0-7 0zM14 13a3.5 3.5 0 0 0 6.5 1.8M15 7.5h5"></path></svg></a></span>
+</div>
+<sc-for list="{{footCols}}" as="fc" hint-placeholder-count="4">
+<div class="ft-col"><b>{{fc.t}}</b><a href="{{fc.ah}}">{{fc.a}}</a><a href="{{fc.bh}}">{{fc.b}}</a><a href="{{fc.ch}}">{{fc.c}}</a><a href="{{fc.dh}}">{{fc.d}}</a></div>
+</sc-for>
+<div class="ft-office">
+<svg viewBox="0 0 200 120" style="width: 100%; height: 110px; display: block" aria-hidden="true"><path d="M20 30 C 40 20 60 26 80 22 S 120 30 150 24 L 168 60 C 150 74 156 94 140 104 L 60 106 C 44 96 34 80 26 64 Z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"></path><circle cx="44" cy="72" r="16" fill="#3FD08B" opacity=".18" class="ft-ping"></circle><circle cx="44" cy="72" r="5" fill="#3FD08B"></circle></svg>
+<b style="color: #FFFFFF">Nouakchott, Mauritania</b>
+<span style="color: #8E9C93; font-size: 13px">Studio and client meetings by appointment. Local time GMT.</span>
+</div>
+</div>
+<div class="ft-word" aria-hidden="true"><span>B</span><span>J</span><span>B</span><svg class="ft-mark" viewBox="0 0 32 32"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></div>
+<div class="ft-bot"><span>© 2026 BJB SUARL. All rights reserved.</span><span class="mrow" style="gap: 20px; flex-wrap: wrap"><a href="Privacy.dc.html">Privacy</a><a href="Terms.dc.html">Terms</a><a href="#top">Cookies</a><span class="mrow" style="gap: 6px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.globe}}"></path></svg>English, Français, العربية</span><a class="ft-up" href="#top" aria-label="Back to top"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a></span></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const IC={
+search:C(11,11,8)+'M21 21l-4.3-4.3',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
+receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11',
+plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',up:'M18 15l-6-6-6 6',
+check:'M20 6L9 17l-5-5',checkc:C(12,12,10)+'M9 12l2 2 4-4',
+spark:'M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z',
+cal:R(3,4,18,18,2)+'M16 2v4M8 2v4M3 10h18',clock:C(12,12,10)+'M12 6v6l4 2',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'+C(9,7,4)+'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+grid:R(3,3,7,7,1)+R(14,3,7,7,1)+R(14,14,7,7,1)+R(3,14,7,7,1),
+brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'+R(2,6,20,14,2),
+globe:C(12,12,10)+'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20',
+upr:'M7 7h10v10M7 17L17 7',arrow:'M5 12h14M12 5l7 7-7 7',
+filter:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+more:C(12,12,1)+C(19,12,1)+C(5,12,1),
+clip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48',
+send:'M22 2l-7 20-4-9-9-4ZM22 2L11 13',
+shield:'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+zap:'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+trend:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+eye:'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'+C(12,12,3),
+pen:'M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z',
+grip:C(9,5,1)+C(9,12,1)+C(9,19,1)+C(15,5,1)+C(15,12,1)+C(15,19,1),
+help:C(12,12,10)+'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+phone:R(5,2,14,20,2)+'M12 18h.01',monitor:R(2,3,20,14,2)+'M8 21h8M12 17v4',
+pentool:'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.59 7.59'+C(11,11,2),
+code:'M16 18l6-6-6-6M8 6l-6 6 6 6',
+db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+lock:R(3,11,18,11,2)+'M7 11V7a5 5 0 0 1 10 0v4',x:'M18 6L6 18M6 6l12 12',
+image:R(3,3,18,18,2)+C(9,9,2)+'M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21',
+card:R(2,5,20,14,2)+'M2 10h20',
+building:R(4,2,16,20,2)+'M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01',
+video:'M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5'+R(2,6,14,12,2),
+layers:'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3',
+settings:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'+C(12,12,3),
+inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+play:'M6 3l14 9-14 9z',
+logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+mic:R(9,2,6,13,3)+'M19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+refresh:'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+kanban:'M6 5v11M12 5v6M18 5v14',target:C(12,12,10)+C(12,12,6)+C(12,12,2),
+dollar:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+smile:C(12,12,10)+'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+quote:'M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z',
+};
+const AVS=[['#E8EBFF','#C68B5E','#2E3BB8','#2A1A12',0],['#FFF1D6','#8D5A3B','#12142B','#1B120D',1],['#E4F4EC','#E0B48F','#11795A','#3A2A20',0],['#FCE8E4','#A86B45','#B4462F','#20140F',1],['#EAF2FA','#6B4430','#0E5A8A','#120C08',0],['#F1ECFB','#D9A579','#6B3FA0','#2B1D15',1],['#F4F4F6','#B5784F','#3D4054','#18110C',0],['#FFF5E9','#7A4A2F','#C27A00','#140D09',1]];
+const HAIR=['M13 16.5c0-5.2 3.2-8.5 7-8.5s7 3.3 7 8.5c-1.4-2.8-3.6-4-7-4s-5.6 1.2-7 4z','M10.5 19.5c0-6.5 4.2-11 9.5-11s9.5 4.5 9.5 11c0 3.4-1 6-2.3 8.5h-2.6c1.2-2.4 1.9-4.8 1.9-7.6 0-4.3-2.8-7-6.5-7s-6.5 2.7-6.5 7c0 2.8.7 5.2 1.9 7.6H12.8c-1.3-2.5-2.3-5.1-2.3-8.5z'];
+const AV=(i)=>{const a=AVS[i%AVS.length];return {bg:a[0],skin:a[1],shirt:a[2],hc:a[3],hair:HAIR[a[4]]};};
+
+const QA = {
+  en: { dir: 'ltr', hello: 'Hello, I’m the Assurances Nour assistant. How can I help?', ph: 'Write a message', srcL: 'Sources:', handB: 'Hand to a person', handT: 'Aminata from claims has joined the chat', qs: [
+    ['Does my car policy cover the windshield?', 'Yes. Your comprehensive car policy covers glass damage with no excess. Send a photo of the windshield and your policy number, and I’ll open the claim now.', ['Car policy, section 4', 'Claims guide']],
+    ['How do I file a claim after an accident?', 'Take photos of both cars, fill in the joint accident report, and send it here within 5 working days. I can send you the report form now.', ['Claims guide', 'Accident report form']],
+    ['Can I pay my premium with Bankily?', 'Yes. Open Bankily, choose Pay a merchant and enter merchant code 4417. Your receipt arrives here automatically.', ['Payment methods']]] },
+  fr: { dir: 'ltr', hello: 'Bonjour, je suis l’assistant d’Assurances Nour. Comment puis-je vous aider ?', ph: 'Écrire un message', srcL: 'Sources :', handB: 'Passer à un conseiller', handT: 'Aminata, service sinistres, a rejoint la conversation', qs: [
+    ['Mon assurance auto couvre-t-elle le pare-brise ?', 'Oui. Votre contrat tous risques couvre le bris de glace sans franchise. Envoyez une photo du pare-brise et votre numéro de contrat, j’ouvre le dossier tout de suite.', ['Contrat auto, section 4', 'Guide des sinistres']],
+    ['Comment déclarer un accident ?', 'Prenez des photos des deux véhicules, remplissez le constat amiable et envoyez-le ici sous 5 jours ouvrés. Je peux vous envoyer le constat maintenant.', ['Guide des sinistres', 'Constat amiable']],
+    ['Puis-je payer ma prime avec Bankily ?', 'Oui. Ouvrez Bankily, choisissez Payer un marchand et saisissez le code 4417. Votre reçu arrive ici automatiquement.', ['Moyens de paiement']]] },
+  ar: { dir: 'rtl', hello: 'مرحبًا، أنا مساعد تأمينات نور. كيف أساعدك؟', ph: 'اكتب رسالة', srcL: 'المصادر:', handB: 'التحويل إلى موظف', handT: 'انضمت أميناتا من قسم المطالبات إلى المحادثة', qs: [
+    ['هل يغطي تأمين سيارتي الزجاج الأمامي؟', 'نعم. وثيقتك الشاملة تغطي أضرار الزجاج دون تحمّل. أرسل صورة الزجاج ورقم الوثيقة وسأفتح المطالبة الآن.', ['وثيقة السيارة، البند 4', 'دليل المطالبات']],
+    ['كيف أقدّم مطالبة بعد حادث؟', 'صوّر السيارتين، واملأ محضر الحادث المشترك، وأرسله هنا خلال 5 أيام عمل. يمكنني إرسال النموذج الآن.', ['دليل المطالبات', 'محضر الحادث']],
+    ['هل يمكنني دفع القسط عبر بنكيلي؟', 'نعم. افتح بنكيلي، اختر الدفع للتاجر، وأدخل رمز التاجر 4417. يصلك الإيصال هنا تلقائيًا.', ['طرق الدفع']]] }
+};
+const FIELDS = [
+  ['Contract type', 'Supply of building materials', '#0D5C3F', '99%', ['12%', '13%', '76%', '6%']],
+  ['Parties', 'Sahel Build and Oasis Supply (samples)', '#0E5A8A', '97%', ['10%', '24%', '80%', '12%']],
+  ['Signed on', '12 March 2026', '#6B3FA0', '99%', ['46%', '40%', '42%', '5%']],
+  ['Ends on', '11 March 2027', '#C27A00', '98%', ['10%', '62%', '70%', '6%']],
+  ['Notice to end', '60 days, in writing (article 7)', '#B4232A', '94%', ['10%', '74%', '80%', '9%']]
+];
+const HZ = { 4: { end: 'In 4 weeks' }, 8: { end: 'In 8 weeks' }, 12: { end: 'In 12 weeks' } };
+const HIST = [210, 220, 205, 232, 228, 246, 238, 255, 262, 250, 270, 278, 284];
+const FUT = [292, 305, 322, 346, 362, 380, 352, 330, 318, 310, 304, 300];
+const NODES = [['Invoice email', 'A supplier sends a PDF', IC.inbox], ['Read invoice', 'Supplier, date, lines', IC.file], ['Match order', 'Checked against the order', IC.check], ['Send to accounting', 'Added to the ledger', IC.send], ['Ask a person', 'Only when lines differ', IC.users]];
+const LOG = [['06:02', 'Sahel Cement, invoice 2231', 'Matched'], ['06:02', 'Oasis Supply, invoice 884', 'Matched'], ['06:03', 'Nouadhibou Steel, invoice 119', 'Matched'], ['06:03', 'Atlas Paint, invoice 47', 'Sent to a person'], ['06:04', 'Daily summary sent to the finance team', 'Done']];
+const SUGG = [
+  [IC.flag, 'Scope', 'Add a French version of the onboarding emails.', 'Your users signed up in French 38% of the time this month.', 'Added to the plan as a task'],
+  [IC.cal, 'Schedule', 'Move the store review a week earlier.', 'Design approvals came in ahead of plan, so the build can start sooner.', 'Sent to your project lead'],
+  [IC.msg, 'Feedback', 'Group the 14 comments on the checkout screen.', 'Most comments ask for the same change: a bigger pay button.', 'Grouped into 3 changes']
+];
+const HX = {
+ en: { dir: 'ltr', lang: 'en', tag: 'Four tools, one approach: your data, a person in charge', h: 'AI that works in Arabic, French and English.', h2: 'It also understands Hassaniya.', p: 'We build assistants, document readers, forecasts and automations on your own data. Try each one below with sample data.', c1: 'Try the tools', c2: 'Describe your AI idea' },
+ fr: { dir: 'ltr', lang: 'fr', tag: 'Quatre outils, une méthode : vos données, une personne aux commandes', h: 'Une IA qui parle arabe, français et anglais.', h2: 'Elle comprend aussi le hassaniya.', p: 'Assistants, lecture de documents, prévisions et automatisations, construits sur vos propres données. Essayez chaque outil ci-dessous.', c1: 'Essayer les outils', c2: 'Décrire votre idée' },
+ ar: { dir: 'rtl', lang: 'ar', tag: 'أربع أدوات ونهج واحد: بياناتك، وإنسان يتحكم', h: 'ذكاء اصطناعي يعمل بالعربية والفرنسية والإنجليزية.', h2: 'ويفهم الحسانية أيضا.', p: 'نبني مساعدين وقارئات مستندات وتوقعات وأتمتة على بياناتك. جرّب كل أداة أدناه ببيانات تجريبية.', c1: 'جرّب الأدوات', c2: 'صف فكرتك' } };
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { al: 'en', aq: 0, handed: false, ak: 0, scanned: true, sk: 0, fld: 3, docAns: false, hz: 8, ran: 0, rk: 0, sg: [0, 0, 0], idea: '', sent: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o), L = QA[s.al], qa = s.aq >= 0 ? L.qs[s.aq] : null;
+    const W = 1200, H0 = 330, sx = (i, n) => i * (W * 0.62 / 12), sy = (v) => H0 - (v - 150) * 1.05;
+    const histPts = HIST.map((v, i) => [sx(i), sy(v)]);
+    const n = s.hz, fx0 = sx(12), step = (W - fx0) / n, fut = FUT.slice(0, n).map((v, i) => [fx0 + step * (i + 1), sy(v)]);
+    const P = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    const lineP = P([histPts[12], ...fut]);
+    const up = [histPts[12], ...fut.map((p, i) => [p[0], p[1] - 12 - i * 5])], dn = [...fut.map((p, i) => [p[0], p[1] + 12 + i * 5])].reverse();
+    const band = P([...up, ...dn, histPts[12]]) + ' Z';
+    let pk = 0; fut.forEach((p, i) => { if (p[1] < fut[pk][1]) pk = i; });
+    const stage = s.ran;
+    return {
+      hx: HX[this.state.pgl || 'en'], pgLangs: [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([c, t]) => ({ code: c, t, on: (this.state.pgl || 'en') === c, cls: (this.state.pgl || 'en') === c ? 'on' : '', pick: () => this.setState({ pgl: c }) })),
+      ic: IC,
+      aLangs: [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']].map(([k, t]) => ({ t, cls: s.al === k ? 'on' : '', pick: set({ al: k, handed: false, ak: s.ak + 1 }) })),
+      aQs: L.qs.map((q, i) => ({ t: q[0], dir: L.dir, cls: s.aq === i ? 'on' : '', pick: set({ aq: i, handed: false, ak: s.ak + 1 }) })),
+      chat: { dir: L.dir, hello: L.hello, ph: L.ph, srcL: L.srcL, handB: L.handB, handT: L.handT, has: !!qa, q: qa ? qa[0] : '', a: qa ? qa[1] : '', k: s.ak % 2 ? 'a1' : 'a2', src: qa ? qa[2].map(t => ({ t })) : [], handed: s.handed },
+      handOver: set({ handed: true }),
+      docLines: [['100%', '18px'], ['92%', '0'], ['96%', '0'], ['60%', '0'], ['100%', '22px'], ['88%', '0'], ['94%', '0'], ['100%', '22px'], ['70%', '0'], ['97%', '22px'], ['84%', '0'], ['90%', '0'], ['64%', '0'], ['100%', '22px'], ['80%', '0']].map(([w, m]) => ({ w, m })),
+      boxes: FIELDS.map((f, i) => { const on = s.scanned && s.fld === i; return { x: f[4][0], y: f[4][1], w: f[4][2], h: f[4][3], bg: s.scanned ? (on ? f[2] + '33' : f[2] + '14') : 'transparent', ol: s.scanned ? (on ? f[2] : f[2] + '66') : 'transparent', sh: on ? '0 0 0 6px ' + f[2] + '22' : 'none' }; }),
+      scanCls: s.sk % 2 ? 'scanA' : 'scanB', scanShow: s.sk > 0 ? 'block' : 'none',
+      scan: () => this.setState({ scanned: true, sk: s.sk + 1, docAns: false }),
+      scanBtn: 'Read again', docStatus: 'Read in 4 seconds · 5 fields found',
+      fields: FIELDS.map((f, i) => ({ k: f[0], v: f[1], c: f[2], conf: f[3] + ' sure', cls: s.fld === i ? 'on' : '', pick: set({ fld: i }) })),
+      askDoc: set({ docAns: true, fld: 4 }), docAns: s.docAns,
+      hzs: [4, 8, 12].map(h => ({ t: h + ' weeks', cls: s.hz === h ? 'on' : '', pick: set({ hz: h }) })),
+      grid: [40, 110, 180, 250, 320].map(y => ({ y })),
+      fc: { hist: P(histPts), line: lineP, band, nx: fx0.toFixed(1), px: fut[pk][0].toFixed(1), py: fut[pk][1].toFixed(1), endL: HZ[n].end },
+      alerts: [
+        [IC.trend, 'Peak in week ' + (pk + 1), 'Expect about ' + FUT[pk] + ' bags a week, ' + Math.round((FUT[pk] / 284 - 1) * 100) + '% above today. Order early.', '#FBF1DA', '#8A5E00'],
+        [IC.bell, 'Low stock in 9 days', 'The Ksar shop will run short of 25 kg bags if orders stay as they are.', '#FDECEC', '#B4232A'],
+        [IC.check, 'Suggested order', 'Order 420 bags for the next delivery. You approve it before it is sent.', '#E6F0EA', '#0D5C3F']
+      ].map(([icon, k, t, bg, fg]) => ({ icon, k, t, bg, fg })),
+      runBtn: stage ? 'Run again' : 'Run on sample inbox', runStatus: stage ? 'Ran just now on 5 sample invoices · 1 waiting for a person' : 'Runs every morning at 06:00',
+      run: () => this.setState({ ran: 1, rk: s.rk + 1 }),
+      flowCls: stage ? (s.rk % 2 ? 'pulseA' : 'pulseB') : '', flowOff: stage ? '0' : '900',
+      nodes: NODES.map(([t, sub, icon], i) => { const lit = stage > 0; const last = i === 4; return { t, s: sub, icon, mt: last ? '90px' : '0', bg: lit ? (last ? '#E0A526' : 'rgba(127,209,168,.18)') : 'rgba(255,255,255,.07)', fg: lit ? (last ? '#0E1512' : '#7FD1A8') : '#DDE3DD', sh: lit ? '0 0 0 1px rgba(127,209,168,.4), 0 0 40px rgba(127,209,168,.18)' : 'inset 0 0 0 1px rgba(255,255,255,.12)' }; }),
+      log: LOG.map(([time, t, st], i) => ({ time, t, st, d: stage ? (0.3 + i * 0.35).toFixed(2) + 's' : '0s', bg: st === 'Matched' ? '#E4F4EC' : st === 'Done' ? '#E6F0EA' : '#FBF1DA', fg: st === 'Matched' ? '#0A5E3E' : st === 'Done' ? '#0D5C3F' : '#8A5E00' })),
+      sugg: SUGG.map(([icon, k, t, sub, ok], i) => { const st = s.sg[i]; const upd = (v) => () => { const a = s.sg.slice(); a[i] = v; this.setState({ sg: a }); }; return { icon, k, t, s: sub, open: st === 0, done: st !== 0, op: st === 2 ? '.55' : '1', dt: st === 1 ? ok : 'Dismissed', dc: st === 1 ? '#0D5C3F' : '#646C67', dIcon: st === 1 ? IC.check : IC.x, accept: upd(1), dismiss: upd(2) }; }),
+      idea: s.idea, onIdea: (e) => this.setState({ idea: e.target.value }), sendIdea: set({ sent: true }), ideaOpen: !s.sent, ideaSent: s.sent,
+      footCols: [{ t: 'Services', a: 'Product design', b: 'Engineering', c: 'AI solutions', d: 'Run and grow', ah: 'Services.dc.html', bh: 'Services.dc.html', ch: 'AI.dc.html', dh: 'Services.dc.html' }, { t: 'Work', a: 'All projects', b: 'Packages', c: 'Case study: Fleetline', d: 'How we work', ah: 'WorkIndex.dc.html', bh: 'Packages.dc.html', ch: 'CaseStudy.dc.html', dh: 'HowWeWork.dc.html' }, { t: 'Company', a: 'About BJB', b: 'Contact', c: 'Privacy', d: 'Terms', ah: 'About.dc.html', bh: 'Contact.dc.html', ch: 'Privacy.dc.html', dh: 'Terms.dc.html' }, { t: 'Clients', a: 'Client space', b: 'Sign in', c: 'Start a project', d: 'AI tools', ah: 'ClientSpace.dc.html', bh: 'SignIn.dc.html', ch: 'StartProject.dc.html', dh: 'AI.dc.html' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

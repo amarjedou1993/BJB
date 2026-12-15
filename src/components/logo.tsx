@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
+
 import { cn } from "@/lib/cn";
 
 type Tone = "color" | "onDark" | "navy" | "white";
@@ -18,19 +19,23 @@ export function LogoMark({
   tone = "color",
   className,
   title = "BJB",
+  style,
 }: {
   tone?: Tone;
   className?: string;
   title?: string;
+  style?: CSSProperties;
 }) {
   const id = useId().replace(/:/g, "");
   const { b, j } = TONES[tone];
   return (
     <svg
       viewBox="0 0 120 124"
-      role="img"
-      aria-label={title}
-      className={cn("h-10 w-auto shrink-0", className)}
+      role={title ? "img" : undefined}
+      aria-label={title || undefined}
+      aria-hidden={title ? undefined : true}
+      className={className === "" ? undefined : cn("h-10 w-auto shrink-0", className)}
+      style={style}
     >
       <defs>
         <mask id={`${id}k`} maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="124">
