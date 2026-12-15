@@ -9,6 +9,8 @@ const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // Rebuilds the test client's sample project and signs the test clients in once.
+  globalSetup: "./tests/e2e/global-setup.ts",
   timeout: 60_000,
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
@@ -20,8 +22,8 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /pages|start/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, testIgnore: /client-phone/ },
+    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /pages|start|client-phone/ },
   ],
   webServer: process.env.BASE_URL
     ? undefined

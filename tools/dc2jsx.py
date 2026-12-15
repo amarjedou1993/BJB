@@ -210,7 +210,7 @@ ATTRCASE = {a.lower(): a for a in [
     "noValidate", "srcSet", "allowFullScreen", "playsInline", "autoPlay", "onClick", "onChange", "onSubmit",
     "onInput", "onMouseMove", "onMouseLeave", "onMouseEnter", "onAnimationEnd", "onKeyDown", "onFocus", "onBlur",
     "onScroll", "onPointerDown", "onPointerUp", "onTransitionEnd", "accessKey", "formNoValidate", "hrefLang",
-    "itemProp", "useMap", "fetchPriority", "popoverTarget"]}
+    "itemProp", "useMap", "fetchPriority", "popoverTarget", "onDragOver", "onDragLeave", "onDragEnter", "onDrop"]}
 SPECIAL = {"class": "className", "for": "htmlFor", "xlink:href": "xlinkHref", "xml:space": "xmlSpace",
            "xmlns:xlink": "xmlnsXlink", "http-equiv": "httpEquiv", "accept-charset": "acceptCharset"}
 TEXT_ATTRS = {"aria-label", "placeholder", "title", "alt", "aria-description", "aria-roledescription"}

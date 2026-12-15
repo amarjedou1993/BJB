@@ -3,14 +3,18 @@
  *
  * Makes:
  *  - a team admin who signs in with a password and a 6-digit authenticator code
- *  - a client user who signs in with an email link (read it at /dev/outbox)
- *  - a client company with one project, its milestones, a message and an invoice
+ *  - the BJB team on the sample project (they do not sign in)
+ *  - a client user who signs in with an email link (read it at /dev/outbox), with a full
+ *    sample project: milestones, timeline, inbox topics, files (in .storage/) and invoices
+ *  - a second client with its own small project, to check clients never see each other's work
  *
  * The admin's authenticator secret and backup codes are written to .local/team-2fa.txt
- * (git ignores it). Running the seed again keeps what already exists.
+ * (git ignores it). Running the seed again keeps what already exists; `SEED_RESET=1` rebuilds the
+ * two sample projects from scratch (what clients did in them is lost).
  */
 import "dotenv/config";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
@@ -20,6 +24,9 @@ import { PrismaClient } from "../src/generated/prisma/client";
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? "admin@bjb.local";
 const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? "bjb-admin-2026";
 const CLIENT_EMAIL = process.env.SEED_CLIENT_EMAIL ?? "client@bjb.local";
+const CLIENT2_EMAIL = process.env.SEED_CLIENT2_EMAIL ?? "client2@bjb.local";
+/** Used only by the end-to-end tests, which rebuild its project on every run. */
+const E2E_EMAIL = "e2e@bjb.local";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 
@@ -83,62 +90,249 @@ async function seedAdmin() {
   return user;
 }
 
-async function seedClient(adminId: string) {
-  let client = await db.client.findFirst({ where: { name: "Fleetline Logistics" } });
-  if (!client) client = await db.client.create({ data: { name: "Fleetline Logistics", field: "logistics" } });
+const STORAGE = path.resolve(process.env.STORAGE_DIR ?? ".storage");
+const ASSETS = path.resolve("prisma/seed-assets");
+const MIME: Record<string, string> = { png: "image/png", pdf: "application/pdf", yaml: "text/yaml", csv: "text/csv" };
 
-  let user = await db.user.findUnique({ where: { email: CLIENT_EMAIL } });
-  if (!user) {
-    user = await db.user.create({
-      data: {
-        id: crypto.randomUUID(),
-        name: "Mariem Sidi",
-        email: CLIENT_EMAIL,
-        emailVerified: true,
-        role: "client",
-        locale: "fr",
-        phone: "+222 22 00 00 00",
-        clientId: client.id,
-      },
+/** Copies a sample file into local storage the way an upload would, and returns its row data. */
+function stored(projectId: string, asset: string, name: string, body?: string) {
+  const key = `${projectId}/${crypto.randomUUID()}-${name.replace(/[^\p{L}\p{N}._ -]+/gu, "_")}`;
+  const full = path.join(STORAGE, key);
+  mkdirSync(path.dirname(full), { recursive: true });
+  if (body !== undefined) writeFileSync(full, body);
+  else copyFileSync(path.join(ASSETS, asset), full);
+  const ext = name.split(".").pop()!.toLowerCase();
+  return { projectId, name, size: statSync(full).size, mime: MIME[ext] ?? "application/octet-stream", storageKey: key };
+}
+
+const TEAM = [
+  { email: "moussa@bjb.local", name: "Moussa Kane", title: "Product lead", avatar: 4, presence: "online", status: null },
+  { email: "aicha@bjb.local", name: "Aïcha Bâ", title: "UI/UX designer", avatar: 3, presence: "online", status: null },
+  { email: "yahya@bjb.local", name: "Yahya Sall", title: "Full-stack engineer", avatar: 0, presence: "away", status: "Back at 14:00" },
+  { email: "salma@bjb.local", name: "Salma Hamady", title: "Project manager", avatar: 5, presence: "busy", status: "In a call" },
+  { email: "mariem@bjb.local", name: "Mariem Diallo", title: "Finance", avatar: 6, presence: "away", status: null },
+];
+
+async function seedTeam() {
+  const out: Record<string, string> = {};
+  for (const t of TEAM) {
+    const u = await db.user.upsert({
+      where: { email: t.email },
+      update: { name: t.name, title: t.title, avatar: t.avatar },
+      create: { id: crypto.randomUUID(), email: t.email, name: t.name, title: t.title, avatar: t.avatar, role: "team", emailVerified: true },
     });
-    console.log(`• Client user ${CLIENT_EMAIL} created (signs in with an email link).`);
-  } else console.log(`• Client user ${CLIENT_EMAIL} already exists.`);
+    out[t.email.split("@")[0]] = u.id;
+  }
+  return out;
+}
 
-  if (await db.project.count({ where: { clientId: client.id } })) return;
-  const now = new Date();
-  const day = (n: number) => new Date(now.getTime() + n * 86_400_000);
-  const project = await db.project.create({
+async function clientUser(email: string, name: string, clientId: string, avatar: number) {
+  return db.user.upsert({
+    where: { email },
+    update: { name, clientId, avatar, role: "client" },
+    create: { id: crypto.randomUUID(), name, email, emailVerified: true, role: "client", locale: "fr", clientId, avatar },
+  });
+}
+
+/** Removes an older, smaller sample project so the full one can take its place. */
+async function clearOldSample(clientId: string) {
+  const old = await db.project.findMany({ where: { clientId }, include: { _count: { select: { threads: true } } } });
+  if (!old.length) return true;
+  if (process.env.SEED_RESET !== "1" && old.some((p) => p._count.threads > 0)) return false;
+  await dropProjects(clientId);
+  return true;
+}
+
+/** Deletes a client's projects and their stored files. */
+async function dropProjects(clientId: string) {
+  const ps = await db.project.findMany({ where: { clientId }, select: { id: true } });
+  await db.project.deleteMany({ where: { clientId } });
+  for (const p of ps) rmSync(path.join(STORAGE, p.id), { recursive: true, force: true });
+}
+
+/** The full sample project. The end-to-end tests get their own copy (SEED_E2E=1 rebuilds it). */
+async function seedSample(team: Record<string, string>, o: { company: string; email: string; person: string; reset?: boolean; series?: string }) {
+  let client = await db.client.findFirst({ where: { name: o.company } });
+  if (!client) client = await db.client.create({ data: { name: o.company, field: "logistics" } });
+  const user = await clientUser(o.email, o.person, client.id, 1);
+  console.log(`• Client user ${o.email} (${o.person}) signs in with an email link.`);
+  if (o.reset) await dropProjects(client.id);
+  if (!(await clearOldSample(client.id))) {
+    console.log(`• ${o.company} sample project already exists.`);
+    return;
+  }
+  const now = Date.now();
+  const day = (n: number, h = 10, m = 0) => { const d = new Date(now + n * 86_400_000); d.setUTCHours(h, m, 0, 0); return d; };
+  const ago = (hours: number) => new Date(now - hours * 3_600_000);
+  const weeks = [4, 8, 10, 12, 11, 15, 14, 18, 17, 22, 20, 24, 26, 25].map((n, i, a) => ({ w: day(-7 * (a.length - 1 - i)).toISOString().slice(0, 10), n }));
+
+  const p = await db.project.create({
     data: {
       clientId: client.id,
-      title: "Fleetline tracking portal",
-      status: "build",
-      startedAt: day(-28),
-      milestones: {
-        create: [
-          { position: 1, title: "Discovery and scope", status: "approved", dueOn: day(-21), approvedAt: day(-21) },
-          { position: 2, title: "Design: key screens", status: "approved", dueOn: day(-7), approvedAt: day(-8) },
-          { position: 3, title: "Build: driver app and dashboard", status: "in_progress", dueOn: day(14) },
-          { position: 4, title: "Testing with your drivers", status: "later", dueOn: day(24) },
-          { position: 5, title: "Launch and training", status: "later", dueOn: day(30) },
-        ],
+      title: "Driver dispatch app",
+      status: "design",
+      startedAt: day(-56),
+      launchOn: day(50),
+      contractMru: 900_000,
+      nextNote: "Next demo Friday at 11:00.",
+      goals: [
+        { t: "Deliveries 20% faster", s: "Within 3 months of launch" },
+        { t: "Every stop confirmed with a photo", s: "No more lost parcels" },
+        { t: "Arabic and French from day one", s: "For drivers, shops and dispatchers" },
+      ],
+      doneByWeek: weeks,
+      members: {
+        create: TEAM.map((t, i) => ({ userId: team[t.email.split("@")[0]], role: t.title, presence: t.presence, status: t.status, position: i })),
       },
-      messages: {
-        create: [{ authorId: adminId, body: "Bonjour Mariem, la maquette du tableau de bord est prête. Dites-nous ce que vous en pensez." }],
-      },
-      invoices: {
+      workstreams: {
         create: [
-          { number: "BJB-F-2612-001", amountMru: 120000, dueOn: day(-20), status: "paid" },
-          { number: "BJB-F-2612-002", amountMru: 180000, dueOn: day(10), status: "sent" },
+          { position: 1, title: "Discovery", startOn: day(-56), endOn: day(-42), progress: 100, state: "done", ownerId: team.yahya },
+          { position: 2, title: "UX and flows", startOn: day(-46), endOn: day(-28), progress: 100, state: "done", ownerId: team.aicha },
+          { position: 3, title: "Key screens", startOn: day(-30), endOn: day(2), progress: 90, state: "review", ownerId: team.aicha },
+          { position: 4, title: "Driver app", startOn: day(-20), endOn: day(36), progress: 50, state: "active", ownerId: team.yahya },
+          { position: 5, title: "Dispatch web board", startOn: day(-15), endOn: day(34), progress: 42, state: "active", ownerId: team.yahya },
+          { position: 6, title: "AI matching", startOn: day(6), endOn: day(30), progress: 0, state: "planned", ownerId: team.salma },
+          { position: 7, title: "Beta and launch", startOn: day(30), endOn: day(50), progress: 0, state: "planned", ownerId: team.moussa },
         ],
       },
     },
   });
-  console.log(`• Project "${project.title}" created with 5 milestones and 2 invoices.`);
+
+  const ms = [];
+  for (const m of [
+    { position: 1, title: "Discovery", status: "approved", startOn: day(-56), dueOn: day(-49), approvedAt: day(-49), amountMru: 90_000 },
+    { position: 2, title: "UX and flows", status: "approved", startOn: day(-46), dueOn: day(-29), approvedAt: day(-29), amountMru: 135_000 },
+    { position: 3, title: "Key screens v3", status: "in_review", startOn: day(-30), dueOn: day(2), sentAt: ago(3), amountMru: 135_000 },
+    { position: 4, title: "Beta release", status: "later", startOn: day(3), dueOn: day(36), amountMru: 270_000 },
+    { position: 5, title: "Launch", status: "later", startOn: day(36), dueOn: day(50), amountMru: 90_000 },
+  ] as const) ms.push(await db.milestone.create({ data: { ...m, projectId: p.id } }));
+
+  const inv = async (number: string, title: string, amountMru: number, issued: number, due: number, status: "paid" | "sent", milestoneId: string | null, lines: [string, string, number][]) =>
+    db.invoice.create({
+      data: {
+        projectId: p.id, number: number.replace("INV", o.series ?? "INV"), title, amountMru, issuedOn: day(issued), dueOn: day(due), status, milestoneId,
+        paidOn: status === "paid" ? day(due) : null,
+        lines: { create: lines.map(([t, d, a], i) => ({ position: i, title: t, detail: d, amountMru: a })) },
+      },
+    });
+  await inv("INV-0040", "Deposit", 180_000, -56, -55, "paid", null, [["Project deposit", "20% of the 900,000 MRU contract", 180_000]]);
+  await inv("INV-0041", "Milestone 1 · Discovery", 90_000, -49, -47, "paid", ms[0].id, [["Discovery workshops", "2 days with your team", 50_000], ["Technical plan", "Architecture and estimate", 40_000]]);
+  await inv("INV-0042", "Milestone 2 · UX and flows", 135_000, -29, -27, "paid", ms[1].id, [["Driver and dispatcher research", "12 interviews and 2 ride-alongs", 60_000], ["Flows and wireframes", "38 screens", 75_000]]);
+  const i43 = await inv("INV-0043", "Milestone 3 · Key screens", 135_000, -8, 5, "sent", ms[2].id, [["Key screens design", "14 screens in Arabic, French and English", 95_000], ["Clickable prototype", "Tested with 5 of your drivers", 40_000]]);
+
+  const thread = (data: Parameters<typeof db.thread.create>[0]["data"]) => db.thread.create({ data: { ...data, projectId: p.id } as never });
+  const tApprove = await thread({
+    kind: "approve", authorId: team.moussa, createdAt: ago(3), toLine: "you, Aïcha B. and Yahya S.", flagged: true, milestoneId: ms[2].id,
+    subject: "Key screens v3 are ready for your review",
+    body: "Hi Aminata, the 14 key screens for the driver app are ready. We kept your drivers’ feedback in mind: the map now keeps the next stop on screen while they zoom, and every stop card has a call button so the shop’s number stays private.\n\nTap through the prototype on your phone if you can. It works best in Arabic, the way most of your drivers will use it.",
+    sign: "Moussa", meta: { title: "Key screens v3 · 14 screens", badge: "Prototype ready" },
+  } as never);
+  const tAi = await thread({
+    kind: "summary", authorId: null, createdAt: ago(4), toLine: "you",
+    subject: "Your week: 6% closer to the Beta release",
+    body: "Here is what moved on the driver dispatch app this week, written from the project board, the builds and your messages with the team.\n\nReply to this message to ask a question about the project. Moussa sees every question you ask here.",
+    sign: "BJB AI, for the Fleetline team",
+    meta: {
+      delta: "+6%",
+      rows: [
+        { k: "done", t: "Key screens v3 shared for your review", s: "Aïcha and Moussa finished all 14 screens, two days early." },
+        { k: "watch", t: "One date to watch", s: "AI matching starts in 6 days, with one day of slack before the Beta." },
+        { k: "next", t: "Your approval unlocks the Beta build", s: "If you approve the key screens by Friday, the Beta stays on time." },
+      ],
+    },
+  } as never);
+  const tInv = await thread({
+    kind: "invoice", authorId: team.mariem, createdAt: day(-4, 15, 2), toLine: "you", invoiceId: i43.id,
+    subject: "Invoice INV-0043 for milestone 3",
+    body: "Hi Aminata, the invoice for milestone 3, Key screens, is ready. You can pay by Bankily, Masrvi, Sedad or bank transfer, then upload the receipt here.\n\nOnce you upload the receipt, I will confirm the payment within one working day. Thank you!",
+    sign: "Mariem",
+  } as never);
+  const tBuild = await thread({
+    kind: "build", authorId: team.yahya, createdAt: day(-5, 18, 40), toLine: "you and the build team",
+    subject: "Staging 0.9.4 is live with the map fix",
+    body: "Hi Aminata, version 0.9.4 is on staging. It fixes the map issue your drivers found last week and makes the app much faster on 4G.\n\nIf something looks wrong, tap Report a bug and record your screen. It comes straight to me with the phone model and the app version.",
+    sign: "Yahya",
+    meta: {
+      version: "0.9.4", url: "https://staging.example.com/fleetline",
+      changes: ["The next stop stays on screen while drivers zoom the map", "Stop cards have a call button, numbers stay private", "The app opens in 0.9 s on a 4G phone", "Arabic street names on every pin"],
+      stats: [{ v: "0.9 s", l: "to open on 4G" }, { v: "99.8%", l: "sessions without a crash" }, { v: "212", l: "tests passed" }],
+    },
+  } as never);
+  const tPins = await thread({
+    kind: "design", authorId: team.aicha, createdAt: day(-6, 11, 26), toLine: "you and Moussa K.",
+    subject: "Arabic labels on the map pins",
+    body: "Hi Aminata, as promised, the map pins now show street names in Arabic first, with French below in a lighter weight. Drivers told us they read the Arabic name first, so it is the bigger one.\n\nThere is a night version too, for the evening shift. I will add it to the next prototype.",
+    sign: "Aïcha",
+    meta: {
+      label: "Arabic first, French below · Tevragh Zeina",
+      pins: [
+        { ar: "شارع الاستقلال", fr: "Av. de l’Indépendance", x: "27%", y: "38%" },
+        { ar: "سوق العاصمة", fr: "Marché Capitale", x: "62%", y: "30%" },
+        { ar: "متجر عالي", fr: "Boutique Ely", x: "44%", y: "74%" },
+        { ar: "صيدلية النور", fr: "Pharmacie Nour", x: "82%", y: "68%" },
+      ],
+    },
+  } as never);
+  const tNote = await thread({
+    kind: "note", authorId: team.salma, createdAt: day(-42, 16, 10), toLine: "the whole team",
+    subject: "Kickoff notes and the goals we agreed on",
+    body: "Thank you all for a great kickoff. The notes are attached, with every decision we made and who owns what.\n\nWe will check these three goals at every demo, so we always know if the project is on track.",
+    sign: "Salma", meta: { pages: 4 },
+  } as never);
+
+  await db.message.createMany({
+    data: [
+      { projectId: p.id, threadId: tApprove.id, authorId: team.aicha, body: "The Arabic labels on the map pins are in. Tap any pin in the prototype to see them.", createdAt: day(-2, 16, 2) },
+      { projectId: p.id, threadId: tApprove.id, authorId: user.id, body: "This looks great. Can drivers also see the shop’s phone number on the stop card?", createdAt: day(-2, 16, 40) },
+      { projectId: p.id, threadId: tApprove.id, authorId: team.moussa, body: "Yes. We will add a call button on each stop card, so the number itself stays private.", createdAt: day(-2, 17, 5) },
+    ],
+  });
+  await db.threadRead.createMany({ data: [tBuild, tPins, tNote].map((t) => ({ userId: user.id, threadId: t.id })) });
+
+  const files: Parameters<typeof db.fileAsset.create>[0]["data"][] = [
+    { ...stored(p.id, "driver-map.png", "Driver map.png"), folder: "Designs", uploadedBy: team.aicha, threadId: tApprove.id, note: "The map keeps the next stop on screen.", createdAt: ago(3.003) },
+    { ...stored(p.id, "stop-card.png", "Stop card.png"), folder: "Designs", uploadedBy: team.aicha, threadId: tApprove.id, note: "Call button, number stays private.", createdAt: ago(3.002) },
+    { ...stored(p.id, "arabic-orders.png", "Arabic orders.png"), folder: "Designs", uploadedBy: team.aicha, threadId: tApprove.id, note: "The Arabic version of the orders list.", createdAt: ago(3.001) },
+    { projectId: p.id, name: "Key screens v3.fig", size: 0, mime: "text/uri-list", storageKey: "", url: "https://www.figma.com/", folder: "Designs", uploadedBy: team.aicha, threadId: tApprove.id, note: "14 screens · Figma", createdAt: ago(3) },
+    { ...stored(p.id, "invoice-0043.pdf", "INV-0043.pdf"), folder: "Contracts", uploadedBy: team.mariem, threadId: tInv.id, createdAt: day(-4, 15, 2) },
+    { ...stored(p.id, "staging-094.png", "Staging 0.9.4.png"), folder: "Builds", uploadedBy: team.yahya, threadId: tBuild.id, note: "Install it with the QR code in Yahya’s message.", createdAt: day(-5, 18, 40) },
+    { ...stored(p.id, "map-pins.png", "Map pins.png"), folder: "Designs", uploadedBy: team.aicha, threadId: tPins.id, note: "Day version. The night version comes next.", createdAt: day(-6, 11, 26) },
+    { ...stored(p.id, "", "API spec.yaml", "openapi: 3.1.0\ninfo:\n  title: Fleetline dispatch (sample)\n  version: 0.9.4\npaths: {}\n"), folder: "Builds", uploadedBy: team.yahya, note: "For your IT team, if they want to connect the dispatch board.", createdAt: day(-6) },
+    { ...stored(p.id, "", "Test plan.csv", "Test,Who,Status\nConfirm a delivery with a photo,Drivers,Planned\nCall a shop from the stop card,Drivers,Planned\n"), folder: "Builds", uploadedBy: team.salma, note: "The tests drivers will run in the Beta.", createdAt: day(-14) },
+    { ...stored(p.id, "kickoff-notes.pdf", "Kickoff notes.pdf"), folder: "Requirements", uploadedBy: team.salma, threadId: tNote.id, createdAt: day(-42, 16, 10) },
+    { ...stored(p.id, "brief-v2.pdf", "Brief v2.pdf"), folder: "Requirements", uploadedBy: user.id, note: "The brief we started from.", createdAt: day(-43) },
+    { ...stored(p.id, "signed-contract.pdf", "Signed contract.pdf"), folder: "Contracts", uploadedBy: team.mariem, note: "Signed by both sides.", createdAt: day(-56) },
+  ];
+  for (const f of files) await db.fileAsset.create({ data: f as never });
+  void tAi;
+  console.log(`• Project "${p.title}" for ${o.company}: 5 team members, 6 inbox topics, ${files.length} files, 4 invoices.`);
+}
+
+/** A second client, so tests can check that one client never sees another's work. */
+async function seedSahel(team: Record<string, string>) {
+  let client = await db.client.findFirst({ where: { name: "Sahel Pharma" } });
+  if (!client) client = await db.client.create({ data: { name: "Sahel Pharma", field: "health" } });
+  await clientUser(CLIENT2_EMAIL, "Khadija Ely", client.id, 3);
+  if (!(await clearOldSample(client.id))) return;
+  const p = await db.project.create({
+    data: {
+      clientId: client.id, title: "Pharmacy stock app", status: "discovery", startedAt: new Date(),
+      members: { create: [{ userId: team.salma, role: "Project manager", presence: "online", position: 0 }] },
+    },
+  });
+  await db.thread.create({ data: { projectId: p.id, kind: "message", authorId: team.salma, subject: "Welcome to your project space", body: "Hello Khadija, this is where we will share the plan." } });
+  await db.fileAsset.create({ data: { ...stored(p.id, "price-list.pdf", "Price list.pdf"), folder: "Requirements", uploadedBy: team.salma } });
+  console.log(`• Second client ${CLIENT2_EMAIL} (Sahel Pharma) with its own project.`);
 }
 
 async function main() {
-  const admin = await seedAdmin();
-  await seedClient(admin.id);
+  await seedAdmin();
+  const team = await seedTeam();
+  if (process.env.SEED_E2E !== "1") {
+    await seedSample(team, { company: "Fleetline Logistics", email: CLIENT_EMAIL, person: "Aminata Sow" });
+  }
+  await seedSample(team, { company: "Fleetline Logistics (tests)", email: E2E_EMAIL, person: "Aminata Sow", reset: process.env.SEED_E2E === "1", series: "TST" });
+  await seedSahel(team);
 }
 
 main()

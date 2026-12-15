@@ -18,24 +18,31 @@ enum Role {
 }
 
 model User {
-  id               String    @id
+  id               String          @id
   name             String
-  email            String    @unique
-  emailVerified    Boolean   @default(false)
+  email            String          @unique
+  emailVerified    Boolean         @default(false)
   image            String?
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
-  twoFactorEnabled Boolean?  @default(false)
-  role             String    @default("client") // client | team | admin
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  twoFactorEnabled Boolean?        @default(false)
+  role             String          @default("client") // client | team | admin
   phone            String?
-  locale           String    @default("fr")
+  locale           String          @default("fr")
   clientId         String?
-  client           Client?   @relation(fields: [clientId], references: [id])
+  client           Client?         @relation(fields: [clientId], references: [id])
   sessions         Session[]
   accounts         Account[]
   twoFactors       TwoFactor[]
   messages         Message[]
-  leadsOwned       Lead[]    @relation("LeadOwner")
+  leadsOwned       Lead[]          @relation("LeadOwner")
+  title            String? // job title shown to clients, e.g. "Product lead"
+  avatar           Int             @default(0) // index of the drawn avatar used in the boards
+  memberships      ProjectMember[]
+  threadsWritten   Thread[]
+  reads            ThreadRead[]
+  requests         ClientRequest[]
+  reviews          Review[]
 
   @@map("user")
 }
@@ -105,11 +112,12 @@ model TwoFactor {
 
 /// A company or organisation BJB works for.
 model Client {
-  id        String    @id @default(cuid())
+  id        String          @id @default(cuid())
   name      String
   field     String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  requests  ClientRequest[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
   users     User[]
   projects  Project[]
   leads     Lead[]
@@ -163,18 +171,153 @@ enum ProjectStatus {
 }
 
 model Project {
-  id         String        @id @default(cuid())
-  clientId   String
-  client     Client        @relation(fields: [clientId], references: [id])
-  title      String
-  status     ProjectStatus @default(discovery)
-  startedAt  DateTime?
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  milestones Milestone[]
-  messages   Message[]
-  files      FileAsset[]
-  invoices   Invoice[]
+  id          String          @id @default(cuid())
+  clientId    String
+  client      Client          @relation(fields: [clientId], references: [id])
+  title       String
+  /// What is being built, e.g. "Driver dispatch app"
+  subtitle    String?
+  status      ProjectStatus   @default(discovery)
+  startedAt   DateTime?
+  launchOn    DateTime?
+  contractMru Int?
+  /// The goals agreed at kickoff: [{ "t": "...", "s": "..." }]
+  goals       Json?
+  /// Free text shown on the home screen, e.g. "Next demo Friday at 11:00."
+  nextNote    String?
+  /// Tasks closed per week for the "Work done" chart: [{ "w": "2026-12-07", "n": 26 }]
+  doneByWeek  Json?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  milestones  Milestone[]
+  messages    Message[]
+  files       FileAsset[]
+  invoices    Invoice[]
+  members     ProjectMember[]
+  threads     Thread[]
+  workstreams Workstream[]
+  reviews     Review[]
+}
+
+/// A person from BJB working on a project, as clients see them.
+model ProjectMember {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Role on this project, e.g. "Product lead"
+  role      String
+  /// online | busy | away
+  presence  String  @default("away")
+  /// Shown next to the presence dot, e.g. "Back at 14:00"
+  status    String?
+  position  Int     @default(0)
+
+  @@unique([projectId, userId])
+}
+
+/// A line on the project timeline (the Gantt chart).
+model Workstream {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  position  Int
+  title     String
+  startOn   DateTime
+  endOn     DateTime
+  progress  Int      @default(0)
+  ownerId   String?
+  /// done | review | active | planned
+  state     String   @default("planned")
+}
+
+/// A topic in the client inbox: a message from the team with its replies.
+model Thread {
+  id          String       @id @default(cuid())
+  projectId   String
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// approve | invoice | build | design | note | summary | message
+  kind        String       @default("message")
+  subject     String
+  /// The first message, paragraphs separated by a blank line
+  body        String
+  sign        String?
+  /// null means it was written by BJB AI
+  authorId    String?
+  author      User?        @relation(fields: [authorId], references: [id])
+  /// Who it went to, as shown under the sender, e.g. "you and Moussa K."
+  toLine      String?
+  flagged     Boolean      @default(false)
+  milestoneId String?
+  milestone   Milestone?   @relation(fields: [milestoneId], references: [id])
+  invoiceId   String?
+  invoice     Invoice?     @relation(fields: [invoiceId], references: [id])
+  /// Extra fields for some kinds, e.g. a build's version, changes, stats and link
+  meta        Json?
+  createdAt   DateTime     @default(now())
+  messages    Message[]
+  reads       ThreadRead[]
+  files       FileAsset[]
+
+  @@index([projectId, createdAt])
+}
+
+model ThreadRead {
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  threadId String
+  thread   Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  readAt   DateTime @default(now())
+  /// Hidden from this person's inbox until something new arrives in the topic.
+  archivedAt DateTime?
+  /// This person's own flag on the topic.
+  flagged  Boolean  @default(false)
+
+  @@id([userId, threadId])
+}
+
+/// "New request" from a client: a feature, change, bug or new project.
+model ClientRequest {
+  id          String   @id @default(cuid())
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  projectId   String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  /// feature | change | bug | project
+  kind        String
+  description String
+  budgetMru   Int
+  /// asap | month | quarter | none
+  timing      String
+  fileIds     String[]
+  /// new | scoped | quoted | closed
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
+/// A client's review of a finished milestone.
+model Review {
+  id          String     @id @default(cuid())
+  projectId   String
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  milestoneId String?
+  milestone   Milestone? @relation(fields: [milestoneId], references: [id])
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  stars       Int
+  /// communication | design | on_time
+  aspects     String[]
+  text        String
+  /// The client allows BJB to show it on the website with name and company
+  publicOk    Boolean    @default(true)
+  /// pending | published | hidden
+  status      String     @default("pending")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([userId, milestoneId])
 }
 
 enum MilestoneStatus {
@@ -193,6 +336,15 @@ model Milestone {
   dueOn      DateTime?
   status     MilestoneStatus @default(later)
   approvedAt DateTime?
+  startOn    DateTime?
+  amountMru  Int?
+  /// When the work was sent to the client for review
+  sentAt     DateTime?
+  /// What the client asked to change, the last time they did
+  changeNote String?
+  threads    Thread[]
+  invoices   Invoice[]
+  reviews    Review[]
 }
 
 model Message {
@@ -201,10 +353,13 @@ model Message {
   project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   authorId  String
   author    User     @relation(fields: [authorId], references: [id])
+  threadId  String?
+  thread    Thread?  @relation(fields: [threadId], references: [id], onDelete: Cascade)
   body      String
   createdAt DateTime @default(now())
 
   @@index([projectId, createdAt])
+  @@index([threadId, createdAt])
 }
 
 model FileAsset {
@@ -216,6 +371,14 @@ model FileAsset {
   mime       String
   storageKey String
   uploadedBy String?
+  /// Requirements | Designs | Builds | Contracts
+  folder     String   @default("Requirements")
+  note       String?
+  /// Set when the file belongs to an inbox message
+  threadId   String?
+  thread     Thread?  @relation(fields: [threadId], references: [id], onDelete: SetNull)
+  /// A link instead of a stored file (e.g. a staging build)
+  url        String?
   createdAt  DateTime @default(now())
 }
 
@@ -228,16 +391,24 @@ enum InvoiceStatus {
 }
 
 model Invoice {
-  id        String        @id @default(cuid())
-  number    String        @unique
-  projectId String
-  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  amountMru Int
-  dueOn     DateTime
-  status    InvoiceStatus @default(draft)
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
-  receipts  Receipt[]
+  id          String        @id @default(cuid())
+  number      String        @unique
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// e.g. "Milestone 3 · Key screens"
+  title       String        @default("")
+  amountMru   Int
+  issuedOn    DateTime      @default(now())
+  dueOn       DateTime
+  paidOn      DateTime?
+  milestoneId String?
+  milestone   Milestone?    @relation(fields: [milestoneId], references: [id])
+  lines       InvoiceLine[]
+  threads     Thread[]
+  status      InvoiceStatus @default(draft)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  receipts    Receipt[]
 }
 
 enum ReceiptStatus {
@@ -246,12 +417,24 @@ enum ReceiptStatus {
   rejected
 }
 
+model InvoiceLine {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  position  Int
+  title     String
+  detail    String?
+  amountMru Int
+}
+
 model Receipt {
   id         String        @id @default(cuid())
   invoiceId  String
   invoice    Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
   method     String // bankily | masrvi | sedad | transfer
   storageKey String
+  fileName   String?
+  uploadedBy String?
   status     ReceiptStatus @default(waiting)
   note       String?
   createdAt  DateTime      @default(now())
@@ -261,7 +444,7 @@ model Receipt {
 /// Every email and WhatsApp message the app sends. In development nothing leaves:
 /// open /dev/outbox to read them.
 model Outbox {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   channel   String // email | whatsapp
   to        String
   subject   String?
@@ -269,7 +452,7 @@ model Outbox {
   link      String?
   sentAt    DateTime?
   error     String?
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   @@index([createdAt])
 }
