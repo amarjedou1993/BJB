@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { makeT } from "./i18n";
+import { authClient } from "@/lib/auth-client";
 
 const ORDER = ["en", "fr", "ar"] as const;
 
@@ -26,5 +27,5 @@ export function useBoard() {
     },
     [router, pathname],
   );
-  return { lang: locale, patch, T: makeT(locale) };
+  return { lang: locale, patch, T: makeT(locale), authClient };
 }

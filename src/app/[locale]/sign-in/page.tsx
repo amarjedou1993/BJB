@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Sign in" };
 export default async function Page({ params }: PageProps<"/[locale]/sign-in">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Board name="sign-in" />;
+  return <Board name="sign-in-live" />;
 }

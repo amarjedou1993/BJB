@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Setup: database, tables, sample data", "type": "npm", "script": "setup", "problemMatcher": [] },
+    { "label": "Database: start", "type": "npm", "script": "db:up", "problemMatcher": [] },
+    { "label": "Database: stop", "type": "npm", "script": "db:down", "problemMatcher": [] },
+    { "label": "Database: reset and seed again", "type": "npm", "script": "db:reset", "problemMatcher": [] },
+    { "label": "Database: open Prisma Studio", "type": "npm", "script": "db:studio", "isBackground": true, "problemMatcher": [] },
+    {
+      "label": "Dev server",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "next",
+        "pattern": { "regexp": "^x{0}$" },
+        "background": { "activeBegin": "Starting", "activeEnd": "Ready in" }
+      },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    { "label": "Check: types", "type": "npm", "script": "typecheck", "problemMatcher": ["$tsc"] },
+    { "label": "Check: lint", "type": "npm", "script": "lint", "problemMatcher": ["$eslint-stylish"] },
+    { "label": "Check: production build", "type": "npm", "script": "build", "problemMatcher": [] },
+    { "label": "Test: all end-to-end", "type": "npm", "script": "test:e2e", "problemMatcher": [], "group": { "kind": "test", "isDefault": true } },
+    { "label": "Test: open test UI", "type": "npm", "script": "test:e2e:ui", "problemMatcher": [] },
+    { "label": "Boards: rebuild from design/v13", "type": "npm", "script": "boards", "problemMatcher": [] }
+  ]
+}
