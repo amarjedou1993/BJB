@@ -52,6 +52,49 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 .xnone b{font-size:26px}.xnone span{max-width:420px;color:#5B635E;font-size:15px;line-height:1.55}
 </style>
 </helmet>''')
+
+# ---------------------------------------------------------------- dashboard look (Amar, 15 Dec)
+# The board shows the app as a Mac window on a desert wallpaper. The real client space is a
+# full-screen dashboard: no wallpaper, no window chrome, calm white surfaces, navy accents.
+DASH_CSS = r"""
+.xdesk{height:100vh;height:100dvh;min-height:620px;padding:0;background:#F6F6F9}
+.xwall,.xtl{display:none}
+.xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:256px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
+.xinbox,.xfiles,.xwal,.xpage{height:100%}
+.xsb{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none;border-right:1px solid #E8E8EF;border-left:none;padding:18px 14px 14px}
+.xsb:dir(rtl){border-right:none;border-left:1px solid #E8E8EF}
+.xproj{background:#FFFFFF;box-shadow:none;border:1px solid #E6E6EE;border-radius:12px}
+.xsearch{background:#F4F4F8;box-shadow:inset 0 0 0 1px #ECECF2}
+.xgl{text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;font-weight:700;color:#8B8AA3}
+.xit{color:#3B3A55;border-radius:8px}
+.xit>svg{color:#7A7994}
+.xit:hover{background:#F4F4F8}
+.xit.on{background:#EEEEF6;color:#29275F;font-weight:600;box-shadow:inset 3px 0 0 #29275F}
+.xit.on:dir(rtl){box-shadow:inset -3px 0 0 #29275F}
+.xit.on>svg,.xit.on .xbi{color:#29275F}
+.xbi{background:transparent!important;color:#7A7994}
+.xonl{background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2}
+.xmain{background:#F6F6F9}
+.xpage,.xwl,.xsheetbg{background:#F6F6F9}
+.xwl{border-right-color:#E8E8EF}
+.pane,.xc{border-radius:16px;box-shadow:0 0 0 1px #E8E8EF,0 1px 2px rgba(20,19,46,.04)}
+.xsheet .pane,.xprj .pane{box-shadow:none;border-radius:0;background:transparent}
+.pane.lift:hover{transform:none;box-shadow:0 0 0 1px #DCDCE6,0 6px 16px -10px rgba(20,19,46,.18)}
+.xhero{border-radius:20px}
+.xpaper{border:none;border-radius:14px;box-shadow:0 0 0 1px #E8E8EF}
+.xpaper:before{background:#29275F;height:4px}
+.xmeth{grid-template-columns:repeat(4,minmax(0,1fr))}
+#xchg stop{stop-color:#29275F}
+.xchart>span>span>small{display:block}
+.seg button{white-space:nowrap}
+.xtr em{white-space:nowrap}
+.xtr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xrg stop{stop-color:#FFFFFF}
+.xstamp{transform:none}
+.xwin:dir(rtl) :is(b,small,time,em){unicode-bidi:plaintext}
+"""
+rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
+
 rep('@keyframes xring{to{stroke-dasharray:90 132}}', '@keyframes xring{to{stroke-dasharray:var(--rg,90) 132}}')
 rep('.xrgd{stroke-dasharray:90 132;animation:none}', '.xrgd{stroke-dasharray:var(--rg,90) 132;animation:none}')
 
