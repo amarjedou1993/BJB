@@ -306,7 +306,8 @@ class Gen:
     def href(self, val):
         if "{{" in val:
             js, _ = self.interp(val)
-            return "{H(" + js + ")}"
+            # a bound "#x" on a board whose ids are prefixed must point at the prefixed id too
+            return "{H(" + js + (", " + json.dumps(self.idp) if self.idp else "") + ")}"
         if val.startswith("#") and self.idp and len(val) > 1:
             return json.dumps("#" + self.idp + val[1:])
         return "{H(" + json.dumps(val) + ")}"
@@ -434,9 +435,23 @@ class Gen:
         return "<%s%s>%s</%s>" % (jtag, at, inner, jtag)
 
 
+def fix_links(raw):
+    """The boards point their calls to action at placeholder anchors that no page has.
+    "#scope" (every "Start a project" link, the footer form and its picks) goes to the start
+    form; the "Write to us" button of the closing "Let's build yours" band goes to the contact
+    form. Anchors kept are the ones whose target is on the page."""
+    raw = raw.replace('href="#scope"', 'href="StartProject.dc.html"')
+    # the project cards open the case study (the boards have one), "See work" the work page
+    raw = raw.replace('<a href="#case" class="wk pop"', '<a href="CaseStudy.dc.html" class="wk pop"')
+    if 'id="work"' not in raw:
+        raw = re.sub(r'href="#work"([^>]*>\s*\{\{tx\.pkWork\}\})', r'href="WorkIndex.dc.html"\1', raw)
+    return re.sub(r'href="#top"([^>]*>\s*\{\{tx\.write\}\})', r'href="Contact.dc.html#contact"\1', raw)
+
+
 def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=False):
     raw = open(src, encoding="utf-8").read()
     raw = recolour(raw)
+    raw = fix_links(raw)
     m = re.search(r"<helmet>(.*?)</helmet>", raw, re.S)
     helmet = m.group(1) if m else ""
     css = "\n".join(re.findall(r"<style>(.*?)</style>", helmet, re.S))

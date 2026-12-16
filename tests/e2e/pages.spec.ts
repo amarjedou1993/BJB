@@ -52,3 +52,31 @@ for (const [accept, locale] of [["ar-MR", "ar"], ["fr-FR", "fr"], ["en-GB", "en"
     await ctx.close();
   });
 }
+
+// Every call to action leads somewhere: no link may point at an anchor the page does not have.
+for (const path of PAGES.filter((p) => !p.startsWith("/sign-in") && p !== "/start")) {
+  test(`en${path || "/"} has no dead anchor links`, async ({ page }) => {
+    await page.goto(`/en${path}`);
+    const dead = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLAnchorElement>("a[href^='#']")]
+        .map((a) => a.getAttribute("href")!)
+        .filter((h) => h.length > 1 && h !== "#top" && !document.getElementById(h.slice(1))),
+    );
+    expect(dead).toEqual([]);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`${locale}: the "Let's build yours" buttons open the start form and the contact page`, async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "the phone home has its own closing band");
+    await page.goto(`/${locale}`);
+    const band = page.locator(".mrow:has(> a.btn.bo[href$='/contact#contact'])");
+    await expect(band).toHaveCount(1);
+    await band.locator(".btn.bp").click();
+    await expect(page).toHaveURL(new RegExp(`/${locale === "fr" ? "(fr/)?" : locale + "/"}start`));
+    await page.goBack();
+    await band.locator(".btn.bo").click();
+    await expect(page).toHaveURL(/\/contact#contact$/);
+    await expect(page.locator("#contact")).toBeInViewport();
+  });
+}
