@@ -1,5 +1,6 @@
-import { Board } from "@/components/v13/boards";
+import { getLocale } from "next-intl/server";
+import { ErrorPage } from "@/components/error-page";
 
-export default function NotFound() {
-  return <Board name="not-found" />;
+export default async function NotFound() {
+  return <ErrorPage code="404" locale={await getLocale()} />;
 }

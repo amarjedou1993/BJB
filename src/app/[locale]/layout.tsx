@@ -11,6 +11,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "../globals.css";
+import { ServiceWorker } from "@/components/service-worker";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {t("skip")}
           </a>
           <main id="main">{children}</main>
+          <ServiceWorker />
         </NextIntlClientProvider>
       </body>
     </html>

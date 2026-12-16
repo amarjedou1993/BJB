@@ -139,7 +139,7 @@ class Component extends DCLogic {
     if (!EMAIL_RE.test(email)) { this.setState({ err: 'email', view: 'cEmail' }); return; }
     this.setState({ busy: true, err: '' });
     const l = this.lang();
-    const { error } = await this.auth.signIn.magicLink({ email, callbackURL: '/' + l + '/client', errorCallbackURL: '/' + l + '/sign-in?error=link' });
+    const { error } = await this.auth.signIn.magicLink({ email, callbackURL: '/' + l + '/client', errorCallbackURL: '/' + l + '/link-expired' });
     // An unknown email gets the same answer as a known one, so nobody can test who has an account.
     if (error && error.status >= 500) { this.setState({ busy: false, err: 'net' }); return; }
     this.setState({ busy: false, view: 'cSent' });

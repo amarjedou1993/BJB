@@ -136,6 +136,9 @@ DASH_CSS = r"""
 @media (max-width:1440px){.xbento{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:1180px){.xwin{grid-template-columns:252px minmax(0,1fr)}.xit{font-size:14px}.xpage{padding:28px 26px 48px}.xbento{grid-template-columns:repeat(2,minmax(0,1fr))}.xhero,.xwait,.xchart{grid-column:1/-1}.xhero{grid-template-columns:minmax(0,1fr) auto 150px;gap:20px;padding:30px!important}.xring svg{width:120px;height:120px}.xring b{font-size:30px}.xhl h2{font-size:34px}.xtrack{gap:4px}.xtk b{font-size:11.5px}.xinbox{grid-template-columns:290px minmax(0,1fr)}.xapx{grid-template-columns:auto minmax(0,1fr)}.xapb{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.xwal{grid-template-columns:340px minmax(0,1fr)}.xwr{padding:28px 26px 48px}.xwl{padding:28px 22px 48px 26px}.xpay .mrow,.xpay>div{flex-wrap:wrap}}
 .xmn time{flex:none;white-space:nowrap}
+.xinst{flex-wrap:wrap;align-items:center}.xinst>span:last-child{flex:1 1 220px;min-width:0}.xinst .mrow{flex-wrap:wrap}.xinst .btn{white-space:nowrap}
+.xbuild{grid-template-columns:auto minmax(0,1fr)}.xbst span{min-width:0}
+@media (max-width:1440px){.xbuild{grid-template-columns:minmax(0,1fr);justify-items:stretch}.xbph{justify-self:center;margin-bottom:12px}}
 .xit>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xbud .xbig>span{flex-wrap:wrap}
 .xtr em{white-space:nowrap;flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis}

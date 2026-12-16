@@ -1,12 +1,17 @@
-import Link from "next/link";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/reem-kufi";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+import "./globals.css";
+import { ErrorPage } from "@/components/error-page";
 
-// Shown only for paths outside the locale routes; the localized 404 lives in [locale]/not-found.tsx.
+// For paths outside the locale routes; the page picks its language from the address.
 export default function RootNotFound() {
   return (
     <html lang="fr">
-      <body style={{ fontFamily: "system-ui", padding: 40 }}>
-        <h1>404</h1>
-        <Link href="/">BJB</Link>
+      <body>
+        <ErrorPage code="404" />
       </body>
     </html>
   );

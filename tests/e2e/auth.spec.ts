@@ -38,9 +38,11 @@ test("a client signs in with an email link", async ({ page }) => {
   await page.goto(link!);
   await expect(page).toHaveURL(/\/fr\/client$/);
 
-  // A client cannot open the admin.
+  // A client cannot open the admin: they see the 403 page, with a way back to their space.
+  // (The page streams, so the status line is already sent: the 403 shows in the page, which is noindex.)
   await page.goto("/fr/admin");
-  await expect(page).toHaveURL(/\/fr\/sign-in\/team$/);
+  await expect(page.locator(".ep-403")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Aller à mon espace/ })).toHaveAttribute("href", "/fr/client");
 });
 
 test("the team signs in with a password and an authenticator code", async ({ page }) => {

@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // forbidden() and unauthorized(): the 403 and 401 pages
+  experimental: { authInterrupts: true },
   turbopack: {
     rules: {
       "*.css": {
