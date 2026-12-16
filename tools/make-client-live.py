@@ -90,6 +90,49 @@ DASH_CSS = r"""
 .xtr em{white-space:nowrap}
 .xtr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #xrg stop{stop-color:#FFFFFF}
+/* breathing room (Amar, 16 Dec: "crammed, no spacing in the sidebar") */
+.xwin{grid-template-columns:280px minmax(0,1fr)}
+.xsb{gap:10px;padding:22px 18px 18px;overflow:hidden}
+.xproj{padding:12px 14px;gap:12px}
+.xproj b{font-size:14.5px}
+.xsearch{height:40px;padding:0 14px;border-radius:12px;margin:2px 0 4px}
+.xnav{gap:3px;overflow-y:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.2) transparent}
+.xnav::-webkit-scrollbar{width:6px}.xnav::-webkit-scrollbar-thumb{background:rgba(41,39,95,.2);border-radius:99px}
+.xgl{padding:22px 12px 8px}
+.xnav>.xgl:first-child{padding-top:10px}
+.xit{height:40px;padding:0 12px;gap:12px;font-size:14.5px;border-radius:10px;flex:none}
+.xit em{font-size:12px;min-width:22px;height:22px;line-height:22px;border-radius:99px;text-align:center;background:#EEEEF5;color:#29275F}
+.xbi{width:22px;height:22px}
+.xonl{padding:12px 14px;margin:6px 0 4px;gap:12px}
+.xmeb{padding:16px 6px 2px;gap:12px}
+.xpage{padding:40px 48px 64px}
+.xhd{padding:0 0 32px}
+.xhd h1{margin-top:4px}
+.xbento{gap:22px}
+.xprj{gap:22px}
+.xc{padding:26px;gap:14px}
+.xhero{padding:44px!important}
+.xinbox{grid-template-columns:400px minmax(0,1fr)}
+.xlist{padding:8px 12px 28px}
+.xmr{padding:16px 14px 16px 24px;margin-bottom:4px}
+.xwal{grid-template-columns:440px minmax(0,1fr)}
+.xwl{padding:40px 32px 56px 40px;gap:20px}
+.xwr{padding:40px 48px 56px;gap:22px}
+.xql{padding:32px 28px;gap:20px}
+.xgrid{gap:18px}
+.xsheet{padding:44px}
+@media (max-width:1440px){.xwin{grid-template-columns:264px minmax(0,1fr)}.xpage{padding:32px 36px 56px}.xinbox{grid-template-columns:372px minmax(0,1fr)}.xwal{grid-template-columns:400px minmax(0,1fr)}.xwr{padding:32px 36px 56px}.xwl{padding:32px 28px 56px 32px}}
+@media (max-height:820px){.xonl{display:none}}
+/* every view scrolls inside the screen (Amar, 16 Dec: "there is no scrolling") */
+.xmain{height:100%;min-height:0}
+.xinbox,.xfiles,.xwal{grid-template-rows:minmax(0,1fr);min-height:0}
+.xml,.xrp{min-height:0;overflow:hidden}
+.xit em:empty{display:none}
+.xproj b,.xproj small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xlist>*,.xrs>*,.xwl>*,.xwr>*,.xql>*,.xfmain>*{flex-shrink:0}
+.xlist,.xrs,.xwl,.xwr,.xql,.xfmain,.xpage{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.22) transparent}
+.xlist::-webkit-scrollbar,.xrs::-webkit-scrollbar,.xwl::-webkit-scrollbar,.xwr::-webkit-scrollbar,.xql::-webkit-scrollbar,.xfmain::-webkit-scrollbar,.xpage::-webkit-scrollbar{width:8px}
+.xlist::-webkit-scrollbar-thumb,.xrs::-webkit-scrollbar-thumb,.xwl::-webkit-scrollbar-thumb,.xwr::-webkit-scrollbar-thumb,.xql::-webkit-scrollbar-thumb,.xfmain::-webkit-scrollbar-thumb,.xpage::-webkit-scrollbar-thumb{background:rgba(41,39,95,.2);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 .xstamp{transform:none}
 .xwin:dir(rtl) :is(b,small,time,em){unicode-bidi:plaintext}
 """
