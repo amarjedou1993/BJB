@@ -119,10 +119,51 @@ a.xbchip{text-decoration:none}
 @media (max-width:1366px){.zhero{grid-template-columns:minmax(0,1fr) 260px;gap:22px}.zinv{grid-template-columns:minmax(0,1fr)}.zcash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.zrcpt{grid-template-columns:minmax(0,1fr);justify-items:center}.zlead{grid-template-columns:minmax(0,1fr)}.zlate{grid-template-columns:minmax(0,1fr)}.zrev2{grid-template-columns:minmax(0,1fr)}.zrvp p{font-size:22px}}
 @media (max-width:1180px){.xwin{grid-template-columns:240px minmax(0,1fr)}.xbento{grid-template-columns:repeat(2,minmax(0,1fr))}.zhero{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.zks{flex-direction:row}.xinbox{grid-template-columns:300px minmax(0,1fr)}.zreq{grid-template-columns:minmax(0,1fr)}.zcash{grid-template-columns:minmax(0,1fr)}}
 @media (max-height:820px){.xonl{display:none}}
-.zpipe{grid-template-columns:minmax(0,1fr) 300px}.zboard{grid-template-columns:repeat(4,minmax(0,1fr))}.zcol{min-height:420px;max-height:calc(100dvh - 200px);min-width:0}.zdc{flex:none}.zdc .zdt{overflow-wrap:anywhere}.zdeal{position:sticky;top:0;min-width:0}.zdeal b{overflow-wrap:anywhere}.zdeal>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.zdc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.zdc .zdt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
+.zkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.zkpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px #ECECF2,0 12px 24px -22px rgba(20,19,46,.5);min-width:0}
+.zkpi small{font-size:12.5px;color:#6B6A85}
+.zkpi b{font-size:26px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zkpi em{font-style:normal;font-size:12.5px;color:#6B6A85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zkpi.dark{background:linear-gradient(140deg,#29275F,#1B1A45);color:#FFFFFF;box-shadow:0 18px 30px -22px rgba(20,19,46,.8)}
+.zkpi.dark small,.zkpi.dark em{color:#C9C8E2}
+.zpipe{display:block}
+.zboard{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:8px;align-items:stretch}
+.zcol{gap:10px;padding:14px 12px 10px;border-radius:24px;background:#EEEEF4;min-height:420px;max-height:none;min-width:0;scroll-snap-align:start}
+.zcol .zcards{flex:1 0 auto;overflow:visible}
+.zdn b,.zdt{unicode-bidi:plaintext}
+.zdc:dir(rtl) .zdn b,.zdc:dir(rtl) .zdt{text-align:right}
+.zkpi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:2px 6px 12px;margin:0 2px;border-bottom:1px solid rgba(41,39,95,.08)}
+.zch>i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.zch b{font-size:15px}
+.zch em{justify-self:end;font-size:12px;min-width:22px;text-align:center;padding:2px 8px}
+.zch small{grid-column:2/-1;width:auto;padding:0;font-size:12.5px}
+.zcards{gap:10px}
+.zdc{flex:none;gap:10px;padding:14px 16px 14px;border-radius:18px}
+.zdh{display:flex;align-items:center;gap:10px;min-width:0}
+.zdc .ztile{width:34px;height:34px;border-radius:11px;font-size:14px}
+.zdn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.zdc .zdn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.zdh{align-items:flex-start}.zdh .zfitp{margin-top:6px}
+.zdn small{font-size:12px;color:#6B6A85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zdc .zdt{font-size:13.5px;line-height:1.45;color:#3B3A55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zdm{gap:8px}.zdc .zdm b{font-size:14px;flex:none}
+.zage{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.zdbar{display:block;height:4px;border-radius:3px;background:#EEEEF4;overflow:hidden}
+.zdbar u{display:block;height:100%;border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.zdbg{position:fixed;inset:0;z-index:50;background:rgba(20,19,46,.32);animation:xin .25s ease both}
+.zdeal{position:fixed;top:16px;bottom:16px;inset-inline-end:16px;z-index:51;width:min(420px,calc(100vw - 32px));padding:0;gap:0;overflow:hidden;min-width:0;animation:zdin .4s cubic-bezier(.2,.8,.2,1) both}
+.zdin{display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:12px 6px 12px 0;padding:12px 18px 12px 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.zdin:dir(rtl){margin:12px 0 12px 6px;padding:12px 24px 12px 18px}
+@keyframes zdin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.zdeal b{overflow-wrap:anywhere}
+.zdin>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.zdx{width:34px;height:34px;border-radius:11px;border:none;background:rgba(255,255,255,.1);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
+.zdx:hover{background:rgba(255,255,255,.2)}
+.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
 .zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
-@media (max-width:1366px){.zpipe{grid-template-columns:minmax(0,1fr) 270px}.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1180px){.zpipe{grid-template-columns:minmax(0,1fr)}.zdeal{position:static}.zcol{max-height:none;min-height:240px}.zboard{grid-template-columns:repeat(2,minmax(0,1fr))}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1366px){.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.zkpis{gap:10px}.zkpi{padding:14px 14px}.zkpi b{font-size:21px}.zcol{min-height:320px}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
 """
 rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
 # the board styles the lead scope cells and the showcases grid with the same class (.zsc): give the cells their own

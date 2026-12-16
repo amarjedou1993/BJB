@@ -191,3 +191,26 @@ for _t in ('Email <small>(optional)</small>', 'Logo file <small>(optional)</smal
     _c = src.count('<label class="xfld">' + _t)
     assert _c == 1, (_t, _c)
     src = src.replace('<label class="xfld">' + _t, '<label class="xfld"><span class="xlab">' + _t + '</span>')
+
+# ---------------------------------------------------------------- pipeline: summary strip, roomy cards, lead details in a side panel
+rep('<span class="zsum"><small>Open value</small><b class="d">{{pipeSum}}</b></span>', '')
+rep('<sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">\n<div class="zpipe">',
+    '<sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">\n'
+    '<div class="zkpis"><sc-for list="{{kpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>\n'
+    '<div class="zpipe">')
+_a = src.index('<button class="zdc {{cd.cls}}"')
+_b = src.index('</button></sc-for>', _a)
+src = src[:_a] + ('<button class="zdc {{cd.cls}}" onClick="{{cd.pick}}" aria-pressed="{{cd.on}}" style="animation-delay: {{cd.d}}">'
+    '<span class="zdh"><i class="ztile" style="background: {{cd.tc}}">{{cd.ini}}</i><span class="zdn"><b>{{cd.client}}</b><small title="{{cd.whoT}}">{{cd.who}}</small></span>'
+    '<em class="zfitp" style="background: {{cd.fb}}; color: {{cd.ff}}" title="{{cd.fitL}}">{{cd.fit}}</em></span>'
+    '<span class="zdt">{{cd.t}}</span>'
+    '<span class="zdm"><b>{{cd.val}}</b><span class="zage" style="color: {{cd.ac}}" title="{{cd.ageL}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clock}}"></path></svg>{{cd.age}}</span></span>'
+    '<i class="zdbar" aria-hidden="true" style="display: {{cd.bar}}"><u style="width: {{cd.prog}}; background: {{cd.ac}}"></u></i>') + src[_b:]
+rep('<aside class="zdeal {{dlAnim}}" id="zdeal">\n',
+    '<sc-if value="{{dealOpen}}" hint-placeholder-val="{{ false }}"><div class="zdbg" onClick="{{closeDeal}}"></div>'
+    '<aside class="zdeal {{dlAnim}}" id="zdeal" role="dialog" aria-label="{{deal.client}}"><div class="zdin">\n')
+rep('<em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">{{deal.stage}}</em></span>',
+    '<span class="mrow" style="gap: 8px; flex: none"><em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">{{deal.stage}}</em>'
+    '<button class="zdx" onClick="{{closeDeal}}" aria-label="Close"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></span>')
+rep('</aside>\n</div>\n</sc-if>', '</div></aside></sc-if>\n</div>\n</sc-if>')
+rep('<b>{{deal.fit}} / 100</b>', '<b><bdi dir="ltr">{{deal.fit}} / 100</bdi></b>')

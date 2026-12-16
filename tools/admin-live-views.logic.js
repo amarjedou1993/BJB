@@ -18,12 +18,12 @@ class Component extends LiveAdmin {
   constructor(p) {
     super(p);
     this.state = {
-      ...this.state, dealId: '', loseArm: '', copied: false, sh: '', ls: {}, cs: {}, iv: {}, lgs: {},
+      ...this.state, dealId: '', dealOpen: false, loseArm: '', copied: false, sh: '', ls: {}, cs: {}, iv: {}, lgs: {},
       scSel: '', scLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', scEd: {}, scSave: '', delArm: '',
       tFilt: 'all', stEd: null, rcA: {}, stLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', lgDel: '',
     };
     this.timers = {};
-    this.onKey = (e) => { if (e.key === 'Escape' && (this.state.sh || this.state.sheet)) this.closeAll(); };
+    this.onKey = (e) => { if (e.key !== 'Escape') return; if (this.state.sh || this.state.sheet) this.closeAll(); else if (this.state.dealOpen) this.setState({ dealOpen: false, loseArm: '' }); };
   }
   componentDidMount() { super.componentDidMount(); window.addEventListener('keydown', this.onKey); }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); Object.values(this.timers).forEach(clearTimeout); }
@@ -148,14 +148,13 @@ class Component extends LiveAdmin {
     const dl = deals.find((l) => l.id === s.dealId) || byCol.flat()[0] || null;
     const fitC = (f) => (f >= 85 ? ['#E4F4EC', '#0A5E3E'] : f >= 70 ? ['#E9E9F3', '#29275F'] : ['#FBF1DA', '#8A5E00']);
     const pickDeal = (l) => () => {
-      this.setState((s2) => ({ dealId: l.id, dk: s2.dk + 1, loseArm: '', err: '', errK: '' }));
-      if (window.innerWidth <= 1180) setTimeout(() => { const el = document.getElementById('zdeal'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      this.setState((s2) => ({ dealId: l.id, dealOpen: true, dk: s2.dk + 1, loseArm: '', err: '', errK: '' }));
     };
     const cols = VX.STAGES.map((n, c) => {
       const ls = byCol[c];
       return {
         n: tx(n), count: ls.length, sum: ls.length ? this.mru(ls.reduce((a, l) => a + (l.value || 0), 0)) : tx('Empty'), dot: ['#8A89A6', '#E0A526', '#29275F', '#1FA971'][c],
-        cards: ls.map((l, i) => { const fc = fitC(l.fit); return { cls: dl && dl.id === l.id ? 'on' : '', on: !!(dl && dl.id === l.id), client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
+        cards: ls.map((l, i) => { const fc = fitC(l.fit); const sel = s.dealOpen && !!dl && dl.id === l.id; const dd = Math.max(0, this.daysBetween(l.stageAt, d.now)); const won = l.status === 'won'; const ac = won ? '#8A89A6' : dd < 7 ? '#1FA971' : dd < 14 ? '#C98A0C' : '#D6453D'; return { cls: sel ? 'on' : '', on: sel, who: l.name, whoT: tx((VX.SOURCES.find((x) => x[0] === l.source) || VX.SOURCES[4])[1]), bar: won ? 'none' : 'block', fitL: tf('Fit {f} / 100', { f: l.fit }), ac, ageL: tx(won ? 'Won' : 'Time in this stage'), prog: Math.max(6, Math.min(100, Math.round(dd / 21 * 100))) + '%', client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
         none: !ls.length, noneT: tx(c === 3 ? 'Won deals show here' : 'No leads here'),
         add: () => this.openLead(VX.COL_STATUS[c]), addL: tf('Add a lead to {s}', { s: tx(n) }),
       };
@@ -256,10 +255,25 @@ class Component extends LiveAdmin {
       // pipeline
       noDeals: !deals.length, hasDeals: deals.length > 0, cols, deal, dlAnim: s.dk % 2 ? 'xa' : 'xb',
       steps: VX.STAGES.map((t, i) => ({ t: tx(t), cls: i < dc ? 'done' : i === dc ? 'now' : '' })),
+      dealOpen: s.dealOpen && !!dl, closeDeal: () => this.setState({ dealOpen: false, loseArm: '' }),
+      kpis: (() => {
+        const all = d.leads || [], now = d.now, in30 = (x, a, b) => { const n = this.daysBetween(x, now); return n >= a && n < b; };
+        const won = all.filter((l) => l.status === 'won'), lost = all.filter((l) => l.status === 'lost');
+        const open = deals.filter((l) => l.status !== 'won');
+        const nNew = all.filter((l) => in30(l.at, 0, 30)).length, nPrev = all.filter((l) => in30(l.at, 30, 60)).length;
+        const closed = won.length + lost.length;
+        const avg = won.length ? Math.round(won.reduce((a, l) => a + Math.max(0, this.daysBetween(l.at, l.stageAt)), 0) / won.length) : null;
+        return [
+          { cls: 'dark', l: tx('Open value'), v: this.mru(open.reduce((a, l) => a + (l.value || 0), 0)), s: tf(open.length === 1 ? '{n} open lead' : '{n} open leads', { n: open.length }) },
+          { cls: '', l: tx('New leads, 30 days'), v: String(nNew), s: tf('{n} the month before', { n: nPrev }) },
+          { cls: '', l: tx('Win rate'), v: closed ? Math.round(won.length / closed * 100) + '%' : '–', s: closed ? tf('{w} won of {c} closed', { w: won.length, c: closed }) : tx('No closed leads yet') },
+          { cls: '', l: tx('Time to win'), v: avg === null ? '–' : tf(avg === 1 ? '{n} day' : '{n} days', { n: avg }), s: tx('From first contact to won') },
+        ];
+      })(),
       pipeSum: this.mru(deals.filter((l) => l.status !== 'won').reduce((a, l) => a + (l.value || 0), 0)),
       advance: dl && VX.NEXT[dl.status] ? async () => { await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: VX.NEXT[dl.status][0] })); } : () => {},
       busyAd: busy('ad'), errAd: errOn('ad'),
-      loseDeal: dl ? async () => { if (s.loseArm !== dl.id) { this.setState({ loseArm: dl.id }); return; } const r = await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: 'lost' })); if (r) this.setState({ dealId: '', loseArm: '' }); } : () => {},
+      loseDeal: dl ? async () => { if (s.loseArm !== dl.id) { this.setState({ loseArm: dl.id }); return; } const r = await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: 'lost' })); if (r) this.setState({ dealId: '', dealOpen: false, loseArm: '' }); } : () => {},
       dealInbox: () => { if (item) this.open(item); },
       editDeal: () => { if (dl) this.openLead('', dl); },
       openSpace: () => { if (dl) this.setState({ sh: 'space', err: '', errK: '', cs: { leadId: dl.id, name: dl.name, email: dl.email || '', company: dl.business, project: dl.title || dl.business, locale: dl.replyIn || L } }); },
