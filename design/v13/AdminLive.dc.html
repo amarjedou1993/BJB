@@ -808,6 +808,7 @@ a.xbchip{text-decoration:none}
 .xsheet h2{margin:0;font-size:24px}
 .xsheet{overflow:hidden;padding:0;gap:0}
 .xshs{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 0 28px;margin:14px 6px 14px 0;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.24) transparent}
+.xshs>*{flex-shrink:0}
 .xshs>.mrow:first-child{position:sticky;top:0;z-index:2;background:#FFFFFF;margin:0 -22px 0 -28px;padding:10px 22px 4px 28px}
 .xshs>.mrow:last-child{position:sticky;bottom:0;z-index:2;background:#FFFFFF;margin:4px -22px 0 -28px;padding:14px 22px 10px 28px;box-shadow:0 -1px 0 #EEEEF3}
 .xshs:dir(rtl){padding:0 28px 0 22px;margin:14px 0 14px 6px}
@@ -873,12 +874,17 @@ a.xbchip{text-decoration:none}
 .zdeal{position:fixed;top:16px;bottom:16px;inset-inline-end:16px;z-index:51;width:min(420px,calc(100vw - 32px));padding:0;gap:0;overflow:hidden;min-width:0;animation:zdin .4s cubic-bezier(.2,.8,.2,1) both}
 .zdin{display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:12px 6px 12px 0;padding:12px 18px 12px 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 .zdin:dir(rtl){margin:12px 0 12px 6px;padding:12px 24px 12px 18px}
+.zdin>*{flex-shrink:0}
+.xpage.fade{animation-fill-mode:backwards}
 @keyframes zdin{from{opacity:0;transform:translateY(14px) scale(.985)}}
 .zdeal b{overflow-wrap:anywhere}
 .zdin>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .zdx{width:34px;height:34px;border-radius:11px;border:none;background:rgba(255,255,255,.1);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
 .zdx:hover{background:rgba(255,255,255,.2)}
 .xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
+/* names and titles are never cut short (Amar, 16 Dec): they wrap instead. Only message previews keep two lines. */
+.xmr2,.xmn small,.xfq b,.xft b,.zprn b,.zdc b,.zirn b,.zirn small,.zfile span,.zkpi b,.zkpi em,.zkpi small,.zdn small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+.zdc .zdn b,.zdc .zdt,.zdin>b.d{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
 .zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
 @media (max-width:1366px){.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1180px){.zkpis{gap:10px}.zkpi{padding:14px 14px}.zkpi b{font-size:21px}.zcol{min-height:320px}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
@@ -904,7 +910,7 @@ a.xbchip{text-decoration:none}
 <aside class="xsb dark" aria-label="BJB Studio">
 <div class="xtl"><i style="background: #FF5F57"></i><i style="background: #FEBC2E"></i><i style="background: #28C840"></i><span class="xsp"></span><button class="xib" aria-label="Hide sidebar"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.sidebar}}"></path></svg></button></div>
 <button class="xproj" aria-label="Switch workspace"><span class="xapp" style="background: linear-gradient(150deg,#26302B,#0B100D)"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b>BJB Studio</b><small>Admin · Nouakchott</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.updown}}"></path></svg></button>
-<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search clients, leads, invoices" aria-label="Search the studio" type="search" value="{{q}}" onChange="{{onQ}}"></label>
+<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" title="Search clients, leads, invoices" aria-label="Search the studio" type="search" value="{{q}}" onChange="{{onQ}}"></label>
 <nav class="xnav" aria-label="Sections">
 <span class="xgl">Studio</span>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button class="xit {{n.cls}}" onClick="{{n.pick}}" aria-current="{{n.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span>{{n.label}}</span><em class="zbdg" style="display: {{n.bd}}; background: {{n.bc}}">{{n.badge}}</em></button></sc-for>

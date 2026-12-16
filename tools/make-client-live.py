@@ -57,6 +57,7 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 # The board shows the app as a Mac window on a desert wallpaper. The real client space is a
 # full-screen dashboard: no wallpaper, no window chrome, calm white surfaces, navy accents.
 DASH_CSS = r"""
+.xpage.fade{animation-fill-mode:backwards}
 .xdesk{height:100vh;height:100dvh;min-height:420px;padding:0;background:#F6F6F9}
 .xwall,.xtl{display:none}
 .xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:256px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
@@ -166,6 +167,9 @@ DASH_CSS = r"""
 .xpp2 b{overflow-wrap:anywhere}
 .xasp{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))!important}
 .xasp>button{white-space:nowrap}
+/* names and titles are never cut short (Amar, 16 Dec): they wrap instead. Only message previews keep two lines. */
+.xmr2,.xmn small,.xfq b,.xft b,.xtr small,.xit>span,.xtr em,.xtr b,.xproj b,.xproj small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+.xtr em{max-width:none!important}
 @media (max-width:1366px){.xpp2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1180px){.xfbk{grid-template-columns:minmax(0,1fr)!important}}
 """

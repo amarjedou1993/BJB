@@ -139,3 +139,28 @@ test("Today's figures carry their labels, and Arabic uses Tajawal", async ({ pag
   expect(await h1.evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Tajawal");
   expect(await page.evaluate(() => document.fonts.check("700 16px Tajawal", "مساء"))).toBe(true);
 });
+
+test("the lead panel covers the whole screen and shows its full title, even on a short, scrolled page", async ({ page }) => {
+  await page.setViewportSize({ width: 1336, height: 613 });
+  await open(page, "/fr/admin?view=pipeline");
+  await page.locator(".xpage").filter({ visible: true }).first().evaluate((e) => { e.scrollTop = 400; });
+  await page.locator(".zdc").filter({ visible: true }).first().click();
+  const panel = page.locator("#zdeal");
+  await expect(panel).toBeVisible();
+  // once its fade-in is over, the dimmed layer covers the whole screen
+  await expect.poll(() => page.locator(".zdbg").boundingBox()).toEqual({ x: 0, y: 0, width: 1336, height: 613 });
+  const p = await panel.boundingBox();
+  expect(p!.y).toBeGreaterThanOrEqual(0);
+  expect(p!.y + p!.height).toBeLessThanOrEqual(613);
+  // no name or title in the panel or on the cards is cut short
+  const cut = await page.evaluate(() =>
+    [...document.querySelectorAll(".zdin *, .zdc *")].filter((e) => {
+      const cs = getComputedStyle(e);
+      return e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) &&
+        ((cs.overflowY === "hidden" && e.scrollHeight > e.clientHeight + 2) || (cs.textOverflow === "ellipsis" && e.scrollWidth > e.clientWidth + 1));
+    }).map((e) => e.textContent),
+  );
+  expect(cut).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+});

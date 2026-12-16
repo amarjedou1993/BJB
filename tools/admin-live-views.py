@@ -172,7 +172,7 @@ for _m in list(_re.finditer(r'<div class="xsheet" role="dialog" aria-modal="true
 assert _n == 5, _n
 rep('.xsheet h2{margin:0;font-size:24px}\n', '.xsheet h2{margin:0;font-size:24px}\n'
     '.xsheet{overflow:hidden;padding:0;gap:0}\n'
-    '.xshs{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 0 28px;margin:14px 6px 14px 0;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.24) transparent}\n'
+    '.xshs{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 0 28px;margin:14px 6px 14px 0;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.24) transparent}\n.xshs>*{flex-shrink:0}\n'
     '.xshs>.mrow:first-child{position:sticky;top:0;z-index:2;background:#FFFFFF;margin:0 -22px 0 -28px;padding:10px 22px 4px 28px}\n'
     '.xshs>.mrow:last-child{position:sticky;bottom:0;z-index:2;background:#FFFFFF;margin:4px -22px 0 -28px;padding:14px 22px 10px 28px;box-shadow:0 -1px 0 #EEEEF3}\n'
     '.xshs:dir(rtl){padding:0 28px 0 22px;margin:14px 0 14px 6px}\n.xshs:dir(rtl)>.mrow:first-child{margin:0 -28px 0 -22px;padding:10px 28px 4px 22px}\n.xshs:dir(rtl)>.mrow:last-child{margin:4px -28px 0 -22px;padding:14px 28px 10px 22px}\n'
