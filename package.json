@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
-    "db:setup": "pnpm db:up && pnpm db:deploy && pnpm db:seed",
+    "db:setup": "pnpm db:up && prisma generate && pnpm db:deploy && pnpm db:seed",
     "db:up": "docker compose up -d --wait db",
     "db:down": "docker compose down",
     "db:migrate": "prisma migrate dev",
