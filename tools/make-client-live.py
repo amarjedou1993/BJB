@@ -164,8 +164,9 @@ rep('<button class="xproj" aria-label="Switch project">', '<button class="xproj"
 rep('<span><b>Fleetline</b><small>Driver dispatch app</small></span>', '<span><b>{{P.client}}</b><small>{{P.title}}</small></span>')
 rep('<input placeholder="Search" aria-label="Search your project">', '<input placeholder="Search" aria-label="Search your project" value="{{q}}" onChange="{{onQ}}" type="search">')
 rep('<span class="xgl">Fleetline</span>', '<span class="xgl">{{P.client}}</span>')
-# no "Mailboxes" heading: the sidebar already has the inbox (Amar, 16 Dec); a thin rule separates the filters
-rep('<span class="xgl">Mailboxes</span>', '<span class="xgsep" aria-hidden="true"></span>')
+# no inbox folders in the sidebar (Pour vous, Design, Versions, Facturation, IA): they only filter
+# the inbox, which is already in the sidebar (Amar, 16 Dec)
+cut('<span class="xgl">Mailboxes</span>', '</sc-for>', '')
 rep('<small><b>Moussa and Aïcha</b> are online now</small>', '<small><b>{{onl.names}}</b> {{onl.tail}}</small>')
 rep('<span><b>Aminata S.</b><small>Fleetline, sample client</small></span><button class="xib" aria-label="Settings"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.settings}}"></path></svg></button>',
     '<span><b>{{meN.name}}</b><small>{{meN.sub}}</small></span><button class="xib" aria-label="Sign out" title="Sign out" onClick="{{signOut}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.logout}}"></path></svg></button>')

@@ -686,8 +686,7 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 <nav class="xnav" aria-label="Sections">
 <span class="xgl">{{P.client}}</span>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="xit {{n.cls}}" onClick="{{n.pick}}" aria-current="{{n.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span>{{n.label}}</span><em>{{n.badge}}</em></button></sc-for>
-<span class="xgsep" aria-hidden="true"></span>
-<sc-for list="{{boxes}}" as="bx" hint-placeholder-count="5"><button class="xit {{bx.cls}}" onClick="{{bx.pick}}" aria-current="{{bx.cur}}"><i class="xbi" style="background: {{bx.c}}"><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{bx.icon}}"></path></svg></i><span>{{bx.label}}</span><em>{{bx.badge}}</em></button></sc-for>
+
 <span class="xgl">Ask BJB</span>
 <sc-for list="{{acts}}" as="aq" hint-placeholder-count="2"><button class="xit {{aq.cls}}" onClick="{{aq.pick}}" aria-current="{{aq.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{aq.icon}}"></path></svg><span>{{aq.label}}</span></button></sc-for>
 </nav>
