@@ -14,9 +14,13 @@ const ROUTES: Record<string, string> = {
   Admin: "/admin", NotFound: "/404",
 };
 
-/** Maps a board link (Services.dc.html#x) to a site route (/services#x). */
-export function H(href: unknown): string {
+/**
+ * Maps a board link (Services.dc.html#x) to a site route (/services#x). `idp` is the id prefix of a
+ * board compiled with one (the phone boards), so a bound "#docs" reaches its "#m-docs".
+ */
+export function H(href: unknown, idp = ""): string {
   if (typeof href !== "string") return "#";
+  if (idp && href.length > 1 && href.startsWith("#")) return "#" + idp + href.slice(1);
   const m = href.match(/^([A-Za-z]+)\.dc\.html(#.*)?$/);
   if (!m) return href;
   const base = ROUTES[m[1]] ?? "/";

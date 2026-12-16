@@ -325,6 +325,60 @@ async function seedSahel(team: Record<string, string>) {
   console.log(`• Second client ${CLIENT2_EMAIL} (Sahel Pharma) with its own project.`);
 }
 
+/**
+ * What the studio inbox and the admin need to look alive locally: briefs from the start form,
+ * a receipt to check, a late invoice, a review waiting and a client request. Safe to run again.
+ */
+async function seedStudio(team: Record<string, string>) {
+  const now = Date.now();
+  const ago = (hours: number) => new Date(now - hours * 3_600_000);
+  const inDays = (n: number) => { const d = new Date(now + n * 86_400_000); d.setUTCHours(12, 0, 0, 0); return d; };
+  const leads = [
+    { ref: "BJB-2612-901", status: "new" as const, name: "Salem Brahim", business: "Coopérative maraîchère de Rosso", field: 6, kinds: [1, 5], langs: [0, 3], launchIn: 1, phone: "22334455", email: null, replyIn: "ar", reach: 0, locale: "ar", createdAt: ago(2),
+      idea: "We are 140 farmers around Rosso. We want buyers in Nouakchott to see what is ready this week, order from us and pay on delivery. Many members use older Android phones and read Arabic best." },
+    { ref: "BJB-2612-902", status: "new" as const, name: "Fatimetou Ahmed", business: "Atlantic Gate Logistics", field: 0, kinds: [0, 4, 5], langs: [1, 0], launchIn: 2, phone: "36451278", email: "fatimetou@example.com", replyIn: "fr", reach: 2, locale: "fr", createdAt: ago(26),
+      idea: "Nous voulons que les transporteurs réservent un créneau d'entrée au terminal en ligne, au lieu de faire la queue. Il faut un tableau de bord pour nos agents et des rappels par SMS." },
+    { ref: "BJB-2612-903", status: "contacted" as const, name: "Cheikh Ahmed", business: "Pharmacies Nour", field: 1, kinds: [5, 6], langs: [1], launchIn: 0, phone: "44120987", email: null, replyIn: "fr", reach: 1, locale: "fr", createdAt: ago(75),
+      idea: "Six pharmacies, one stock. We want an alert before a medicine runs out, and a weekly order list for our supplier.",
+      replies: [{ by: "Salma Hamady", at: ago(50).toISOString(), t: "Bonjour Cheikh, merci pour votre demande. Pouvons-nous vous appeler jeudi à 11 h ?", via: "phone" }] },
+  ];
+  for (const { replies, ...l } of leads) {
+    await db.lead.upsert({ where: { ref: l.ref }, update: {}, create: { ...l, replies: replies ?? undefined } });
+  }
+
+  const sahel = await db.project.findFirst({ where: { client: { name: "Sahel Pharma" } }, include: { client: true } });
+  const khadija = await db.user.findUnique({ where: { email: CLIENT2_EMAIL } });
+  if (sahel && khadija && !(await db.invoice.findUnique({ where: { number: "INV-0044" } }))) {
+    await db.invoice.create({
+      data: { number: "INV-0044", projectId: sahel.id, title: "Discovery sprint", amountMru: 120_000, issuedOn: inDays(-18), dueOn: inDays(-4), status: "sent",
+        lines: { create: [{ position: 0, title: "Discovery sprint", detail: "Two weeks: interviews, flows and a fixed plan", amountMru: 120_000 }] } },
+    });
+    const i45 = await db.invoice.create({
+      data: { number: "INV-0045", projectId: sahel.id, title: "Deposit", amountMru: 60_000, issuedOn: inDays(-3), dueOn: inDays(10), status: "receipt_uploaded",
+        lines: { create: [{ position: 0, title: "Deposit for the build", detail: "Paid before the build starts", amountMru: 60_000 }] } },
+    });
+    const f = await db.fileAsset.create({ data: { ...stored(sahel.id, "receipt-sample.png", "Bankily receipt.png"), folder: "Contracts", uploadedBy: khadija.id, note: "Receipt for INV-0045", createdAt: ago(1.5) } });
+    await db.receipt.create({ data: { invoiceId: i45.id, method: "bankily", storageKey: f.storageKey, fileName: f.name, uploadedBy: khadija.id, createdAt: ago(1.5) } });
+    const welcome = await db.thread.findFirst({ where: { projectId: sahel.id } });
+    if (welcome) await db.message.create({ data: { projectId: sahel.id, threadId: welcome.id, authorId: khadija.id, body: "Thank you Salma. We sent the deposit with Bankily this morning, the screenshot is in the invoice.", createdAt: ago(1.4) } });
+    console.log("• Sahel Pharma: a late invoice (INV-0044) and a receipt to check (INV-0045).");
+  }
+
+  const fleet = await db.project.findFirst({ where: { client: { name: "Fleetline Logistics" } }, include: { milestones: { orderBy: { position: "asc" } } } });
+  const aminata = await db.user.findUnique({ where: { email: CLIENT_EMAIL } });
+  if (fleet && aminata) {
+    if (!(await db.review.count({ where: { projectId: fleet.id } })) && fleet.milestones[0]) {
+      await db.review.create({ data: { projectId: fleet.id, milestoneId: fleet.milestones[0].id, userId: aminata.id, stars: 5, aspects: ["communication", "design"], publicOk: true, createdAt: ago(5),
+        text: "We see every milestone, every file and every invoice in one place. It is the first agency where I never had to chase an update." } });
+    }
+    if (!(await db.clientRequest.count({ where: { projectId: fleet.id } }))) {
+      await db.clientRequest.create({ data: { clientId: fleet.clientId, projectId: fleet.id, userId: aminata.id, kind: "feature", budgetMru: 150_000, timing: "month", fileIds: [], createdAt: ago(20),
+        description: "Our drivers work at night too. Can the driver app get a dark mode that switches on by itself after sunset?" } });
+    }
+  }
+  void team;
+}
+
 async function main() {
   await seedAdmin();
   const team = await seedTeam();
@@ -333,6 +387,7 @@ async function main() {
   }
   await seedSample(team, { company: "Fleetline Logistics (tests)", email: E2E_EMAIL, person: "Aminata Sow", reset: process.env.SEED_E2E === "1", series: "TST" });
   await seedSahel(team);
+  await seedStudio(team);
 }
 
 main()
