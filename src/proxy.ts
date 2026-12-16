@@ -9,7 +9,19 @@ const intl = createMiddleware(routing);
 // The page itself still checks the session and the role (see AuthGate).
 const PRIVATE = /^\/(fr|ar|en)\/(client|admin)(\/|$)/;
 
+// MAINTENANCE_MODE=1 shows the maintenance page (503) for every page while an update runs.
+const LOCALE = /^\/(fr|ar|en)(\/|$)/;
+
 export default function proxy(request: NextRequest) {
+  if (process.env.MAINTENANCE_MODE === "1") {
+    const l = request.nextUrl.pathname.match(LOCALE)?.[1] ?? "fr";
+    if (!request.nextUrl.pathname.startsWith(`/${l}/maintenance`)) {
+      const to = request.nextUrl.clone();
+      to.pathname = `/${l}/maintenance`;
+      to.search = "";
+      return NextResponse.rewrite(to, { status: 503, headers: { "Retry-After": "300" } });
+    }
+  }
   const m = request.nextUrl.pathname.match(PRIVATE);
   if (m && !getSessionCookie(request)) {
     const to = request.nextUrl.clone();
