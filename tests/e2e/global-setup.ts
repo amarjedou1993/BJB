@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { base32 } from "@better-auth/utils/base32";
+import { createOTP } from "@better-auth/utils/otp";
 import path from "node:path";
 import { chromium, type FullConfig } from "@playwright/test";
 import { open } from "./helpers";
@@ -8,6 +10,13 @@ import { open } from "./helpers";
 export const E2E_CLIENT = "e2e@bjb.local";
 export const OTHER_CLIENT = process.env.SEED_CLIENT2_EMAIL ?? "client2@bjb.local";
 export const stateFile = (email: string) => path.join(".local", "e2e", `${email}.json`);
+/** The seeded team account (password + authenticator), as written by the seed in .local/team-2fa.txt. */
+export function teamLogin() {
+  const note = readFileSync(path.join(".local", "team-2fa.txt"), "utf8");
+  const get = (k: string) => note.match(new RegExp(`^${k}:\\s+(.+)$`, "m"))![1].trim();
+  return { email: get("Email"), password: get("Password"), secret: get("Secret") };
+}
+export const TEAM_STATE = path.join(".local", "e2e", "team.json");
 
 /**
  * Before the tests: rebuild the test client's sample project (so approving or paying starts
@@ -45,5 +54,30 @@ export default async function globalSetup(config: FullConfig) {
     await ctx.storageState({ path: stateFile(email) });
     await ctx.close();
   }
+  await signInTeam(browser, use.baseURL!);
   await browser.close();
+}
+
+/** Signs in as the seeded team account once (password, then a code from the authenticator secret). */
+async function signInTeam(browser: import("@playwright/test").Browser, baseURL: string) {
+  const { email, password, secret } = teamLogin();
+  if (existsSync(TEAM_STATE)) {
+    const ctx = await browser.newContext({ baseURL, storageState: TEAM_STATE });
+    const s = await (await ctx.request.get("/api/auth/get-session")).json().catch(() => null);
+    await ctx.close();
+    if (s?.user?.email === email) return;
+  }
+  const ctx = await browser.newContext({ baseURL });
+  const page = await ctx.newPage();
+  await open(page, "/en/sign-in/team");
+  await page.locator("input[autocomplete=username]").fill(email);
+  await page.locator("input[type=password]").fill(password);
+  await page.locator(".btn.bp").first().click();
+  const code = page.locator("input[autocomplete=one-time-code]");
+  await code.waitFor();
+  const raw = new TextDecoder().decode(base32.decode(secret));
+  await code.fill(await createOTP(raw).totp());
+  await page.waitForURL(/\/en\/admin$/, { timeout: 15_000 });
+  await ctx.storageState({ path: TEAM_STATE });
+  await ctx.close();
 }

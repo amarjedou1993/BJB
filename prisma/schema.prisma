@@ -43,6 +43,7 @@ model User {
   reads            ThreadRead[]
   requests         ClientRequest[]
   reviews          Review[]
+  marks            InboxMark[]
 
   @@map("user")
 }
@@ -150,6 +151,8 @@ model Lead {
   reach     Int
   locale    String
   draft     Json?
+  /// What the team answered, newest last: [{ "by": "Amar", "at": "2026-12-16T09:00:00Z", "t": "...", "via": "whatsapp" }]
+  replies   Json?
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   ownerId   String?
@@ -277,6 +280,19 @@ model ThreadRead {
   @@id([userId, threadId])
 }
 
+/// The studio inbox state of one item for one team member. `key` names the item:
+/// "thread:<id>", "lead:<id>", "receipt:<id>", "review:<id>", "late:<invoiceId>", "request:<id>", "week:<yyyy-ww>".
+model InboxMark {
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key        String
+  readAt     DateTime?
+  archivedAt DateTime?
+  flagged    Boolean   @default(false)
+
+  @@id([userId, key])
+}
+
 /// "New request" from a client: a feature, change, bug or new project.
 model ClientRequest {
   id          String   @id @default(cuid())
@@ -312,7 +328,7 @@ model Review {
   text        String
   /// The client allows BJB to show it on the website with name and company
   publicOk    Boolean    @default(true)
-  /// pending | published | hidden
+  /// pending | published | featured | hidden
   status      String     @default("pending")
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt

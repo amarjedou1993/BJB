@@ -32,6 +32,7 @@ const BOARDS = {
   "mobile-client-live": d(() => import("./gen/mobile-client-live")),
   "mobile-client": d(() => import("./gen/mobile-client")),
   admin: d(() => import("./gen/admin")),
+  "admin-live": d(() => import("./gen/admin-live")),
   "mobile-admin": d(() => import("./gen/mobile-admin")),
   "admin-states": d(() => import("./gen/admin-states")),
 } satisfies Record<string, ComponentType<Props>>;
