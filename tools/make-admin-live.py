@@ -339,6 +339,7 @@ rep('class Component extends DCLogic {', 'class SampleAdmin extends DCLogic {')
 end = src.index("</script>", src.index("class SampleAdmin"))
 logic = open("tools/admin-live.logic.js", encoding="utf-8").read()
 logic += "\n" + open("tools/admin-live-views.logic.js", encoding="utf-8").read()
+logic += "\n" + open("tools/admin-live-stories.logic.js", encoding="utf-8").read()
 src = src[:end] + "\n" + logic.strip() + "\n" + src[end:]
 open("design/v13/AdminLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")

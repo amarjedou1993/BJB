@@ -38,6 +38,23 @@ export async function openFile(key: string) {
   }
 }
 
+/** Where a stored file is on disk, or null for a key outside storage. */
+export function filePath(key: string) {
+  const full = path.join(ROOT, key);
+  return full.startsWith(ROOT + path.sep) ? full : null;
+}
+
+/** Size of a stored file in bytes, or null if it is missing. */
+export async function statFile(key: string) {
+  const full = filePath(key);
+  if (!full) return null;
+  try {
+    return (await stat(full)).size;
+  } catch {
+    return null;
+  }
+}
+
 /** Deletes a stored file. A file that is already gone is not an error. */
 export async function removeFile(key: string) {
   const full = path.join(ROOT, key);

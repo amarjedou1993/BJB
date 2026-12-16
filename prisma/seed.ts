@@ -433,7 +433,19 @@ async function seedSite() {
     const stats = await db.siteStat.findMany({ orderBy: { position: "asc" } });
     await db.sitePublish.create({ data: { content: { logos: logos.map((l) => ({ id: l.id, name: l.name, path: l.path, fill: l.fill, file: !!l.storageKey })), stats: stats.map((x) => ({ v: x.value, l: x.label })) } } });
   }
-  console.log("• Site content: showcases, logos and home page figures.");
+  if (!(await db.story.count())) {
+    // The four stories drawn in the mockup, to replace with real ones before the site goes live
+    const ST: Array<{ name: string; company: string; avatar: number; swatch: number; icon: string; role: string; quote: string; stat: [string, string]; mets: Array<[string, string]> }> = [
+      { name: "Aminata S.", company: "Fleetline", avatar: 1, swatch: 0, icon: "target", role: "Operations lead, Fleetline", quote: "We see every milestone, every file and every invoice in one place. It is the first agency where I never had to chase an update.", stat: ["-31%", "Late deliveries"], mets: [["31%", "fewer late deliveries"], ["2 weeks", "ahead of plan"], ["4.8", "driver app rating"]] },
+      { name: "Dr. Brahim O.", company: "Sihha", avatar: 4, swatch: 1, icon: "cal", role: "Founder, Sihha", quote: "They designed in Arabic first, not as an afterthought. Our patients noticed the difference in the first week.", stat: ["12,000", "Visits booked"], mets: [["12,000", "visits booked online"], ["68%", "of bookings made in Arabic"], ["0.9 s", "to open the app"]] },
+      { name: "Khadija M.", company: "Kitab", avatar: 5, swatch: 2, icon: "users", role: "Product manager, Kitab", quote: "The AI scope got us most of the way. One call with their lead settled the rest in half an hour.", stat: ["3,400", "Students"], mets: [["9 days", "from idea to plan"], ["3,400", "students in the first month"], ["92%", "finish their first course"]] },
+      { name: "Sidi A.", company: "Saltpan Energy", avatar: 2, swatch: 3, icon: "zap", role: "CTO, Saltpan Energy", quote: "Clear weekly demos and honest timelines. When something slipped, we knew the same day and why.", stat: ["99.9%", "Uptime"], mets: [["24", "weekly demos, none missed"], ["99.9%", "uptime since launch"], ["18", "sites on one dashboard"]] },
+    ];
+    for (const [position, x] of ST.entries()) {
+      await db.story.create({ data: { name: x.name, company: x.company, avatar: x.avatar, swatch: x.swatch, icon: x.icon, role: tr(x.role), quote: tr(x.quote), statValue: tr(x.stat[0]), statLabel: tr(x.stat[1]), metrics: x.mets.map(([v, l]) => ({ v: tr(v), l: tr(l) })), published: true, position } });
+    }
+  }
+  console.log("• Site content: showcases, client stories, logos and home page figures.");
 }
 
 async function main() {

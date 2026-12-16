@@ -1,10 +1,11 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
+import { MAX_STORIES } from "@/lib/story-look";
 
 /**
- * What the public pages show from the studio: published showcases, the published logos and
- * home page figures, and the client reviews the team approved. Cached under the "site" tag;
+ * What the public pages show from the studio: published showcases and client stories, the
+ * published logos and home page figures, and the client reviews the team approved. Cached under the "site" tag;
  * every studio action that changes one of these calls updateTag("site").
  */
 export type Tr = { en: string; fr: string; ar: string };
@@ -13,6 +14,9 @@ export type PublicSite = {
   logos: Array<{ id: string; name: string; path: string; fill: string; file: boolean }>;
   stats: Array<{ v: string; l: Tr }>;
   reviews: Array<{ id: string; q: string; n: string; role: string; company: string; a: number; stars: number; featured: boolean }>;
+  stories: Array<{ id: string; name: string; company: string; avatar: number; swatch: number; icon: string; role: Tr; quote: Tr; statLabel: Tr; statValue: Tr; metrics: Array<{ v: Tr; l: Tr }>; video: boolean; secs: number }>;
+  /** Average stars and count of every approved review, named or not */
+  score: { avg: number; n: number };
 };
 
 export async function getPublicSite(): Promise<PublicSite | null> {
@@ -20,7 +24,7 @@ export async function getPublicSite(): Promise<PublicSite | null> {
   cacheTag("site");
   cacheLife("hours");
   try {
-    const [showcases, published, reviews] = await Promise.all([
+    const [showcases, published, reviews, stories, score] = await Promise.all([
       db.showcase.findMany({ where: { published: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
       db.sitePublish.findUnique({ where: { id: 1 } }),
       db.review.findMany({
@@ -28,12 +32,20 @@ export async function getPublicSite(): Promise<PublicSite | null> {
         orderBy: [{ createdAt: "desc" }],
         include: { user: true, project: { include: { client: true } } },
       }),
+      db.story.findMany({ where: { published: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], take: MAX_STORIES }),
+      db.review.aggregate({ where: { status: { in: ["published", "featured"] } }, _avg: { stars: true }, _count: true }),
     ]);
     const content = (published?.content ?? null) as { logos?: PublicSite["logos"]; stats?: PublicSite["stats"] } | null;
     return {
       showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr })),
       logos: content?.logos ?? [],
       stats: content?.stats ?? [],
+      stories: stories.map((x) => ({
+        id: x.id, name: x.name, company: x.company, avatar: x.avatar, swatch: x.swatch, icon: x.icon,
+        role: x.role as Tr, quote: x.quote as Tr, statLabel: x.statLabel as Tr, statValue: x.statValue as Tr,
+        metrics: (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [], video: !!x.videoKey, secs: x.videoSecs ?? 0,
+      })),
+      score: { avg: score._avg.stars ?? 0, n: score._count },
       reviews: reviews
         .filter((r) => r.text.trim())
         .sort((a, b) => Number(b.status === "featured") - Number(a.status === "featured"))

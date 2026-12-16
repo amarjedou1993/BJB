@@ -8,6 +8,7 @@ import { sendMail } from "@/lib/mail";
 import { notifyClient, sendWhatsApp } from "@/lib/notify";
 import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
 import { putFile, removeFile } from "@/lib/storage";
+import { MAX_STORIES, STORY_ICON_KEYS, STORY_SWATCHES } from "@/lib/story-look";
 
 type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" };
 
@@ -485,6 +486,129 @@ export async function deleteShowcase(input: { id: string }): Promise<Result> {
   if (!x) return { ok: false, error: "invalid" };
   if (x.published) return { ok: false, error: "state" };
   await db.showcase.delete({ where: { id: x.id } });
+  refresh();
+  return { ok: true };
+}
+
+// ================================================================== client stories (home page)
+
+const EMPTY = { en: "", fr: "", ar: "" };
+
+/** A new, unpublished story to fill in. */
+export async function newStory(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const last = await db.story.findFirst({ orderBy: { position: "desc" } });
+  const n = await db.story.count();
+  const x = await db.story.create({
+    data: { name: "", company: "", avatar: n % 8, swatch: n % STORY_SWATCHES.length, icon: "target", role: EMPTY, quote: EMPTY, statLabel: EMPTY, statValue: EMPTY, metrics: [{ v: EMPTY, l: EMPTY }, { v: EMPTY, l: EMPTY }, { v: EMPTY, l: EMPTY }], published: false, position: (last?.position ?? -1) + 1 },
+  });
+  refresh();
+  return { ok: true, id: x.id };
+}
+
+const trQ = z.object({ en: z.string().trim().max(600), fr: z.string().trim().max(600), ar: z.string().trim().max(600) });
+const trV = z.object({ en: z.string().trim().max(24), fr: z.string().trim().max(24), ar: z.string().trim().max(24) });
+const trL = z.object({ en: z.string().trim().max(80), fr: z.string().trim().max(80), ar: z.string().trim().max(80) });
+const storySchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().max(60).optional(),
+  company: z.string().trim().max(60).optional(),
+  avatar: z.number().int().min(0).max(7).optional(),
+  swatch: z.number().int().min(0).max(STORY_SWATCHES.length - 1).optional(),
+  icon: z.enum(STORY_ICON_KEYS).optional(),
+  role: trL.optional(),
+  quote: trQ.optional(),
+  statLabel: trL.optional(),
+  statValue: trV.optional(),
+  metrics: z.array(z.object({ v: trV, l: trL })).length(3).optional(),
+  published: z.boolean().optional(),
+});
+const anyLang = (t: Tr) => !!(t.en.trim() || t.fr.trim() || t.ar.trim());
+
+/** Saves a story. Publishing needs a name, a company and a quote in one language at least, and room on the home page. */
+export async function saveStory(input: z.input<typeof storySchema>): Promise<Result> {
+  const p = storySchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.story.findUnique({ where: { id: p.data.id } });
+  if (!x) return { ok: false, error: "invalid" };
+  const { id, ...data } = p.data;
+  if (data.published ?? x.published) {
+    const name = data.name ?? x.name, company = data.company ?? x.company, quote = (data.quote ?? x.quote) as Tr;
+    if (!name.trim() || !company.trim() || !anyLang(quote)) return { ok: false, error: "state" };
+    if (data.published && !x.published && (await db.story.count({ where: { published: true } })) >= MAX_STORIES) return { ok: false, error: "state" };
+  }
+  await db.story.update({ where: { id }, data });
+  if (x.published || data.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Moves a story one place up or down; the home page shows them in this order. */
+export async function moveStory(input: { id: string; move: -1 | 1 }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const all = await db.story.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
+  const i = all.findIndex((x) => x.id === String(input?.id ?? ""));
+  const j = i + (input?.move === -1 ? -1 : 1);
+  if (i < 0 || j < 0 || j >= all.length) return { ok: false, error: "state" };
+  [all[i], all[j]] = [all[j], all[i]];
+  await db.$transaction(all.map((x, n) => db.story.update({ where: { id: x.id }, data: { position: n } })));
+  if (all[i].published || all[j].published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Fills the missing languages of a story with BJB AI. */
+export async function translateStory(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  if (!hasAi()) return { ok: false, error: "noai" };
+  const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return { ok: false, error: "invalid" };
+  const mets = (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [];
+  const items = [x.role as Tr, x.quote as Tr, x.statValue as Tr, x.statLabel as Tr, ...mets.flatMap((m) => [m.v, m.l])];
+  const out = await fillTranslations(items, "These come from a client story on the home page. Item 1 is the person's job and company; item 2 is their quote; item 3 is a headline figure and item 4 its short label; the rest are pairs of a result figure (such as '2 weeks' or '31%') and its short label (such as 'ahead of plan'). Write figures the way each language writes numbers and units.");
+  if (!out) return { ok: false, error: "state" };
+  await db.story.update({ where: { id: x.id }, data: { role: out[0], quote: out[1], statValue: out[2], statLabel: out[3], metrics: mets.map((_, n) => ({ v: out[4 + n * 2], l: out[5 + n * 2] })) } });
+  if (x.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Removes a story's video. */
+export async function removeStoryVideo(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return { ok: false, error: "invalid" };
+  await db.story.update({ where: { id: x.id }, data: { videoKey: null, videoMime: null, videoName: null, videoSecs: null } });
+  if (x.videoKey) await removeFile(x.videoKey).catch(() => {});
+  if (x.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Refreshes the studio after a video upload (the upload itself goes to /api/site/story/[id]/video). */
+export async function storyVideoAdded(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Deletes a story that is not on the site, with its video. */
+export async function deleteStory(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return { ok: false, error: "invalid" };
+  if (x.published) return { ok: false, error: "state" };
+  await db.story.delete({ where: { id: x.id } });
+  if (x.videoKey) await removeFile(x.videoKey).catch(() => {});
   refresh();
   return { ok: true };
 }

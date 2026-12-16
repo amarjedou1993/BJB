@@ -4,7 +4,7 @@ import { layoutProblems } from "./helpers";
 
 /**
  * Layout guard for the studio (admin): at each common screen size, in each language, on Today,
- * the invoices, the pipeline, showcases, reviews, site content and one message of every kind in
+ * the invoices, the pipeline, showcases, stories, reviews, site content and one message of every kind in
  * the studio inbox, no box may overlap its neighbour and nothing may stick out of a card.
  * Read-only.
  */
@@ -23,7 +23,7 @@ for (const locale of ["fr", "ar", "en"]) {
       test.setTimeout(120_000);
       await page.setViewportSize(size);
       const problems: string[] = [];
-      for (const view of ["today", "invoices", "pipeline", "showcases", "reviews", "site"]) {
+      for (const view of ["today", "invoices", "pipeline", "showcases", "stories", "reviews", "site"]) {
         await page.goto(`/${locale}/admin?view=${view}`, { waitUntil: "networkidle" });
         await page.locator(".xmain").first().waitFor();
         await page.waitForTimeout(1800);

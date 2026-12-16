@@ -505,6 +505,36 @@ model Showcase {
   updatedAt DateTime @updatedAt
 }
 
+/// A client story on the home page: who says it, their quote, a headline figure and up to three
+/// results, in English, French and Arabic, with an optional video.
+model Story {
+  id         String   @id @default(cuid())
+  name       String
+  company    String
+  /// Index of the drawn avatar (0-7)
+  avatar     Int      @default(0)
+  /// Index of the poster colour (0-5)
+  swatch     Int      @default(0)
+  /// Icon next to the headline figure: target | cal | users | zap | chart | trend
+  icon       String   @default("target")
+  /// { "en": "...", "fr": "...", "ar": "..." }
+  role       Json
+  quote      Json
+  statLabel  Json
+  statValue  Json
+  /// Up to three results: [{ "v": { en, fr, ar }, "l": { en, fr, ar } }]
+  metrics    Json
+  videoKey   String?
+  videoMime  String?
+  videoName  String?
+  /// Length of the video in seconds
+  videoSecs  Int?
+  published  Boolean  @default(false)
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
 /// A company logo for the "trusted by" strip on the site (draft until the team publishes).
 model SiteLogo {
   id         String   @id @default(cuid())

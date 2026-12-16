@@ -214,3 +214,4 @@ rep('<em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">
     '<button class="zdx" onClick="{{closeDeal}}" aria-label="Close"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></span>')
 rep('</aside>\n</div>\n</sc-if>', '</div></aside></sc-if>\n</div>\n</sc-if>')
 rep('<b>{{deal.fit}} / 100</b>', '<b><bdi dir="ltr">{{deal.fit}} / 100</bdi></b>')
+exec(open("tools/admin-live-stories.py", encoding="utf-8").read())

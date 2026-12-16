@@ -20,7 +20,7 @@ export function useBoard(name = "") {
   const pathname = usePathname();
   const site = useSite();
   const patch = useCallback(
-    (v: Vals, self?: { state?: Record<string, unknown> }) => {
+    (v: Vals, self?: { state?: Record<string, unknown>; setState?: (o: Record<string, unknown>) => void }) => {
       if (Array.isArray(v.langs) && v.langs.length === 3) {
         v.langs = v.langs.map((l, i) => ({
           ...l,
