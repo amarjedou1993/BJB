@@ -159,3 +159,35 @@ rep('/* showcases */', '''.zamt{max-width:320px}
 .zmis small{display:block;font-size:13px;color:#5B635E;margin-top:2px;line-height:1.45}
 .zmis .btn{min-height:38px;padding:0 14px;font-size:13.5px}
 /* showcases */''')
+
+# ---------------------------------------------------------------- sheets: rounded frame, inner scroll, fixed head and foot
+# The sheet itself is the rounded frame and never scrolls (a scrollbar on it squares the corners);
+# the body scrolls inside it, with the title row and the buttons row held in place.
+import re as _re
+_n = 0
+for _m in list(_re.finditer(r'<div class="xsheet" role="dialog" aria-modal="true" aria-label="[^"]*">', src))[::-1]:
+    _close = src.index('\n</div></div></sc-if>', _m.end())
+    src = src[:_m.end()] + '<div class="xshs">' + src[_m.end():_close] + '\n</div>' + src[_close:]
+    _n += 1
+assert _n == 5, _n
+rep('.xsheet h2{margin:0;font-size:24px}\n', '.xsheet h2{margin:0;font-size:24px}\n'
+    '.xsheet{overflow:hidden;padding:0;gap:0}\n'
+    '.xshs{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 0 28px;margin:14px 6px 14px 0;scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.24) transparent}\n'
+    '.xshs>.mrow:first-child{position:sticky;top:0;z-index:2;background:#FFFFFF;margin:0 -22px 0 -28px;padding:10px 22px 4px 28px}\n'
+    '.xshs>.mrow:last-child{position:sticky;bottom:0;z-index:2;background:#FFFFFF;margin:4px -22px 0 -28px;padding:14px 22px 10px 28px;box-shadow:0 -1px 0 #EEEEF3}\n'
+    '.xshs:dir(rtl){padding:0 28px 0 22px;margin:14px 0 14px 6px}\n.xshs:dir(rtl)>.mrow:first-child{margin:0 -28px 0 -22px;padding:10px 28px 4px 22px}\n.xshs:dir(rtl)>.mrow:last-child{margin:4px -28px 0 -22px;padding:14px 28px 10px 22px}\n'
+    '.xfld input,.xfld select,.xfld textarea{font-weight:500}\n'
+    '.zrbig small{display:block;margin-top:4px}\n.zlr .xib:disabled{opacity:.28;cursor:default;pointer-events:none}\n'
+    '.xfld input[inputmode=tel]:dir(rtl),.xfld input[inputmode=numeric]:dir(rtl),.xfld input[type=email]:dir(rtl){direction:ltr;text-align:right}\n'
+    '.xfld>span.xlab{display:flex;align-items:baseline;gap:6px}\n'
+    '.xfld select{appearance:none;-webkit-appearance:none;padding-inline-end:38px;cursor:pointer;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'14\' height=\'14\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%235B5A78\' stroke-width=\'2.2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E") no-repeat right 14px center}\n'
+    '.xfld select:dir(rtl){background-position:left 14px center}\n'
+    '.xfld input[type=file]{padding:5px 6px;line-height:32px;color:#5B635E;cursor:pointer}\n'
+    '.xfld input[type=file]::file-selector-button{border:none;border-radius:9px;background:#EEEEF6;color:#29275F;font:inherit;font-weight:600;font-size:13.5px;padding:0 14px;height:32px;margin-inline-end:12px;cursor:pointer}\n'
+    '.xfld input[type=file]::file-selector-button:hover{background:#E3E3F0}\n'
+    '.xpage,.xlist,.xrs,.zscl,.zboard,.zcol{scrollbar-width:thin;scrollbar-color:rgba(41,39,95,.22) transparent}\n')
+# Labels with an "(optional)" note keep it on the label's line.
+for _t in ('Email <small>(optional)</small>', 'Logo file <small>(optional)</small>'):
+    _c = src.count('<label class="xfld">' + _t)
+    assert _c == 1, (_t, _c)
+    src = src.replace('<label class="xfld">' + _t, '<label class="xfld"><span class="xlab">' + _t + '</span>')

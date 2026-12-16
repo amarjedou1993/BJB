@@ -155,9 +155,24 @@ DASH_CSS = r"""
 .xlist::-webkit-scrollbar-thumb,.xrs::-webkit-scrollbar-thumb,.xwl::-webkit-scrollbar-thumb,.xwr::-webkit-scrollbar-thumb,.xql::-webkit-scrollbar-thumb,.xfmain::-webkit-scrollbar-thumb,.xpage::-webkit-scrollbar-thumb{background:rgba(41,39,95,.2);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 .xstamp{transform:none}
 .xwin:dir(rtl) :is(b,small,time,em){unicode-bidi:plaintext}
+.xgrid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.xfmain .seg{flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.xfmain .mrow:has(>.seg){flex-wrap:wrap;row-gap:8px}
+.xfmain .seg::-webkit-scrollbar{display:none}
+.xfmain .seg>button{flex:none;white-space:nowrap}
+.xfmain .seg+.mut{white-space:nowrap}
+@media (max-width:1180px){.xfmain .seg{flex-wrap:wrap;background:none;padding:0;gap:6px;overflow:visible}.xfmain .seg>button{min-height:34px;padding:0 13px;font-size:13.5px;background:#EDEDF3}.xfmain .seg>button.on{background:#29275F;color:#FFFFFF;box-shadow:none}}
+.xcardx b{white-space:nowrap;font-size:clamp(26px,2.5vw,36px)}
+.xpp2 b{overflow-wrap:anywhere}
+.xasp{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))!important}
+.xasp>button{white-space:nowrap}
+@media (max-width:1366px){.xpp2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.xfbk{grid-template-columns:minmax(0,1fr)!important}}
 """
 rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
 
+rep('<div class="fade" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr;', '<div class="fade xfbk" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr;')
+rep('<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}"', '<div class="xasp" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}"')
 rep('@keyframes xring{to{stroke-dasharray:90 132}}', '@keyframes xring{to{stroke-dasharray:var(--rg,90) 132}}')
 rep('.xrgd{stroke-dasharray:90 132;animation:none}', '.xrgd{stroke-dasharray:var(--rg,90) 132;animation:none}')
 
