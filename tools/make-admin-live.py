@@ -50,6 +50,8 @@ DASH_CSS = r"""
 .xsb.dark .xit{min-height:40px}
 .xsb.dark .xit.on{background:rgba(255,255,255,.12);box-shadow:inset 3px 0 0 #EF3B42}
 .xsb.dark .xit.on:dir(rtl){box-shadow:inset -3px 0 0 #EF3B42}
+.xsb.dark .xit>svg{color:#A9A8C2;transition:color .2s}
+.xsb.dark .xit:hover>svg,.xsb.dark .xit.on>svg{color:#FFFFFF}
 .xsb .xgl{margin-top:12px}
 .xmain{height:100%;background:#F6F6F9}
 .xpage{height:100%;padding:34px 40px 60px;background:#F6F6F9;scrollbar-width:thin}
