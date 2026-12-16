@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/make-client-live.py >/dev/null
 python3 tools/make-signin-live.py >/dev/null
+python3 tools/fix-process.py
 out=src/components/v13/gen
 for f in StartLive SignInLive ClientLive Main Services Packages HowWeWork About Contact Privacy Terms NotFound WorkIndex ClientSpace AI CaseStudy Client Admin AdminStates SignIn StartProject; do
   k=$(echo $f | sed -E 's/([a-z])([A-Z])/\1-\2/g' | tr A-Z a-z)
