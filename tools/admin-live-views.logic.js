@@ -256,7 +256,7 @@ class Component extends LiveAdmin {
       noDeals: !deals.length, hasDeals: deals.length > 0, cols, deal, dlAnim: s.dk % 2 ? 'xa' : 'xb',
       steps: VX.STAGES.map((t, i) => ({ t: tx(t), cls: i < dc ? 'done' : i === dc ? 'now' : '' })),
       dealOpen: s.dealOpen && !!dl, closeDeal: () => this.setState({ dealOpen: false, loseArm: '' }),
-      kpis: (() => {
+      pkpis: (() => {
         const all = d.leads || [], now = d.now, in30 = (x, a, b) => { const n = this.daysBetween(x, now); return n >= a && n < b; };
         const won = all.filter((l) => l.status === 'won'), lost = all.filter((l) => l.status === 'lost');
         const open = deals.filter((l) => l.status !== 'won');

@@ -196,7 +196,7 @@ for _t in ('Email <small>(optional)</small>', 'Logo file <small>(optional)</smal
 rep('<span class="zsum"><small>Open value</small><b class="d">{{pipeSum}}</b></span>', '')
 rep('<sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">\n<div class="zpipe">',
     '<sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">\n'
-    '<div class="zkpis"><sc-for list="{{kpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>\n'
+    '<div class="zkpis"><sc-for list="{{pkpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>\n'
     '<div class="zpipe">')
 _a = src.index('<button class="zdc {{cd.cls}}"')
 _b = src.index('</button></sc-for>', _a)

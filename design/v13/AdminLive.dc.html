@@ -1120,7 +1120,7 @@ a.xbchip{text-decoration:none}
 <header class="xhd"><span><small>Leads from the site, referrals and client spaces</small><h1 class="d">Pipeline</h1></span><span class="mrow" style="gap: 8px"><button class="btn bp xbtn" onClick="{{openLead}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add lead</button></span></header>
 <sc-if value="{{noDeals}}" hint-placeholder-val="{{ false }}"><div class="zpempty"><i><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.kanban}}"></path></svg></i><b>No leads yet</b><span>Briefs from the start form land here. Share the form link with a prospect, or add a lead you met in person.</span><span class="mrow" style="gap: 8px; justify-content: center; flex-wrap: wrap"><button class="btn bp" onClick="{{copyForm}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.link}}"></path></svg>{{copyLabel}}</button><button class="btn bo" onClick="{{openLead}}">Add lead</button></span></div></sc-if>
 <sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">
-<div class="zkpis"><sc-for list="{{kpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>
+<div class="zkpis"><sc-for list="{{pkpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>
 <div class="zpipe">
 <div class="zboard">
 <sc-for list="{{cols}}" as="col" hint-placeholder-count="4">
@@ -2331,7 +2331,7 @@ class Component extends LiveAdmin {
       noDeals: !deals.length, hasDeals: deals.length > 0, cols, deal, dlAnim: s.dk % 2 ? 'xa' : 'xb',
       steps: VX.STAGES.map((t, i) => ({ t: tx(t), cls: i < dc ? 'done' : i === dc ? 'now' : '' })),
       dealOpen: s.dealOpen && !!dl, closeDeal: () => this.setState({ dealOpen: false, loseArm: '' }),
-      kpis: (() => {
+      pkpis: (() => {
         const all = d.leads || [], now = d.now, in30 = (x, a, b) => { const n = this.daysBetween(x, now); return n >= a && n < b; };
         const won = all.filter((l) => l.status === 'won'), lost = all.filter((l) => l.status === 'lost');
         const open = deals.filter((l) => l.status !== 'won');

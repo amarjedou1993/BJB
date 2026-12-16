@@ -1,8 +1,8 @@
 import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/reem-kufi";
-import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
-import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+import "@fontsource/tajawal/arabic-400.css";
+import "@fontsource/tajawal/arabic-700.css";
+import "@fontsource/tajawal/arabic-800.css";
 import "./globals.css";
 import { ErrorPage } from "@/components/error-page";
 

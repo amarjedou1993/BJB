@@ -128,3 +128,14 @@ test("the studio speaks French and Arabic", async ({ page }) => {
   await expect(page.locator(".pg[dir=rtl]").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "الفواتير" })).toBeVisible();
 });
+
+test("Today's figures carry their labels, and Arabic uses Tajawal", async ({ page }) => {
+  await open(page, "/en/admin");
+  const cards = page.locator("button.zk").filter({ visible: true });
+  await expect(cards).toHaveCount(3);
+  for (const label of await cards.locator("small").allTextContents()) expect(label.trim()).not.toBe("");
+  await open(page, "/ar/admin");
+  const h1 = page.locator("h1").filter({ visible: true }).first();
+  expect(await h1.evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Tajawal");
+  expect(await page.evaluate(() => document.fonts.check("700 16px Tajawal", "مساء"))).toBe(true);
+});

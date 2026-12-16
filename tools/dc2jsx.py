@@ -81,7 +81,7 @@ def ink_on_red(css_block):
 
 
 FONTS = [("Archivo", "Archivo Variable"), ("Instrument Sans", "Instrument Sans Variable"),
-         ("Reem Kufi", "Reem Kufi Variable")]
+         ("Reem Kufi", "Tajawal"), ("IBM Plex Sans Arabic", "Tajawal")]
 
 
 def fonts(s):
@@ -452,6 +452,8 @@ def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=F
     raw = open(src, encoding="utf-8").read()
     raw = recolour(raw)
     raw = fix_links(raw)
+    # BJB's Arabic type is Tajawal (Amar, 16 Dec): font stacks and the type labels shown in the boards
+    raw = raw.replace("Reem Kufi", "Tajawal").replace("IBM Plex Sans Arabic", "Tajawal")
     m = re.search(r"<helmet>(.*?)</helmet>", raw, re.S)
     helmet = m.group(1) if m else ""
     css = "\n".join(re.findall(r"<style>(.*?)</style>", helmet, re.S))

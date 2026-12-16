@@ -15,7 +15,7 @@ type L = keyof typeof TX;
 
 const CSS = `
 .ast{min-height:100dvh;display:grid;grid-template-columns:280px minmax(0,1fr);background:#F4F4F7;font-family:'Instrument Sans',system-ui,sans-serif;color:#14132E}
-.ast[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.ast[dir=rtl]{font-family:'Tajawal','Instrument Sans',sans-serif}
 .ast-sb{background:#14132E;padding:20px 14px;display:flex;flex-direction:column;gap:10px}
 .ast-main{padding:36px 40px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .ast-sk{display:block;border-radius:12px;background:linear-gradient(90deg,#E6E6EE 0%,#F1F1F6 40%,#E6E6EE 80%);background-size:300% 100%;animation:ast-sh 1.4s ease-in-out infinite}

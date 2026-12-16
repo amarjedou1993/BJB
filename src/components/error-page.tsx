@@ -294,7 +294,7 @@ function Gear({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 
 const CSS = `
 .ep{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;background:#F6F6F9;color:#14132E;font-family:var(--font-sans,"Instrument Sans Variable",system-ui,sans-serif);overflow-x:hidden}
-.ep[dir=rtl]{font-family:var(--font-arabic,"IBM Plex Sans Arabic",system-ui,sans-serif)}
+.ep[dir=rtl]{font-family:var(--font-arabic,"Tajawal",system-ui,sans-serif)}
 .ep *{box-sizing:border-box}
 .ep a{color:inherit;text-decoration:none}
 .ep-top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px)}
@@ -307,7 +307,7 @@ const CSS = `
 .ep-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 14px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 1px #E6E6EE;font-size:13px;font-weight:700;color:#29275F;letter-spacing:.01em}
 .ep-chip i{width:8px;height:8px;border-radius:50%;background:#CA2228;box-shadow:0 0 0 0 rgba(202,34,40,.5);animation:ep-ping 2s infinite}
 .ep-h{margin:0;font-family:var(--font-display,"Archivo Variable",sans-serif);font-weight:800;font-size:clamp(36px,5.2vw,66px);line-height:1.02;letter-spacing:-.025em;color:#14132E;text-wrap:balance}
-.ep[dir=rtl] .ep-h{font-family:var(--font-arabic-display,"Reem Kufi Variable",sans-serif);letter-spacing:0;line-height:1.25}
+.ep[dir=rtl] .ep-h{font-family:var(--font-arabic-display,"Tajawal",sans-serif);letter-spacing:0;line-height:1.25}
 .ep-p{margin:0;max-width:540px;font-size:clamp(16px,1.4vw,18.5px);line-height:1.6;color:#4A4968}
 .ep-online{margin:0;font-weight:600;color:#0D7A50}
 .ep-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}

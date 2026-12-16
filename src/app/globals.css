@@ -21,10 +21,10 @@
   --color-subtle: #5d5c75;
   --color-success: #13795b;
 
-  --font-sans: "Instrument Sans Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Archivo Variable", "IBM Plex Sans Arabic", sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Instrument Sans Variable", sans-serif;
-  --font-arabic-display: "Reem Kufi Variable", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Instrument Sans Variable", "Tajawal", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Tajawal", sans-serif;
+  --font-arabic: "Tajawal", "Instrument Sans Variable", sans-serif;
+  --font-arabic-display: "Tajawal", sans-serif;
 
   --radius-card: 1.75rem;
   --container-site: 76rem;
