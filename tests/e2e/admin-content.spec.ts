@@ -37,7 +37,7 @@ test("the team adds a lead, moves it, edits its value and marks it lost", async 
   const business = `E2E Lead ${uid()}`;
   await view(page, "pipeline");
   await page.getByRole("button", { name: "Add lead" }).first().click();
-  const sheet = page.getByRole("dialog", { name: "Lead" });
+  const sheet = page.getByRole("dialog", { name: "Lead", exact: true });
   await sheet.getByLabel("Contact name").fill("Salem Test");
   await sheet.getByLabel("Business").fill(business);
   await sheet.getByLabel("Phone or WhatsApp").fill("+222 22 33 44 55");
@@ -86,7 +86,7 @@ test("a won lead gets its client space", async ({ page }) => {
   await view(page, "pipeline");
   await page.locator(".zdc", { hasText: business }).click();
   await page.locator("#zdeal").getByRole("button", { name: "Open the client space" }).click();
-  const sheet = page.getByRole("dialog");
+  const sheet = page.getByRole("dialog", { name: "Open the client space" });
   await sheet.getByLabel("Email", { exact: true }).fill(email);
   await sheet.getByRole("button", { name: "Open and send the link" }).click();
   await expect(sheet).toBeHidden();

@@ -837,10 +837,51 @@ a.xbchip{text-decoration:none}
 @media (max-width:1366px){.zhero{grid-template-columns:minmax(0,1fr) 260px;gap:22px}.zinv{grid-template-columns:minmax(0,1fr)}.zcash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.zrcpt{grid-template-columns:minmax(0,1fr);justify-items:center}.zlead{grid-template-columns:minmax(0,1fr)}.zlate{grid-template-columns:minmax(0,1fr)}.zrev2{grid-template-columns:minmax(0,1fr)}.zrvp p{font-size:22px}}
 @media (max-width:1180px){.xwin{grid-template-columns:240px minmax(0,1fr)}.xbento{grid-template-columns:repeat(2,minmax(0,1fr))}.zhero{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.zks{flex-direction:row}.xinbox{grid-template-columns:300px minmax(0,1fr)}.zreq{grid-template-columns:minmax(0,1fr)}.zcash{grid-template-columns:minmax(0,1fr)}}
 @media (max-height:820px){.xonl{display:none}}
-.zpipe{grid-template-columns:minmax(0,1fr) 300px}.zboard{grid-template-columns:repeat(4,minmax(0,1fr))}.zcol{min-height:420px;max-height:calc(100dvh - 200px);min-width:0}.zdc{flex:none}.zdc .zdt{overflow-wrap:anywhere}.zdeal{position:sticky;top:0;min-width:0}.zdeal b{overflow-wrap:anywhere}.zdeal>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.zdc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.zdc .zdt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
+.zkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.zkpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px #ECECF2,0 12px 24px -22px rgba(20,19,46,.5);min-width:0}
+.zkpi small{font-size:12.5px;color:#6B6A85}
+.zkpi b{font-size:26px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zkpi em{font-style:normal;font-size:12.5px;color:#6B6A85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zkpi.dark{background:linear-gradient(140deg,#29275F,#1B1A45);color:#FFFFFF;box-shadow:0 18px 30px -22px rgba(20,19,46,.8)}
+.zkpi.dark small,.zkpi.dark em{color:#C9C8E2}
+.zpipe{display:block}
+.zboard{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:8px;align-items:stretch}
+.zcol{gap:10px;padding:14px 12px 10px;border-radius:24px;background:#EEEEF4;min-height:420px;max-height:none;min-width:0;scroll-snap-align:start}
+.zcol .zcards{flex:1 0 auto;overflow:visible}
+.zdn b,.zdt{unicode-bidi:plaintext}
+.zdc:dir(rtl) .zdn b,.zdc:dir(rtl) .zdt{text-align:right}
+.zkpi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:2px 6px 12px;margin:0 2px;border-bottom:1px solid rgba(41,39,95,.08)}
+.zch>i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.zch b{font-size:15px}
+.zch em{justify-self:end;font-size:12px;min-width:22px;text-align:center;padding:2px 8px}
+.zch small{grid-column:2/-1;width:auto;padding:0;font-size:12.5px}
+.zcards{gap:10px}
+.zdc{flex:none;gap:10px;padding:14px 16px 14px;border-radius:18px}
+.zdh{display:flex;align-items:center;gap:10px;min-width:0}
+.zdc .ztile{width:34px;height:34px;border-radius:11px;font-size:14px}
+.zdn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.zdc .zdn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.zdh{align-items:flex-start}.zdh .zfitp{margin-top:6px}
+.zdn small{font-size:12px;color:#6B6A85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zdc .zdt{font-size:13.5px;line-height:1.45;color:#3B3A55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zdm{gap:8px}.zdc .zdm b{font-size:14px;flex:none}
+.zage{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.zdbar{display:block;height:4px;border-radius:3px;background:#EEEEF4;overflow:hidden}
+.zdbar u{display:block;height:100%;border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.zdbg{position:fixed;inset:0;z-index:50;background:rgba(20,19,46,.32);animation:xin .25s ease both}
+.zdeal{position:fixed;top:16px;bottom:16px;inset-inline-end:16px;z-index:51;width:min(420px,calc(100vw - 32px));padding:0;gap:0;overflow:hidden;min-width:0;animation:zdin .4s cubic-bezier(.2,.8,.2,1) both}
+.zdin{display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:12px 6px 12px 0;padding:12px 18px 12px 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.zdin:dir(rtl){margin:12px 0 12px 6px;padding:12px 24px 12px 18px}
+@keyframes zdin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.zdeal b{overflow-wrap:anywhere}
+.zdin>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.zdx{width:34px;height:34px;border-radius:11px;border:none;background:rgba(255,255,255,.1);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
+.zdx:hover{background:rgba(255,255,255,.2)}
+.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
 .zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
-@media (max-width:1366px){.zpipe{grid-template-columns:minmax(0,1fr) 270px}.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1180px){.zpipe{grid-template-columns:minmax(0,1fr)}.zdeal{position:static}.zcol{max-height:none;min-height:240px}.zboard{grid-template-columns:repeat(2,minmax(0,1fr))}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1366px){.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.zkpis{gap:10px}.zkpi{padding:14px 14px}.zkpi b{font-size:21px}.zcol{min-height:320px}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div class="pg" dir="{{dir}}" lang="{{lang}}">
@@ -1076,31 +1117,32 @@ a.xbchip{text-decoration:none}
 </div>
 </sc-if><sc-if value="{{v.pipeline}}" hint-placeholder-val="{{ false }}">
 <div class="xpage fade">
-<header class="xhd"><span><small>Leads from the site, referrals and client spaces</small><h1 class="d">Pipeline</h1></span><span class="mrow" style="gap: 8px"><span class="zsum"><small>Open value</small><b class="d">{{pipeSum}}</b></span><button class="btn bp xbtn" onClick="{{openLead}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add lead</button></span></header>
+<header class="xhd"><span><small>Leads from the site, referrals and client spaces</small><h1 class="d">Pipeline</h1></span><span class="mrow" style="gap: 8px"><button class="btn bp xbtn" onClick="{{openLead}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add lead</button></span></header>
 <sc-if value="{{noDeals}}" hint-placeholder-val="{{ false }}"><div class="zpempty"><i><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.kanban}}"></path></svg></i><b>No leads yet</b><span>Briefs from the start form land here. Share the form link with a prospect, or add a lead you met in person.</span><span class="mrow" style="gap: 8px; justify-content: center; flex-wrap: wrap"><button class="btn bp" onClick="{{copyForm}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.link}}"></path></svg>{{copyLabel}}</button><button class="btn bo" onClick="{{openLead}}">Add lead</button></span></div></sc-if>
 <sc-if value="{{hasDeals}}" hint-placeholder-val="{{ true }}">
+<div class="zkpis"><sc-for list="{{kpis}}" as="kp" hint-placeholder-count="4"><span class="zkpi {{kp.cls}}"><small>{{kp.l}}</small><b class="d">{{kp.v}}</b><em>{{kp.s}}</em></span></sc-for></div>
 <div class="zpipe">
 <div class="zboard">
 <sc-for list="{{cols}}" as="col" hint-placeholder-count="4">
 <div class="zcol">
 <span class="zch"><i style="background: {{col.dot}}"></i><b>{{col.n}}</b><em>{{col.count}}</em><small>{{col.sum}}</small></span>
-<div class="zcards"><sc-for list="{{col.cards}}" as="cd" hint-placeholder-count="2"><button class="zdc {{cd.cls}}" onClick="{{cd.pick}}" aria-pressed="{{cd.on}}" style="animation-delay: {{cd.d}}"><span class="mrow" style="gap: 8px"><i class="ztile" style="background: {{cd.tc}}">{{cd.ini}}</i><b>{{cd.client}}</b><em class="zfitp" style="background: {{cd.fb}}; color: {{cd.ff}}">{{cd.fit}}</em></span><span class="zdt">{{cd.t}}</span><span class="zdm"><b>{{cd.val}}</b><span class="mrow" style="gap: 6px"><small>{{cd.age}}</small><svg class="av" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{cd.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{cd.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{cd.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{cd.av.skin}}"></circle><path d="{{cd.av.hair}}" fill="{{cd.av.hc}}"></path></svg></span></span></button></sc-for><sc-if value="{{col.none}}" hint-placeholder-val="{{ false }}"><span class="zcempty">{{col.noneT}}</span></sc-if></div>
+<div class="zcards"><sc-for list="{{col.cards}}" as="cd" hint-placeholder-count="2"><button class="zdc {{cd.cls}}" onClick="{{cd.pick}}" aria-pressed="{{cd.on}}" style="animation-delay: {{cd.d}}"><span class="zdh"><i class="ztile" style="background: {{cd.tc}}">{{cd.ini}}</i><span class="zdn"><b>{{cd.client}}</b><small title="{{cd.whoT}}">{{cd.who}}</small></span><em class="zfitp" style="background: {{cd.fb}}; color: {{cd.ff}}" title="{{cd.fitL}}">{{cd.fit}}</em></span><span class="zdt">{{cd.t}}</span><span class="zdm"><b>{{cd.val}}</b><span class="zage" style="color: {{cd.ac}}" title="{{cd.ageL}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clock}}"></path></svg>{{cd.age}}</span></span><i class="zdbar" aria-hidden="true" style="display: {{cd.bar}}"><u style="width: {{cd.prog}}; background: {{cd.ac}}"></u></i></button></sc-for><sc-if value="{{col.none}}" hint-placeholder-val="{{ false }}"><span class="zcempty">{{col.noneT}}</span></sc-if></div>
 <button class="zcadd" onClick="{{col.add}}" aria-label="{{col.addL}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add</button>
 </div>
 </sc-for>
 </div>
-<aside class="zdeal {{dlAnim}}" id="zdeal">
-<span class="mrow" style="justify-content: space-between"><span class="mrow" style="gap: 10px"><i class="ztile" style="background: {{deal.tc}}; width: 44px; height: 44px; border-radius: 14px; font-size: 18px">{{deal.ini}}</i><span style="min-width: 0"><b style="font-size: 16px">{{deal.client}}</b><small>{{deal.src}}</small></span></span><em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">{{deal.stage}}</em></span>
+<sc-if value="{{dealOpen}}" hint-placeholder-val="{{ false }}"><div class="zdbg" onClick="{{closeDeal}}"></div><aside class="zdeal {{dlAnim}}" id="zdeal" role="dialog" aria-label="{{deal.client}}"><div class="zdin">
+<span class="mrow" style="justify-content: space-between"><span class="mrow" style="gap: 10px"><i class="ztile" style="background: {{deal.tc}}; width: 44px; height: 44px; border-radius: 14px; font-size: 18px">{{deal.ini}}</i><span style="min-width: 0"><b style="font-size: 16px">{{deal.client}}</b><small>{{deal.src}}</small></span></span><span class="mrow" style="gap: 8px; flex: none"><em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">{{deal.stage}}</em><button class="zdx" onClick="{{closeDeal}}" aria-label="Close"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></span>
 <b class="d" style="font-size: 24px; line-height: 1.15">{{deal.t}}</b>
 <div class="zdst"><sc-for list="{{steps}}" as="sx" hint-placeholder-count="4"><span class="zds {{sx.cls}}"><i></i><small>{{sx.t}}</small></span></sc-for></div>
-<div class="zdg"><span><small>Value</small><b>{{deal.val}}</b></span><span><small>Fit</small><b>{{deal.fit}} / 100</b></span><span><small>Contact</small><b>{{deal.contact}}</b></span><span><small>In stage</small><b>{{deal.age}}</b></span></div>
+<div class="zdg"><span><small>Value</small><b>{{deal.val}}</b></span><span><small>Fit</small><b><bdi dir="ltr">{{deal.fit}} / 100</bdi></b></span><span><small>Contact</small><b>{{deal.contact}}</b></span><span><small>In stage</small><b>{{deal.age}}</b></span></div>
 <div class="zdai"><span class="mrow" style="gap: 7px"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg><b>Next step</b></span><p>{{deal.ai}}</p></div>
 <button class="btn bp" style="min-height: 44px; display: {{deal.advd}}" onClick="{{advance}}" disabled="{{busyAd}}" aria-busy="{{busyAd}}">{{deal.next}}<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.right}}"></path></svg></button>
 <div class="xok" style="display: {{deal.wond}}; padding: 12px 14px"><span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span><div><b>Won.</b> {{deal.wonT}}</div></div>
 <sc-if value="{{deal.canOpen}}" hint-placeholder-val="{{ false }}"><button class="btn bp" style="min-height: 44px" onClick="{{openSpace}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.users}}"></path></svg>Open the client space</button></sc-if>
 <div class="zdacts"><button class="btn" onClick="{{dealInbox}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.msg}}"></path></svg>Open the conversation</button><button class="btn" onClick="{{editDeal}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pen}}"></path></svg>Edit</button><sc-if value="{{deal.canLose}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{loseDeal}}">{{deal.loseL}}</button></sc-if></div>
 <sc-if value="{{errAd}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if>
-</aside>
+</div></aside></sc-if>
 </div>
 </sc-if>
 </div>
@@ -2051,12 +2093,12 @@ class Component extends LiveAdmin {
   constructor(p) {
     super(p);
     this.state = {
-      ...this.state, dealId: '', loseArm: '', copied: false, sh: '', ls: {}, cs: {}, iv: {}, lgs: {},
+      ...this.state, dealId: '', dealOpen: false, loseArm: '', copied: false, sh: '', ls: {}, cs: {}, iv: {}, lgs: {},
       scSel: '', scLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', scEd: {}, scSave: '', delArm: '',
       tFilt: 'all', stEd: null, rcA: {}, stLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', lgDel: '',
     };
     this.timers = {};
-    this.onKey = (e) => { if (e.key === 'Escape' && (this.state.sh || this.state.sheet)) this.closeAll(); };
+    this.onKey = (e) => { if (e.key !== 'Escape') return; if (this.state.sh || this.state.sheet) this.closeAll(); else if (this.state.dealOpen) this.setState({ dealOpen: false, loseArm: '' }); };
   }
   componentDidMount() { super.componentDidMount(); window.addEventListener('keydown', this.onKey); }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); Object.values(this.timers).forEach(clearTimeout); }
@@ -2181,14 +2223,13 @@ class Component extends LiveAdmin {
     const dl = deals.find((l) => l.id === s.dealId) || byCol.flat()[0] || null;
     const fitC = (f) => (f >= 85 ? ['#E4F4EC', '#0A5E3E'] : f >= 70 ? ['#E9E9F3', '#29275F'] : ['#FBF1DA', '#8A5E00']);
     const pickDeal = (l) => () => {
-      this.setState((s2) => ({ dealId: l.id, dk: s2.dk + 1, loseArm: '', err: '', errK: '' }));
-      if (window.innerWidth <= 1180) setTimeout(() => { const el = document.getElementById('zdeal'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      this.setState((s2) => ({ dealId: l.id, dealOpen: true, dk: s2.dk + 1, loseArm: '', err: '', errK: '' }));
     };
     const cols = VX.STAGES.map((n, c) => {
       const ls = byCol[c];
       return {
         n: tx(n), count: ls.length, sum: ls.length ? this.mru(ls.reduce((a, l) => a + (l.value || 0), 0)) : tx('Empty'), dot: ['#8A89A6', '#E0A526', '#29275F', '#1FA971'][c],
-        cards: ls.map((l, i) => { const fc = fitC(l.fit); return { cls: dl && dl.id === l.id ? 'on' : '', on: !!(dl && dl.id === l.id), client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
+        cards: ls.map((l, i) => { const fc = fitC(l.fit); const sel = s.dealOpen && !!dl && dl.id === l.id; const dd = Math.max(0, this.daysBetween(l.stageAt, d.now)); const won = l.status === 'won'; const ac = won ? '#8A89A6' : dd < 7 ? '#1FA971' : dd < 14 ? '#C98A0C' : '#D6453D'; return { cls: sel ? 'on' : '', on: sel, who: l.name, whoT: tx((VX.SOURCES.find((x) => x[0] === l.source) || VX.SOURCES[4])[1]), bar: won ? 'none' : 'block', fitL: tf('Fit {f} / 100', { f: l.fit }), ac, ageL: tx(won ? 'Won' : 'Time in this stage'), prog: Math.max(6, Math.min(100, Math.round(dd / 21 * 100))) + '%', client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
         none: !ls.length, noneT: tx(c === 3 ? 'Won deals show here' : 'No leads here'),
         add: () => this.openLead(VX.COL_STATUS[c]), addL: tf('Add a lead to {s}', { s: tx(n) }),
       };
@@ -2289,10 +2330,25 @@ class Component extends LiveAdmin {
       // pipeline
       noDeals: !deals.length, hasDeals: deals.length > 0, cols, deal, dlAnim: s.dk % 2 ? 'xa' : 'xb',
       steps: VX.STAGES.map((t, i) => ({ t: tx(t), cls: i < dc ? 'done' : i === dc ? 'now' : '' })),
+      dealOpen: s.dealOpen && !!dl, closeDeal: () => this.setState({ dealOpen: false, loseArm: '' }),
+      kpis: (() => {
+        const all = d.leads || [], now = d.now, in30 = (x, a, b) => { const n = this.daysBetween(x, now); return n >= a && n < b; };
+        const won = all.filter((l) => l.status === 'won'), lost = all.filter((l) => l.status === 'lost');
+        const open = deals.filter((l) => l.status !== 'won');
+        const nNew = all.filter((l) => in30(l.at, 0, 30)).length, nPrev = all.filter((l) => in30(l.at, 30, 60)).length;
+        const closed = won.length + lost.length;
+        const avg = won.length ? Math.round(won.reduce((a, l) => a + Math.max(0, this.daysBetween(l.at, l.stageAt)), 0) / won.length) : null;
+        return [
+          { cls: 'dark', l: tx('Open value'), v: this.mru(open.reduce((a, l) => a + (l.value || 0), 0)), s: tf(open.length === 1 ? '{n} open lead' : '{n} open leads', { n: open.length }) },
+          { cls: '', l: tx('New leads, 30 days'), v: String(nNew), s: tf('{n} the month before', { n: nPrev }) },
+          { cls: '', l: tx('Win rate'), v: closed ? Math.round(won.length / closed * 100) + '%' : '–', s: closed ? tf('{w} won of {c} closed', { w: won.length, c: closed }) : tx('No closed leads yet') },
+          { cls: '', l: tx('Time to win'), v: avg === null ? '–' : tf(avg === 1 ? '{n} day' : '{n} days', { n: avg }), s: tx('From first contact to won') },
+        ];
+      })(),
       pipeSum: this.mru(deals.filter((l) => l.status !== 'won').reduce((a, l) => a + (l.value || 0), 0)),
       advance: dl && VX.NEXT[dl.status] ? async () => { await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: VX.NEXT[dl.status][0] })); } : () => {},
       busyAd: busy('ad'), errAd: errOn('ad'),
-      loseDeal: dl ? async () => { if (s.loseArm !== dl.id) { this.setState({ loseArm: dl.id }); return; } const r = await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: 'lost' })); if (r) this.setState({ dealId: '', loseArm: '' }); } : () => {},
+      loseDeal: dl ? async () => { if (s.loseArm !== dl.id) { this.setState({ loseArm: dl.id }); return; } const r = await this.run('ad', () => this.act.setLead({ leadId: dl.id, status: 'lost' })); if (r) this.setState({ dealId: '', dealOpen: false, loseArm: '' }); } : () => {},
       dealInbox: () => { if (item) this.open(item); },
       editDeal: () => { if (dl) this.openLead('', dl); },
       openSpace: () => { if (dl) this.setState({ sh: 'space', err: '', errK: '', cs: { leadId: dl.id, name: dl.name, email: dl.email || '', company: dl.business, project: dl.title || dl.business, locale: dl.replyIn || L } }); },
