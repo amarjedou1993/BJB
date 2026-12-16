@@ -1,6 +1,6 @@
 import "server-only";
 import { createReadStream } from "node:fs";
-import { mkdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
@@ -36,4 +36,11 @@ export async function openFile(key: string) {
   } catch {
     return null;
   }
+}
+
+/** Deletes a stored file. A file that is already gone is not an error. */
+export async function removeFile(key: string) {
+  const full = path.join(ROOT, key);
+  if (!full.startsWith(ROOT + path.sep)) return;
+  await rm(full, { force: true });
 }

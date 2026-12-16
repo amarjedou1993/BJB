@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
+import { one } from "./db";
 
 test("a visitor sends a project brief and gets a reference", async ({ page }, info) => {
   const locale = info.project.name === "phone" ? "ar" : "fr";
@@ -38,4 +39,7 @@ test("a visitor sends a project brief and gets a reference", async ({ page }, in
   const code = (await ref.textContent())!;
   await page.goto("/dev/outbox");
   await expect(page.getByText(code).first()).toBeVisible();
+
+  // Leave the studio pipeline as it was.
+  await one(`delete from "Lead" where ref = $1 returning id`, [code]);
 });

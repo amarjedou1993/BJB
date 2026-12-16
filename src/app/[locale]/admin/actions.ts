@@ -1,13 +1,15 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 import { getViewer, isTeam, type Viewer } from "@/lib/access";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/mail";
 import { notifyClient, sendWhatsApp } from "@/lib/notify";
+import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
+import { putFile, removeFile } from "@/lib/storage";
 
-type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" };
+type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" };
 
 /** Every studio action is for the BJB team only. */
 async function team(): Promise<Viewer | Result> {
@@ -84,7 +86,7 @@ export async function setLead(input: z.input<typeof leadStatusSchema>): Promise<
   if (isResult(v)) return v;
   const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
   if (!l) return { ok: false, error: "invalid" };
-  await db.lead.update({ where: { id: l.id }, data: { status: p.data.status, ownerId: l.ownerId ?? v.id } });
+  await db.lead.update({ where: { id: l.id }, data: { status: p.data.status, ownerId: l.ownerId ?? v.id, ...(l.status !== p.data.status ? { stageAt: new Date() } : {}) } });
   refresh();
   return { ok: true };
 }
@@ -177,6 +179,7 @@ export async function setReview(input: z.input<typeof reviewSchema>): Promise<Re
   if (!r) return { ok: false, error: "invalid" };
   if ((p.data.status === "published" || p.data.status === "featured") && !r.publicOk) return { ok: false, error: "state" };
   await db.review.update({ where: { id: r.id }, data: { status: p.data.status } });
+  updateTag("site");
   refresh();
   return { ok: true };
 }
@@ -258,4 +261,338 @@ export async function createInvoice(input: z.input<typeof invoiceSchema>): Promi
     }
   }
   return { ok: false, error: "state" };
+}
+
+// ================================================================== pipeline
+
+const trS = z.object({ en: z.string().trim().max(300), fr: z.string().trim().max(300), ar: z.string().trim().max(300) });
+const SOURCES = ["site", "referral", "whatsapp", "client", "other"] as const;
+
+/** Next free brief reference for this month: BJB-YYMM-001, -002, … (same series as the start form). */
+async function nextRef(now: Date) {
+  const prefix = `BJB-${String(now.getUTCFullYear()).slice(2)}${String(now.getUTCMonth() + 1).padStart(2, "0")}-`;
+  const last = await db.lead.findFirst({ where: { ref: { startsWith: prefix } }, orderBy: { ref: "desc" }, select: { ref: true } });
+  const n = last ? Number(last.ref.slice(prefix.length)) + 1 : 1;
+  return prefix + String(n).padStart(3, "0");
+}
+
+const addLeadSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  business: z.string().trim().min(2).max(120),
+  phone: z.string().trim().regex(/^[0-9 +]{8,16}$/),
+  email: z.union([z.literal(""), z.email()]).optional(),
+  title: z.string().trim().min(2).max(120),
+  idea: z.string().trim().min(5).max(2000),
+  value: z.number().int().min(0).max(1_000_000_000),
+  source: z.enum(SOURCES),
+  status: z.enum(["new", "contacted", "call_booked", "plan_sent", "won"]),
+  replyIn: z.enum(["fr", "ar", "en"]),
+});
+
+/** A lead that did not come through the start form: a referral, a call, a WhatsApp message. */
+export async function addLead(input: z.input<typeof addLeadSchema>): Promise<Result> {
+  const p = addLeadSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const d = p.data;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await nextRef(new Date());
+    try {
+      const l = await db.lead.create({
+        data: {
+          ref, status: d.status, name: d.name, business: d.business, phone: d.phone.replace(/\s+/g, ""), email: d.email || null, title: d.title, idea: d.idea,
+          valueMru: d.value || null, source: d.source, replyIn: d.replyIn, locale: d.replyIn, kinds: [], langs: [], field: 6, launchIn: 1, reach: 0, ownerId: v.id,
+        },
+      });
+      refresh();
+      return { ok: true, id: l.id };
+    } catch (e) {
+      if ((e as { code?: string }).code !== "P2002") throw e;
+    }
+  }
+  return { ok: false, error: "state" };
+}
+
+const dealSchema = z.object({ leadId: z.string().min(1), value: z.number().int().min(0).max(1_000_000_000).optional(), title: z.string().trim().min(2).max(120).optional() });
+
+/** The deal's value and short name, as the team estimates them. */
+export async function saveDeal(input: z.input<typeof dealSchema>): Promise<Result> {
+  const p = dealSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
+  if (!l) return { ok: false, error: "invalid" };
+  await db.lead.update({ where: { id: l.id }, data: { ...(p.data.value !== undefined ? { valueMru: p.data.value || null } : {}), ...(p.data.title ? { title: p.data.title } : {}) } });
+  refresh();
+  return { ok: true };
+}
+
+const openSpaceSchema = z.object({ leadId: z.string().min(1), email: z.email(), name: z.string().trim().min(2).max(80), company: z.string().trim().min(2).max(120), project: z.string().trim().min(2).max(120), locale: z.enum(["fr", "ar", "en"]) });
+
+/** A won deal becomes a client: their company, their sign-in and their project space. */
+export async function openClientSpace(input: z.input<typeof openSpaceSchema>): Promise<Result> {
+  const p = openSpaceSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const d = p.data;
+  const l = await db.lead.findUnique({ where: { id: d.leadId } });
+  if (!l || l.status !== "won") return { ok: false, error: "state" };
+  const email = d.email.toLowerCase();
+  const user = await db.user.findUnique({ where: { email } });
+  if (user && user.role !== "client") return { ok: false, error: "state" };
+  const client = l.clientId ? await db.client.findUnique({ where: { id: l.clientId } }) : user?.clientId ? await db.client.findUnique({ where: { id: user.clientId } }) : null;
+  const project = await db.$transaction(async (tx) => {
+    const c = client ?? (await tx.client.create({ data: { name: d.company } }));
+    if (user) await tx.user.update({ where: { id: user.id }, data: { clientId: c.id } });
+    else await tx.user.create({ data: { id: crypto.randomUUID(), email, name: d.name, role: "client", emailVerified: false, locale: d.locale, clientId: c.id, phone: l.phone } });
+    const pr = await tx.project.create({
+      data: { clientId: c.id, title: d.project, subtitle: l.title ?? undefined, status: "discovery", startedAt: new Date(), contractMru: l.valueMru ?? undefined, members: { create: [{ userId: v.id, role: "Project lead", presence: "online", position: 0 }] } },
+    });
+    await tx.thread.create({ data: { projectId: pr.id, kind: "message", authorId: v.id, sign: v.name.split(" ")[0], subject: "Welcome to your project space", body: `Hello ${d.name.split(" ")[0]}, this is where we share the plan, the screens to approve, the files and the invoices for ${d.project}. Write to us here at any time.` } });
+    await tx.lead.update({ where: { id: l.id }, data: { clientId: c.id } });
+    return pr;
+  });
+  const site = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
+  const link = `${site}/${d.locale}/sign-in`;
+  await sendMail({ to: email, subject: `Your BJB project space is ready: ${d.project}`, text: `Hello ${d.name.split(" ")[0]},\n\nYour project space for ${d.project} is open. Sign in with this email address, and we send you a link to open it. No password needed.\n\n${link}`, link });
+  refresh();
+  return { ok: true, id: project.id };
+}
+
+// ================================================================== receipts that need a person
+
+const partSchema = z.object({ invoiceId: z.string().min(1), amount: z.number().int().min(1) });
+
+/** The receipt is real but for less than the invoice: record it, the rest stays due. */
+export async function recordPartPayment(input: z.input<typeof partSchema>): Promise<Result> {
+  const p = partSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId }, include: { receipts: { orderBy: { createdAt: "desc" } } } });
+  const r = inv?.receipts[0];
+  if (!inv || !r) return { ok: false, error: "invalid" };
+  if (inv.status !== "receipt_uploaded") return { ok: false, error: "state" };
+  const paid = inv.paidMru + p.data.amount;
+  if (paid >= inv.amountMru) return { ok: false, error: "invalid" };
+  await db.$transaction([
+    db.receipt.update({ where: { id: r.id }, data: { status: "accepted", amountMru: p.data.amount, checkedAt: new Date(), note: `Part payment: ${money(p.data.amount)} MRU` } }),
+    db.invoice.update({ where: { id: inv.id }, data: { status: "sent", paidMru: paid } }),
+  ]);
+  await notifyClient(inv.projectId, `Part payment received: ${inv.number}`, `We received ${money(p.data.amount)} MRU for ${inv.number}. Thank you. ${money(inv.amountMru - paid)} MRU is still due; you can pay it from the invoice in your client space.`);
+  refresh();
+  return { ok: true };
+}
+
+const askSchema = z.object({ invoiceId: z.string().min(1), body: text });
+
+/** A question about a receipt, sent to the client's inbox without accepting or rejecting it. */
+export async function askAboutReceipt(input: z.input<typeof askSchema>): Promise<Result> {
+  const p = askSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
+  if (!inv) return { ok: false, error: "invalid" };
+  await db.thread.create({ data: { projectId: inv.projectId, kind: "invoice", invoiceId: inv.id, subject: `About your receipt for ${inv.number}`, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
+  await notifyClient(inv.projectId, `About your receipt for ${inv.number}`, p.data.body);
+  refresh();
+  return { ok: true };
+}
+
+// ================================================================== reviews
+
+const inviteSchema = z.object({ projectId: z.string().min(1), body: text });
+
+/** Asks a client for a review: a message in their inbox that opens the review form. */
+export async function inviteReview(input: z.input<typeof inviteSchema>): Promise<Result> {
+  const p = inviteSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const project = await db.project.findUnique({ where: { id: p.data.projectId } });
+  if (!project) return { ok: false, error: "invalid" };
+  await db.thread.create({ data: { projectId: project.id, kind: "message", subject: "Would you write us a short review?", body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
+  await notifyClient(project.id, "Would you write us a short review?", `${p.data.body}\n\nOpen "Write a review" in your client space.`);
+  refresh();
+  return { ok: true };
+}
+
+// ================================================================== showcases
+
+/** A new, unpublished showcase to fill in. */
+export async function newShowcase(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const last = await db.showcase.findFirst({ orderBy: { position: "desc" } });
+  const x = await db.showcase.create({ data: { client: "New client", category: 0, swatch: 0, art: "learn", title: { en: "", fr: "", ar: "" }, outcome: { en: "", fr: "", ar: "" }, published: false, position: (last?.position ?? -1) + 1 } });
+  refresh();
+  return { ok: true, id: x.id };
+}
+
+const ARTS = ["map", "learn", "chat", "energy", "health", "ds"] as const;
+const showcaseSchema = z.object({
+  id: z.string().min(1),
+  client: z.string().trim().min(1).max(80).optional(),
+  category: z.number().int().min(0).max(3).optional(),
+  swatch: z.number().int().min(0).max(5).optional(),
+  art: z.enum(ARTS).optional(),
+  title: trS.optional(),
+  outcome: trS.optional(),
+  published: z.boolean().optional(),
+});
+
+/** Saves a showcase. Publishing needs a title and a result in English at least. */
+export async function saveShowcase(input: z.input<typeof showcaseSchema>): Promise<Result> {
+  const p = showcaseSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.showcase.findUnique({ where: { id: p.data.id } });
+  if (!x) return { ok: false, error: "invalid" };
+  const { id, ...data } = p.data;
+  const title = (data.title ?? x.title) as Tr;
+  if ((data.published ?? x.published) && !title.en.trim() && !title.fr.trim() && !title.ar.trim()) return { ok: false, error: "state" };
+  await db.showcase.update({ where: { id }, data });
+  if (x.published || data.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Fills the missing languages of a showcase with BJB AI. */
+export async function translateShowcase(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  if (!hasAi()) return { ok: false, error: "noai" };
+  const x = await db.showcase.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return { ok: false, error: "invalid" };
+  const out = await fillTranslations([x.title as Tr, x.outcome as Tr], "Item 1 is the title of a project card on the work page; item 2 says in one sentence what changed for the client.");
+  if (!out) return { ok: false, error: "state" };
+  await db.showcase.update({ where: { id: x.id }, data: { title: out[0], outcome: out[1] } });
+  if (x.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Deletes a showcase that is not on the site. */
+export async function deleteShowcase(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.showcase.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return { ok: false, error: "invalid" };
+  if (x.published) return { ok: false, error: "state" };
+  await db.showcase.delete({ where: { id: x.id } });
+  refresh();
+  return { ok: true };
+}
+
+// ================================================================== site content (draft, then published)
+
+const logoSchema = z.object({ id: z.string().min(1), name: z.string().trim().min(1).max(60).optional(), shown: z.boolean().optional(), move: z.union([z.literal(-1), z.literal(1)]).optional() });
+
+/** Shows, hides, renames or moves a logo in the draft. */
+export async function saveLogo(input: z.input<typeof logoSchema>): Promise<Result> {
+  const p = logoSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  const all = await db.siteLogo.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
+  const i = all.findIndex((l) => l.id === p.data.id);
+  if (i < 0) return { ok: false, error: "invalid" };
+  if (p.data.move) {
+    const j = i + p.data.move;
+    if (j < 0 || j >= all.length) return { ok: false, error: "state" };
+    [all[i], all[j]] = [all[j], all[i]];
+    await db.$transaction(all.map((l, n) => db.siteLogo.update({ where: { id: l.id }, data: { position: n } })));
+  }
+  if (p.data.name !== undefined || p.data.shown !== undefined) {
+    await db.siteLogo.update({ where: { id: p.data.id }, data: { ...(p.data.name !== undefined ? { name: p.data.name } : {}), ...(p.data.shown !== undefined ? { shown: p.data.shown } : {}) } });
+  }
+  refresh();
+  return { ok: true };
+}
+
+const LOGO_TYPES: Record<string, string> = { "image/svg+xml": "svg", "image/png": "png", "image/webp": "webp" };
+
+/** Adds a company to the logo strip: a drawn mark, or an uploaded logo file (SVG, PNG or WebP). */
+export async function addLogo(form: FormData): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const name = String(form.get("name") ?? "").trim();
+  const path = String(form.get("path") ?? "").trim();
+  const file = form.get("file");
+  if (name.length < 1 || name.length > 60) return { ok: false, error: "invalid" };
+  if (!/^[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]*$/.test(path) || path.length > 400) return { ok: false, error: "invalid" };
+  let storageKey: string | undefined, mime: string | undefined;
+  if (file instanceof File && file.size > 0) {
+    if (!LOGO_TYPES[file.type] || file.size > 1024 * 1024) return { ok: false, error: "invalid" };
+    storageKey = await putFile(file, "site/logos");
+    mime = file.type;
+  } else if (!path) return { ok: false, error: "invalid" };
+  const last = await db.siteLogo.findFirst({ orderBy: { position: "desc" } });
+  const l = await db.siteLogo.create({ data: { name, path, fill: "none", storageKey, mime, shown: true, position: (last?.position ?? -1) + 1 } });
+  refresh();
+  return { ok: true, id: l.id };
+}
+
+/** Removes a logo and its file, from the draft and right away from the site. */
+export async function deleteLogo(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const l = await db.siteLogo.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!l) return { ok: false, error: "invalid" };
+  await db.siteLogo.delete({ where: { id: l.id } });
+  const pub = await db.sitePublish.findUnique({ where: { id: 1 } });
+  const content = pub?.content as { logos?: Array<{ id: string }> } | null;
+  if (pub && content?.logos?.some((g) => g.id === l.id)) {
+    await db.sitePublish.update({ where: { id: 1 }, data: { content: { ...content, logos: content.logos.filter((g) => g.id !== l.id) } } });
+    updateTag("site");
+  }
+  if (l.storageKey) await removeFile(l.storageKey).catch(() => {});
+  refresh();
+  return { ok: true };
+}
+
+const statsSchema = z.object({ stats: z.array(z.object({ v: z.string().trim().min(1).max(12), l: trS })).length(4) });
+
+/** Saves the four home page figures in the draft. */
+export async function saveStats(input: z.input<typeof statsSchema>): Promise<Result> {
+  const p = statsSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const v = await team();
+  if (isResult(v)) return v;
+  await db.$transaction(p.data.stats.map((s, position) => db.siteStat.upsert({ where: { position }, create: { position, value: s.v, label: s.l }, update: { value: s.v, label: s.l } })));
+  refresh();
+  return { ok: true };
+}
+
+/** Puts the draft logos and figures on the site. Missing label translations are filled by BJB AI when it is set up. */
+export async function publishSite(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const logos = await db.siteLogo.findMany({ where: { shown: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
+  let stats = await db.siteStat.findMany({ orderBy: { position: "asc" } });
+  const labels = stats.map((s) => s.label as Tr);
+  if (hasAi() && labels.some((l) => !l.en.trim() || !l.fr.trim() || !l.ar.trim())) {
+    const out = await fillTranslations(labels, "Each item is the short label under a figure on the home page, such as 'Products shipped since 2019'.").catch(() => null);
+    if (out) {
+      await db.$transaction(out.map((label, position) => db.siteStat.update({ where: { position }, data: { label } })));
+      stats = await db.siteStat.findMany({ orderBy: { position: "asc" } });
+    }
+  }
+  const content = {
+    logos: logos.map((l) => ({ id: l.id, name: l.name, path: l.path, fill: l.fill, file: !!l.storageKey })),
+    stats: stats.map((s) => {
+      const l = s.label as Tr;
+      const en = l.en || l.fr || l.ar;
+      return { v: s.value, l: { en, fr: l.fr || en, ar: l.ar || en } };
+    }),
+  };
+  await db.sitePublish.upsert({ where: { id: 1 }, create: { id: 1, content, by: v.name, publishedAt: new Date() }, update: { content, by: v.name, publishedAt: new Date() } });
+  updateTag("site");
+  refresh();
+  return { ok: true };
 }

@@ -84,6 +84,7 @@ test("a new request goes through the three steps and is saved", async ({ page })
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("Request sent")).toBeVisible();
   expect(await one(`select 1 from "ClientRequest" where description = $1`, [desc])).toBeTruthy();
+  await one(`delete from "ClientRequest" where description = $1 returning id`, [desc]);
 });
 
 test("a review is posted", async ({ page }) => {
@@ -93,6 +94,8 @@ test("a review is posted", async ({ page }) => {
   await page.locator("#rev").fill(text);
   await page.getByRole("button", { name: "Post review" }).click();
   await expect.poll(async () => (await one<{ stars: number }>(`select stars from "Review" where text = $1`, [text]))?.stars).toBe(5);
+  // The studio's review list and the public site stay as they were.
+  await one(`delete from "Review" where text = $1 returning id`, [text]);
 });
 
 test("Arabic reads right to left and the home view opens", async ({ page }) => {

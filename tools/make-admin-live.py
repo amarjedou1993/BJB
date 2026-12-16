@@ -3,7 +3,7 @@
 Same markup, cards and animations as Admin.dc.html. Today, the studio inbox and the invoices
 show real data from loadAdminSpace() (src/lib/admin-space.ts), and their buttons call the
 server actions in src/app/[locale]/admin/actions.ts. The pipeline, showcases, reviews and
-site content views stay as in the board until their own step."""
+site content views are in tools/admin-live-views.py and tools/admin-live-views.logic.js."""
 import sys
 
 src = open("design/v13/Admin.dc.html", encoding="utf-8").read()
@@ -37,10 +37,15 @@ AV = lambda v, s: ('<svg class="av" width="%d" height="%d" viewBox="0 0 40 40" a
 # dashboard: no wallpaper, no window chrome; every view scrolls inside the screen.
 # (dc2jsx: keep each @media on one line, with no comment right before it; grids use minmax(0,1fr).)
 DASH_CSS = r"""
-.xdesk{height:100vh;height:100dvh;min-height:620px;padding:0;background:#F6F6F9}
+.xdesk{height:100vh;height:100dvh;min-height:420px;padding:0;background:#F6F6F9}
 .xwall,.xtl{display:none}
 .xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
-.xsb.dark{background:#14132E;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 14px 14px;gap:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.xsb.dark{background:#14132E;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 14px 14px;gap:8px;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.xsb.dark>*{flex-shrink:0}.xsb.dark>.xnav{flex:1 0 auto}
+.xsb.dark::-webkit-scrollbar{width:6px}
+.xsb.dark::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px}
+.xsb.dark::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.42)}
+.xsb.dark::-webkit-scrollbar-track{background:transparent}
 .xsb.dark .xproj{margin-bottom:4px}
 .xsb.dark .xit{min-height:40px}
 .xsb.dark .xit.on{background:rgba(255,255,255,.12);box-shadow:inset 3px 0 0 #EF3B42}
@@ -112,6 +117,10 @@ a.xbchip{text-decoration:none}
 @media (max-width:1366px){.zhero{grid-template-columns:minmax(0,1fr) 260px;gap:22px}.zinv{grid-template-columns:minmax(0,1fr)}.zcash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.zrcpt{grid-template-columns:minmax(0,1fr);justify-items:center}.zlead{grid-template-columns:minmax(0,1fr)}.zlate{grid-template-columns:minmax(0,1fr)}.zrev2{grid-template-columns:minmax(0,1fr)}.zrvp p{font-size:22px}}
 @media (max-width:1180px){.xwin{grid-template-columns:240px minmax(0,1fr)}.xbento{grid-template-columns:repeat(2,minmax(0,1fr))}.zhero{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.zks{flex-direction:row}.xinbox{grid-template-columns:300px minmax(0,1fr)}.zreq{grid-template-columns:minmax(0,1fr)}.zcash{grid-template-columns:minmax(0,1fr)}}
 @media (max-height:820px){.xonl{display:none}}
+.zpipe{grid-template-columns:minmax(0,1fr) 300px}.zboard{grid-template-columns:repeat(4,minmax(0,1fr))}.zcol{min-height:420px;max-height:calc(100dvh - 200px);min-width:0}.zdc{flex:none}.zdc .zdt{overflow-wrap:anywhere}.zdeal{position:sticky;top:0;min-width:0}.zdeal b{overflow-wrap:anywhere}.zdeal>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.zdc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.zdc .zdt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
+.zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
+@media (max-width:1366px){.zpipe{grid-template-columns:minmax(0,1fr) 270px}.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.zpipe{grid-template-columns:minmax(0,1fr)}.zdeal{position:static}.zcol{max-height:none;min-height:240px}.zboard{grid-template-columns:repeat(2,minmax(0,1fr))}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{flex-direction:row;overflow-x:auto;padding-bottom:4px}.zsci{flex:0 0 200px}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
 """
 rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
 # the board styles the lead scope cells and the showcases grid with the same class (.zsc): give the cells their own
@@ -275,10 +284,13 @@ rep('</main>\n</div>', '''</main>
 </div></div></sc-if>
 </div>''')
 
+exec(open("tools/admin-live-views.py", encoding="utf-8").read())
+
 # ---------------------------------------------------------------- logic
 rep('class Component extends DCLogic {', 'class SampleAdmin extends DCLogic {')
 end = src.index("</script>", src.index("class SampleAdmin"))
 logic = open("tools/admin-live.logic.js", encoding="utf-8").read()
+logic += "\n" + open("tools/admin-live-views.logic.js", encoding="utf-8").read()
 src = src[:end] + "\n" + logic.strip() + "\n" + src[end:]
 open("design/v13/AdminLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")

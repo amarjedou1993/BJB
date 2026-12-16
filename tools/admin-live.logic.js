@@ -20,7 +20,7 @@ const hashN = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 +
 const tileOf = (name) => LX.TILE[hashN(name) % LX.TILE.length];
 const ini = (name) => (String(name || '?').trim()[0] || '?').toUpperCase();
 
-class Component extends SampleAdmin {
+class LiveAdmin extends SampleAdmin {
   constructor(p) {
     super(p);
     this.state = {
@@ -275,7 +275,7 @@ class Component extends SampleAdmin {
     const chipOf = (it) => {
       const dn = s.done[it.key];
       if (it.kind === 'lead') { const l = it.l; return dn === 'replied' && l.status === 'new' ? [tx('Contacted'), '#E4F4EC', '#0A5E3E'] : l.status === 'new' ? [tf('New lead · fit {f}', { f: l.fit }), '#E4F4EC', '#0A5E3E'] : [tx(LX.LEAD_ST[l.status]), '#EEF0EC', '#39423D']; }
-      if (it.kind === 'receipt') { const stt = this.invState(it.i); return stt === 'paid' ? [tx('Payment confirmed'), '#E4F4EC', '#0A5E3E'] : stt === 'rejected' ? [tx('Receipt rejected'), '#FDECEC', '#B4462F'] : [tx('Receipt to check'), '#E6F1F7', '#0E5A8A']; }
+      if (it.kind === 'receipt') { const stt = this.invState(it.i); if (stt === 'due' && it.i.receipt.status === 'accepted') return [tx('Part payment'), '#E9E9F3', '#29275F']; return stt === 'paid' ? [tx('Payment confirmed'), '#E4F4EC', '#0A5E3E'] : stt === 'rejected' ? [tx('Receipt rejected'), '#FDECEC', '#B4462F'] : [tx('Receipt to check'), '#E6F1F7', '#0E5A8A']; }
       if (it.kind === 'late') return it.i.remindedAt || dn ? [tx('Reminder sent'), '#E4F4EC', '#0A5E3E'] : [this.lateL(it.i.dueOn), '#FDECEC', '#B4462F'];
       if (it.kind === 'review') { const rs = s.done[it.key] || it.r.status; return rs === 'pending' ? [tx('Review waiting'), '#FBF1DA', '#8A5E00'] : [tx(rs === 'featured' ? 'Featured' : rs === 'hidden' ? 'Hidden' : 'Approved'), '#E4F4EC', '#0A5E3E']; }
       if (it.kind === 'msg') return it.needs ? [tx('Waiting for you'), '#F1ECFB', '#6B3FA0'] : [tx('Answered'), '#EEF0EC', '#39423D'];
@@ -391,7 +391,7 @@ class Component extends SampleAdmin {
     const inMonth = (iso) => iso && new Date(iso).getTime() >= monthStart;
     const paidM = inv.filter((i) => this.invState(i) === 'paid' && inMonth(i.paidOn || d.now));
     const waitL = inv.filter((i) => ['due', 'receipt', 'rejected'].includes(this.invState(i)));
-    const sumA = (a) => a.reduce((t, i) => t + i.amount, 0);
+    const sumA = (a) => a.reduce((t, i) => t + i.amount - (this.invState(i) === 'paid' ? 0 : i.paidPart || 0), 0);
     const payDays = inv.filter((i) => i.paidOn).map((i) => Math.max(0, this.daysBetween(i.issuedOn, i.paidOn)));
     const avgDays = payDays.length ? Math.round(payDays.reduce((a2, b2) => a2 + b2, 0) / payDays.length) : 0;
     const seg = [['Paid', sumA(paidM), '#1FA971'], ['Waiting', sumA(waitL), '#F2C45A'], ['Late', sumA(lateInv), '#E5484D']];
@@ -482,7 +482,7 @@ class Component extends SampleAdmin {
       invRows: invRows.map(({ i, stt }, n) => {
         const sty = IS[stt] || IS.due;
         const it = stt === 'receipt' ? itemFor('rcpt:', i) : stt === 'late' ? itemFor('late:', i) : null;
-        return { id: i.number, client: i.client, ini: ini(i.client), c: tileOf(i.client), what: i.title, amt: this.money(i.amount), method: i.method ? tx(LX.METHOD[i.method] || i.method) : '', state: stt === 'due' ? tf('Due {d}', { d: this.date(i.dueOn, { day: 'numeric', month: 'short' }) }) : stt === 'late' ? this.lateL(i.dueOn) : tx(sty[0]), pb: sty[1], pf: sty[2], btn: tx(stt === 'receipt' ? 'Check' : 'Remind'), bc: stt === 'receipt' ? 'bp' : 'bo', cv: it ? 'visible' : 'hidden', ti: it ? '0' : '-1', confirm: () => it && this.open(it), d: (0.05 + Math.min(n, 12) * 0.04).toFixed(2) + 's' };
+        return { id: i.number, client: i.client, ini: ini(i.client), c: tileOf(i.client), what: i.title + (i.paidPart ? ' · ' + tf('{a} MRU paid', { a: this.money(i.paidPart) }) : ''), amt: this.money(i.amount), method: i.method ? tx(LX.METHOD[i.method] || i.method) : '', state: stt === 'due' ? tf('Due {d}', { d: this.date(i.dueOn, { day: 'numeric', month: 'short' }) }) : stt === 'late' ? this.lateL(i.dueOn) : tx(sty[0]), pb: sty[1], pf: sty[2], btn: tx(stt === 'receipt' ? 'Check' : 'Remind'), bc: stt === 'receipt' ? 'bp' : 'bo', cv: it ? 'visible' : 'hidden', ti: it ? '0' : '-1', confirm: () => it && this.open(it), d: (0.05 + Math.min(n, 12) * 0.04).toFixed(2) + 's' };
       }),
       noInv: !invRows.length,
       donut, cashTotal: this.kMoney(tot), cashH: tf('Cash in {m}', { m: monthName }), cashS: '', methodsMix, noMix: !methodsMix.length,

@@ -13,7 +13,7 @@
  * two sample projects from scratch (what clients did in them is lost).
  */
 import "dotenv/config";
-import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { betterAuth } from "better-auth";
@@ -345,6 +345,11 @@ async function seedStudio(team: Record<string, string>) {
   for (const { replies, ...l } of leads) {
     await db.lead.upsert({ where: { ref: l.ref }, update: {}, create: { ...l, replies: replies ?? undefined } });
   }
+  // What the pipeline shows for these briefs: a value, a short name and where the lead came from.
+  const deal = { "BJB-2612-901": [600_000, "Farm co-op marketplace app", "site"], "BJB-2612-902": [1_200_000, "Port gate booking system", "referral"], "BJB-2612-903": [250_000, "Stock alerts for 6 pharmacies", "site"] } as const;
+  for (const [ref, [valueMru, title, source]] of Object.entries(deal)) {
+    await db.lead.updateMany({ where: { ref, valueMru: null }, data: { valueMru, title, source, stageAt: ref === "BJB-2612-903" ? ago(50) : undefined } });
+  }
 
   const sahel = await db.project.findFirst({ where: { client: { name: "Sahel Pharma" } }, include: { client: true } });
   const khadija = await db.user.findUnique({ where: { email: CLIENT2_EMAIL } });
@@ -376,7 +381,59 @@ async function seedStudio(team: Record<string, string>) {
         description: "Our drivers work at night too. Can the driver app get a dark mode that switches on by itself after sunset?" } });
     }
   }
+  const fleetClient = await db.client.findFirst({ where: { name: "Fleetline Logistics" } });
+  const sahelClient = await db.client.findFirst({ where: { name: "Sahel Pharma" } });
+  const later = [
+    { ref: "BJB-2611-874", status: "plan_sent" as const, name: "Khadija Ely", business: "Sahel Pharma", field: 1, kinds: [0], langs: [1, 0], launchIn: 1, phone: "41223344", email: CLIENT2_EMAIL, replyIn: "fr", reach: 1, locale: "fr", createdAt: ago(24 * 20), stageAt: ago(24 * 9),
+      clientId: sahelClient?.id, valueMru: 900_000, title: "Pharmacy stock app", source: "client", idea: "One app for our pharmacies: stock per branch, alerts before a medicine runs out and the weekly order to the supplier." },
+    { ref: "BJB-2610-812", status: "won" as const, name: "Aminata Sow", business: "Fleetline Logistics", field: 0, kinds: [0, 2], langs: [0, 1], launchIn: 1, phone: "22445566", email: CLIENT_EMAIL, replyIn: "fr", reach: 0, locale: "fr", createdAt: ago(24 * 70), stageAt: ago(24 * 60),
+      clientId: fleetClient?.id, valueMru: 900_000, title: "Driver dispatch app", source: "referral", idea: "Our dispatchers call each driver to give them the next order. We want an app that sends each order to the closest driver and lets shops follow it." },
+  ];
+  for (const l of later) await db.lead.upsert({ where: { ref: l.ref }, update: {}, create: l });
   void team;
+}
+
+/** The public site's showcases, logos and home page figures, as the studio edits them. */
+async function seedSite() {
+  const msg = (lang: string) => JSON.parse(readFileSync(`messages/v13/${lang}.json`, "utf8")) as Record<string, string>;
+  const fr = msg("fr"), ar = msg("ar");
+  const tr = (en: string) => ({ en, fr: fr[en] ?? en, ar: ar[en] ?? en });
+  if (!(await db.showcase.count())) {
+    const SC: Array<[string, number, number, string, boolean, [string, string], [string, string], [string, string]]> = [
+      ["Fleetline", 1, 0, "map", true, ["Dispatch app that sends each order to the closest driver", "Orders reach a driver in under a minute instead of a phone call."], ["Application qui envoie chaque commande au chauffeur le plus proche", "Les commandes trouvent un chauffeur en moins d’une minute."], ["تطبيق يرسل كل طلب إلى أقرب سائق", "يصل الطلب إلى السائق في أقل من دقيقة."]],
+      ["Kitab", 0, 2, "learn", true, ["Learning platform with offline lessons", "Lessons download once and work without a connection."], ["Plateforme d’apprentissage hors ligne", ""], ["", ""]],
+      ["Ksar Telecom", 2, 1, "chat", true, ["AI support assistant in Hassaniya Arabic", "Most billing questions are answered without an agent."], ["Assistant IA en hassanya", "La plupart des questions sont traitées sans agent."], ["مساعد دعم ذكي بالحسانية", "تتم الإجابة عن معظم أسئلة الفواتير دون موظف."]],
+      ["Saltpan Energy", 2, 3, "energy", true, ["Solar site monitoring with AI fault alerts", "Faults are flagged before the morning shift."], ["Supervision solaire avec alertes IA", "Les pannes sont signalées avant l’équipe du matin."], ["مراقبة محطات شمسية بتنبيهات ذكية", ""]],
+      ["Sihha", 1, 5, "health", true, ["Patient booking for 12 clinics", "Patients book a visit in three taps."], ["Prise de rendez-vous pour 12 cliniques", "Les patients réservent en trois gestes."], ["حجز المواعيد في 12 عيادة", "يحجز المريض موعده بثلاث نقرات."]],
+      ["Medina Ed", 3, 4, "ds", false, ["A design system shared by four school apps", "New screens ship in days instead of weeks."], ["", ""], ["", ""]],
+    ];
+    for (const [i, [client, category, swatch, art, published, en, f, a]] of SC.entries()) {
+      await db.showcase.create({ data: { client, category, swatch, art, published, position: i, title: { en: en[0], fr: f[0], ar: a[0] }, outcome: { en: en[1], fr: f[1], ar: a[1] } } });
+    }
+  }
+  if (!(await db.siteLogo.count())) {
+    const LOGOS: Array<[string, string, string, boolean]> = [
+      ["Fleetline", "M6 28 L20 10 L34 28 Z M13 28 L20 19 L27 28", "none", true],
+      ["Sihha", "M20 6 V34 M6 20 H34", "none", true],
+      ["Kitab", "M8 9 H20 V31 H8 Z M20 9 H32 V31 H20", "none", true],
+      ["Dunefield", "M4 28 C12 18 18 18 22 24 S32 30 36 22", "none", true],
+      ["Saltpan Energy", "M20 5 L12 22 H20 L16 35 L30 16 H21 L26 5 Z", "#EF3B42", true],
+      ["Harbor Nine", "M7 12 H33 M7 20 H33 M7 28 H33", "none", false],
+      ["Ksar Telecom", "M20 6 a14 14 0 1 0 0.1 0 M20 13 a7 7 0 1 0 0.1 0", "none", true],
+      ["Medina Ed", "M6 30 L20 8 L34 30 M12 22 H28", "none", true],
+    ];
+    for (const [position, [name, path, fill, shown]] of LOGOS.entries()) await db.siteLogo.create({ data: { name, path, fill, shown, position } });
+  }
+  if (!(await db.siteStat.count())) {
+    const STATS = [["48", "Products shipped since 2019"], ["31", "Clients we work with today"], ["94%", "Milestones delivered on time"], ["4.9", "Average client rating"]];
+    for (const [position, [value, label]] of STATS.entries()) await db.siteStat.create({ data: { position, value, label: tr(label) } });
+  }
+  if (!(await db.sitePublish.count())) {
+    const logos = await db.siteLogo.findMany({ where: { shown: true }, orderBy: { position: "asc" } });
+    const stats = await db.siteStat.findMany({ orderBy: { position: "asc" } });
+    await db.sitePublish.create({ data: { content: { logos: logos.map((l) => ({ id: l.id, name: l.name, path: l.path, fill: l.fill, file: !!l.storageKey })), stats: stats.map((x) => ({ v: x.value, l: x.label })) } } });
+  }
+  console.log("• Site content: showcases, logos and home page figures.");
 }
 
 async function main() {
@@ -388,6 +445,7 @@ async function main() {
   await seedSample(team, { company: "Fleetline Logistics (tests)", email: E2E_EMAIL, person: "Aminata Sow", reset: process.env.SEED_E2E === "1", series: "TST" });
   await seedSahel(team);
   await seedStudio(team);
+  await seedSite();
 }
 
 main()

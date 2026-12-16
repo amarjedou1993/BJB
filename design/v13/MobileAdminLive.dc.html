@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BJB admin, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EBE7}
+*{box-sizing:border-box}
+.m{font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0E1512;background:#EEF0EC;-webkit-font-smoothing:antialiased;font-size:16px;max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow-x:clip}
+.m[dir=rtl]{font-family:'IBM Plex Sans Arabic','Instrument Sans',sans-serif}
+.d{font-family:'Archivo','IBM Plex Sans Arabic',sans-serif;font-stretch:112%;font-weight:760;letter-spacing:-0.025em}
+.m[dir=rtl] .d{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-stretch:100%;font-weight:700;letter-spacing:0}
+a{color:#0D5C3F;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;align-items:center}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15.5px;font-weight:600;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.bp{background:#0D5C3F;color:#FFFFFF}.bo{background:#FFFFFF;color:#0E1512;border-color:#D3D7D1}.bg{background:#E0A526;color:#0E1512}
+.box{margin:8px 8px 0;border-radius:28px;background:#FFFFFF;padding:36px 20px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:999px;border:none;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:60;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px -20px rgba(14,21,18,.4);animation:shup .35s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(14,21,18,.45)}
+@keyframes shup{from{transform:translate(-50%,40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:#07140E;color:#EEF2EE;position:relative;padding-bottom:96px;font-family:'Instrument Sans',system-ui,sans-serif}
+.card{border-radius:22px;background:#10211A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mut{color:#9DB0A5}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:40;background:rgba(10,24,17,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px 18px}
+.tb{min-height:54px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;cursor:pointer;color:#8FA398;position:relative}
+.tb.on{color:#F0C25A}
+.act{min-height:44px;padding:0 14px;border-radius:999px;border:none;font-size:13.5px;font-weight:700;cursor:pointer}
+</style>
+</helmet>
+<div class="app">
+<header class="row" style="position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 12px 0 16px; gap: 10px; background: rgba(7,20,14,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button class="ib" onClick="{{back}}" aria-label="Back" style="margin-inline-start: -8px"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
+<span style="display: flex; flex-direction: column; flex: 1"><b class="d" style="font-size: 21px">{{title}}</b><span class="mut" style="font-size: 12px">BJB Studio · Admin</span></span>
+<button class="ib" aria-label="Search" onClick="{{toggleSearch}}" aria-expanded="{{searchOn}}"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg></button>
+</header>
+<sc-if value="{{searchOn}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 12px 10px"><input id="m-q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search clients, leads, invoices" aria-label="Search" style="width: 100%; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #FFFFFF; padding: 0 14px; font-size: 15px"></div></sc-if>
+
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<div class="card" style="padding: 18px; background: linear-gradient(160deg,#145A3C 0%,#0A2A1C 100%); position: relative; overflow: hidden">
+<svg width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0"><defs><pattern id="mlat" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 4 40 22 22 40 4 22Z" fill="none" stroke="#FFFFFF" stroke-opacity=".08"></path></pattern></defs><rect width="100%" height="100%" fill="url(#mlat)"></rect></svg>
+<div style="position: relative"><span class="tag" style="background: rgba(224,165,38,.18); color: #F0C25A">{{hero.lbl}}</span>
+<b class="d" style="display: block; font-size: 38px; margin-top: 10px">{{hero.total}} <span style="font-size: 16px">MRU</span></b>
+<span style="font-size: 13px; color: {{hero.dc}}">{{hero.delta}}</span>
+<svg width="100%" height="64" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true" style="display: block; margin-top: 12px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><rect x="{{b.x}}" y="{{b.y}}" width="16" height="{{b.h}}" rx="4" fill="{{b.c}}"></rect></sc-for></svg></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="3"><div class="card" style="padding: 12px"><span class="mut" style="font-size: 11.5px">{{k.l}}</span><b class="d" style="display: block; font-size: 24px">{{k.v}}</b><span style="font-size: 11.5px; color: {{k.c}}">{{k.d}}</span></div></sc-for></div>
+<div class="row" style="justify-content: space-between; padding: 6px 4px 0"><b style="font-size: 16px">Needs you today</b><span style="min-width: 26px; height: 26px; border-radius: 999px; background: #E0A526; color: #0E1512; display: grid; place-items: center; font-size: 13px; font-weight: 800">{{needCount}}</span></div>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div class="card row" role="status" style="padding: 16px; gap: 10px; color: #A8D9BE; font-size: 14.5px"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>Nothing waiting. Good work.</div></sc-if>
+<sc-if value="{{errToday}}" hint-placeholder-val="{{ false }}"><div class="card" role="alert" style="padding: 12px 14px; color: #FFB4AE; font-size: 13.5px">{{errT}}</div></sc-if>
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px"><div class="row" style="gap: 12px; align-items: flex-start"><span style="width: 40px; height: 40px; border-radius: 12px; background: {{n.bg}}; color: {{n.c}}; display: grid; place-items: center; flex: none"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.i}}"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14.5px">{{n.t}}</b><span class="mut" style="font-size: 12.5px">{{n.d}}</span></span></div><div class="row" style="gap: 8px"><button class="act" onClick="{{n.done}}" disabled="{{n.busy}}" aria-busy="{{n.busy}}" style="flex: 1; background: #E0A526; color: #0E1512">{{n.a}}</button><button class="act" onClick="{{n.open}}" style="background: rgba(255,255,255,.08); color: #EEF2EE">Open</button></div></div></sc-for>
+<b style="font-size: 16px; padding: 6px 4px 0">Active projects</b>
+<sc-if value="{{noPrj}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 14px; font-size: 14px" class="mut">No active project yet.</div></sc-if>
+<div class="card" style="overflow: hidden"><sc-for list="{{projects}}" as="p" hint-placeholder-count="5"><div class="row" style="gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.06)"><span style="width: 34px; height: 34px; border-radius: 10px; background: {{p.bg}}; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none">{{p.l}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px"><span class="row" style="justify-content: space-between; gap: 8px"><b style="font-size: 14px">{{p.t}}</b><span class="tag" style="background: {{p.sbg}}; color: {{p.sc}}">{{p.s}}</span></span><span style="height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden"><span style="display: block; height: 100%; width: {{p.w}}; background: {{p.bar}}; border-radius: 6px"></span></span></span></div></sc-for></div>
+<p class="mut" style="margin: 0; font-size: 12px; text-align: center">Pipeline board and the editors stay on desktop.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isInbox}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}"><div class="card" role="status" style="padding: 16px; font-size: 14.5px; color: #C9C8E4">{{noItemsT}}</div></sc-if>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6"><button onClick="{{it.open}}" class="card row" style="width: 100%; border: none; padding: 14px; gap: 12px; text-align: start; cursor: pointer; color: #EEF2EE; align-items: flex-start"><span style="width: 40px; height: 40px; border-radius: 12px; background: {{it.bg}}; color: {{it.c}}; display: grid; place-items: center; flex: none"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{it.i}}"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span class="row" style="gap: 6px"><b style="flex: 1; font-size: 14.5px">{{it.t}}</b><span class="mut" style="font-size: 12px">{{it.time}}</span></span><span class="mut" style="font-size: 13px; line-height: 1.4">{{it.d}}</span></span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isLead}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div class="row" style="gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: {{it1.bg}}; color: {{it1.c}}; display: grid; place-items: center; font-weight: 800; flex: none">{{it1.ini}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><b style="font-size: 16px; overflow-wrap: anywhere">{{it1.t}}</b><span class="mut" style="font-size: 12.5px">{{it1.sub}}</span></span></div>
+<sc-if value="{{noIt1}}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size: 14px">{{noIt1T}}</span></sc-if>
+<sc-if value="{{it1.isLead}}" hint-placeholder-val="{{ true }}"><div class="row" style="gap: 12px"><svg width="70" height="70" viewBox="0 0 70 70" role="img" aria-label="{{it1.fitL}}" style="flex: none"><circle cx="35" cy="35" r="29" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"></circle><circle cx="35" cy="35" r="29" fill="none" stroke="#3FD08B" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{it1.dash}} 182.2" transform="rotate(-90 35 35)"></circle><text x="35" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700" font-family="Archivo,sans-serif">{{it1.fit}}</text></svg><span style="flex: 1; font-size: 13.5px; line-height: 1.5" class="mut">{{it1.sum}}</span></div></sc-if>
+<sc-if value="{{it1.notLead}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14.5px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere">{{it1.body}}</span></sc-if>
+<sc-if value="{{it1.hasImg}}" hint-placeholder-val="{{ false }}"><a href="{{it1.img}}" target="_blank" rel="noopener"><img src="{{it1.img}}" alt="{{it1.imgAlt}}" style="display: block; width: 100%; max-height: 320px; object-fit: contain; border-radius: 14px; background: rgba(255,255,255,.05)"></a></sc-if>
+<sc-if value="{{it1.hasDraft}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 16px; background: rgba(255,255,255,.05); padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="row" style="gap: 6px; color: #F0C25A; font-size: 12.5px; font-weight: 700"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg>{{it1.draftH}}</span><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><textarea id="m-reply" value="{{draft}}" onChange="{{onDraft}}" aria-label="Reply" rows="6" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.2); color: #FFFFFF; padding: 10px 12px; font-size: 15px; line-height: 1.5; resize: vertical"></textarea></sc-if><sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere">{{draft}}</span></sc-if></div></sc-if>
+</div>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="card row" role="status" style="padding: 14px; gap: 10px; color: #A8D9BE; font-size: 14.5px; font-weight: 600"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>{{sentT}}</div></sc-if>
+<sc-if value="{{errIt}}" hint-placeholder-val="{{ false }}"><div class="card" role="alert" style="padding: 12px 14px; color: #FFB4AE; font-size: 13.5px">{{errT}}</div></sc-if>
+<div style="height: 84px" aria-hidden="true"></div>
+</div>
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><div style="position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; width: 100%; max-width: 430px; z-index: 35; padding: 10px 12px; display: flex; gap: 8px; background: linear-gradient(180deg,rgba(7,20,14,0) 0%,#07140E 30%)"><sc-if value="{{it1.hasDraft}}" hint-placeholder-val="{{ true }}"><button class="act" onClick="{{toggleEdit}}" aria-expanded="{{editing}}" style="flex: 1; min-height: 52px; background: rgba(255,255,255,.1); color: #EEF2EE">{{editL}}</button></sc-if><button class="act" onClick="{{send}}" disabled="{{busyIt}}" aria-busy="{{busyIt}}" style="flex: 1.4; min-height: 52px; background: #E0A526; color: #0E1512">{{sendL}}</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{isMore}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{desk}}" as="dk" hint-placeholder-count="5"><a href="{{dk.href}}" class="card row" style="gap: 12px; padding: 0 16px; min-height: 58px; color: #EEF2EE; font-size: 15px"><span style="flex: 1">{{dk.t}}</span><span class="tag" style="background: rgba(255,255,255,.08); color: #C9D6CE">Desktop</span></a></sc-for>
+<p class="mut" style="margin: 4px 4px 0; font-size: 12.5px; line-height: 1.5">These open on a computer or a tablet, where the studio has room for the boards and editors.</p>
+<button class="card row" onClick="{{signOut}}" style="width: 100%; border: none; gap: 12px; padding: 0 16px; min-height: 58px; color: #FFB4AE; font-size: 15px; cursor: pointer; margin-top: 8px"><span style="flex: 1; text-align: start">Sign out</span><span class="mut" style="font-size: 12.5px">{{meName}}</span></button></div>
+</sc-if>
+
+<nav class="tabbar" aria-label="Admin">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4"><button class="tb {{tb.cls}}" onClick="{{tb.go}}" aria-current="{{tb.cur}}"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{tb.i}}"></path></svg>{{tb.t}}<sc-if value="{{tb.badge}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #E0A526; color: #0E1512; font-size: 11px; font-weight: 800; display: grid; place-items: center">{{tb.n}}</span></sc-if></button></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const IC={
+search:C(11,11,8)+'M21 21l-4.3-4.3',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
+receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11',
+plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',up:'M18 15l-6-6-6 6',
+check:'M20 6L9 17l-5-5',checkc:C(12,12,10)+'M9 12l2 2 4-4',
+spark:'M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z',
+cal:R(3,4,18,18,2)+'M16 2v4M8 2v4M3 10h18',clock:C(12,12,10)+'M12 6v6l4 2',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'+C(9,7,4)+'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+grid:R(3,3,7,7,1)+R(14,3,7,7,1)+R(14,14,7,7,1)+R(3,14,7,7,1),
+brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'+R(2,6,20,14,2),
+globe:C(12,12,10)+'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20',
+upr:'M7 7h10v10M7 17L17 7',arrow:'M5 12h14M12 5l7 7-7 7',
+filter:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+more:C(12,12,1)+C(19,12,1)+C(5,12,1),
+clip:'M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48',
+send:'M22 2l-7 20-4-9-9-4ZM22 2L11 13',
+shield:'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+zap:'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+trend:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+eye:'M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0'+C(12,12,3),
+pen:'M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z',
+grip:C(9,5,1)+C(9,12,1)+C(9,19,1)+C(15,5,1)+C(15,12,1)+C(15,19,1),
+help:C(12,12,10)+'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+phone:R(5,2,14,20,2)+'M12 18h.01',monitor:R(2,3,20,14,2)+'M8 21h8M12 17v4',
+pentool:'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.59 7.59'+C(11,11,2),
+code:'M16 18l6-6-6-6M8 6l-6 6 6 6',
+db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+lock:R(3,11,18,11,2)+'M7 11V7a5 5 0 0 1 10 0v4',x:'M18 6L6 18M6 6l12 12',
+image:R(3,3,18,18,2)+C(9,9,2)+'M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21',
+card:R(2,5,20,14,2)+'M2 10h20',
+building:R(4,2,16,20,2)+'M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01',
+video:'M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5'+R(2,6,14,12,2),
+layers:'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3',
+settings:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'+C(12,12,3),
+inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+play:'M6 3l14 9-14 9z',
+logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+mic:R(9,2,6,13,3)+'M19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+refresh:'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+kanban:'M6 5v11M12 5v6M18 5v14',target:C(12,12,10)+C(12,12,6)+C(12,12,2),
+dollar:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+smile:C(12,12,10)+'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+quote:'M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z',
+};
+
+
+const NEEDS = [['Confirm a Bankily receipt', 'Fleetline · 135,000 MRU · all checks pass', 'Confirm', 'receipt', '#1E4D36', '#A8D9BE', 'inbox'], ['New lead with a fit of 92', 'Dunefield farm co-op · scoped by BJB AI', 'Reply', 'target', '#4A3A10', '#F0C25A', 'lead'], ['Sihha asks for a smaller first phase', 'Proposal opened 4 times', 'Answer', 'layers', '#2C2350', '#C8B8F0', 'inbox'], ['2 reviews waiting', 'Kitab and Saltpan Energy', 'Review', 'star', '#4A3A10', '#F0C25A', 'inbox']];
+const ITEMS = [['New lead: Dunefield farm co-op', 'Fit 92 · AI-drafted reply ready', 'target', '#4A3A10', '#F0C25A', '09:40', 'lead'], ['Receipt from Fleetline', 'Bankily · 135,000 MRU · matches INV-0043', 'receipt', '#1E4D36', '#A8D9BE', '09:12', ''], ['Review from Khadija M.', '“Weekly demos meant no surprises.” · 5 stars', 'star', '#4A3A10', '#F0C25A', '08:30', ''], ['Proposal read: Sihha', 'Opened 4 times · most time on Phase 2', 'eye', '#2C2350', '#C8B8F0', 'Yest.', ''], ['Weekly AI report', '3 projects on track, 1 at risk', 'spark', '#2C2350', '#C8B8F0', 'Mon', ''], ['Late invoice: Ksar Telecom', 'INV-0039 · 6 days late · reminder ready', 'receipt', '#4A1E14', '#F5A08C', 'Sun', '']];
+const PROJ = [['F', 'Driver dispatch app', '#0D5C3F', 68, 'On track'], ['K', 'Offline lessons', '#B57A0E', 91, 'On track'], ['S', 'AI fault alerts', '#0E5A8A', 45, 'At risk'], ['S', 'Clinic dashboard', '#0D7A50', 22, 'On track'], ['K', 'Support assistant v2', '#B4462F', 60, 'Waiting']];
+const TABS = [['today', 'Today', 'home'], ['inbox', 'Inbox', 'inbox'], ['lead', 'Leads', 'target'], ['more', 'More', 'more']];
+class SampleMobileAdmin extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'today', done: [], sent: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o), tab = s.tab;
+    const vals = [52, 60, 48, 66, 58, 74, 70, 62, 80, 86, 78, 100];
+    const needs = NEEDS.map((n, i) => ({ i, n })).filter(x => !s.done.includes(x.i));
+    const st = { 'On track': ['#1E4D36', '#A8D9BE', '#3FD08B'], 'At risk': ['#4A1E14', '#F5A08C', '#E8664A'], 'Waiting': ['#4A3A10', '#F0C25A', '#E0A526'] };
+    return {
+      ic: IC, title: { today: 'Today', inbox: 'Inbox', lead: 'Lead', more: 'More' }[tab], showBack: tab === 'lead', back: set({ tab: 'inbox' }),
+      isToday: tab === 'today', isInbox: tab === 'inbox', isLead: tab === 'lead', isMore: tab === 'more',
+      bars: vals.map((v, i) => ({ x: i * 25 + 2, y: 64 - v * 0.6, h: v * 0.6, c: i === 11 ? '#E0A526' : 'rgba(168,217,190,.45)' })),
+      kpis: [['Active', '7', '2 start Jan', '#A8D9BE'], ['Leads', '18', '+6 from AI', '#A8D9BE'], ['Unpaid', '515k', '1 late', '#F5A08C']].map(([l, v, d, c]) => ({ l, v, d, c })),
+      needCount: needs.length, allDone: needs.length === 0,
+      needs: needs.map(({ i, n }) => ({ t: n[0], d: n[1], a: n[2], i: IC[n[3]] || IC.check, bg: n[4], c: n[5], done: () => this.setState({ done: [...s.done, i] }), open: set({ tab: n[6] }) })),
+      projects: PROJ.map(([l, t, bg, w, s2]) => ({ l, t, bg, w: w + '%', s: s2, sbg: st[s2][0], sc: st[s2][1], bar: st[s2][2] })),
+      items: ITEMS.map(it => ({ t: it[0], d: it[1], i: IC[it[2]] || IC.check, bg: it[3], c: it[4], time: it[5], open: it[6] ? set({ tab: it[6] }) : set({}) })),
+      sent: s.sent, notSent: !s.sent, send: set({ sent: true }),
+      desk: ['Pipeline board', 'Invoices and cash', 'Showcases editor', 'Reviews moderation', 'Site content'],
+      tabs: TABS.map(([k, t, i]) => ({ t, i: IC[i] || IC.check, cls: tab === k ? 'on' : '', cur: tab === k ? 'page' : 'false', go: set({ tab: k }), badge: k === 'inbox', n: 6 }))
+    };
+  }
+}
+
+
+// ---- phone studio on real data: written by tools/make-mobile-admin-live.py
+const MX = {
+  METHOD: { bankily: 'Bankily', masrvi: 'Masrvi', sedad: 'Sedad', transfer: 'Bank transfer' },
+  LEAD_ST: { new: 'New lead', contacted: 'Contacted', call_booked: 'Call booked', plan_sent: 'Plan sent', won: 'Won', lost: 'Lost' },
+  REQ_K: { feature: 'New feature', change: 'Change', bug: 'Bug', project: 'New project' },
+  TILE: ['#29275F', '#0E5A8A', '#C27A00', '#6B3FA0', '#B4462F', '#0D7A50'],
+  K: { lead: ['spark', '#3A2A10', '#F0C25A'], receipt: ['receipt', '#1E2A4D', '#A9C4F5'], late: ['flag', '#4A1E14', '#F5A08C'], review: ['star', '#4A3A10', '#F0C25A'], msg: ['msg', '#2A2550', '#C9C8E4'], request: ['plus', '#1E3A4D', '#A8D2E9'] },
+  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the text and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write a few words first.' },
+};
+const mHash = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const mTile = (n) => MX.TILE[mHash(n) % MX.TILE.length];
+const mIni = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || '?';
+const MDAY = 864e5;
+
+class Component extends SampleMobileAdmin {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.state, tab: 'today', sel: '', searchOn: false, q: '', busy: '', err: '', errK: '', drafts: {}, sentK: {}, editing: false };
+  }
+  get d() { return this.props.data || { me: { name: '', first: '' }, projects: [], invoices: [], leads: [], reviews: [], threads: [], requests: [], stats: { months: [] }, now: new Date().toISOString() }; }
+  get act() { return this.props.act || {}; }
+  get L() { return this.props.lang || 'fr'; }
+  tx(s) { const T = this.props.T; return T ? T(s) : s; }
+  tf(s, o) { return String(this.tx(s)).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : '')); }
+  loc() { return this.L === 'ar' ? 'ar-u-nu-latn' : this.L === 'fr' ? 'fr-FR' : 'en-GB'; }
+  money(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  kMoney(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1000 ? Math.round(n / 1000) + 'k' : String(n); }
+  date(iso, o) { return iso ? new Intl.DateTimeFormat(this.loc(), o || { day: 'numeric', month: 'short' }).format(new Date(iso)) : ''; }
+  when(iso) { if (!iso) return ''; const d = new Date(iso), now = new Date(this.d.now); return d.toDateString() === now.toDateString() ? this.date(iso, { hour: '2-digit', minute: '2-digit' }) : now - d < 6 * MDAY ? this.date(iso, { weekday: 'short' }) : this.date(iso); }
+  days(a, b) { return Math.round((new Date(b) - new Date(a)) / MDAY); }
+  async run(key, fn) {
+    this.setState({ busy: key, err: '', errK: '' });
+    try {
+      const r = await fn();
+      if (r && r.ok === false) throw new Error(r.error || 'net');
+      this.setState({ busy: '' });
+      if (this.act.refresh) this.act.refresh();
+      return r || { ok: true };
+    } catch (e) {
+      const m = e && e.message;
+      this.setState({ busy: '', err: MX.ERR[m] ? m : 'net', errK: key });
+      return null;
+    }
+  }
+
+  items() {
+    const d = this.d, out = [], tf = (a, b) => this.tf(a, b), tx = (a) => this.tx(a);
+    (d.leads || []).filter((l) => l.status !== 'lost' && l.status !== 'won').forEach((l) => out.push({ key: 'lead:' + l.id, kind: 'lead', at: l.replies.length ? l.replies[l.replies.length - 1].at : l.at, t: tf('New lead: {b}', { b: l.business }), sub: tf('Fit {f} · {s}', { f: l.fit, s: tx(MX.LEAD_ST[l.status]) }), needs: l.status === 'new' && !l.replies.length, l }));
+    (d.invoices || []).filter((i) => i.st === 'receipt' && i.receipt).forEach((i) => out.push({ key: 'rcpt:' + i.id, kind: 'receipt', at: i.receipt.at, t: tf('Receipt from {c}', { c: i.client }), sub: tf('{m} · {a} MRU · {n}', { m: tx(MX.METHOD[i.receipt.method] || i.receipt.method), a: this.money(i.amount - (i.paidPart || 0)), n: i.number }), needs: true, i }));
+    (d.invoices || []).filter((i) => i.st === 'late').forEach((i) => out.push({ key: 'late:' + i.id, kind: 'late', at: i.remindedAt || i.dueOn, t: tf('{n} is {d} days late', { n: i.number, d: this.days(i.dueOn, d.now) }), sub: tf('{c} · {a} MRU', { c: i.client, a: this.money(i.amount) }), needs: !i.remindedAt, i }));
+    (d.reviews || []).filter((r) => r.status === 'pending').forEach((r) => out.push({ key: 'review:' + r.id, kind: 'review', at: r.at, t: tf('Review from {n}', { n: r.name }), sub: '★'.repeat(r.stars) + ' · ' + r.project, needs: true, r }));
+    (d.threads || []).filter((t) => t.needsReply).forEach((t) => out.push({ key: 'thread:' + t.id, kind: 'msg', at: t.lastAt, t: tf('{n} wrote to you', { n: t.from }), sub: t.subject, needs: true, th: t }));
+    (d.requests || []).filter((r) => r.status === 'new').forEach((r) => out.push({ key: 'req:' + r.id, kind: 'request', at: r.at, t: tf('{n} sent a request', { n: r.by }), sub: tx(MX.REQ_K[r.kind] || r.kind) + ' · ' + (r.project || r.client), needs: true, r }));
+    return out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  }
+  draftFor(x) {
+    if (!x) return '';
+    if (this.state.drafts[x.key] !== undefined) return this.state.drafts[x.key];
+    const me = this.d.me.first || this.d.me.name;
+    if (x.kind === 'lead') {
+      const l = x.l, f = l.name.split(' ')[0], sim = l.similar;
+      if (l.replyIn === 'fr') return `Bonjour ${f}, merci pour votre message sur ${l.business}. ` + (sim ? `Nous avons construit quelque chose de proche pour ${sim.client}. ` : '') + `Pouvons-nous en parler 30 minutes cette semaine ? Je vous propose jeudi à 11 h. ${me}, BJB`;
+      if (l.replyIn === 'ar') return `مرحبًا ${f}، شكرًا على رسالتك بخصوص ${l.business}. ` + (sim ? `أنجزنا مشروعًا قريبًا لـ ${sim.client}. ` : '') + `هل يمكننا الحديث 30 دقيقة هذا الأسبوع؟ أقترح الخميس الساعة 11. ${me}، BJB`;
+      return `Hello ${f}, thank you for telling us about ${l.business}. ` + (sim ? `We built something close for ${sim.client}. ` : '') + `Could we talk for 30 minutes this week? I suggest Thursday at 11:00. ${me}, BJB`;
+    }
+    if (x.kind === 'late') return this.tf('Hi {f}, a quick note that invoice {n} for {t} was due on {d}. If it is already on its way, please ignore this. If anything is holding it up, tell me and we will find a way. Thank you, {me}', { f: x.i.payer ? x.i.payer.split(' ')[0] : x.i.client, n: x.i.number, t: x.i.title, d: this.date(x.i.dueOn, { day: 'numeric', month: 'long' }), me });
+    if (x.kind === 'msg') return this.tf('Hi {f}, thank you. {me}', { f: String(x.th.from).split(' ')[0], me });
+    if (x.kind === 'request') return this.tf('Hi {f}, thank you for the request. We are looking at it and will send you a scope and a quote within two working days. {me}', { f: String(x.r.by).split(' ')[0], me });
+    return '';
+  }
+  /** The main action of an item: returns the server call, or null when there is none. */
+  action(x) {
+    if (!x) return null;
+    const body = String(this.draftFor(x) || '').trim();
+    if (x.kind === 'lead') return () => this.act.replyLead({ leadId: x.l.id, body });
+    if (x.kind === 'msg') return () => this.act.replyThread({ threadId: x.th.id, body });
+    if (x.kind === 'request') return () => this.act.replyRequest({ requestId: x.r.id, body });
+    if (x.kind === 'late') return () => this.act.remind({ invoiceId: x.i.id, body });
+    if (x.kind === 'receipt') return () => this.act.confirmReceipt({ invoiceId: x.i.id });
+    if (x.kind === 'review' && x.r.publicOk) return () => this.act.setReview({ reviewId: x.r.id, status: 'published' });
+    return null;
+  }
+  async doAct(x, errKey) {
+    const fn = this.action(x);
+    if (!fn) return;
+    const needsText = ['lead', 'msg', 'request', 'late'].includes(x.kind);
+    if (needsText && String(this.draftFor(x) || '').trim().length < 5) { this.setState({ err: 'note', errK: errKey }); return; }
+    const r = await this.run(errKey + x.key, fn);
+    if (r) this.setState((s) => ({ sentK: { ...s.sentK, [x.key]: x.kind }, editing: false }));
+    else this.setState((s) => ({ errK: errKey }));
+  }
+  open(x) { this.setState({ tab: 'lead', sel: x.key, editing: false, err: '', errK: '' }); window.scrollTo(0, 0); }
+  async signOut() { try { if (this.props.authClient) await this.props.authClient.signOut(); } catch (e) {} window.location.assign('/' + this.L + '/sign-in/team'); }
+
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, d = this.d, tx = (a) => this.tx(a), tf = (a, b) => this.tf(a, b), set = (o) => () => this.setState(o);
+    const all = this.items(), live = all.filter((x) => !s.sentK[x.key]);
+    const q = s.q.trim().toLowerCase();
+    const shown = live.filter((x) => !q || (x.t + ' ' + x.sub).toLowerCase().includes(q));
+    const needs = live.filter((x) => x.needs);
+    const x = all.find((it) => it.key === s.sel) || live.find((it) => it.kind === 'lead' && it.needs) || live.find((it) => it.kind === 'lead') || null;
+    const now = new Date(d.now), m = now.getUTCMonth();
+    const months = (d.stats && d.stats.months && d.stats.months.length) ? d.stats.months : Array.from({ length: 12 }, () => ({ inv: 0, paid: 0 }));
+    const mmax = Math.max(1, ...months.map((mo) => mo.inv));
+    const thisM = months[m].inv, prevM = m ? months[m - 1].inv : 0, delta = prevM ? Math.round(((thisM - prevM) / prevM) * 100) : null;
+    const inv = d.invoices || [], open = inv.filter((i) => ['due', 'late', 'receipt', 'rejected'].includes(i.st)), late = inv.filter((i) => i.st === 'late');
+    const active = (d.projects || []).filter((p) => p.active);
+    const HL = { ok: 'On track', risk: 'At risk', wait: 'Waiting' };
+    const st = { 'On track': ['#1E4D36', '#A8D9BE', '#3FD08B'], 'At risk': ['#4A1E14', '#F5A08C', '#E8664A'], 'Waiting': ['#4A3A10', '#F0C25A', '#E0A526'] };
+    const ACT = { lead: 'Reply', receipt: 'Confirm', late: 'Remind', review: 'Approve', msg: 'Answer', request: 'Answer' };
+    const k = (it) => MX.K[it.kind] || MX.K.msg;
+    const busyK = (key) => s.busy === key;
+
+    // the item on its own
+    const sent = x ? s.sentK[x.key] : '';
+    const draft = this.draftFor(x);
+    const it1 = !x ? { t: '', sub: '', ini: '', bg: '#2A2550', c: '#C9C8E4', isLead: false, notLead: false, hasDraft: false, hasImg: false } : (() => {
+      const kk = k(x), b = { t: x.t, sub: x.sub, bg: kk[1], c: kk[2], isLead: x.kind === 'lead', notLead: x.kind !== 'lead', hasDraft: ['lead', 'msg', 'request', 'late'].includes(x.kind), hasImg: false, img: '', imgAlt: '', draftH: tx(x.kind === 'late' ? 'Reminder, you can edit it' : 'Suggested reply, you can edit it') };
+      if (x.kind === 'lead') { const l = x.l; return { ...b, t: l.business, ini: mIni(l.business), sub: tf('{s} · {n} · {r}', { s: tx(MX.LEAD_ST[l.status]), n: l.name, r: l.ref }), fit: String(l.fit), dash: ((l.fit / 100) * 182.2).toFixed(1), fitL: tf('Fit score {f} out of 100', { f: l.fit }), sum: l.idea }; }
+      if (x.kind === 'receipt') { const i = x.i, r = i.receipt; return { ...b, ini: mIni(i.client), body: tf('{p} uploaded a {m} receipt for {n}. Check that it shows {a} MRU and the reference {n}, then confirm.', { p: i.payerFull || i.payer || i.client, m: tx(MX.METHOD[r.method] || r.method), n: i.number, a: this.money(i.amount - (i.paidPart || 0)) }), hasImg: !!(r.img && r.url), img: r.url, imgAlt: r.name }; }
+      if (x.kind === 'late') { const i = x.i; return { ...b, ini: mIni(i.client), body: tf('{n} for {t} was due on {d}.', { n: i.number, t: i.title, d: this.date(i.dueOn, { day: 'numeric', month: 'long' }) }) }; }
+      if (x.kind === 'review') { const r = x.r; return { ...b, ini: mIni(r.name), body: '“' + (r.text || tx('No written comment, stars only.')) + '”\n' + (r.publicOk ? tx('They agreed to show their name.') : tx('They asked to keep it for the team.')) }; }
+      if (x.kind === 'msg') { const t = x.th; return { ...b, ini: mIni(t.from), sub: t.client + ' · ' + t.subject, body: t.prev }; }
+      const r = x.r; return { ...b, ini: mIni(r.by), body: r.description + (r.budget ? '\n' + tf('Budget: {a} MRU', { a: this.money(r.budget) }) : '') };
+    })();
+    const sendL = !x ? '' : tx({ lead: x.l && x.l.reach === 2 && x.l.email ? 'Send by email' : 'Send on WhatsApp', receipt: 'Confirm payment', late: 'Send reminder', review: 'Approve', msg: 'Send', request: 'Send' }[x.kind]);
+    const sentT = !sent ? '' : tx({ lead: 'Reply sent. The lead moves to Contacted.', receipt: 'Payment confirmed. The client sees it as paid.', late: 'Reminder sent. It shows in their client space with a pay button.', review: 'Approved. It shows on the site.', msg: 'Reply sent. It shows in their client space.', request: 'Answered. Your reply is a new topic in their inbox.' }[sent]);
+
+    return {
+      ...base,
+      title: tx({ today: 'Today', inbox: 'Inbox', lead: x ? ({ lead: 'Lead', receipt: 'Receipt', late: 'Late invoice', review: 'Review', msg: 'Message', request: 'Request' }[x.kind]) : 'Leads', more: 'More' }[s.tab]),
+      showBack: s.tab === 'lead' && !!s.sel, back: set({ tab: 'inbox', sel: '' }),
+      isToday: s.tab === 'today', isInbox: s.tab === 'inbox', isLead: s.tab === 'lead', isMore: s.tab === 'more',
+      searchOn: s.searchOn, q: s.q, onQ: (e) => this.setState({ q: e.target.value, tab: 'inbox' }),
+      toggleSearch: () => { this.setState({ searchOn: !s.searchOn, tab: 'inbox', q: s.searchOn ? '' : s.q }); if (!s.searchOn) setTimeout(() => { const el = document.getElementById('m-q'); if (el) el.focus(); }, 50); },
+      hero: { lbl: tf('Invoiced in {m}', { m: this.date(d.now, { month: 'long' }) }), total: this.money(thisM), delta: delta === null ? tx('First month with invoices') : tf('{s}{d}% vs last month', { s: delta > 0 ? '+' : '', d: delta }), dc: delta !== null && delta < 0 ? '#F5A08C' : '#A8D9BE' },
+      bars: months.map((mo, i) => { const h = (mo.inv / mmax) * 60; return { x: i * 25 + 2, y: 64 - h, h, c: i === m ? '#EF3B42' : 'rgba(201,200,228,.45)' }; }),
+      kpis: [[tx('Active'), String(active.length), tf('{n} at risk', { n: active.filter((p) => p.health === 'risk').length }), '#C9C8E4'], [tx('Leads'), String((d.stats && d.stats.leads30) || 0), tx('last 30 days'), '#C9C8E4'], [tx('Unpaid'), this.kMoney(open.reduce((a, i) => a + i.amount - (i.paidPart || 0), 0)), late.length ? tf('{n} late', { n: late.length }) : tx('Nothing late'), late.length ? '#F5A08C' : '#A8D9BE']].map(([l, v, dd, c]) => ({ l, v, d: dd, c })),
+      needCount: needs.length, allDone: needs.length === 0,
+      needs: needs.slice(0, 6).map((it) => { const kk = k(it); return { t: it.t, d: it.sub, a: tx(ACT[it.kind]), i: IC[kk[0]] || IC.check, bg: kk[1], c: kk[2], busy: busyK('n' + it.key), done: () => (['lead', 'msg', 'request'].includes(it.kind) || (it.kind === 'review' && !it.r.publicOk) ? this.open(it) : this.doAct(it, 'n')), open: () => this.open(it) }; }),
+      errToday: s.errK === 'n' && !!s.err, errT: tx(MX.ERR[s.err] || MX.ERR.net),
+      noPrj: !active.length,
+      projects: active.slice(0, 5).map((p) => { const h = HL[p.health] || 'On track'; return { l: mIni(p.client).slice(0, 1), t: p.title, bg: mTile(p.client), w: p.pct + '%', s: tx(h), sbg: st[h][0], sc: st[h][1], bar: st[h][2] }; }),
+      noItems: !shown.length, noItemsT: tx(q ? 'Nothing matches your search.' : 'All caught up. New leads, receipts and messages land here.'),
+      items: shown.map((it) => { const kk = k(it); return { t: it.t, d: it.sub, i: IC[kk[0]] || IC.check, bg: kk[1], c: kk[2], time: this.when(it.at), open: () => this.open(it) }; }),
+      it1, noIt1: !x, noIt1T: tx('No lead waiting. New briefs from the site show here.'),
+      draft, editing: s.editing, notEditing: !s.editing,
+      onDraft: (e) => { const key = x && x.key, val = e.target.value; if (key) this.setState((s2) => ({ drafts: { ...s2.drafts, [key]: val } })); },
+      toggleEdit: () => { this.setState({ editing: !s.editing }); if (!s.editing) setTimeout(() => { const el = document.getElementById('m-reply'); if (el) el.focus(); }, 50); },
+      editL: tx(s.editing ? 'Done' : 'Edit reply'), sendL, send: () => x && this.doAct(x, 'it'), busyIt: !!x && busyK('it' + x.key),
+      sent: !!sent, notSent: !sent, sentT, showBar: s.tab === 'lead' && !!x && !sent && !!this.action(x), errIt: s.errK === 'it' && !!s.err,
+      desk: [['Pipeline board', 'pipeline'], ['Invoices and cash', 'invoices'], ['Showcases editor', 'showcases'], ['Reviews moderation', 'reviews'], ['Site content', 'site']].map(([t, v]) => ({ t: tx(t), href: '/' + this.L + '/admin?view=' + v })),
+      meName: d.me.name, signOut: () => this.signOut(),
+      tabs: [['today', 'Today', 'home'], ['inbox', 'Inbox', 'inbox'], ['lead', 'Leads', 'spark'], ['more', 'More', 'more']].map(([kk, t, i]) => ({ t: tx(t), i: IC[i] || IC.check, cls: s.tab === kk ? 'on' : '', cur: s.tab === kk ? 'page' : 'false', go: () => this.setState({ tab: kk, sel: kk === 'lead' ? '' : s.sel, editing: false }), badge: kk === 'inbox' && needs.length > 0, n: needs.length })),
+    };
+  }
+}
+</script>
+</body>
+</html>

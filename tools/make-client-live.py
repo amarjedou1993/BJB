@@ -57,7 +57,7 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 # The board shows the app as a Mac window on a desert wallpaper. The real client space is a
 # full-screen dashboard: no wallpaper, no window chrome, calm white surfaces, navy accents.
 DASH_CSS = r"""
-.xdesk{height:100vh;height:100dvh;min-height:620px;padding:0;background:#F6F6F9}
+.xdesk{height:100vh;height:100dvh;min-height:420px;padding:0;background:#F6F6F9}
 .xwall,.xtl{display:none}
 .xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:256px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
 .xinbox,.xfiles,.xwal,.xpage{height:100%}

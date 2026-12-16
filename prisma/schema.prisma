@@ -153,6 +153,14 @@ model Lead {
   draft     Json?
   /// What the team answered, newest last: [{ "by": "Amar", "at": "2026-12-16T09:00:00Z", "t": "...", "via": "whatsapp" }]
   replies   Json?
+  /// Estimated deal value, set by the team in the pipeline
+  valueMru  Int?
+  /// site | referral | whatsapp | client | other
+  source    String     @default("site")
+  /// Short name of the deal shown on the pipeline card; falls back to what they want built
+  title     String?
+  /// When the lead entered its current stage
+  stageAt   DateTime   @default(now())
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   ownerId   String?
@@ -415,6 +423,8 @@ model Invoice {
   title       String        @default("")
   amountMru   Int
   issuedOn    DateTime      @default(now())
+  /// Part payments recorded so far (the invoice is paid when it reaches amountMru)
+  paidMru     Int           @default(0)
   dueOn       DateTime
   paidOn      DateTime?
   milestoneId String?
@@ -448,6 +458,8 @@ model Receipt {
   invoiceId  String
   invoice    Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
   method     String // bankily | masrvi | sedad | transfer
+  /// The amount the team read on the receipt, when it differs from the invoice
+  amountMru  Int?
   storageKey String
   fileName   String?
   uploadedBy String?
@@ -471,4 +483,57 @@ model Outbox {
   createdAt DateTime  @default(now())
 
   @@index([createdAt])
+}
+
+/// A project shown on the public site (home and work page), edited in the studio.
+model Showcase {
+  id        String   @id @default(cuid())
+  client    String
+  /// 0 web apps | 1 mobile | 2 AI | 3 design systems
+  category  Int      @default(0)
+  /// Index of the cover colour in the studio's swatches
+  swatch    Int      @default(0)
+  /// Illustration on the site card: map | learn | chat | energy | health | ds
+  art       String   @default("map")
+  /// { "en": "...", "fr": "...", "ar": "..." }
+  title     Json
+  outcome   Json
+  published Boolean  @default(false)
+  position  Int      @default(0)
+  projectId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// A company logo for the "trusted by" strip on the site (draft until the team publishes).
+model SiteLogo {
+  id         String   @id @default(cuid())
+  name       String
+  /// Line drawing of the mark (SVG path in a 40x40 box), used when there is no uploaded file
+  path       String   @default("")
+  fill       String   @default("none")
+  /// An uploaded logo file in storage (svg, png or webp)
+  storageKey String?
+  mime       String?
+  shown      Boolean  @default(true)
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+/// A figure on the home page (draft until the team publishes).
+model SiteStat {
+  position Int    @id
+  value    String
+  /// { "en": "...", "fr": "...", "ar": "..." }
+  label    Json
+}
+
+/// What the public site shows: a copy of the logos and figures taken when the team publishes.
+model SitePublish {
+  id          Int      @id @default(1)
+  publishedAt DateTime @default(now())
+  by          String?
+  /// { "logos": [...], "stats": [...] }
+  content     Json
 }

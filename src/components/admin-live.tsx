@@ -5,7 +5,7 @@ import { Board } from "@/components/v13/boards";
 import * as A from "@/app/[locale]/admin/actions";
 import type { AdminSpaceData } from "@/lib/admin-space";
 
-/** The studio board on desktop (real data and actions); the phone keeps the v13 board for now. */
+/** The studio on real data with its actions: the desktop board, and the phone board below 640px. */
 export function AdminLive({ data }: { data: AdminSpaceData }) {
   const router = useRouter();
   const act = useMemo(
@@ -20,9 +20,24 @@ export function AdminLive({ data }: { data: AdminSpaceData }) {
       remind: A.remind,
       setReview: A.setReview,
       createInvoice: A.createInvoice,
+      addLead: A.addLead,
+      saveDeal: A.saveDeal,
+      openClientSpace: A.openClientSpace,
+      recordPartPayment: A.recordPartPayment,
+      askAboutReceipt: A.askAboutReceipt,
+      inviteReview: A.inviteReview,
+      newShowcase: A.newShowcase,
+      saveShowcase: A.saveShowcase,
+      translateShowcase: A.translateShowcase,
+      deleteShowcase: A.deleteShowcase,
+      saveLogo: A.saveLogo,
+      addLogo: A.addLogo,
+      deleteLogo: A.deleteLogo,
+      saveStats: A.saveStats,
+      publishSite: A.publishSite,
       refresh: () => router.refresh(),
     }),
     [router],
   );
-  return <Board name="admin-live" mobile="mobile-admin" props={{ data, act }} />;
+  return <Board name="admin-live" mobile="mobile-admin-live" props={{ data, act }} mobileProps={{ data, act }} />;
 }

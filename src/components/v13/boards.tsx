@@ -34,6 +34,7 @@ const BOARDS = {
   admin: d(() => import("./gen/admin")),
   "admin-live": d(() => import("./gen/admin-live")),
   "mobile-admin": d(() => import("./gen/mobile-admin")),
+  "mobile-admin-live": d(() => import("./gen/mobile-admin-live")),
   "admin-states": d(() => import("./gen/admin-states")),
 } satisfies Record<string, ComponentType<Props>>;
 
@@ -53,7 +54,8 @@ export function Board({
   props?: Props;
   mobileProps?: Props;
 }) {
-  const b = useBoard();
+  const b = useBoard(name);
+  const bm = useBoard(mobile ?? name);
   const Desk = BOARDS[name];
   if (!mobile) return <Desk {...b} {...props} />;
   const Mob = BOARDS[mobile];
@@ -61,7 +63,7 @@ export function Board({
     <>
       <style>{SWITCH}</style>
       <div className="v13-desk"><Desk {...b} {...props} /></div>
-      <div className="v13-mob"><Mob {...b} {...mobileProps} /></div>
+      <div className="v13-mob"><Mob {...bm} {...mobileProps} /></div>
     </>
   );
 }
