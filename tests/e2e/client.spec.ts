@@ -66,8 +66,11 @@ test("an uploaded file shows in Files and can be downloaded", async ({ page }) =
   await open(page, "/en/client?view=files");
   await page.locator(".xbtn input[type=file]").setInputFiles(png("route-sketch.png"));
   await expect(page.getByText("route-sketch").first()).toBeVisible();
-  const f = await one<{ id: string }>(`select id from "FileAsset" where name = 'route-sketch.png' and "projectId" = $1`, [await e2eProjectId()]);
-  expect(f).toBeTruthy();
+  // The card shows while the upload is still being saved: wait for the row.
+  const projectId = await e2eProjectId();
+  const find = () => one<{ id: string }>(`select id from "FileAsset" where name = 'route-sketch.png' and "projectId" = $1`, [projectId]);
+  await expect.poll(async () => (await find()) !== undefined).toBe(true);
+  const f = await find();
   const res = await page.request.get(`/api/files/${f!.id}`);
   expect(res.status()).toBe(200);
   expect((await res.body()).length).toBeGreaterThan(50);

@@ -40,9 +40,9 @@ DASH_CSS = r"""
 .xdesk{height:100vh;height:100dvh;min-height:420px;padding:0;background:#F6F6F9}
 .xwall,.xtl{display:none}
 .xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
-.xsb.dark{background:#14132E;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 14px 14px;gap:8px;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.xsb.dark{background:#14132E;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 14px 14px;gap:8px;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none}
 .xsb.dark>*{flex-shrink:0}.xsb.dark>.xnav{flex:1 0 auto}
-.xsb.dark::-webkit-scrollbar{width:6px}
+.xsb.dark::-webkit-scrollbar{display:none}
 .xsb.dark::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px}
 .xsb.dark::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.42)}
 .xsb.dark::-webkit-scrollbar-track{background:transparent}
@@ -122,7 +122,7 @@ a.xbchip{text-decoration:none}
 .zpipe{grid-template-columns:minmax(0,1fr) 300px}.zboard{grid-template-columns:repeat(4,minmax(0,1fr))}.zcol{min-height:420px;max-height:calc(100dvh - 200px);min-width:0}.zdc{flex:none}.zdc .zdt{overflow-wrap:anywhere}.zdeal{position:sticky;top:0;min-width:0}.zdeal b{overflow-wrap:anywhere}.zdeal>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.zdc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.zdc .zdt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
 .zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
 @media (max-width:1366px){.zpipe{grid-template-columns:minmax(0,1fr) 270px}.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1180px){.zpipe{grid-template-columns:minmax(0,1fr)}.zdeal{position:static}.zcol{max-height:none;min-height:240px}.zboard{grid-template-columns:repeat(2,minmax(0,1fr))}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{flex-direction:row;overflow-x:auto;padding-bottom:4px}.zsci{flex:0 0 200px}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1180px){.zpipe{grid-template-columns:minmax(0,1fr)}.zdeal{position:static}.zcol{max-height:none;min-height:240px}.zboard{grid-template-columns:repeat(2,minmax(0,1fr))}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
 """
 rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
 # the board styles the lead scope cells and the showcases grid with the same class (.zsc): give the cells their own

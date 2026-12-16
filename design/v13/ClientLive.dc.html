@@ -662,6 +662,19 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 .xlist::-webkit-scrollbar-thumb,.xrs::-webkit-scrollbar-thumb,.xwl::-webkit-scrollbar-thumb,.xwr::-webkit-scrollbar-thumb,.xql::-webkit-scrollbar-thumb,.xfmain::-webkit-scrollbar-thumb,.xpage::-webkit-scrollbar-thumb{background:rgba(41,39,95,.2);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 .xstamp{transform:none}
 .xwin:dir(rtl) :is(b,small,time,em){unicode-bidi:plaintext}
+.xgrid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.xfmain .seg{flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.xfmain .mrow:has(>.seg){flex-wrap:wrap;row-gap:8px}
+.xfmain .seg::-webkit-scrollbar{display:none}
+.xfmain .seg>button{flex:none;white-space:nowrap}
+.xfmain .seg+.mut{white-space:nowrap}
+@media (max-width:1180px){.xfmain .seg{flex-wrap:wrap;background:none;padding:0;gap:6px;overflow:visible}.xfmain .seg>button{min-height:34px;padding:0 13px;font-size:13.5px;background:#EDEDF3}.xfmain .seg>button.on{background:#29275F;color:#FFFFFF;box-shadow:none}}
+.xcardx b{white-space:nowrap;font-size:clamp(26px,2.5vw,36px)}
+.xpp2 b{overflow-wrap:anywhere}
+.xasp{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))!important}
+.xasp>button{white-space:nowrap}
+@media (max-width:1366px){.xpp2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.xfbk{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </helmet>
 <div class="pg" dir="{{dir}}" lang="{{lang}}">
@@ -971,7 +984,7 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 </div>
 </sc-if><sc-if value="{{v.feedback}}" hint-placeholder-val="{{ false }}">
 <div class="xpage">
-<div class="fade" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start">
+<div class="fade xfbk" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: start">
 <div class="pane" style="padding: 30px; display: flex; flex-direction: column; gap: 20px">
 <sc-if value="{{fbOpen}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 20px">
@@ -980,7 +993,7 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 <sc-for list="{{stars}}" as="sr" hint-placeholder-count="5"><button class="star" role="radio" aria-checked="{{sr.on}}" aria-label="{{sr.label}}" onClick="{{sr.pick}}"><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{sr.fill}}; stroke: {{sr.stroke}}; stroke-width: 1.4"><path d="{{ic.star}}"></path></svg></button></sc-for>
 <span class="mut" style="font-size: 14px; margin-inline-start: 10px">{{starText}}</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}" as="as" hint-placeholder-count="3"><button class="opt {{as.cls}}" onClick="{{as.pick}}" aria-pressed="{{as.on}}" style="padding: 12px 14px; flex-direction: row; align-items: center; gap: 10px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F"><path d="{{as.icon}}"></path></svg><span style="font-size: 13.5px; font-weight: 600">{{as.t}}</span></button></sc-for></div>
+<div class="xasp" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}" as="as" hint-placeholder-count="3"><button class="opt {{as.cls}}" onClick="{{as.pick}}" aria-pressed="{{as.on}}" style="padding: 12px 14px; flex-direction: row; align-items: center; gap: 10px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #0D5C3F"><path d="{{as.icon}}"></path></svg><span style="font-size: 13.5px; font-weight: 600">{{as.t}}</span></button></sc-for></div>
 <label for="rev" style="font-size: 14px; font-weight: 600">Your review</label>
 <textarea id="rev" rows="5" value="{{review}}" onChange="{{onReview}}" placeholder="What went well? What could be better?"></textarea>
 <label class="mrow" style="gap: 12px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="width: 20px; height: 20px; accent-color: #0D5C3F">BJB may show this review on its website, with my name and company</label>
