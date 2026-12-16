@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { connection } from "next/server";
 import { forbidden } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { auth } from "@/lib/auth";
@@ -19,6 +20,8 @@ export async function AuthGate({
   signIn: "/sign-in" | "/sign-in/team";
   children: React.ReactNode;
 }) {
+  // The session check reads the current time (expiry), so it must run per request.
+  await connection();
   const session = await auth.api.getSession({ headers: await headers() });
   const role = (session?.user as { role?: string } | undefined)?.role;
   if (!session) redirect({ href: signIn, locale });
