@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "./db";
+import { hasAi } from "./ai";
 import type { Viewer } from "./access";
 
 /**
@@ -33,11 +34,14 @@ function fitOf(l: { field: number; kinds: number[]; langs: number[]; launchIn: n
   return Math.max(20, Math.min(98, f));
 }
 
+type Tr = { en: string; fr: string; ar: string };
+export type SiteContent = { logos: Array<{ id: string; name: string; path: string; fill: string; file: boolean }>; stats: Array<{ v: string; l: Tr }> };
+
 export type AdminSpaceData = Awaited<ReturnType<typeof loadAdminSpace>>;
 
 export async function loadAdminSpace(viewer: Viewer) {
   const now = new Date();
-  const [projects, invoices, leads, reviews, threads, requests, marks, team] = await Promise.all([
+  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published] = await Promise.all([
     db.project.findMany({
       orderBy: { createdAt: "asc" },
       include: {
@@ -61,6 +65,10 @@ export async function loadAdminSpace(viewer: Viewer) {
     db.clientRequest.findMany({ orderBy: { createdAt: "desc" }, include: { user: true } }),
     db.inboxMark.findMany({ where: { userId: viewer.id } }),
     db.user.findMany({ where: { role: { in: ["team", "admin"] } }, orderBy: { createdAt: "asc" } }),
+    db.showcase.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
+    db.siteLogo.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
+    db.siteStat.findMany({ orderBy: { position: "asc" } }),
+    db.sitePublish.findUnique({ where: { id: 1 } }),
   ]);
 
   const pById = new Map(projects.map((p) => [p.id, p]));
@@ -82,10 +90,10 @@ export async function loadAdminSpace(viewer: Viewer) {
     const rf = r ? fileByKey.get(r.storageKey) : undefined;
     return {
       id: i.id, number: i.number, projectId: i.projectId, client: clientOf(i.projectId), project: titleOf(i.projectId), title: i.title, amount: i.amountMru,
-      issuedOn: iso(i.issuedOn)!, dueOn: iso(i.dueOn)!, paidOn: iso(i.paidOn), st, method: r?.method ?? (i.status === "paid" ? "transfer" : ""),
+      issuedOn: iso(i.issuedOn)!, dueOn: iso(i.dueOn)!, paidOn: iso(i.paidOn), st, paidPart: i.status === "paid" ? 0 : i.paidMru, method: r?.method ?? (i.status === "paid" ? "transfer" : ""),
       payer: payer ? short(payer.name) : "", payerFull: payer?.name ?? "",
       milestone: i.milestone?.title ?? "",
-      receipt: r ? { id: r.id, method: r.method, status: r.status, note: r.note, at: iso(r.createdAt)!, name: r.fileName ?? "", url: rf ? fileUrl(rf.id, true) : "", img: !!rf && /^image\//.test(rf.mime), dl: rf ? fileUrl(rf.id) : "" } : null,
+      receipt: r ? { id: r.id, method: r.method, status: r.status, note: r.note, amount: r.amountMru, at: iso(r.createdAt)!, name: r.fileName ?? "", url: rf ? fileUrl(rf.id, true) : "", img: !!rf && /^image\//.test(rf.mime), dl: rf ? fileUrl(rf.id) : "" } : null,
       rejectedBefore: i.receipts.filter((x) => x.status === "rejected").length,
       remindedAt: iso(reminder?.createdAt),
       threadIds: i.threads.map((t) => t.id),
@@ -116,6 +124,7 @@ export async function loadAdminSpace(viewer: Viewer) {
   const lds = leads.map((l) => ({
     id: l.id, ref: l.ref, status: l.status, name: l.name, business: l.business, field: l.field, kinds: l.kinds, langs: l.langs, launchIn: l.launchIn,
     phone: l.phone, email: l.email ?? "", replyIn: l.replyIn, reach: l.reach, idea: l.idea, at: iso(l.createdAt)!, fit: fitOf(l),
+    value: l.valueMru ?? 0, source: l.source, title: l.title ?? "", stageAt: iso(l.stageAt)!, clientId: l.clientId ?? "",
     replies: (Array.isArray(l.replies) ? (l.replies as Reply[]) : []).map((r) => ({ by: r.by, at: r.at, t: r.t, via: r.via ?? "" })),
     similar: (() => {
       const fieldKey = ["logistics", "health", "education", "retail", "energy", "public", ""][l.field];
@@ -128,7 +137,7 @@ export async function loadAdminSpace(viewer: Viewer) {
   const rvs = reviews.map((r) => {
     const paid = inv.filter((i) => i.projectId === r.projectId && i.st !== "draft").every((i) => i.st === "paid");
     return {
-      id: r.id, projectId: r.projectId, project: titleOf(r.projectId), client: clientOf(r.projectId), name: short(r.user.name), a: r.user.avatar,
+      id: r.id, projectId: r.projectId, project: titleOf(r.projectId), client: clientOf(r.projectId), name: short(r.user.name), a: r.user.avatar, role: r.user.title ?? "",
       stars: r.stars, aspects: r.aspects, text: r.text, publicOk: r.publicOk, status: r.status, at: iso(r.createdAt)!, milestone: r.milestone?.title ?? "", paid,
       done: r.milestone?.status === "approved",
     };
@@ -199,6 +208,7 @@ export async function loadAdminSpace(viewer: Viewer) {
 
   return {
     now: now.toISOString(),
+    ai: hasAi(),
     me: { id: viewer.id, name: short(viewer.name), first: viewer.name.replace(/\(.*?\)/g, " ").trim().split(" ")[0], a: viewer.avatar, title: viewer.title ?? "" },
     team: team.map((u) => ({ id: u.id, name: short(u.name), a: u.avatar })),
     projects: prj,
@@ -207,6 +217,14 @@ export async function loadAdminSpace(viewer: Viewer) {
     reviews: rvs,
     threads: ths,
     requests: rqs,
+    showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr, published: x.published, position: x.position, updatedAt: iso(x.updatedAt)! })),
+    site: {
+      logos: logos.map((l) => ({ id: l.id, name: l.name, path: l.path, fill: l.fill, file: !!l.storageKey, shown: l.shown, position: l.position })),
+      stats: figures.map((x) => ({ v: x.value, l: x.label as Tr })),
+      published: published ? (published.content as unknown as SiteContent) : null,
+      publishedAt: iso(published?.publishedAt ?? null),
+      by: published?.by ?? "",
+    },
     marks: Object.fromEntries(marks.map((m) => [m.key, { r: iso(m.readAt), ar: iso(m.archivedAt), f: m.flagged }])),
     stats: {
       months,

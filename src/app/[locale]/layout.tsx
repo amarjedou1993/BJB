@@ -12,6 +12,8 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "../globals.css";
 import { ServiceWorker } from "@/components/service-worker";
+import { SiteProvider } from "@/components/v13/site-context";
+import { getPublicSite } from "@/lib/site-content";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -34,11 +36,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "nav" });
+  const site = await getPublicSite();
 
   return (
     <html lang={locale} dir={localeDir(locale)}>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
+          <SiteProvider site={site}>
           <a
             href="#main"
             className="sr-only z-50 rounded-full bg-navy px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -47,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </a>
           <main id="main">{children}</main>
           <ServiceWorker />
+          </SiteProvider>
         </NextIntlClientProvider>
       </body>
     </html>
