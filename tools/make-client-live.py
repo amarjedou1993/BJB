@@ -123,6 +123,23 @@ DASH_CSS = r"""
 .xsheet{padding:44px}
 @media (max-width:1440px){.xwin{grid-template-columns:264px minmax(0,1fr)}.xpage{padding:32px 36px 56px}.xinbox{grid-template-columns:372px minmax(0,1fr)}.xwal{grid-template-columns:400px minmax(0,1fr)}.xwr{padding:32px 36px 56px}.xwl{padding:32px 28px 56px 32px}}
 @media (max-height:820px){.xonl{display:none}}
+/* home bento: equal columns that never grow past their share, so no box overlaps another (Amar, 16 Dec: "Travail fait" weeks bar overlapped) */
+.xbento{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xbento>*{min-width:0}
+.xgsep{display:block;height:1px;background:rgba(41,39,95,.09);margin:14px 12px 10px;flex:none}
+.xchart>.mrow:first-child{flex-wrap:wrap;align-items:flex-start;gap:12px 16px}
+.xchart>.mrow:first-child>span:first-child{flex:1 1 160px;min-width:0}
+.xchart>.mrow:first-child>span:first-child b{display:block;font-size:20px;line-height:1.2}
+.xchart .seg{transform:none!important;flex:none;margin-inline-start:auto}
+.xchart>.mrow:last-child{flex-wrap:nowrap;gap:6px;white-space:nowrap}
+.xmini>.mrow:first-child{flex-wrap:wrap;gap:4px 12px}.xmini>.mrow:first-child>b{white-space:nowrap}
+@media (max-width:1440px){.xbento{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:1180px){.xwin{grid-template-columns:252px minmax(0,1fr)}.xit{font-size:14px}.xpage{padding:28px 26px 48px}.xbento{grid-template-columns:repeat(2,minmax(0,1fr))}.xhero,.xwait,.xchart{grid-column:1/-1}.xhero{grid-template-columns:minmax(0,1fr) auto 150px;gap:20px;padding:30px!important}.xring svg{width:120px;height:120px}.xring b{font-size:30px}.xhl h2{font-size:34px}.xtrack{gap:4px}.xtk b{font-size:11.5px}.xinbox{grid-template-columns:290px minmax(0,1fr)}.xapx{grid-template-columns:auto minmax(0,1fr)}.xapb{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.xwal{grid-template-columns:340px minmax(0,1fr)}.xwr{padding:28px 26px 48px}.xwl{padding:28px 22px 48px 26px}.xpay .mrow,.xpay>div{flex-wrap:wrap}}
+.xmn time{flex:none;white-space:nowrap}
+.xit>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xbud .xbig>span{flex-wrap:wrap}
+.xtr em{white-space:nowrap;flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis}
+.xtr b,.xtr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* every view scrolls inside the screen (Amar, 16 Dec: "there is no scrolling") */
 .xmain{height:100%;min-height:0}
 .xinbox,.xfiles,.xwal{grid-template-rows:minmax(0,1fr);min-height:0}
@@ -147,6 +164,8 @@ rep('<button class="xproj" aria-label="Switch project">', '<button class="xproj"
 rep('<span><b>Fleetline</b><small>Driver dispatch app</small></span>', '<span><b>{{P.client}}</b><small>{{P.title}}</small></span>')
 rep('<input placeholder="Search" aria-label="Search your project">', '<input placeholder="Search" aria-label="Search your project" value="{{q}}" onChange="{{onQ}}" type="search">')
 rep('<span class="xgl">Fleetline</span>', '<span class="xgl">{{P.client}}</span>')
+# no "Mailboxes" heading: the sidebar already has the inbox (Amar, 16 Dec); a thin rule separates the filters
+rep('<span class="xgl">Mailboxes</span>', '<span class="xgsep" aria-hidden="true"></span>')
 rep('<small><b>Moussa and Aïcha</b> are online now</small>', '<small><b>{{onl.names}}</b> {{onl.tail}}</small>')
 rep('<span><b>Aminata S.</b><small>Fleetline, sample client</small></span><button class="xib" aria-label="Settings"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.settings}}"></path></svg></button>',
     '<span><b>{{meN.name}}</b><small>{{meN.sub}}</small></span><button class="xib" aria-label="Sign out" title="Sign out" onClick="{{signOut}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.logout}}"></path></svg></button>')
