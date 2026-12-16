@@ -199,11 +199,8 @@ importers:
       '@fontsource-variable/instrument-sans':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/reem-kufi':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/ibm-plex-sans-arabic':
-        specifier: ^5.3.1
+      '@fontsource/tajawal':
+        specifier: 5.3.1
         version: 5.3.1
       '@prisma/adapter-pg':
         specifier: ^7.10.1
@@ -722,11 +719,8 @@ packages:
   '@fontsource-variable/instrument-sans@5.3.1':
     resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
 
-  '@fontsource-variable/reem-kufi@5.3.1':
-    resolution: {integrity: sha512-1ZrkTr4Y5hBIh8eEE0tVO1HcCle3Yft8zG7BNyu7+qPARUpTmZW4R/0PT1OXu4vzuDeWJMX7H+kBKjfRQG11MQ==}
-
-  '@fontsource/ibm-plex-sans-arabic@5.3.1':
-    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
+  '@fontsource/tajawal@5.3.1':
+    resolution: {integrity: sha512-xsjllR8xOSK9j0mM4XU9+bSwkaPrE6mOWhG/rsdmmsag3npuPfHV+4OLTQDG+5mx6btyg1CkR/dDO0Tpm8zZfA==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -4757,9 +4751,7 @@ snapshots:
 
   '@fontsource-variable/instrument-sans@5.3.1': {}
 
-  '@fontsource-variable/reem-kufi@5.3.1': {}
-
-  '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
+  '@fontsource/tajawal@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
