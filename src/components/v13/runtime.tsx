@@ -31,6 +31,8 @@ type LProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string };
 
 /** Links inside the site use the locale-aware Link; anchors and outside links stay plain. */
 export function L({ href = "#", ...rest }: LProps) {
+  // a path that already names its language (/fr/work) goes as is: Link would add the language again
+  if (/^\/(fr|ar|en)(?=[/?#]|$)/.test(href)) return <a href={href} {...rest} />;
   if (href.startsWith("/") && !href.startsWith("//")) {
     return <Link href={href} {...rest} />;
   }
