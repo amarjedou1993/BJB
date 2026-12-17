@@ -215,7 +215,7 @@ SPECIAL = {"class": "className", "for": "htmlFor", "xlink:href": "xlinkHref", "x
            "xmlns:xlink": "xmlnsXlink", "http-equiv": "httpEquiv", "accept-charset": "acceptCharset"}
 TEXT_ATTRS = {"aria-label", "placeholder", "title", "alt", "aria-description", "aria-roledescription"}
 ROUTES = {"Main": "/", "WorkIndex": "/work", "Services": "/services", "AI": "/ai", "HowWeWork": "/how-we-work",
-          "About": "/about", "Packages": "/packages", "Privacy": "/privacy", "Terms": "/terms",
+          "About": "/about", "Packages": "/packages", "Privacy": "/privacy", "Careers": "/careers", "Terms": "/terms",
           "SignIn": "/sign-in", "SignInTeam": "/sign-in/team", "StartProject": "/start", "StartReview": "/start",
           "CaseStudy": "/work/fleetline", "Contact": "/contact", "ClientSpace": "/client", "Client": "/client",
           "Admin": "/admin", "NotFound": "/404"}
@@ -454,6 +454,10 @@ def fix_links(raw):
     # every footer's "Cookies" link opens the cookies section of the privacy page
     raw = raw.replace('<a href="#top">Cookies</a>', '<a href="Privacy.dc.html#cookies">Cookies</a>')
     raw = add_cookies(raw)
+    # how long job applications are kept (the Careers page links here)
+    raw = re.sub(r'(<div id="p5" [^>]*><h2 [^>]*>How long we keep it</h2><p [^>]*>[^<]*</p>)', lambda m: m.group(1) + '<p style="margin: 0">Job applications and CVs: 12 months after your last exchange with us, then deleted. Only the people hiring see them.</p>' if 'Job applications and CVs' not in raw else m.group(1), raw, count=1)
+    # a fifth footer link, shown only when the site sets it (Careers, while a role is open)
+    raw = raw.replace('<a href="{{fc.dh}}">{{fc.d}}</a></div>', '<a href="{{fc.dh}}">{{fc.d}}</a><sc-if value="{{fc.e}}" hint-placeholder-val="{{ false }}"><a href="{{fc.eh}}">{{fc.e}}</a></sc-if></div>')
     # the giant footer word rises into place as the page scrolls; until it settles it lies over the
     # footer's bottom links (Privacy, Cookies...), so it must let clicks through
     raw = raw.replace(".ft-word{position:relative;", ".ft-word{position:relative;pointer-events:none;")

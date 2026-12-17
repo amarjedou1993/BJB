@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { MAX_STORIES } from "@/lib/story-look";
 import { studyOf, type Study } from "@/lib/study";
+import { publicJob, type PublicJob } from "@/lib/careers";
 
 /**
  * What the public pages show from the studio: published showcases and client stories, the
@@ -20,6 +21,8 @@ export type PublicSite = {
   stories: Array<{ id: string; name: string; company: string; avatar: number; swatch: number; icon: string; role: Tr; quote: Tr; statLabel: Tr; statValue: Tr; metrics: Array<{ v: Tr; l: Tr }>; video: boolean; secs: number }>;
   /** Average stars and count of every approved review, named or not */
   score: { avg: number; n: number };
+  /** Open roles, for the Careers page (the footer links to it only while there is one) */
+  jobs: PublicJob[];
 };
 
 export async function getPublicSite(): Promise<PublicSite | null> {
@@ -27,7 +30,7 @@ export async function getPublicSite(): Promise<PublicSite | null> {
   cacheTag("site");
   cacheLife("hours");
   try {
-    const [showcases, published, reviews, stories, score] = await Promise.all([
+    const [showcases, published, reviews, stories, score, jobs] = await Promise.all([
       db.showcase.findMany({ where: { published: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
       db.sitePublish.findUnique({ where: { id: 1 } }),
       db.review.findMany({
@@ -37,6 +40,7 @@ export async function getPublicSite(): Promise<PublicSite | null> {
       }),
       db.story.findMany({ where: { published: true }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], take: MAX_STORIES }),
       db.review.aggregate({ where: { status: { in: ["published", "featured"] } }, _avg: { stars: true }, _count: true }),
+      db.jobPost.findMany({ where: { status: "open" }, orderBy: [{ position: "asc" }, { openedAt: "desc" }] }),
     ]);
     const content = (published?.content ?? null) as { logos?: PublicSite["logos"]; stats?: PublicSite["stats"] } | null;
     return {
@@ -49,6 +53,7 @@ export async function getPublicSite(): Promise<PublicSite | null> {
         metrics: (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [], video: !!x.videoKey, secs: x.videoSecs ?? 0,
       })),
       score: { avg: score._avg.stars ?? 0, n: score._count },
+      jobs: jobs.map(publicJob),
       reviews: reviews
         .filter((r) => r.text.trim())
         .sort((a, b) => Number(b.status === "featured") - Number(a.status === "featured"))

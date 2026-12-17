@@ -589,3 +589,68 @@ model SitePublish {
   /// { "logos": [...], "stats": [...] }
   content     Json
 }
+
+/// A role BJB is hiring for, shown on the Careers page while it is open.
+model JobPost {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  /// draft | open | closed
+  status    String        @default("draft")
+  /// full | intern | freelance
+  kind      String        @default("full")
+  /// onsite | hybrid | remote
+  place     String        @default("onsite")
+  /// design | engineering | ai | product | sales
+  team      String        @default("engineering")
+  /// { "en": "...", "fr": "...", "ar": "..." }
+  title     Json
+  /// One or two lines shown on the role's card
+  summary   Json
+  /// What you will do: one item per line, per language
+  tasks     Json
+  /// What we look for: one item per line, per language
+  needs     Json
+  position  Int           @default(0)
+  openedAt  DateTime?
+  closedAt  DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  apps      Application[]
+
+  @@index([status, position])
+}
+
+/// Someone who applied for a role, or sent their CV without one (job is null).
+model Application {
+  id        String    @id @default(cuid())
+  /// CAN-2026-001
+  ref       String    @unique
+  jobId     String?
+  job       JobPost?  @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  name      String
+  email     String
+  phone     String?
+  /// Portfolio, GitHub or LinkedIn
+  link      String?
+  message   String
+  /// Language they wrote in; replies use it
+  locale    String    @default("fr")
+  cvKey     String?
+  cvName    String?
+  cvSize    Int?
+  /// new | shortlisted | interview | offer | hired | declined
+  stage     String    @default("new")
+  stageAt   DateTime  @default(now())
+  /// Team notes, newest last: [{ "by": "Amar", "at": "...", "t": "..." }]
+  notes     Json?
+  /// What was sent to them, newest last: [{ "by", "at", "kind" }]
+  replies   Json?
+  /// The CV and details are deleted after this date (12 months after the last change)
+  keepUntil DateTime
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([stage, createdAt])
+  @@index([jobId])
+  @@index([keepUntil])
+}

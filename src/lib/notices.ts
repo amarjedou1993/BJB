@@ -127,6 +127,31 @@ export const NOTICES = {
     ar: (v) => ({ subject: `رسالة جديدة ${S(v, "ref")} من ${S(v, "name")}`, title: `رسالة من ${S(v, "name")}`, lines: [`${S(v, "contact")} · الرد بـ ${S(v, "replyIn")}`], cta: "افتح مسار الصفقات", path: "/admin?view=pipeline" }),
     en: (v) => ({ subject: `New message ${S(v, "ref")} from ${S(v, "name")}`, title: `Message from ${S(v, "name")}`, lines: [`${S(v, "contact")} · reply in ${S(v, "replyIn")}`], cta: "Open the pipeline", path: "/admin?view=pipeline" }),
   },
+  "apply.received": {
+    fr: (v) => ({ subject: `Candidature reçue · ${S(v, "ref")}`, title: `Merci, ${S(v, "first")}`, lines: [`Votre candidature${S(v, "role") ? ` pour « ${S(v, "role")} »` : ""} est bien arrivée. Référence ${S(v, "ref")}.`, "Une personne de l’équipe la lit en entier. Nous répondons à chaque candidature sous 10 jours ouvrés."], note: "Vous pouvez répondre à cet e-mail pour ajouter quelque chose." }),
+    ar: (v) => ({ subject: `تم استلام طلبك · ${S(v, "ref")}`, title: `شكرًا، ${S(v, "first")}`, lines: [`وصلنا طلبك${S(v, "role") ? ` لوظيفة «${S(v, "role")}»` : ""}. المرجع ${S(v, "ref")}.`, "يقرؤه أحد أعضاء الفريق كاملًا. نردّ على كل طلب خلال 10 أيام عمل."], note: "يمكنك الرد على هذه الرسالة لإضافة أي شيء." }),
+    en: (v) => ({ subject: `Application received · ${S(v, "ref")}`, title: `Thank you, ${S(v, "first")}`, lines: [`Your application${S(v, "role") ? ` for “${S(v, "role")}”` : ""} has arrived. Reference ${S(v, "ref")}.`, "Someone on the team reads every application in full. We answer each one within 10 working days."], note: "You can reply to this email to add anything." }),
+  },
+  "apply.interview": {
+    fr: (v) => ({ subject: `Rencontrons-nous · ${S(v, "ref")}`, title: `${S(v, "first")}, nous aimerions vous rencontrer`, lines: [`Votre candidature${S(v, "role") ? ` pour « ${S(v, "role")} »` : ""} nous a plu.`], note: "Répondez à cet e-mail pour confirmer un horaire." }),
+    ar: (v) => ({ subject: `لنلتقِ · ${S(v, "ref")}`, title: `${S(v, "first")}، نودّ أن نلتقي بك`, lines: [`أعجبنا طلبك${S(v, "role") ? ` لوظيفة «${S(v, "role")}»` : ""}.`], note: "ردّ على هذه الرسالة لتأكيد الموعد." }),
+    en: (v) => ({ subject: `Let’s meet · ${S(v, "ref")}`, title: `${S(v, "first")}, we would like to meet you`, lines: [`We liked your application${S(v, "role") ? ` for “${S(v, "role")}”` : ""}.`], note: "Reply to this email to confirm a time." }),
+  },
+  "apply.declined": {
+    fr: (v) => ({ subject: `Votre candidature · ${S(v, "ref")}`, title: `Merci, ${S(v, "first")}`, lines: [`Nous avons choisi de ne pas donner suite à votre candidature${S(v, "role") ? ` pour « ${S(v, "role")} »` : ""}. Merci pour le temps que vous y avez consacré.`, "Nous gardons votre dossier 12 mois, puis il est supprimé. Vous pouvez postuler à nouveau quand un rôle vous correspond."] }),
+    ar: (v) => ({ subject: `طلبك · ${S(v, "ref")}`, title: `شكرًا، ${S(v, "first")}`, lines: [`قررنا عدم المضيّ في طلبك${S(v, "role") ? ` لوظيفة «${S(v, "role")}»` : ""}. شكرًا على الوقت الذي خصصته له.`, "نحتفظ بملفك 12 شهرًا ثم يُحذف. يمكنك التقدّم من جديد حين تناسبك وظيفة."] }),
+    en: (v) => ({ subject: `Your application · ${S(v, "ref")}`, title: `Thank you, ${S(v, "first")}`, lines: [`We have decided not to go further with your application${S(v, "role") ? ` for “${S(v, "role")}”` : ""}. Thank you for the time you gave it.`, "We keep your file for 12 months, then it is deleted. You are welcome to apply again when a role fits you."] }),
+  },
+  "apply.message": {
+    fr: (v) => ({ subject: `BJB · ${S(v, "ref")}`, title: `Au sujet de votre candidature`, lines: [`Référence ${S(v, "ref")}.`], note: "Répondez simplement à cet e-mail pour nous écrire." }),
+    ar: (v) => ({ subject: `BJB · ${S(v, "ref")}`, title: "بخصوص طلبك", lines: [`المرجع ${S(v, "ref")}.`], note: "يكفي أن تردّ على هذه الرسالة لتكتب لنا." }),
+    en: (v) => ({ subject: `BJB · ${S(v, "ref")}`, title: "About your application", lines: [`Reference ${S(v, "ref")}.`], note: "Just reply to this email to write to us." }),
+  },
+  "team.apply": {
+    fr: (v) => ({ subject: `Candidature ${S(v, "ref")} de ${S(v, "name")}`, title: `${S(v, "name")} postule${S(v, "role") ? ` : ${S(v, "role")}` : " (candidature spontanée)"}`, lines: [`${S(v, "email")}${S(v, "cv") ? " · CV joint" : ""}`], cta: "Ouvrir les candidatures", path: "/admin?view=careers" }),
+    ar: (v) => ({ subject: `طلب توظيف ${S(v, "ref")} من ${S(v, "name")}`, title: `${S(v, "name")} يتقدّم${S(v, "role") ? `: ${S(v, "role")}` : " (طلب تلقائي)"}`, lines: [`${S(v, "email")}${S(v, "cv") ? " · مع السيرة الذاتية" : ""}`], cta: "افتح الطلبات", path: "/admin?view=careers" }),
+    en: (v) => ({ subject: `Application ${S(v, "ref")} from ${S(v, "name")}`, title: `${S(v, "name")} applied${S(v, "role") ? `: ${S(v, "role")}` : " (open application)"}`, lines: [`${S(v, "email")}${S(v, "cv") ? " · CV attached" : ""}`], cta: "Open applications", path: "/admin?view=careers" }),
+  },
 } satisfies Record<string, Notice>;
 
 export type NoticeKind = keyof typeof NOTICES;

@@ -23,7 +23,7 @@ for (const locale of ["fr", "ar", "en"]) {
       test.setTimeout(120_000);
       await page.setViewportSize(size);
       const problems: string[] = [];
-      for (const view of ["today", "invoices", "sent", "pipeline", "showcases", "stories", "reviews", "site"]) {
+      for (const view of ["today", "invoices", "sent", "pipeline", "careers", "showcases", "stories", "reviews", "site"]) {
         await page.goto(`/${locale}/admin?view=${view}`, { waitUntil: "networkidle" });
         await page.locator(".xmain").first().waitFor();
         await page.waitForTimeout(1800);

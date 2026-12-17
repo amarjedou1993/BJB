@@ -343,6 +343,7 @@ logic += "\n" + open("tools/admin-live-stories.logic.js", encoding="utf-8").read
 logic += "\n" + open("tools/admin-live-shots.logic.js", encoding="utf-8").read()
 logic += "\n" + open("tools/admin-live-case.logic.js", encoding="utf-8").read()
 logic += "\n" + open("tools/admin-live-sent.logic.js", encoding="utf-8").read()
+logic += "\n" + open("tools/admin-live-careers.logic.js", encoding="utf-8").read()
 logic += "\n" + open("tools/admin-live-search.logic.js", encoding="utf-8").read()
 src = src[:end] + "\n" + logic.strip() + "\n" + src[end:]
 open("design/v13/AdminLive.dc.html", "w", encoding="utf-8").write(src)

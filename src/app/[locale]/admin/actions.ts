@@ -15,6 +15,7 @@ import { putFile, removeFile } from "@/lib/storage";
 import { MAX_STORIES, STORY_ICON_KEYS, STORY_SWATCHES } from "@/lib/story-look";
 import { SLUG_RE, slugify, studyOf } from "@/lib/study";
 import { shotsOf } from "@/lib/shots";
+import { jobSchema, keepUntil, pick as careerPick, slugify as careerSlug, STAGES } from "@/lib/careers";
 
 type Result = { ok: true; id?: string } | Bad | { ok: false; error: "auth" | "forbidden" | "gone" | "state" | "noai" | "slug" | "slugTaken" };
 
@@ -810,6 +811,176 @@ export async function retrySend(ids: string[]): Promise<Result> {
   const rows = await db.outbox.findMany({ where: { id: { in: p.data }, status: { in: ["failed", "bounced", "queued", "local"] } } });
   if (!rows.length) return { ok: false, error: "state" };
   for (const m of rows) await deliver({ ...m, attempts: 0 });
+  refresh();
+  return { ok: true };
+}
+
+/* ---------- Careers: roles and applications ---------- */
+
+const CAREERS_ROLE_EMPTY = { en: "", fr: "", ar: "" };
+
+/** A new role, as a draft at the end of the list. */
+export async function newJob(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const last = await db.jobPost.findFirst({ orderBy: { position: "desc" } });
+  const x = await db.jobPost.create({
+    data: { slug: `role-${Date.now().toString(36)}`, title: CAREERS_ROLE_EMPTY, summary: CAREERS_ROLE_EMPTY, tasks: CAREERS_ROLE_EMPTY, needs: CAREERS_ROLE_EMPTY, position: (last?.position ?? -1) + 1 },
+  });
+  refresh();
+  return { ok: true, id: x.id };
+}
+
+/** Saves a role's texts and details. An open role changes on the Careers page at once. */
+export async function saveJob(input: unknown): Promise<Result> {
+  const p = jobSchema.safeParse(input);
+  if (!p.success) return bad(p.error, input, "job");
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = p.data.id ? await db.jobPost.findUnique({ where: { id: p.data.id } }) : null;
+  if (!x) return gone;
+  const { id, ...data } = p.data;
+  let slug = x.slug;
+  if (slug.startsWith("role-")) {
+    const base = careerSlug(data.title.en || data.title.fr || data.title.ar);
+    slug = base;
+    for (let n = 2; await db.jobPost.findFirst({ where: { slug, NOT: { id } } }); n++) slug = `${base}-${n}`;
+  }
+  await db.jobPost.update({ where: { id }, data: { ...data, slug } });
+  if (x.status === "open") updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Opens a role (it appears on the Careers page and the footer links there), closes it, or takes it back to draft. */
+export async function setJobStatus(input: { id: string; status: "draft" | "open" | "closed" }): Promise<Result> {
+  const p = z.object({ id: z.string().min(1), status: z.enum(["draft", "open", "closed"]) }).safeParse(input);
+  if (!p.success) return bad(p.error, input, "job");
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.jobPost.findUnique({ where: { id: p.data.id } });
+  if (!x) return gone;
+  if (p.data.status === "open") {
+    const ok = jobSchema.safeParse({ ...x, id: x.id });
+    if (!ok.success) return bad(ok.error, x, "job");
+  }
+  const now = new Date();
+  await db.jobPost.update({
+    where: { id: x.id },
+    data: { status: p.data.status, ...(p.data.status === "open" ? { openedAt: now, closedAt: null } : p.data.status === "closed" ? { closedAt: now } : {}) },
+  });
+  updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Moves a role one place up or down; the Careers page lists them in this order. */
+export async function moveJob(input: { id: string; move: -1 | 1 }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const all = await db.jobPost.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
+  const i = all.findIndex((x) => x.id === String(input?.id ?? ""));
+  const j = i + (input?.move === -1 ? -1 : 1);
+  if (i < 0 || j < 0 || j >= all.length) return { ok: false, error: "state" };
+  [all[i], all[j]] = [all[j], all[i]];
+  await db.$transaction(all.map((x, n) => db.jobPost.update({ where: { id: x.id }, data: { position: n } })));
+  updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Deletes a role. Its applications stay, as open applications. */
+export async function deleteJob(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const x = await db.jobPost.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return gone;
+  await db.jobPost.delete({ where: { id: x.id } });
+  if (x.status === "open") updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Fills the languages left empty in a role with BJB AI. */
+export async function translateJob(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  if (!hasAi()) return { ok: false, error: "noai" };
+  const x = await db.jobPost.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!x) return gone;
+  const keys = ["title", "summary", "tasks", "needs"] as const;
+  const out = await fillTranslations(keys.map((k) => x[k] as Tr), "These describe one job opening at BJB, a software studio in Nouakchott. Item 1 is the job title, item 2 a one or two line summary, item 3 the tasks (one per line), item 4 what we look for (one per line). Keep one item per line in items 3 and 4.");
+  if (!out) return { ok: false, error: "noai" };
+  await db.jobPost.update({ where: { id: x.id }, data: Object.fromEntries(keys.map((k, i) => [k, out[i]])) });
+  if (x.status === "open") updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Moves an application to another stage. Moving it renews how long it is kept. */
+export async function setStage(input: { id: string; stage: string }): Promise<Result> {
+  const p = z.object({ id: z.string().min(1), stage: z.enum(STAGES) }).safeParse(input);
+  if (!p.success) return bad(p.error, input, "apply");
+  const v = await team();
+  if (isResult(v)) return v;
+  const a = await db.application.findUnique({ where: { id: p.data.id } });
+  if (!a) return gone;
+  const now = new Date();
+  await db.application.update({ where: { id: a.id }, data: { stage: p.data.stage, stageAt: now, keepUntil: keepUntil(now) } });
+  refresh();
+  return { ok: true };
+}
+
+/** Adds a private note to an application; only the team sees it. */
+export async function noteApplication(input: { id: string; text: string }): Promise<Result> {
+  const p = z.object({ id: z.string().min(1), text: z.string().trim().min(1).max(2000) }).safeParse(input);
+  if (!p.success) return bad(p.error, input, "note");
+  const v = await team();
+  if (isResult(v)) return v;
+  const a = await db.application.findUnique({ where: { id: p.data.id } });
+  if (!a) return gone;
+  const notes = [...(Array.isArray(a.notes) ? (a.notes as object[]) : []), { by: v.name, at: new Date().toISOString(), t: p.data.text }];
+  await db.application.update({ where: { id: a.id }, data: { notes } });
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * Writes to an applicant in their language: an interview invitation, a "not retained" answer or a
+ * plain message. Inviting moves them to Interview; declining moves them to Not retained.
+ */
+export async function replyApplicant(input: { id: string; kind: string; text?: string }): Promise<Result> {
+  const p = z.object({ id: z.string().min(1), kind: z.enum(["interview", "declined", "message"]), text: z.string().trim().max(3000).optional().default("") })
+    .refine((x) => x.kind === "declined" || x.text.length > 0, { path: ["text"], message: "missing" })
+    .safeParse(input);
+  if (!p.success) return bad(p.error, input, "applyReply");
+  const v = await team();
+  if (isResult(v)) return v;
+  const a = await db.application.findUnique({ where: { id: p.data.id }, include: { job: true } });
+  if (!a) return gone;
+  const l = asLocale(a.locale);
+  const kind = p.data.kind;
+  await sendNotice({
+    to: a.email, kind: kind === "interview" ? "apply.interview" : kind === "declined" ? "apply.declined" : "apply.message", locale: l,
+    vars: { ref: a.ref, first: a.name.split(/\s+/)[0], role: a.job ? careerPick(a.job.title as Tr, l) : "" },
+    quote: p.data.text || undefined, by: p.data.text ? `${v.name} · BJB` : undefined,
+  });
+  const now = new Date();
+  const replies = [...(Array.isArray(a.replies) ? (a.replies as object[]) : []), { by: v.name, at: now.toISOString(), kind, t: p.data.text }];
+  const stage = kind === "interview" ? "interview" : kind === "declined" ? "declined" : a.stage;
+  await db.application.update({ where: { id: a.id }, data: { replies, stage, ...(stage !== a.stage ? { stageAt: now } : {}), keepUntil: keepUntil(now) } });
+  refresh();
+  return { ok: true };
+}
+
+/** Deletes an application and its CV now, for example when the person asks. */
+export async function deleteApplication(input: { id: string }): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const a = await db.application.findUnique({ where: { id: String(input?.id ?? "") } });
+  if (!a) return gone;
+  if (a.cvKey) await removeFile(a.cvKey).catch(() => {});
+  await db.application.delete({ where: { id: a.id } });
   refresh();
   return { ok: true };
 }
