@@ -40,7 +40,18 @@ const pick = (t: { en: string; fr: string; ar: string }, l: Lang) => (t[l] || t.
 export function workCard(x: PublicSite["showcases"][number], l: Lang) {
   const cat = CATS[x.category] ?? CATS[0];
   const art = ARTS.find((a) => a[0] === x.art) ?? ARTS[1];
-  return { id: x.id, client: x.client, line: pick(x.title, l), out: pick(x.outcome, l), k1: cat[0], k2: art[1], cats: [cat[1]], type: art[0], bg: (SWATCHES[x.swatch] ?? SWATCHES[0])[1] };
+  return { id: x.id, client: x.client, line: pick(x.title, l), out: pick(x.outcome, l), k1: cat[0], k2: art[1], cats: [cat[1]], type: art[0], bg: (SWATCHES[x.swatch] ?? SWATCHES[0])[1], shots: x.shots ?? [] };
+}
+
+/** The real screens of a showcase, as the browser and phone frames of its card play them:
+ * each screen shows for eight seconds (a long one scrolls slowly), then the next fades in. */
+function framesOf(w: ReturnType<typeof workCard>) {
+  const play = (list: typeof w.shots) =>
+    list.map((sh, i) => ({ src: sh.src, alt: `${w.client}: ${w.line}`.slice(0, 160), anim: list.length > 1 ? `wkf${Math.min(list.length, 8)}` : "none", dl: `${i * 8}s`, t: `${list.length * 8}s` }));
+  const webShots = play(w.shots.filter((x) => x.kind === "web").slice(0, 8));
+  const phoneShots = play(w.shots.filter((x) => x.kind === "phone").slice(0, 8));
+  const hasShots = webShots.length + phoneShots.length > 0;
+  return { hasShots, hasWeb: webShots.length > 0, hasPhone: phoneShots.length > 0, webShots, phoneShots, devCls: webShots.length && phoneShots.length ? "both" : "" };
 }
 
 /** Repeats a short list until it fills a marquee row, then doubles it for the loop. */
@@ -50,6 +61,9 @@ function row<T>(list: T[], min = 5) {
   while (out.length < min) out.push(...list);
   return out.concat(out);
 }
+
+const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const NO_WORK: Record<Lang, string> = { en: "No project matches “{q}”", fr: "Aucun projet ne correspond à « {q} »", ar: "لا يوجد مشروع يطابق «{q}»" };
 
 const WATCH: Record<Lang, string> = { en: "Watch {n}’s story", fr: "Voir l’histoire de {n}", ar: "شاهد قصة {n}" };
 const AVG: Record<Lang, [string, string, string]> = {
@@ -160,11 +174,24 @@ export function patchPublic(name: string, v: Vals, self: Self | undefined, site:
   // work cards: the home page shows the first three, the other pages filter by category
   if (Array.isArray(v.works)) {
     const filt = String(self?.state?.filt ?? "all");
-    const list = name === "main" ? cards.slice(0, 3) : cards.filter((w) => filt === "all" || w.cats.includes(filt));
+    // the Work page search: every word typed must appear in the client, the line, the outcome or the kind
+    const wq = String(self?.state?.wq ?? "");
+    const words = fold(wq).split(/\s+/).filter(Boolean);
+    const hit = (w: (typeof cards)[number]) => words.every((x) => fold([w.client, w.line, w.out, w.k1, w.k2].join(" ")).includes(x));
+    const list = name === "main" ? cards.slice(0, 3) : cards.filter((w) => (filt === "all" || w.cats.includes(filt)) && hit(w));
+    if (name !== "main" && self?.setState) {
+      v.wq = wq;
+      v.onWq = (e: { target: { value: string } }) => self.setState!({ wq: e.target.value });
+      v.wqClear = () => self.setState!({ wq: "", filt: "all" });
+      v.wqOn = wq.length > 0;
+      v.noWorks = list.length === 0;
+      v.noWorksT = NO_WORK[l].replace("{q}", wq.trim());
+    }
     const even = list.length % 2 === 0;
     v.works = list.map((w, i) => {
       const full = i === 0 || (even && i === list.length - 1);
-      return { ...w, span: full ? "1 / -1" : "auto", h: full ? "600px" : "460px", dl: (i * 0.06).toFixed(2) + "s", isMap: w.type === "map", isLearn: w.type === "learn", isChat: w.type === "chat", isEnergy: w.type === "energy", isHealth: w.type === "health", isDs: w.type === "ds" };
+      const fr = framesOf(w), art = (t: string) => !fr.hasShots && w.type === t;
+      return { ...w, ...fr, span: full ? "1 / -1" : "auto", h: full ? "600px" : "460px", dl: (i * 0.06).toFixed(2) + "s", isMap: art("map"), isLearn: art("learn"), isChat: art("chat"), isEnergy: art("energy"), isHealth: art("health"), isDs: art("ds") };
     });
     if ("worksN" in v) v.worksN = list.length === 1 ? N_PROJECTS[l][0] : N_PROJECTS[l][1].replace("{n}", String(list.length));
   }

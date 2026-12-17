@@ -173,7 +173,7 @@ DASH_CSS = r"""
 @media (max-width:1366px){.xpp2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1180px){.xfbk{grid-template-columns:minmax(0,1fr)!important}}
 """
-rep('</style>\n</helmet>', DASH_CSS + '</style>\n</helmet>')
+rep('</style>\n</helmet>', DASH_CSS + open('tools/search-panel.css', encoding='utf-8').read().split('\n', 1)[1] + '</style>\n</helmet>')
 
 rep('<div class="fade" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr;', '<div class="fade xfbk" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr;')
 rep('<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}"', '<div class="xasp" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><sc-for list="{{aspects}}"')
@@ -184,7 +184,20 @@ rep('.xrgd{stroke-dasharray:90 132;animation:none}', '.xrgd{stroke-dasharray:var
 rep('<div class="pg" dir="ltr" lang="en">', '<div class="pg" dir="{{dir}}" lang="{{lang}}">')
 rep('<button class="xproj" aria-label="Switch project">', '<button class="xproj" aria-label="Switch project" onClick="{{nextProject}}">')
 rep('<span><b>Fleetline</b><small>Driver dispatch app</small></span>', '<span><b>{{P.client}}</b><small>{{P.title}}</small></span>')
-rep('<input placeholder="Search" aria-label="Search your project">', '<input placeholder="Search" aria-label="Search your project" value="{{q}}" onChange="{{onQ}}" type="search">')
+# search: the field opens a results panel (tools/client-live-search.logic.js)
+rep('<kbd>⌘K</kbd>', '<kbd aria-hidden="true">/</kbd>')
+rep('<input placeholder="Search" aria-label="Search your project">', '<input placeholder="Search" aria-label="Search your project" type="search" role="combobox" aria-expanded="{{gOn}}" aria-controls="xgs-list" aria-autocomplete="list" aria-activedescendant="{{gAct}}" autocomplete="off" value="{{gq}}" onChange="{{onGq}}" onFocus="{{onGFocus}}" onBlur="{{onGBlur}}" onKeyDown="{{onGKey}}">')
+rep('<aside class="xsb" aria-label="Client space">',
+    '<sc-if value="{{gOn}}" hint-placeholder-val="{{ false }}"><div class="xgs" style="top: {{gTop}}px; inset-inline-start: {{gLeft}}px" onMouseDown="{{gKeep}}">'
+    '<div class="xgsl" id="xgs-list" role="listbox" aria-label="Search results">'
+    '<sc-for list="{{gGroups}}" as="gg" hint-placeholder-count="2"><div class="xgsg" role="group" aria-label="{{gg.t}}"><small>{{gg.t}}</small>'
+    '<sc-for list="{{gg.items}}" as="gi" hint-placeholder-count="3"><button type="button" tabindex="-1" class="xgsi {{gi.cls}}" id="{{gi.id}}" role="option" aria-selected="{{gi.on}}" onClick="{{gi.run}}" onMouseMove="{{gi.hover}}">'
+    '<i style="background: {{gi.bg}}; color: {{gi.fg}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{gi.ic}}"></path></svg></i>'
+    '<span><b><bdi>{{gi.t1}}<mark>{{gi.t2}}</mark>{{gi.t3}}</bdi></b><small><bdi>{{gi.sub}}</bdi></small></span><kbd aria-hidden="true">↵</kbd></button></sc-for></div></sc-for>'
+    '<sc-if value="{{gNone}}" hint-placeholder-val="{{ false }}"><div class="xgsnone"><b>{{gNoneT}}</b>Try a file name, an invoice number or a word from a message.</div></sc-if>'
+    '</div>'
+    '<div class="xgsft" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>to move</span><span><kbd>↵</kbd>to open</span><span><kbd>esc</kbd>to close</span><span><kbd>/</kbd>to search from anywhere</span></div>'
+    '</div></sc-if>\n<aside class="xsb" aria-label="Client space">')
 rep('<span class="xgl">Fleetline</span>', '<span class="xgl">{{P.client}}</span>')
 # no inbox folders in the sidebar (Pour vous, Design, Versions, Facturation, IA): they only filter
 # the inbox, which is already in the sidebar (Amar, 16 Dec)
@@ -334,7 +347,7 @@ rep('<span class="mut" style="font-size: 12.5px">Sample client and review</span>
 # ---------------------------------------------------------------- logic
 start = src.index("const area = (vals, w, h, pad) => {")
 end = src.index("</script>", start)
-logic = open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/client-live.logic.js", encoding="utf-8").read()
+logic = open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/client-live.logic.js", encoding="utf-8").read() + "\n" + open("tools/client-live-search.logic.js", encoding="utf-8").read()
 src = src[:start] + logic.strip() + "\n" + src[end:]
 open("design/v13/ClientLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")

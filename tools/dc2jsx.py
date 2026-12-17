@@ -106,7 +106,7 @@ section{padding-top:56px!important;padding-bottom:56px!important}
 img,svg,video{max-width:100%}
 [style*="width: 5"],[style*="width: 6"],[style*="width: 7"],[style*="width: 8"],[style*="width: 9"]{max-width:100%}
 [style*="min-width"]{min-width:0!important}
-[style*="height: 6"],[style*="height: 5"],[style*="height: 7"]{height:auto!important}
+:is([style*="height: 6"],[style*="height: 5"],[style*="height: 7"]):not(input){height:auto!important}
 .svc{flex-direction:column;height:auto}
 .pnl{flex:none!important;height:78px;width:100%}
 .pnl.on{height:auto}
@@ -209,7 +209,7 @@ ATTRCASE = {a.lower(): a for a in [
     "inputMode", "enterKeyHint", "colSpan", "rowSpan", "contentEditable", "crossOrigin", "dateTime", "encType",
     "noValidate", "srcSet", "allowFullScreen", "playsInline", "autoPlay", "onClick", "onChange", "onSubmit",
     "onInput", "onMouseMove", "onMouseLeave", "onMouseEnter", "onAnimationEnd", "onKeyDown", "onFocus", "onBlur",
-    "onScroll", "onPointerDown", "onPointerUp", "onTransitionEnd", "accessKey", "formNoValidate", "hrefLang",
+    "onScroll", "onMouseDown", "onPointerDown", "onPointerUp", "onTransitionEnd", "accessKey", "formNoValidate", "hrefLang",
     "itemProp", "useMap", "fetchPriority", "popoverTarget", "onDragOver", "onDragLeave", "onDragEnter", "onDrop"]}
 SPECIAL = {"class": "className", "for": "htmlFor", "xlink:href": "xlinkHref", "xml:space": "xmlSpace",
            "xmlns:xlink": "xmlnsXlink", "http-equiv": "httpEquiv", "accept-charset": "acceptCharset"}
@@ -416,6 +416,12 @@ class Gen:
         jtag = TAGCASE.get(tag, tag)
         if jtag == "a":
             jtag = "L"
+        # BJB's own dropdown and date field replace the browser's (src/components/ui/pick.tsx)
+        if tag == "select":
+            jtag = "Pick"
+        if tag == "input" and (dict(n.attrs).get("type") or "") == "date":
+            n.attrs = [(k, v) for k, v in n.attrs if k != "type"]
+            jtag = "DatePick"
         if tag == "textarea":
             txt = "".join(k for k in n.kids if isinstance(k, str))
             at = self.attrs(n)
@@ -507,6 +513,7 @@ def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=F
             '"use client";',
             'import * as React from "react";',
             'import { DCLogic, H, L, LogoMark, idT } from "../runtime";',
+            'import { DatePick, Pick } from "@/components/ui/pick";',
             ]
     for name in sorted(set(imports)):
         code.append('import %s from "./%s";' % (name, kebab(name)))

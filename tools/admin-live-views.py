@@ -121,7 +121,7 @@ LEAD = SHEET('leadOn', 'Lead', '<span class="mut" style="font-size: 14px; line-h
     '<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><label class="xfld">Notes<textarea value="{{ls.idea}}" onChange="{{ls.onIdea}}" placeholder="What they told you, in a few lines." maxlength="2000"></textarea></label></sc-if>\n'
     '<div class="xrow2"><label class="xfld">Value (MRU)<input inputmode="numeric" value="{{ls.value}}" onChange="{{ls.onValue}}" placeholder="600000" maxlength="13"></label>'
     '<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><label class="xfld">Came from<select value="{{ls.source}}" onChange="{{ls.onSource}}"><sc-for list="{{ls.sources}}" as="so" hint-placeholder-count="5"><option value="{{so.k}}">{{so.t}}</option></sc-for></select></label></sc-if></div>\n'
-    '<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><div class="xrow2"><label class="xfld">Stage<select value="{{ls.status}}" onChange="{{ls.onStatus}}"><sc-for list="{{ls.stages}}" as="sg" hint-placeholder-count="4"><option value="{{sg.k}}">{{sg.t}}</option></sc-for></select></label><label class="xfld">Write to them in<select value="{{ls.replyIn}}" onChange="{{ls.onReplyIn}}"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></label></div></sc-if>\n'
+    '<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><div class="xrow2"><label class="xfld">Stage<select value="{{ls.status}}" onChange="{{ls.onStatus}}"><sc-for list="{{ls.stages}}" as="sg" hint-placeholder-count="4"><option value="{{sg.k}}" data-dot="{{sg.dot}}">{{sg.t}}</option></sc-for></select></label><label class="xfld">Write to them in<select value="{{ls.replyIn}}" onChange="{{ls.onReplyIn}}"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></label></div></sc-if>\n'
     + FOOT('ls.send', 'busySh', '{{ls.btn}}'))
 SPACE = SHEET('spaceOn', 'Open the client space', '<span class="mut" style="font-size: 14px; line-height: 1.5">The client gets an email with a sign-in link. Their project, a welcome message and your team are ready when they arrive.</span>\n'
     '<div class="xrow2"><label class="xfld">Name<input value="{{cs.name}}" onChange="{{cs.onName}}" maxlength="80"></label><label class="xfld">Email<input type="email" value="{{cs.email}}" onChange="{{cs.onEmail}}" placeholder="name@company.mr" maxlength="120"></label></div>\n'
@@ -215,3 +215,5 @@ rep('<em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">
 rep('</aside>\n</div>\n</sc-if>', '</div></aside></sc-if>\n</div>\n</sc-if>')
 rep('<b>{{deal.fit}} / 100</b>', '<b><bdi dir="ltr">{{deal.fit}} / 100</bdi></b>')
 exec(open("tools/admin-live-stories.py", encoding="utf-8").read())
+exec(open("tools/admin-live-shots.py", encoding="utf-8").read())
+exec(open("tools/admin-live-search.py", encoding="utf-8").read())

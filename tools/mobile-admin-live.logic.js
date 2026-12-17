@@ -133,7 +133,7 @@ class Component extends SampleMobileAdmin {
       showBack: s.tab === 'lead' && !!s.sel, back: set({ tab: 'inbox', sel: '' }),
       isToday: s.tab === 'today', isInbox: s.tab === 'inbox', isLead: s.tab === 'lead', isMore: s.tab === 'more',
       searchOn: s.searchOn, q: s.q, onQ: (e) => this.setState({ q: e.target.value, tab: 'inbox' }),
-      toggleSearch: () => { this.setState({ searchOn: !s.searchOn, tab: 'inbox', q: s.searchOn ? '' : s.q }); if (!s.searchOn) setTimeout(() => { const el = document.getElementById('m-q'); if (el) el.focus(); }, 50); },
+      toggleSearch: () => { this.setState({ searchOn: !s.searchOn, tab: 'inbox', q: s.searchOn ? '' : s.q }); if (!s.searchOn) setTimeout(() => { const el = [...document.querySelectorAll('[id$="m-q"]')].find((y) => y.offsetParent); if (el) el.focus(); }, 50); },
       hero: { lbl: tf('Invoiced in {m}', { m: this.date(d.now, { month: 'long' }) }), total: this.money(thisM), delta: delta === null ? tx('First month with invoices') : tf('{s}{d}% vs last month', { s: delta > 0 ? '+' : '', d: delta }), dc: delta !== null && delta < 0 ? '#F5A08C' : '#A8D9BE' },
       bars: months.map((mo, i) => { const h = (mo.inv / mmax) * 60; return { x: i * 25 + 2, y: 64 - h, h, c: i === m ? '#EF3B42' : 'rgba(201,200,228,.45)' }; }),
       kpis: [[tx('Active'), String(active.length), tf('{n} at risk', { n: active.filter((p) => p.health === 'risk').length }), '#C9C8E4'], [tx('Leads'), String((d.stats && d.stats.leads30) || 0), tx('last 30 days'), '#C9C8E4'], [tx('Unpaid'), this.kMoney(open.reduce((a, i) => a + i.amount - (i.paidPart || 0), 0)), late.length ? tf('{n} late', { n: late.length }) : tx('Nothing late'), late.length ? '#F5A08C' : '#A8D9BE']].map(([l, v, dd, c]) => ({ l, v, d: dd, c })),

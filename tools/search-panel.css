@@ -1,0 +1,26 @@
+/* the search results panel of the studio and the client space (tools/admin-live-search.py, tools/make-client-live.py) */
+.xgs{position:fixed;z-index:70;width:min(480px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;border:1px solid #E6E6EF;box-shadow:0 34px 80px -28px rgba(20,19,46,.5),0 6px 18px -6px rgba(20,19,46,.14);overflow:hidden;color:#0E1512;animation:xgsin .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xgsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.xgsl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:#CFCEDD transparent}
+.xgsl>*{flex-shrink:0}
+.xgsg{padding:4px 0 6px}
+.xgsg>small{display:block;padding:8px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A89A6}
+.xgsi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:none;border-radius:12px;background:transparent;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.xgsi.on{background:#F1F1F8}
+.xgsi>i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.xgsi>i svg{width:16px;height:16px}
+.xgsi>span{flex:1;min-width:0}
+.xgsi b{display:block;font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.xgsi b mark:empty{display:none}
+.xgsi b mark{background:#FDECC8;color:inherit;border-radius:4px;padding:0 1px}
+.xgsi small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;color:#6B6A85;margin-top:2px;line-height:1.35}
+.xgsi kbd{flex:none;font:inherit;font-size:11px;font-weight:700;color:#8A89A6;border:1px solid #E6E6EF;border-radius:6px;padding:2px 6px;opacity:0}
+.xgsi.on kbd{opacity:1}
+.xgsnone{padding:28px 18px;text-align:center;color:#6B6A85;font-size:14px}
+.xgsnone b{display:block;color:#14132E;font-size:15px;margin-bottom:4px}
+.xgsft{flex:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 16px;border-top:1px solid #EEEEF3;background:#FAFAFC;font-size:12px;color:#6B6A85}
+.xgsft kbd{font:inherit;font-size:11px;font-weight:700;color:#29275F;background:#FFFFFF;border:1px solid #E1E0EC;border-radius:6px;padding:1px 6px;margin-inline-end:4px}
+.xsearch kbd{font:inherit;font-size:11px;font-weight:700;color:#8F8EAA;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:1px 6px;flex:none}
+.xsearch input::-webkit-search-cancel-button{display:none}
+.xqchip{display:flex;align-items:center;gap:8px;margin:0 18px 10px;padding:6px 8px 6px 12px;border-radius:999px;background:#EEEEF6;color:#29275F;font-size:13px;font-weight:600;align-self:flex-start;width:max-content;max-width:calc(100% - 36px)}
+.xqchip button{border:none;background:#FFFFFF;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;color:#29275F;flex:none}

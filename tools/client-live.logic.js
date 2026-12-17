@@ -31,7 +31,7 @@ const PAY_C = { paid: '#0D7A50', checking: '#0E5A8A', due: '#8A5E00', rejected: 
 const INV_C = { due: ['#FBF1DA', '#8A5E00', 'DUE', '#C27A00'], checking: ['#E6F1F7', '#0E5A8A', 'CHECKING', '#0E5A8A'], paid: ['#E4F4EC', '#0A5E3E', 'PAID', '#0D7A50'], rejected: ['#FDECEC', '#B4462F', 'REJECTED', '#B4462F'] };
 const HEALTH_C = { ok: ['#E4F4EC', '#0A5E3E'], wait: ['#FBF1DA', '#8A5E00'], risk: ['#FDECEC', '#B4462F'] };
 
-class Component extends LiveBase {
+class ClientMain extends LiveBase {
   constructor(p) {
     super(p);
     const d = p.data || {};

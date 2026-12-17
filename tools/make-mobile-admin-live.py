@@ -18,8 +18,9 @@ def rep(old, new, count=1):
 
 
 # header: search filters the inbox
+rep('</style>', '.mq:focus{outline:none;border-color:rgba(255,255,255,.5)!important;box-shadow:0 0 0 4px rgba(255,255,255,.1)}\n.mq::-webkit-search-cancel-button{display:none}\n.mq::placeholder{color:rgba(255,255,255,.5)}\n</style>')
 rep('<button class="ib" aria-label="Search">', '<button class="ib" aria-label="Search" onClick="{{toggleSearch}}" aria-expanded="{{searchOn}}">')
-rep('</header>\n', '</header>\n<sc-if value="{{searchOn}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 12px 10px"><input id="m-q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search clients, leads, invoices" aria-label="Search" style="width: 100%; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #FFFFFF; padding: 0 14px; font-size: 15px"></div></sc-if>\n', 1)
+rep('</header>\n', '</header>\n<sc-if value="{{searchOn}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 12px 10px"><input id="m-q" class="mq" type="search" autocomplete="off" value="{{q}}" onChange="{{onQ}}" placeholder="Search clients, leads, invoices" aria-label="Search" style="width: 100%; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #FFFFFF; padding: 0 14px; font-size: 15px"></div></sc-if>\n', 1)
 
 # today
 rep('Invoiced in December · sample</span>', '{{hero.lbl}}</span>')

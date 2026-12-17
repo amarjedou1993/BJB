@@ -1,4 +1,5 @@
 import "server-only";
+import { shotsOf } from "@/lib/shots";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { MAX_STORIES } from "@/lib/story-look";
@@ -10,7 +11,7 @@ import { MAX_STORIES } from "@/lib/story-look";
  */
 export type Tr = { en: string; fr: string; ar: string };
 export type PublicSite = {
-  showcases: Array<{ id: string; client: string; category: number; swatch: number; art: string; title: Tr; outcome: Tr }>;
+  showcases: Array<{ id: string; client: string; category: number; swatch: number; art: string; title: Tr; outcome: Tr; shots: Array<{ src: string; kind: "web" | "phone"; w: number; h: number }> }>;
   logos: Array<{ id: string; name: string; path: string; fill: string; file: boolean }>;
   stats: Array<{ v: string; l: Tr }>;
   reviews: Array<{ id: string; q: string; n: string; role: string; company: string; a: number; stars: number; featured: boolean }>;
@@ -37,7 +38,7 @@ export async function getPublicSite(): Promise<PublicSite | null> {
     ]);
     const content = (published?.content ?? null) as { logos?: PublicSite["logos"]; stats?: PublicSite["stats"] } | null;
     return {
-      showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr })),
+      showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr, shots: shotsOf(x.shots).map((sh, n) => ({ src: `/api/site/showcase/${x.id}/shot/${n}?k=${sh.key.slice(-8)}`, kind: sh.kind, w: sh.w, h: sh.h })) })),
       logos: content?.logos ?? [],
       stats: content?.stats ?? [],
       stories: stories.map((x) => ({

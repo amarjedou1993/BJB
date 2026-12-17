@@ -10,6 +10,7 @@ import "@fontsource/tajawal/arabic-500.css";
 import "@fontsource/tajawal/arabic-700.css";
 import "@fontsource/tajawal/arabic-800.css";
 import "../globals.css";
+import "@/components/ui/pick.css";
 import { ServiceWorker } from "@/components/service-worker";
 import { SiteProvider } from "@/components/v13/site-context";
 import { getPublicSite } from "@/lib/site-content";

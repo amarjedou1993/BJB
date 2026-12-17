@@ -112,7 +112,12 @@ test("the team bills a milestone with a new invoice", async ({ page }) => {
   await page.getByRole("button", { name: "New invoice" }).first().click();
   const sheet = page.getByRole("dialog", { name: "New invoice" });
   const projectId = await e2eProjectId();
-  await sheet.locator("select").first().selectOption(projectId);
+  const projectName = (await one<{ n: string }>(
+    `select c.name || ' · ' || p.title as n from "Project" p join "Client" c on c.id = p."clientId" where p.id = $1`, [projectId]))!.n;
+  // BJB's own dropdown: it opens a list of options, and the current one is ticked
+  await sheet.getByRole("combobox", { name: "Project" }).click();
+  await page.getByRole("option", { name: projectName, exact: true }).click();
+  await expect(sheet.getByRole("combobox", { name: "Project" })).toHaveText(projectName);
   await sheet.getByLabel("Title").fill(title);
   await sheet.getByLabel("Amount (MRU)").fill("12000");
   await sheet.getByRole("button", { name: "Send the invoice" }).click();
