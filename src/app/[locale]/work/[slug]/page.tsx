@@ -40,15 +40,21 @@ async function Draft({ slug }: { slug: string }) {
   return <CaseBoard cs={publicShowcase(x)} />;
 }
 
-export default async function Page({ params }: P) {
+/** The page reads its address inside Suspense, so every case study link shares one prefetched
+ *  shell (unknown addresses and drafts for visitors are already a 404 from the proxy). */
+export default function Page({ params }: P) {
+  return (
+    <Suspense fallback={null}>
+      <CaseStudy params={params} />
+    </Suspense>
+  );
+}
+
+async function CaseStudy({ params }: { params: P["params"] }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const x = (await getPublicSite())?.showcases.find((s) => s.slug === slug);
   if (x) return <CaseBoard cs={x} />;
   if (!(await showcaseSlugs()).includes(slug)) notFound();
-  return (
-    <Suspense fallback={null}>
-      <Draft slug={slug} />
-    </Suspense>
-  );
+  return <Draft slug={slug} />;
 }
