@@ -27,6 +27,13 @@ export function useBoard(name = "") {
           pick: () => router.replace(pathname, { locale: ORDER[i], scroll: false }),
         }));
       }
+      // a board whose language buttons were drawn fixed (the case study) gets them here
+      if (!v.langs) {
+        v.langs = ORDER.map((k, i) => ({
+          t: ["EN", "FR", "ع"][i], on: locale === k, cls: locale === k ? "on" : "",
+          pick: () => router.replace(pathname, { locale: k, scroll: false }),
+        }));
+      }
       return patchPublic(name, v, self, site, locale);
     },
     [router, pathname, name, site, locale],

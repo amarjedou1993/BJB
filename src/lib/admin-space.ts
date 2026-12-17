@@ -1,5 +1,6 @@
 import "server-only";
 import { MAX_SHOTS, SHOT_MAX, SHOT_TYPES, shotsOf } from "@/lib/shots";
+import { studyOf } from "@/lib/study";
 import { db } from "./db";
 import { hasAi } from "./ai";
 import type { Viewer } from "./access";
@@ -220,7 +221,7 @@ export async function loadAdminSpace(viewer: Viewer) {
     reviews: rvs,
     threads: ths,
     requests: rqs,
-    showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr, published: x.published, shots: shotsOf(x.shots).map((sh, n) => ({ src: `/api/site/showcase/${x.id}/shot/${n}?k=${sh.key.slice(-8)}`, kind: sh.kind, w: sh.w, h: sh.h })), position: x.position, updatedAt: iso(x.updatedAt)! })),
+    showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr, published: x.published, slug: x.slug ?? "", study: studyOf(x.study), shots: shotsOf(x.shots).map((sh, n) => ({ src: `/api/site/showcase/${x.id}/shot/${n}?k=${sh.key.slice(-8)}`, kind: sh.kind, w: sh.w, h: sh.h })), position: x.position, updatedAt: iso(x.updatedAt)! })),
     stories: stories.map((x) => ({
       id: x.id, name: x.name, company: x.company, avatar: x.avatar, swatch: x.swatch, icon: x.icon,
       role: x.role as Tr, quote: x.quote as Tr, statLabel: x.statLabel as Tr, statValue: x.statValue as Tr,

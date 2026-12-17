@@ -12,6 +12,7 @@
  * (git ignores it). Running the seed again keeps what already exists; `SEED_RESET=1` rebuilds the
  * two sample projects from scratch (what clients did in them is lost).
  */
+import { sampleStudy, slugify } from "../src/lib/study";
 import "dotenv/config";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -411,6 +412,15 @@ async function seedSite() {
       await db.showcase.create({ data: { client, category, swatch, art, published, position: i, title: { en: en[0], fr: f[0], ar: a[0] }, outcome: { en: en[1], fr: f[1], ar: a[1] } } });
     }
   }
+  // case study pages: an address for every showcase, and the mockup's case study on the Fleetline sample
+  for (const x of await db.showcase.findMany({ where: { slug: null } })) {
+    const base = slugify(x.client) || "project";
+    let slug = base, n = 2;
+    while (await db.showcase.findUnique({ where: { slug } })) slug = `${base}-${n++}`;
+    await db.showcase.update({ where: { id: x.id }, data: { slug } });
+  }
+  const fleet = await db.showcase.findFirst({ where: { client: "Fleetline" } });
+  if (fleet && !Object.keys((fleet.study ?? {}) as object).length) await db.showcase.update({ where: { id: fleet.id }, data: { study: sampleStudy(tr) } });
   if (!(await db.siteLogo.count())) {
     const LOGOS: Array<[string, string, string, boolean]> = [
       ["Fleetline", "M6 28 L20 10 L34 28 Z M13 28 L20 19 L27 28", "none", true],

@@ -9,9 +9,10 @@ import { notifyClient, sendWhatsApp } from "@/lib/notify";
 import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
 import { putFile, removeFile } from "@/lib/storage";
 import { MAX_STORIES, STORY_ICON_KEYS, STORY_SWATCHES } from "@/lib/story-look";
+import { SLUG_RE, slugify, studyOf } from "@/lib/study";
 import { shotsOf } from "@/lib/shots";
 
-type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" };
+type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" | "slug" | "slugTaken" };
 
 /** Every studio action is for the BJB team only. */
 async function team(): Promise<Viewer | Result> {
@@ -430,9 +431,20 @@ export async function newShowcase(): Promise<Result> {
   const v = await team();
   if (isResult(v)) return v;
   const last = await db.showcase.findFirst({ orderBy: { position: "desc" } });
-  const x = await db.showcase.create({ data: { client: "New client", category: 0, swatch: 0, art: "learn", title: { en: "", fr: "", ar: "" }, outcome: { en: "", fr: "", ar: "" }, published: false, position: (last?.position ?? -1) + 1 } });
+  const x = await db.showcase.create({ data: { client: "New client", slug: await freeSlug("new-client"), category: 0, swatch: 0, art: "learn", title: { en: "", fr: "", ar: "" }, outcome: { en: "", fr: "", ar: "" }, published: false, position: (last?.position ?? -1) + 1 } });
+  updateTag("site");
   refresh();
   return { ok: true, id: x.id };
+}
+
+/** An address no other showcase uses: base, base-2, base-3… */
+async function freeSlug(base: string, except = "") {
+  const b = slugify(base) || "project";
+  for (let n = 1; ; n++) {
+    const slug = n === 1 ? b : `${b.slice(0, 56)}-${n}`;
+    const y = await db.showcase.findUnique({ where: { slug } });
+    if (!y || y.id === except) return slug;
+  }
 }
 
 const ARTS = ["map", "learn", "chat", "energy", "health", "ds"] as const;
@@ -445,6 +457,8 @@ const showcaseSchema = z.object({
   title: trS.optional(),
   outcome: trS.optional(),
   published: z.boolean().optional(),
+  slug: z.string().trim().toLowerCase().max(60).optional(),
+  study: z.unknown().optional(),
 });
 
 /** Saves a showcase. Publishing needs a title and a result in English at least. */
@@ -455,11 +469,20 @@ export async function saveShowcase(input: z.input<typeof showcaseSchema>): Promi
   if (isResult(v)) return v;
   const x = await db.showcase.findUnique({ where: { id: p.data.id } });
   if (!x) return { ok: false, error: "invalid" };
-  const { id, ...data } = p.data;
+  const { id, slug: askSlug, study, ...data } = p.data;
   const title = (data.title ?? x.title) as Tr;
   if ((data.published ?? x.published) && !title.en.trim() && !title.fr.trim() && !title.ar.trim()) return { ok: false, error: "state" };
-  await db.showcase.update({ where: { id }, data });
-  if (x.published || data.published) updateTag("site");
+  // the page address: typed by the team, or made from the client's name while it still is the first one
+  let slug = x.slug;
+  if (askSlug !== undefined && askSlug !== x.slug) {
+    if (!SLUG_RE.test(askSlug)) return { ok: false, error: "slug" };
+    const y = await db.showcase.findUnique({ where: { slug: askSlug } });
+    if (y && y.id !== id) return { ok: false, error: "slugTaken" };
+    slug = askSlug;
+  } else if (data.client && data.client !== x.client && (!x.slug || /^new-client(-\d+)?$/.test(x.slug))) slug = await freeSlug(data.client, id);
+  else if (!x.slug) slug = await freeSlug(x.client, id);
+  await db.showcase.update({ where: { id }, data: { ...data, slug, ...(study !== undefined ? { study: studyOf(study) } : {}) } });
+  updateTag("site");
   refresh();
   return { ok: true };
 }
@@ -471,9 +494,27 @@ export async function translateShowcase(input: { id: string }): Promise<Result> 
   if (!hasAi()) return { ok: false, error: "noai" };
   const x = await db.showcase.findUnique({ where: { id: String(input?.id ?? "") } });
   if (!x) return { ok: false, error: "invalid" };
-  const out = await fillTranslations([x.title as Tr, x.outcome as Tr], "Item 1 is the title of a project card on the work page; item 2 says in one sentence what changed for the client.");
+  // the card and its case study page: every text, in one request
+  const st = studyOf(x.study);
+  const slots: Array<[Tr, (t: Tr) => void]> = [];
+  const add = (t: Tr, put: (t: Tr) => void) => slots.push([t, put]);
+  const card = { title: x.title as Tr, outcome: x.outcome as Tr };
+  add(card.title, (t) => (card.title = t));
+  add(card.outcome, (t) => (card.outcome = t));
+  add(st.lede, (t) => (st.lede = t));
+  add(st.launched, (t) => (st.launched = t));
+  add(st.alias, (t) => (st.alias = t));
+  st.built.forEach((b, i) => add(b, (t) => (st.built[i] = t)));
+  (["timeline", "team", "langs", "pkg"] as const).forEach((k) => add(st.facts[k], (t) => (st.facts[k] = t)));
+  st.results.forEach((r) => { add(r.v, (t) => (r.v = t)); add(r.l, (t) => (r.l = t)); });
+  st.story.forEach((r) => { add(r.t, (t) => (r.t = t)); add(r.p, (t) => (r.p = t)); });
+  st.phases.forEach((r) => { add(r.n, (t) => (r.n = t)); add(r.d, (t) => (r.d = t)); });
+  st.team.forEach((r) => add(r.r, (t) => (r.r = t)));
+  st.caps.forEach((c, i) => add(c, (t) => (st.caps[i] = t)));
+  const out = await fillTranslations(slots.map((x) => x[0]), "The items describe one project of BJB: the title of its card on the work page, what changed for the client, then the texts of its case study page (introduction, launch month, a stand-in for the client's name, what BJB built, facts, result figures and their labels, the story, project phases, team roles and captions of product screens).");
   if (!out) return { ok: false, error: "state" };
-  await db.showcase.update({ where: { id: x.id }, data: { title: out[0], outcome: out[1] } });
+  out.forEach((t, i) => slots[i][1](t));
+  await db.showcase.update({ where: { id: x.id }, data: { title: card.title, outcome: card.outcome, study: st } });
   if (x.published) updateTag("site");
   refresh();
   return { ok: true };
@@ -489,14 +530,18 @@ export async function editShot(input: z.input<typeof shotSchema>): Promise<Resul
   const x = await db.showcase.findUnique({ where: { id: p.data.id } });
   if (!x) return { ok: false, error: "invalid" };
   const shots = shotsOf(x.shots);
+  // the captions of the case study page follow their screen
+  const study = studyOf(x.study);
+  const caps = shots.map((_, i) => study.caps[i] ?? { en: "", fr: "", ar: "" });
   const { n, to, kind, remove } = p.data;
   if (!shots[n]) return { ok: false, error: "invalid" };
   if (remove) {
     const [gone] = shots.splice(n, 1);
+    caps.splice(n, 1);
     await removeFile(gone.key).catch(() => {});
   } else if (kind) shots[n] = { ...shots[n], kind };
-  else if (to !== undefined && to < shots.length) { const [it] = shots.splice(n, 1); shots.splice(to, 0, it); }
-  await db.showcase.update({ where: { id: x.id }, data: { shots } });
+  else if (to !== undefined && to < shots.length) { const [it] = shots.splice(n, 1); shots.splice(to, 0, it); const [c] = caps.splice(n, 1); caps.splice(to, 0, c); }
+  await db.showcase.update({ where: { id: x.id }, data: { shots, study: { ...study, caps } } });
   if (x.published) updateTag("site");
   refresh();
   return { ok: true };

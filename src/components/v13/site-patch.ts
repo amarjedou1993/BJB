@@ -1,5 +1,6 @@
 import type { PublicSite } from "@/lib/site-content";
 import { STORY_ICONS, STORY_SWATCHES } from "@/lib/story-look";
+import { patchCase, whoOf } from "./case-patch";
 
 /**
  * Puts the studio's content (src/lib/site-content.ts) into the public boards: the work cards,
@@ -7,12 +8,12 @@ import { STORY_ICONS, STORY_SWATCHES } from "@/lib/story-look";
  * Showcases, Site content and Reviews. Without a database the boards keep their own content.
  */
 type Vals = Record<string, unknown>;
-type Self = { state?: Record<string, unknown>; setState?: (o: Record<string, unknown>) => void };
+type Self = { props?: Record<string, unknown>; state?: Record<string, unknown>; setState?: (o: Record<string, unknown>) => void };
 type Lang = "en" | "fr" | "ar";
 
 export const PUBLIC_BOARDS = new Set([
   "main", "mobile-home", "work-index", "services", "packages", "how-we-work", "about", "contact",
-  "privacy", "terms", "client-space", "not-found", "ai", "case-study",
+  "privacy", "terms", "client-space", "not-found", "ai", "case-study", "mobile-case",
 ]);
 
 /** Category of a showcase: label on the card and the work page filter it belongs to. */
@@ -40,7 +41,7 @@ const pick = (t: { en: string; fr: string; ar: string }, l: Lang) => (t[l] || t.
 export function workCard(x: PublicSite["showcases"][number], l: Lang) {
   const cat = CATS[x.category] ?? CATS[0];
   const art = ARTS.find((a) => a[0] === x.art) ?? ARTS[1];
-  return { id: x.id, client: x.client, line: pick(x.title, l), out: pick(x.outcome, l), k1: cat[0], k2: art[1], cats: [cat[1]], type: art[0], bg: (SWATCHES[x.swatch] ?? SWATCHES[0])[1], shots: x.shots ?? [] };
+  return { id: x.id, href: `/work/${x.slug}`, client: whoOf(x, l), line: pick(x.title, l), out: pick(x.outcome, l), k1: cat[0], k2: art[1], cats: [cat[1]], type: art[0], bg: (SWATCHES[x.swatch] ?? SWATCHES[0])[1], shots: x.shots ?? [] };
 }
 
 /** The real screens of a showcase, as the browser and phone frames of its card play them:
@@ -62,6 +63,7 @@ function row<T>(list: T[], min = 5) {
   return out.concat(out);
 }
 
+const CASE_L: Record<Lang, string> = { en: "Case study", fr: "Étude de cas", ar: "دراسة حالة" };
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const NO_WORK: Record<Lang, string> = { en: "No project matches “{q}”", fr: "Aucun projet ne correspond à « {q} »", ar: "لا يوجد مشروع يطابق «{q}»" };
 
@@ -125,6 +127,14 @@ export function patchPublic(name: string, v: Vals, self: Self | undefined, site:
   const l = (["en", "fr", "ar"].includes(lang) ? lang : "en") as Lang;
   const cards = site.showcases.map((x) => workCard(x, l));
 
+  if (name === "case-study" || name === "mobile-case") patchCase(name, v, self, site, l);
+
+  // footer: "Case study" opens the first project on the site
+  if (Array.isArray(v.footCols) && site.showcases.length) {
+    const f = site.showcases[0];
+    v.footCols = (v.footCols as Array<Record<string, unknown>>).map((c) => (c.ch === "CaseStudy.dc.html" ? { ...c, c: `${CASE_L[l]}: ${whoOf(f, l)}`, ch: `/work/${f.slug}` } : c));
+  }
+
   if (name === "mobile-home") {
     if (Array.isArray(v.logos) && site.logos.length) v.logos = site.logos.map((g) => g.name);
     if (Array.isArray(v.stats) && site.stats.length === 4) {
@@ -132,7 +142,7 @@ export function patchPublic(name: string, v: Vals, self: Self | undefined, site:
       v.stats = site.stats.map((st, i) => ({ ...old[i], v: st.v, l: pick(st.l, l) }));
     }
     if (Array.isArray(v.works)) {
-      v.works = site.showcases.slice(0, 3).map((x) => { const sw = SWATCHES[x.swatch] ?? SWATCHES[0]; return { t: x.client, d: pick(x.title, l), k: (CATS[x.category] ?? CATS[0])[0], bg: sw[1], c: sw[3] }; });
+      v.works = site.showcases.slice(0, 3).map((x) => { const sw = SWATCHES[x.swatch] ?? SWATCHES[0]; return { href: `/work/${x.slug}`, t: whoOf(x, l), d: pick(x.title, l), k: (CATS[x.category] ?? CATS[0])[0], bg: sw[1], c: sw[3] }; });
     }
     return v;
   }
