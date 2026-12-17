@@ -93,7 +93,7 @@ class ViewsAdmin extends LiveAdmin {
     const e = this.state.scEd[id];
     if (!x || !e) return;
     const m = this.scOf(x);
-    const body = { id, client: (m.client || '').trim() || x.client, category: m.category, swatch: m.swatch, art: m.art, title: m.title, outcome: m.outcome, published: m.published };
+    const body = { id, client: (m.client || '').trim() || x.client, category: m.category, swatch: m.swatch, art: m.art, title: m.title, outcome: m.outcome, published: m.published , ...(e.slug !== undefined ? { slug: String(e.slug).replace(/^-+|-+$/g, '') } : {}), ...(e.study ? { study: e.study } : {}) };
     if (body.published && !['en', 'fr', 'ar'].some((k) => (body.title[k] || '').trim())) { this.setState((s) => ({ err: 'needTitle', errK: 'sc', scSave: '', scEd: { ...s.scEd, [id]: { ...s.scEd[id], published: false } } })); return; }
     this.setState({ scSave: 'saving' });
     const sent = JSON.stringify(e);

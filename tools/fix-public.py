@@ -121,6 +121,12 @@ for _b in ("Main.dc.html", "WorkIndex.dc.html"):
 
 print("public boards ready")
 
+
+# every work card opens its own case study page (/work/{slug})
+for name in ("Main.dc.html", "WorkIndex.dc.html"):
+    patch(name, [('<a href="#case" class="wk pop"', '<a href="{{w.href}}" class="wk pop"')])
+patch("MobileHome.dc.html", [('<sc-for list="{{works}}" as="w" hint-placeholder-count="3"><a href="CaseStudy.dc.html"', '<sc-for list="{{works}}" as="w" hint-placeholder-count="3"><a href="{{w.href}}"')])
+
 # the "New: AI tools" pill on the dark hero keeps its light text on hover (the boards' a:hover turns links navy)
 patch("Main.dc.html", [('.annc:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(14,21,18,.6);text-decoration:none}',
                         '.annc:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(14,21,18,.6);text-decoration:none;color:#FFFFFF}')])

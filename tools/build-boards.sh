@@ -8,6 +8,7 @@ python3 tools/make-admin-live.py >/dev/null
 python3 tools/make-mobile-admin-live.py >/dev/null
 python3 tools/fix-process.py
 python3 tools/fix-public.py
+python3 tools/fix-case.py
 out=src/components/v13/gen
 for f in StartLive SignInLive ClientLive Main Services Packages HowWeWork About Contact Privacy Terms NotFound WorkIndex ClientSpace AI CaseStudy Client Admin AdminLive AdminStates SignIn StartProject; do
   k=$(echo $f | sed -E 's/([a-z])([A-Z])/\1-\2/g' | tr A-Z a-z)

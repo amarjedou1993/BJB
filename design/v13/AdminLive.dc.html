@@ -737,6 +737,59 @@ button.zcadd:hover{background:rgba(255,255,255,.7);color:#29275F}
 .zshadd b{font-size:13.5px}
 .zshadd small{font-size:11.5px;color:#6B6A85;line-height:1.4}
 .zshadd input{position:absolute;width:1px;height:1px;opacity:0}
+/* case study page */
+.zcapin{font:inherit;font-size:13.5px;padding:8px 10px;border-radius:10px;border:1px solid #E1E4DF;background:#FFFFFF;color:#0E1512;outline:none;min-width:0;transition:border-color .2s,box-shadow .2s}
+.zcapin:focus{border-color:#0D5C3F;box-shadow:0 0 0 3px rgba(13,92,63,.12)}
+.zcase{grid-column:2/-1;display:flex;flex-direction:column;gap:22px;padding:24px;min-width:0}
+.zcaseh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.zcaseh h2{margin:0;font-size:22px;letter-spacing:-0.02em}
+.zcaseh p{margin:4px 0 0;font-size:13px;color:#6B736E;line-height:1.45;max-width:560px}
+.zcaddr{display:flex;align-items:center;min-width:0;border-radius:12px;border:1px solid #E1E4DF;background:#FAFAF8;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.zcaddr:focus-within{border-color:#0D5C3F;box-shadow:0 0 0 3px rgba(13,92,63,.12);background:#FFFFFF}
+.zcaddr span{flex:none;padding:0 4px 0 12px;font-size:13.5px;color:#8A89A6;white-space:nowrap}
+.zcaddr input{flex:1;min-width:80px;border:none;background:transparent;font:inherit;font-size:14.5px;padding:10px 12px 10px 0;outline:none;color:#0E1512}
+.zcsec{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #EEF0EC}
+.zcsec>b{font-size:15px;letter-spacing:-0.01em}
+.zcsec>b small{font-weight:500;font-size:12.5px;color:#8A89A6;margin-inline-start:6px}
+.zcg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zcg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.zcrow{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.zcrow>.zfld{flex:1;min-width:0}
+.zcrow>.zfld.sm{flex:0 0 86px}
+.zcrow>.zfld.md{flex:0 0 150px}
+.zcib{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #E3E3EC;background:#FFFFFF;color:#29275F;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.zcib:hover{background:#F4F4FA;border-color:#CFCEDD}
+.zcib:disabled{opacity:.35;cursor:default}
+.zcib.del:hover{color:#B4462F;border-color:#F2C9C2;background:#FDF1EF}
+.zcib svg{width:16px;height:16px}
+.zcadd{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;border:1.5px dashed #CFCEDD;background:#FBFBFD;color:#29275F;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.zcadd:hover{border-color:#29275F;background:#F4F4FA}
+.zcadd svg{width:15px;height:15px}
+.zcstory{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2}
+.zcstory>small{font-size:12px;font-weight:700;color:#29275F;letter-spacing:.02em}
+.zcwk{position:relative;height:8px;border-radius:99px;background:#ECECF3;margin:2px 0 4px}
+.zcwk i{position:absolute;top:0;bottom:0;border-radius:99px;background:#29275F}
+.zcph{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2}
+.zcchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:12px;border:1px solid #E1E4DF;background:#FAFAF8;min-height:46px;transition:border-color .2s,box-shadow .2s}
+.zcchips:focus-within{border-color:#0D5C3F;box-shadow:0 0 0 3px rgba(13,92,63,.12);background:#FFFFFF}
+.zcchips span{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 4px 0 12px;border-radius:99px;background:#E9E9F3;color:#29275F;font-size:13px;font-weight:600}
+.zcchips span button{width:22px;height:22px;border-radius:99px;border:none;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.zcchips span button:hover{background:rgba(20,19,46,.1)}
+.zcchips span button svg{width:12px;height:12px}
+.zcchips input{flex:1;min-width:140px;border:none;background:transparent;font:inherit;font-size:14px;padding:6px 8px;outline:none}
+.zcav{flex:none;width:40px;height:40px;border-radius:99px;border:none;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3px #E1E4DF;transition:box-shadow .2s}
+.zcav:hover{box-shadow:0 0 0 2px #FFFFFF,0 0 0 3px #29275F}
+.zcav svg{display:block;width:40px;height:40px}
+.zclead{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:#E4F4EC;color:#0A5E3E;font-size:11.5px;font-weight:700;white-space:nowrap}
+.zccap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.zccap>div{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2;min-width:0}
+.zccap i{position:relative;display:block;height:96px;border-radius:10px;overflow:hidden;background:#FFFFFF}
+.zccap i.ph{width:52px;align-self:center;border-radius:10px;border:3px solid #14132E}
+.zccap i img{display:block;width:100%;height:auto}
+.zccap i em{position:absolute;top:5px;inset-inline-start:5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:rgba(20,19,46,.8);color:#FFFFFF;font-size:10.5px;font-weight:700;font-style:normal;display:grid;place-items:center}
+@media (max-width:1366px){.zcase{grid-column:2}.zcg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.zcase{grid-column:auto}}
+@media (max-width:760px){.zcg2,.zcg4{grid-template-columns:minmax(0,1fr)}.zcrow{flex-wrap:wrap}.zcrow>.zfld.sm,.zcrow>.zfld.md{flex:1 1 120px}}
 /* studio search */
 .xgs{position:fixed;z-index:70;width:min(480px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;border:1px solid #E6E6EF;box-shadow:0 34px 80px -28px rgba(20,19,46,.5),0 6px 18px -6px rgba(20,19,46,.14);overflow:hidden;color:#0E1512;animation:xgsin .2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes xgsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
@@ -1307,6 +1360,7 @@ a.xbchip{text-decoration:none}
 </div>
 <span class="zscn">{{sc.note}}</span>
 </div>
+<sc-if value="{{czOn}}" hint-placeholder-val="{{ true }}"><section class="xbox zcase" aria-label="Case study page"><div class="zcaseh"><span style="min-width: 0"><h2 class="d">Case study page</h2><p>{{czPrevNote}}</p></span><span class="mrow" style="gap: 8px; flex-wrap: wrap"><div class="seg xseg"><sc-for list="{{langTabs}}" as="lt" hint-placeholder-count="3"><button class="{{lt.cls}}" onClick="{{lt.pick}}"><i class="zdot" style="background: {{lt.dot}}"></i>{{lt.label}}</button></sc-for></div><a class="btn bo" href="{{czHref}}" target="_blank" rel="noopener" style="min-height: 38px; font-size: 13.5px"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.eye}}"></path></svg>{{czPrevT}}</a></span></div><label class="zfld"><small>Page address</small><span class="zcaddr" dir="ltr"><span>{{czHost}}</span><input value="{{czSlug}}" onChange="{{onCzSlug}}" maxlength="60" spellcheck="false" autocomplete="off" aria-label="Page address"></span></label><div class="zcsec"><b>Introduction <small>{{czLang}}</small></b><label class="zfld"><small>Under the title</small><textarea rows="3" value="{{czLede}}" onChange="{{onCzLede}}" dir="{{czDir}}" placeholder="{{phLede}}" maxlength="600"></textarea></label><div class="zcg2"><label class="zfld"><small>Launched</small><input value="{{czLaunch}}" onChange="{{onCzLaunch}}" dir="{{czDir}}" placeholder="{{phLaunch}}" maxlength="60"></label><div class="zfld"><small>Client name on the site</small><button class="zsw" style="margin-inline-start: 0; min-height: 42px" onClick="{{togCzAnon}}" role="switch" aria-checked="{{czAnon}}"><i style="background: {{czAnonBg}}"><u style="transform: translateX({{czAnonX}})"></u></i><span style="text-align: start">Hide the client’s name</span></button></div></div><span class="zscn" style="color: #6B736E">{{czAnonT}}</span><sc-if value="{{czAnon}}" hint-placeholder-val="{{ false }}"><label class="zfld"><small>Shown instead of the name</small><input value="{{czAlias}}" onChange="{{onCzAlias}}" dir="{{czDir}}" placeholder="{{phAlias}}" maxlength="80"></label></sc-if></div><div class="zcsec"><b>What we built <small>{{czLang}}</small></b><sc-for list="{{czBuilt}}" as="bl" hint-placeholder-count="3"><div class="zcrow"><label class="zfld"><small>{{bl.label}}</small><input value="{{bl.v}}" onChange="{{bl.on}}" dir="{{czDir}}" placeholder="{{phBuilt}}" maxlength="120"></label><button type="button" class="zcib" onClick="{{bl.up}}" disabled="{{bl.first}}" aria-label="Move up" title="Move up"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></button><button type="button" class="zcib del" onClick="{{bl.rm}}" aria-label="Remove" title="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></div></sc-for><sc-if value="{{czCanBuilt}}" hint-placeholder-val="{{ true }}"><button type="button" class="zcadd" onClick="{{addCzBuilt}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a line</button></sc-if><div class="zcg4"><sc-for list="{{czFacts}}" as="fc" hint-placeholder-count="4"><label class="zfld"><small>{{fc.k}}</small><input value="{{fc.v}}" onChange="{{fc.on}}" dir="{{czDir}}" placeholder="{{fc.ph}}" maxlength="80"></label></sc-for></div></div><div class="zcsec"><b>Results <small>Up to four big figures · {{czLang}}</small></b><sc-for list="{{czRes}}" as="rs" hint-placeholder-count="2"><div class="zcrow"><label class="zfld md"><small>{{rs.label}}</small><input value="{{rs.v}}" onChange="{{rs.onV}}" dir="{{czDir}}" placeholder="{{phRv}}" maxlength="24"></label><label class="zfld"><small>What it measures</small><input value="{{rs.l}}" onChange="{{rs.onL}}" dir="{{czDir}}" placeholder="{{phRl}}" maxlength="120"></label><button type="button" class="zcib del" onClick="{{rs.rm}}" aria-label="Remove" title="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></div></sc-for><sc-if value="{{czCanRes}}" hint-placeholder-val="{{ true }}"><button type="button" class="zcadd" onClick="{{addCzRes}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a figure</button></sc-if></div><div class="zcsec"><b>The story <small>{{czLang}}</small></b><div class="zcg2" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))"><sc-for list="{{czStory}}" as="sy" hint-placeholder-count="3"><div class="zcstory"><small>{{sy.k}}</small><label class="zfld"><small>Heading</small><input value="{{sy.t}}" onChange="{{sy.onT}}" dir="{{czDir}}" placeholder="{{sy.ph}}" maxlength="160"></label><label class="zfld"><small>Text</small><textarea rows="5" value="{{sy.p}}" onChange="{{sy.onP}}" dir="{{czDir}}" placeholder="{{sy.php}}" maxlength="1200"></textarea></label></div></sc-for></div></div><div class="zcsec"><b>Week by week <small>{{czLang}}</small></b><div class="zcrow"><label class="zfld sm"><small>Weeks</small><input type="number" min="1" max="52" inputmode="numeric" value="{{czWeeks}}" onChange="{{onCzWeeks}}" placeholder="10"></label><sc-if value="{{czNoWeeks}}" hint-placeholder-val="{{ true }}"><span class="zscn" style="color: #6B736E; padding-bottom: 12px">Write how many weeks the project took, then add its phases.</span></sc-if></div><sc-for list="{{czPh}}" as="ph" hint-placeholder-count="2"><div class="zcph"><div class="zcrow"><label class="zfld"><small>{{ph.label}}</small><input value="{{ph.n}}" onChange="{{ph.onN}}" dir="{{czDir}}" placeholder="{{phPn}}" maxlength="60"></label><label class="zfld sm"><small>From week</small><input type="number" min="1" max="{{czWkMax}}" inputmode="numeric" value="{{ph.a}}" onChange="{{ph.onA}}"></label><label class="zfld sm"><small>To week</small><input type="number" min="{{ph.a}}" max="{{czWkMax}}" inputmode="numeric" value="{{ph.b}}" onChange="{{ph.onB}}"></label><button type="button" class="zcib del" onClick="{{ph.rm}}" aria-label="Remove" title="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></div><div class="zcwk" aria-hidden="true"><i style="inset-inline-start: {{ph.bx}}; width: {{ph.bw}}"></i></div><label class="zfld"><small>On the bar</small><input value="{{ph.d}}" onChange="{{ph.onD}}" dir="{{czDir}}" placeholder="{{phPd}}" maxlength="80"></label></div></sc-for><sc-if value="{{czCanPh}}" hint-placeholder-val="{{ true }}"><button type="button" class="zcadd" onClick="{{addCzPh}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a phase</button></sc-if><label class="zfld"><small>Built with <span style="font-weight: 500">(type a name, then Enter)</span></small><span class="zcchips"><sc-for list="{{czStack}}" as="sk" hint-placeholder-count="3"><span>{{sk.t}}<button type="button" onClick="{{sk.rm}}" aria-label="{{sk.label}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></span></sc-for><sc-if value="{{czCanStack}}" hint-placeholder-val="{{ true }}"><input value="{{czStackQ}}" onChange="{{onCzStackQ}}" onKeyDown="{{czStackKey}}" placeholder="Next.js" maxlength="40" dir="ltr"></sc-if></span></label></div><div class="zcsec"><b>The team <small>The first person led the project</small></b><sc-for list="{{czTeam}}" as="tm" hint-placeholder-count="2"><div class="zcrow" style="align-items: center"><button type="button" class="zcav" onClick="{{tm.avNext}}" aria-label="{{tm.avL}}" title="{{tm.avL}}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="{{tm.av.bg}}"></rect><path d="M6 41c1.2-8 6.8-12.5 14-12.5S32.8 33 34 41z" fill="{{tm.av.shirt}}"></path><rect x="17" y="22" width="6" height="7" fill="{{tm.av.skin}}"></rect><circle cx="20" cy="17.5" r="7" fill="{{tm.av.skin}}"></circle><path d="{{tm.av.hair}}" fill="{{tm.av.hc}}"></path></svg></button><label class="zfld"><small>{{tm.label}}</small><input value="{{tm.n}}" onChange="{{tm.onN}}" dir="auto" placeholder="Moussa K." maxlength="60"></label><label class="zfld"><small>Role · {{czLang}}</small><input value="{{tm.r}}" onChange="{{tm.onR}}" dir="{{czDir}}" placeholder="{{phRole}}" maxlength="60"></label><label class="zfld sm"><small>Weeks</small><input type="number" min="0" max="52" inputmode="numeric" value="{{tm.w}}" onChange="{{tm.onW}}"></label><sc-if value="{{tm.lead}}" hint-placeholder-val="{{ true }}"><span class="zclead" style="align-self: flex-end; margin-bottom: 10px">{{tm.leadT}}</span></sc-if><button type="button" class="zcib" style="align-self: flex-end" onClick="{{tm.up}}" disabled="{{tm.first}}" aria-label="Move up" title="Move up"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></button><button type="button" class="zcib del" style="align-self: flex-end" onClick="{{tm.rm}}" aria-label="Remove" title="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></div></sc-for><sc-if value="{{czCanTeam}}" hint-placeholder-val="{{ true }}"><button type="button" class="zcadd" onClick="{{addCzTeam}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a person</button></sc-if></div><div class="zcsec"><b>Client review</b><label class="zfld"><small>Shown next to the team</small><select value="{{czRv}}" onChange="{{onCzRv}}"><sc-for list="{{czRvOpts}}" as="ro" hint-placeholder-count="2"><option value="{{ro.v}}">{{ro.t}}</option></sc-for></select></label><span class="zscn" style="color: #6B736E">{{czRvNote}}</span></div><sc-if value="{{czHasCaps}}" hint-placeholder-val="{{ false }}"><div class="zcsec"><b>Screen captions <small>{{czLang}}</small></b><div class="zccap"><sc-for list="{{czCaps}}" as="cp" hint-placeholder-count="2"><div><i class="{{cp.ph}}"><img src="{{cp.src}}" alt="" loading="lazy"><em>{{cp.n}}</em></i><input class="zcapin" value="{{cp.v}}" onChange="{{cp.on}}" dir="{{czDir}}" placeholder="{{phCap}}" maxlength="60" aria-label="{{cp.label}}"></div></sc-for></div></div></sc-if><sc-if value="{{czErr}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if></section></sc-if>
 </div></sc-if>
 </div>
 </sc-if><sc-if value="{{v.stories}}" hint-placeholder-val="{{ false }}">
@@ -2311,7 +2365,7 @@ class ViewsAdmin extends LiveAdmin {
     const e = this.state.scEd[id];
     if (!x || !e) return;
     const m = this.scOf(x);
-    const body = { id, client: (m.client || '').trim() || x.client, category: m.category, swatch: m.swatch, art: m.art, title: m.title, outcome: m.outcome, published: m.published };
+    const body = { id, client: (m.client || '').trim() || x.client, category: m.category, swatch: m.swatch, art: m.art, title: m.title, outcome: m.outcome, published: m.published , ...(e.slug !== undefined ? { slug: String(e.slug).replace(/^-+|-+$/g, '') } : {}), ...(e.study ? { study: e.study } : {}) };
     if (body.published && !['en', 'fr', 'ar'].some((k) => (body.title[k] || '').trim())) { this.setState((s) => ({ err: 'needTitle', errK: 'sc', scSave: '', scEd: { ...s.scEd, [id]: { ...s.scEd[id], published: false } } })); return; }
     this.setState({ scSave: 'saving' });
     const sent = JSON.stringify(e);
@@ -2814,6 +2868,121 @@ class ShotsAdmin extends StoriesAdmin {
   }
 }
 
+// ---- showcases: the case study page of each project (tools/admin-live-case.py). Every text has
+// its three languages and follows the language tabs of the editor; it saves like the rest of the showcase.
+const CZX = {
+  ERR: { slug: 'Use lowercase letters, numbers and dashes for the address.', slugTaken: 'Another showcase already uses this address.' },
+  MAX: { built: 8, results: 4, phases: 8, stack: 12, team: 8, weeks: 52 },
+  E: () => ({ en: '', fr: '', ar: '' }),
+  PH: {
+    en: { lede: 'One or two sentences under the title', launched: 'November 2026', alias: 'A Mauritanian ministry', built: 'Driver app for Android', timeline: '10 weeks, 4 milestones', team: '4 people, led by Moussa K.', langs: 'Arabic, French, English', pkg: 'Standard', rv: '−88%', rl: 'Fewer calls to the office', st: ['Every order started with a phone call.', 'We rode along before we drew a screen.', 'Orders now reach the closest driver on their own.'], sp: 'Two or three sentences', pn: 'Discovery', pd: 'Ride-alongs, scope', role: 'Product lead', cap: 'Dispatch board' },
+    fr: { lede: 'Une ou deux phrases sous le titre', launched: 'novembre 2026', alias: 'Un ministère mauritanien', built: 'Application chauffeur Android', timeline: '10 semaines, 4 jalons', team: '4 personnes, menées par Moussa K.', langs: 'Arabe, français, anglais', pkg: 'Standard', rv: '−88 %', rl: 'Moins d’appels au bureau', st: ['Chaque commande commençait par un appel.', 'Nous avons roulé avec eux avant de dessiner.', 'Les commandes trouvent seules le chauffeur le plus proche.'], sp: 'Deux ou trois phrases', pn: 'Découverte', pd: 'Tournées, périmètre', role: 'Chef de produit', cap: 'Tableau de dispatch' },
+    ar: { lede: 'جملة أو جملتان تحت العنوان', launched: 'نوفمبر 2026', alias: 'وزارة موريتانية', built: 'تطبيق السائق على أندرويد', timeline: '10 أسابيع، 4 مراحل', team: '4 أشخاص بقيادة موسى ك.', langs: 'العربية، الفرنسية، الإنجليزية', pkg: 'قياسية', rv: '−88%', rl: 'مكالمات أقل للمكتب', st: ['كان كل طلب يبدأ بمكالمة.', 'رافقناهم قبل أن نرسم أي شاشة.', 'تصل الطلبات الآن إلى أقرب سائق تلقائيًا.'], sp: 'جملتان أو ثلاث', pn: 'الاستكشاف', pd: 'جولات ميدانية، النطاق', role: 'قائد المنتج', cap: 'لوحة التوزيع' },
+  },
+};
+Object.assign(LX.ERR, CZX.ERR);
+
+class CaseAdmin extends ShotsAdmin {
+  /** The study of a showcase as edited now. */
+  czOf(x) { const e = this.state.scEd[x.id] || {}; return e.study || x.study; }
+  editSt(id, fn) {
+    const x = (this.d.showcases || []).find((y) => y.id === id);
+    if (!x) return;
+    const next = JSON.parse(JSON.stringify(this.czOf(x)));
+    fn(next);
+    this.editSc(id, { study: next });
+  }
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, tx = (x) => this.tx(x), tf = (x, o) => this.tf(x, o);
+    const all = this.scAll(), cur0 = all.find((x) => x.id === s.scSel) || all[0] || null;
+    if (!cur0) return { ...base, czOn: false };
+    const id = cur0.id, lk = s.scLang, dir = lk === 'ar' ? 'rtl' : 'ltr', P = CZX.PH[lk] || CZX.PH.en;
+    const st = this.czOf(cur0), ed = s.scEd[id] || {};
+    const slug = ed.slug !== undefined ? ed.slug : cur0.slug;
+    const ed1 = (fn) => this.editSt(id, fn);
+    const tr = (get) => (e) => { const v = e.target.value; ed1((n) => { get(n)[lk] = v; }); };
+    const num = (v, lo, hi) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo; };
+    const rm = (k, i) => () => ed1((n) => { n[k].splice(i, 1); });
+    const mv = (k, i, d) => () => ed1((n) => { const j = i + d; if (j < 0 || j >= n[k].length) return; const [it] = n[k].splice(i, 1); n[k].splice(j, 0, it); });
+    const W = st.weeks || 0;
+    const AVL = (i) => AV(i);
+    const reviews = (this.d.reviews || []).filter((r) => (r.status === 'published' || r.status === 'featured') && r.publicOk && (r.text || '').trim());
+    const shots = cur0.shots || [];
+    const slugErr = s.err === 'slug' || s.err === 'slugTaken';
+    return {
+      ...base,
+      errSc: base.errSc && !slugErr, czErr: base.errSc && slugErr,
+      czOn: true, czDir: dir, czLang: (VX.LANGS.find((x) => x[0] === lk) || VX.LANGS[0])[1],
+      czSlug: slug, czHost: (typeof location !== 'undefined' ? location.host : 'bjb.mr') + '/' + lk + '/work/',
+      onCzSlug: (e) => this.editSc(id, { slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-').slice(0, 60) }),
+      czHref: '/' + lk + '/work/' + (cur0.slug || ''), czPrevT: tx(cur0.published ? 'Open the page' : 'Preview the draft'),
+      czPrevNote: tx(cur0.published ? 'The page is live. Changes show on the site within a few seconds.' : 'Only the team can open this page until the showcase is published.'),
+      // introduction
+      czLede: st.lede[lk] || '', onCzLede: tr((n) => n.lede), phLede: P.lede,
+      czLaunch: st.launched[lk] || '', onCzLaunch: tr((n) => n.launched), phLaunch: P.launched,
+      czAnon: !!st.anon, czAnonBg: st.anon ? '#29275F' : '#D3D5DE', czAnonX: st.anon ? '16px' : '0px',
+      czAnonT: tx(st.anon ? 'The page and the card show the description below instead of the client’s name.' : 'The page and the card show the client’s name.'),
+      togCzAnon: () => ed1((n) => { n.anon = !n.anon; }),
+      czAlias: st.alias[lk] || '', onCzAlias: tr((n) => n.alias), phAlias: P.alias,
+      // what we built
+      czBuilt: st.built.map((b, i) => ({ v: b[lk] || '', on: tr((n) => n.built[i]), rm: rm('built', i), up: mv('built', i, -1), first: i === 0, label: tf('Line {n}', { n: i + 1 }) })),
+      czCanBuilt: st.built.length < CZX.MAX.built, addCzBuilt: () => ed1((n) => { n.built.push(CZX.E()); }), phBuilt: P.built,
+      // facts
+      czFacts: [['timeline', 'Timeline'], ['team', 'Team'], ['langs', 'Languages'], ['pkg', 'Package']].map(([k, label]) => ({ k: tx(label), v: st.facts[k][lk] || '', on: tr((n) => n.facts[k]), ph: P[k] })),
+      // results
+      czRes: st.results.map((r, i) => ({ v: r.v[lk] || '', l: r.l[lk] || '', onV: tr((n) => n.results[i].v), onL: tr((n) => n.results[i].l), rm: rm('results', i), label: tf('Figure {n}', { n: i + 1 }) })),
+      czCanRes: st.results.length < CZX.MAX.results, addCzRes: () => ed1((n) => { n.results.push({ v: CZX.E(), l: CZX.E() }); }), phRv: P.rv, phRl: P.rl,
+      // story
+      czStory: ['The challenge', 'Our approach', 'The result'].map((k, i) => ({
+        k: tx(k), t: (st.story[i] && st.story[i].t[lk]) || '', p: (st.story[i] && st.story[i].p[lk]) || '', ph: P.st[i], php: P.sp,
+        onT: (e) => { const v = e.target.value; ed1((n) => { while (n.story.length <= i) n.story.push({ t: CZX.E(), p: CZX.E() }); n.story[i].t[lk] = v; }); },
+        onP: (e) => { const v = e.target.value; ed1((n) => { while (n.story.length <= i) n.story.push({ t: CZX.E(), p: CZX.E() }); n.story[i].p[lk] = v; }); },
+      })),
+      // weeks
+      czWeeks: W ? String(W) : '', onCzWeeks: (e) => { const v = e.target.value; ed1((n) => { n.weeks = v === '' ? 0 : num(v, 1, CZX.MAX.weeks); n.phases.forEach((p) => { p.a = Math.min(p.a, Math.max(1, n.weeks)); p.b = Math.max(p.a, Math.min(p.b, Math.max(1, n.weeks))); }); }); },
+      czPh: st.phases.map((p, i) => ({
+        n: p.n[lk] || '', d: p.d[lk] || '', a: String(p.a), b: String(p.b), onN: tr((n) => n.phases[i].n), onD: tr((n) => n.phases[i].d),
+        onA: (e) => { const v = e.target.value; ed1((n) => { n.phases[i].a = num(v, 1, Math.max(1, n.weeks)); n.phases[i].b = Math.max(n.phases[i].a, n.phases[i].b); }); },
+        onB: (e) => { const v = e.target.value; ed1((n) => { n.phases[i].b = num(v, n.phases[i].a, Math.max(1, n.weeks)); }); },
+        rm: rm('phases', i), label: tf('Phase {n}', { n: i + 1 }), bx: ((p.a - 1) / Math.max(1, W)) * 100 + '%', bw: ((p.b - p.a + 1) / Math.max(1, W)) * 100 + '%',
+      })),
+      czNoWeeks: !W, czHasPh: st.phases.length > 0, czCanPh: W > 0 && st.phases.length < CZX.MAX.phases,
+      addCzPh: () => ed1((n) => { const last = n.phases[n.phases.length - 1]; const a = last ? Math.min(n.weeks, last.b + 1) : 1; n.phases.push({ n: CZX.E(), a, b: Math.min(n.weeks, a + 1), d: CZX.E() }); }),
+      phPn: P.pn, phPd: P.pd, czWkMax: String(Math.max(1, W)),
+      // built with
+      czStack: st.stack.map((t, i) => ({ t, rm: rm('stack', i), label: tf('Remove {t}', { t }) })),
+      czStackQ: s.czStackQ || '', onCzStackQ: (e) => this.setState({ czStackQ: e.target.value }),
+      czStackKey: (e) => {
+        if ((e.key === 'Enter' || e.key === ',') && (s.czStackQ || '').trim()) {
+          e.preventDefault();
+          const t = s.czStackQ.trim().replace(/,$/, '').slice(0, 40);
+          this.setState({ czStackQ: '' });
+          ed1((n) => { if (n.stack.length < CZX.MAX.stack && !n.stack.includes(t)) n.stack.push(t); });
+        } else if (e.key === 'Backspace' && !s.czStackQ && st.stack.length) ed1((n) => { n.stack.pop(); });
+      },
+      czCanStack: st.stack.length < CZX.MAX.stack,
+      // team
+      czTeam: st.team.map((m, i) => ({
+        n: m.n, r: m.r[lk] || '', w: m.w ? String(m.w) : '', av: AVL(m.av), lead: i === 0, leadT: tx('Led the project'),
+        onN: (e) => { const v = e.target.value.slice(0, 60); ed1((n) => { n.team[i].n = v; }); },
+        onR: tr((n) => n.team[i].r),
+        onW: (e) => { const v = e.target.value; ed1((n) => { n.team[i].w = v === '' ? 0 : num(v, 0, CZX.MAX.weeks); }); },
+        avNext: () => ed1((n) => { n.team[i].av = (n.team[i].av + 1) % 8; }), avL: tx('Change the portrait'),
+        rm: rm('team', i), up: mv('team', i, -1), first: i === 0, label: tf('Person {n}', { n: i + 1 }),
+      })),
+      czCanTeam: st.team.length < CZX.MAX.team, addCzTeam: () => ed1((n) => { n.team.push({ n: '', r: CZX.E(), w: 0, av: n.team.length % 8 }); }), phRole: P.role,
+      // review
+      czRvOpts: [{ v: '', t: tx('No review') }].concat(reviews.map((r) => ({ v: r.id, t: [r.name, r.client].filter(Boolean).join(' · ') + ' · ' + '★'.repeat(r.stars) }))),
+      czRv: st.reviewId || '', onCzRv: (e) => { const v = e.target.value; ed1((n) => { n.reviewId = v; }); },
+      czRvNote: tx(reviews.length ? 'Approved client reviews that the client allowed on the site.' : 'No approved review yet. Approve one in Reviews to show it here.'),
+      // captions
+      czCaps: shots.map((sh, i) => ({ src: sh.src, ph: sh.kind === 'phone' ? 'ph' : 'wb', v: (st.caps[i] && st.caps[i][lk]) || '', n: String(i + 1), label: tf('Caption of screen {n}', { n: i + 1 }), on: (e) => { const v = e.target.value; ed1((n) => { while (n.caps.length <= i) n.caps.push(CZX.E()); n.caps[i][lk] = v; }); } })),
+      czHasCaps: shots.length > 0, phCap: P.cap,
+    };
+  }
+}
+
 // ---- studio search (tools/admin-live-search.py): one field finds pages, leads, clients and
 // projects, invoices, messages, showcases, stories and reviews; the keyboard drives it and ⌘K / Ctrl+K
 // or "/" jump to it from anywhere.
@@ -2822,7 +2991,7 @@ const GSX = {
   MAX: 5,
 };
 
-class Component extends ShotsAdmin {
+class Component extends CaseAdmin {
   constructor(p) {
     super(p);
     this.state = { ...this.state, gq: '', gOn: false, gAct: 0, gTop: 120, gLeft: 16 };
@@ -2916,7 +3085,7 @@ class Component extends ShotsAdmin {
       else if (e.key === 'Enter') { e.preventDefault(); this.gRun(found[act]); }
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (s.gq) this.setState({ gq: '', gAct: 0 }); else { this.setState({ gOn: false }); e.target.blur(); } }
     };
-    setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
+    if (typeof document !== 'undefined') setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
     return {
       ...base,
       gq: s.gq, gOn: s.gOn, gTop: s.gTop, gLeft: s.gLeft, gHas: found.length > 0, gNone: !!q && !found.length, gEmpty: !q,
