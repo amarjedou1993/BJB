@@ -10,7 +10,7 @@ const SYX = {
 };
 Object.assign(LX.ERR, SYX.ERR);
 
-class Component extends ViewsAdmin {
+class StoriesAdmin extends ViewsAdmin {
   constructor(p) {
     super(p);
     this.state = { ...this.state, sySel: '', syLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', syEd: {}, sySave: '', syDelArm: '', syUpl: '', syK: 0 };

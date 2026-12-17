@@ -715,6 +715,54 @@ button.zcadd:hover{background:rgba(255,255,255,.7);color:#29275F}
 .zsym{display:grid;gap:8px}
 .zsym>span{padding:10px 10px 11px;border-radius:12px;background:rgba(255,255,255,.07);min-width:0}
 .zsym b{display:block;font-size:15px;color:#FFFFFF;overflow-wrap:anywhere}.zsym small{display:block;font-size:11px;line-height:1.35;color:#A9A8C2;overflow-wrap:break-word}
+/* product screens */
+.zshots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.zshot{position:relative;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2;min-width:0}
+.zshot>i{position:relative;display:block;height:150px;border-radius:10px;overflow:hidden;background:#FFFFFF;box-shadow:0 10px 24px -16px rgba(20,19,46,.5)}
+.zshot>i.ph{width:76px;align-self:center;border-radius:14px;border:4px solid #14132E}
+.zshot>i img{display:block;width:100%;height:auto}
+.zshot>i em{position:absolute;top:6px;inset-inline-start:6px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:rgba(20,19,46,.8);color:#FFFFFF;font-size:11px;font-weight:700;font-style:normal;display:grid;place-items:center}
+.zshk{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:#ECECF3}
+.zshk button{border:none;border-radius:8px;background:transparent;font:inherit;font-size:12px;font-weight:600;color:#5B5A78;padding:5px 0;cursor:pointer}
+.zshk button.on{background:#FFFFFF;color:#29275F;box-shadow:0 1px 3px rgba(20,19,46,.12)}
+.zshb{display:flex;align-items:center;gap:4px}
+.zshb small{flex:1;min-width:0;font-size:11px;color:#8A89A6;font-variant-numeric:tabular-nums}
+.zshb button{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid #E3E3EC;background:#FFFFFF;color:#29275F;display:grid;place-items:center;cursor:pointer}
+.zshb button:disabled{opacity:.35;cursor:default}
+.zshb button.arm{width:auto;padding:0 8px;font:inherit;font-size:11.5px;font-weight:700;color:#B4462F;border-color:#F2C9C2;background:#FDF1EF}
+.zshb button svg{width:14px;height:14px}
+.zshadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:228px;padding:14px;border-radius:16px;border:1.5px dashed #CFCEDD;background:#FBFBFD;color:#29275F;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.zshadd:hover,.zshadd:focus-within{border-color:#29275F;background:#F4F4FA}
+.zshadd>i{width:40px;height:40px;border-radius:12px;background:#29275F;color:#FFFFFF;display:grid;place-items:center}
+.zshadd b{font-size:13.5px}
+.zshadd small{font-size:11.5px;color:#6B6A85;line-height:1.4}
+.zshadd input{position:absolute;width:1px;height:1px;opacity:0}
+/* studio search */
+.xgs{position:fixed;z-index:70;width:min(480px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;border:1px solid #E6E6EF;box-shadow:0 34px 80px -28px rgba(20,19,46,.5),0 6px 18px -6px rgba(20,19,46,.14);overflow:hidden;color:#0E1512;animation:xgsin .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xgsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.xgsl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:#CFCEDD transparent}
+.xgsl>*{flex-shrink:0}
+.xgsg{padding:4px 0 6px}
+.xgsg>small{display:block;padding:8px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A89A6}
+.xgsi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:none;border-radius:12px;background:transparent;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.xgsi.on{background:#F1F1F8}
+.xgsi>i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.xgsi>i svg{width:16px;height:16px}
+.xgsi>span{flex:1;min-width:0}
+.xgsi b{display:block;font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.xgsi b mark:empty{display:none}
+.xgsi b mark{background:#FDECC8;color:inherit;border-radius:4px;padding:0 1px}
+.xgsi small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;color:#6B6A85;margin-top:2px;line-height:1.35}
+.xgsi kbd{flex:none;font:inherit;font-size:11px;font-weight:700;color:#8A89A6;border:1px solid #E6E6EF;border-radius:6px;padding:2px 6px;opacity:0}
+.xgsi.on kbd{opacity:1}
+.xgsnone{padding:28px 18px;text-align:center;color:#6B6A85;font-size:14px}
+.xgsnone b{display:block;color:#14132E;font-size:15px;margin-bottom:4px}
+.xgsft{flex:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 16px;border-top:1px solid #EEEEF3;background:#FAFAFC;font-size:12px;color:#6B6A85}
+.xgsft kbd{font:inherit;font-size:11px;font-weight:700;color:#29275F;background:#FFFFFF;border:1px solid #E1E0EC;border-radius:6px;padding:1px 6px;margin-inline-end:4px}
+.xsearch kbd{font:inherit;font-size:11px;font-weight:700;color:#8F8EAA;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:1px 6px;flex:none}
+.xsearch input::-webkit-search-cancel-button{display:none}
+.xqchip{display:flex;align-items:center;gap:8px;margin:0 18px 10px;padding:6px 8px 6px 12px;border-radius:999px;background:#EEEEF6;color:#29275F;font-size:13px;font-weight:600;align-self:flex-start;width:max-content;max-width:calc(100% - 36px)}
+.xqchip button{border:none;background:#FFFFFF;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;color:#29275F;flex:none}
 /* showcases */
 .zsc{display:grid;grid-template-columns:230px 1fr 340px;gap:14px;align-items:start}
 .zscl{display:flex;flex-direction:column;gap:6px}
@@ -954,10 +1002,11 @@ a.xbchip{text-decoration:none}
 <path d="M0 840 C 300 780 540 840 800 800 S 1200 740 1440 800 V1100 H0Z" fill="url(#zd2)"></path>
 </svg>
 <div class="xwin">
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ false }}"><div class="xgs" style="top: {{gTop}}px; inset-inline-start: {{gLeft}}px" onMouseDown="{{gKeep}}"><div class="xgsl" id="xgs-list" role="listbox" aria-label="Search results"><sc-for list="{{gGroups}}" as="gg" hint-placeholder-count="2"><div class="xgsg" role="group" aria-label="{{gg.t}}"><small>{{gg.t}}</small><sc-for list="{{gg.items}}" as="gi" hint-placeholder-count="3"><button type="button" tabindex="-1" class="xgsi {{gi.cls}}" id="{{gi.id}}" role="option" aria-selected="{{gi.on}}" onClick="{{gi.run}}" onMouseMove="{{gi.hover}}"><i style="background: {{gi.bg}}; color: {{gi.fg}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{gi.ic}}"></path></svg></i><span><b><bdi>{{gi.t1}}<mark>{{gi.t2}}</mark>{{gi.t3}}</bdi></b><small><bdi>{{gi.sub}}</bdi></small></span><kbd aria-hidden="true">↵</kbd></button></sc-for></div></sc-for><sc-if value="{{gNone}}" hint-placeholder-val="{{ false }}"><div class="xgsnone"><b>{{gNoneT}}</b>Try a client, a lead, an invoice number or a word from a message.</div></sc-if></div><div class="xgsft" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>to move</span><span><kbd>↵</kbd>to open</span><span><kbd>esc</kbd>to close</span><span><kbd>/</kbd>to search from anywhere</span></div></div></sc-if>
 <aside class="xsb dark" aria-label="BJB Studio">
 <div class="xtl"><i style="background: #FF5F57"></i><i style="background: #FEBC2E"></i><i style="background: #28C840"></i><span class="xsp"></span><button class="xib" aria-label="Hide sidebar"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.sidebar}}"></path></svg></button></div>
 <button class="xproj" aria-label="Switch workspace"><span class="xapp" style="background: linear-gradient(150deg,#26302B,#0B100D)"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b>BJB Studio</b><small>Admin · Nouakchott</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.updown}}"></path></svg></button>
-<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" title="Search clients, leads, invoices" aria-label="Search the studio" type="search" value="{{q}}" onChange="{{onQ}}"></label>
+<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" title="Search clients, leads, invoices" aria-label="Search the studio" type="search" role="combobox" aria-expanded="{{gOn}}" aria-controls="xgs-list" aria-autocomplete="list" aria-activedescendant="{{gAct}}" autocomplete="off" value="{{gq}}" onChange="{{onGq}}" onFocus="{{onGFocus}}" onBlur="{{onGBlur}}" onKeyDown="{{onGKey}}"><kbd aria-hidden="true">/</kbd></label>
 <nav class="xnav" aria-label="Sections">
 <span class="xgl">Studio</span>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button class="xit {{n.cls}}" onClick="{{n.pick}}" aria-current="{{n.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span>{{n.label}}</span><em class="zbdg" style="display: {{n.bd}}; background: {{n.bc}}">{{n.badge}}</em></button></sc-for>
@@ -1206,7 +1255,7 @@ a.xbchip{text-decoration:none}
 <div class="zinvl">
 <div class="zkg"><sc-for list="{{invKpis}}" as="ik" hint-placeholder-count="4"><div class="zkt"><small>{{ik.k}}</small><b class="d">{{ik.v}}</b><span style="color: {{ik.c}}">{{ik.d}}</span></div></sc-for></div>
 <div class="xbox zil">
-<span class="mrow" style="justify-content: space-between; padding: 16px 18px 10px"><b style="font-size: 16px">{{invH}}</b><div class="seg xseg" style="width: 300px; max-width: 100%"><sc-for list="{{invFilters}}" as="iff" hint-placeholder-count="4"><button class="{{iff.cls}}" onClick="{{iff.pick}}">{{iff.label}}</button></sc-for></div></span>
+<span class="mrow" style="justify-content: space-between; padding: 16px 18px 10px"><b style="font-size: 16px">{{invH}}</b><div class="seg xseg" style="width: 300px; max-width: 100%"><sc-for list="{{invFilters}}" as="iff" hint-placeholder-count="4"><button class="{{iff.cls}}" onClick="{{iff.pick}}">{{iff.label}}</button></sc-for></div></span><sc-if value="{{qOn}}" hint-placeholder-val="{{ false }}"><span class="xqchip"><span>{{qChip}}</span><button type="button" aria-label="Show all invoices" onClick="{{qClear}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span></sc-if>
 <sc-for list="{{invRows}}" as="ir" hint-placeholder-count="6"><div class="zir" style="animation-delay: {{ir.d}}"><i class="ztile" style="background: {{ir.c}}">{{ir.ini}}</i><span class="zirn"><b>{{ir.id}} · {{ir.client}}</b><small>{{ir.what}}</small></span><span class="zmeth">{{ir.method}}</span><b class="zira">{{ir.amt}}</b><em class="xpill" style="background: {{ir.pb}}; color: {{ir.pf}}">{{ir.state}}</em><button class="btn {{ir.bc}}" style="min-height: 32px; padding: 0 12px; font-size: 12.5px; visibility: {{ir.cv}}" onClick="{{ir.confirm}}" tabindex="{{ir.ti}}">{{ir.btn}}</button></div></sc-for>
 <sc-if value="{{noInv}}" hint-placeholder-val="{{ false }}"><div class="zempty2" style="height: auto"><b>No invoices here</b><span>Change the filter, or bill a milestone with New invoice.</span></div></sc-if>
 </div>
@@ -1235,6 +1284,9 @@ a.xbchip{text-decoration:none}
 <label class="zfld"><small>Result for the client</small><textarea rows="3" value="{{sc.out}}" onChange="{{onOut}}" dir="{{sc.dir}}" placeholder="{{sc.ph2}}" maxlength="300"></textarea></label>
 <span class="zfl2">Category</span>
 <div class="mrow" style="gap: 6px; flex-wrap: wrap"><sc-for list="{{cats}}" as="ct" hint-placeholder-count="4"><button class="zcat {{ct.cls}}" onClick="{{ct.pick}}" aria-pressed="{{ct.on}}">{{ct.t}}</button></sc-for></div>
+<span class="zfl2">Product screens <small style="font-weight: 500; color: #8A89A6">{{shCount}}</small></span>
+<div class="zshots"><sc-for list="{{shots}}" as="sh" hint-placeholder-count="2"><div class="zshot"><i class="{{sh.shape}}" title="{{sh.size}}"><img src="{{sh.src}}" alt="{{sh.alt}}" loading="lazy"><em>{{sh.n}}</em></i><span class="zshk" role="group" aria-label="Frame"><button type="button" class="{{sh.webCls}}" aria-pressed="{{sh.isWeb}}" onClick="{{sh.web}}">Browser</button><button type="button" class="{{sh.phoneCls}}" aria-pressed="{{sh.isPhone}}" onClick="{{sh.phone}}">Phone</button></span><span class="zshb"><small></small><button type="button" aria-label="Move earlier" title="Move earlier" onClick="{{sh.up}}" disabled="{{sh.first}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="Move later" title="Move later" onClick="{{sh.down}}" disabled="{{sh.last}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><sc-if value="{{sh.rmOn}}" hint-placeholder-val="{{ false }}"><button type="button" class="arm" onClick="{{sh.rm}}">{{sh.rmL}}</button></sc-if><sc-if value="{{sh.rmOff}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Remove" title="Remove" onClick="{{sh.rm}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button></sc-if></span></div></sc-for><sc-if value="{{shCanAdd}}" hint-placeholder-val="{{ true }}"><label class="zshadd"><input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange="{{shFile}}" aria-label="Add screens"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></i><b>Add screens</b><small>PNG, JPG or WebP, up to 10 MB each. Full-page captures scroll on the site.</small></label></sc-if><sc-if value="{{shUping}}" hint-placeholder-val="{{ false }}"><div class="zshadd" role="status" aria-live="polite"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></i><b>{{shUpT}}</b></div></sc-if></div>
+<span class="zscn">{{shNote}}</span>
 <span class="zfl2">Drawing on the card</span>
 <div class="zart"><sc-for list="{{arts}}" as="ar" hint-placeholder-count="6"><button class="zcat {{ar.cls}}" onClick="{{ar.pick}}" aria-pressed="{{ar.on}}">{{ar.t}}</button></sc-for></div>
 <span class="zfl2">Cover colour</span>
@@ -2540,7 +2592,7 @@ const SYX = {
 };
 Object.assign(LX.ERR, SYX.ERR);
 
-class Component extends ViewsAdmin {
+class StoriesAdmin extends ViewsAdmin {
   constructor(p) {
     super(p);
     this.state = { ...this.state, sySel: '', syLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', syEd: {}, sySave: '', syDelArm: '', syUpl: '', syK: 0 };
@@ -2691,6 +2743,189 @@ class Component extends ViewsAdmin {
       syTranslate: async () => { if (!id) return; await this.flushSy(); await this.run('sy', () => this.act.translateStory({ id })); }, busySyTr: busy('sy') && s.sySave !== 'saving',
       syDel: async () => { if (!id) return; if (s.syDelArm !== id) { this.setState({ syDelArm: id }); return; } clearTimeout(this.timers.sy); const r = await this.run('sy', () => this.act.deleteStory({ id })); if (r) this.setState({ sySel: '', syDelArm: '' }); },
       errSy: errOn('sy'),
+    };
+  }
+}
+
+// ---- product screens of a showcase (tools/admin-live-shots.py): upload real screens, choose the
+// browser or phone frame, reorder, remove. The site shows them in animated device frames.
+const SHX = { ERR: { shType: 'Use PNG, JPG or WebP images up to 10 MB.', shFull: 'A showcase holds up to eight screens. Remove one first.' } };
+Object.assign(LX.ERR, SHX.ERR);
+
+class ShotsAdmin extends StoriesAdmin {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.state, shUp: null, shArm: '' };
+  }
+  dims(file) {
+    return new Promise((res) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { res([im.naturalWidth, im.naturalHeight]); URL.revokeObjectURL(url); };
+      im.onerror = () => { res([0, 0]); URL.revokeObjectURL(url); };
+      im.src = url;
+    });
+  }
+  async uploadShots(id, files, have) {
+    const look = this.d.shotLook || { max: 8, types: ['image/png', 'image/jpeg', 'image/webp'], maxBytes: 10 * 1024 * 1024 };
+    const list = Array.from(files || []);
+    if (!list.length) return;
+    if (list.some((f) => !look.types.includes(f.type) || f.size > look.maxBytes)) { this.setState({ err: 'shType', errK: 'sc' }); return; }
+    if (have + list.length > look.max) { this.setState({ err: 'shFull', errK: 'sc' }); return; }
+    this.setState({ err: '', errK: '' });
+    try {
+      for (let i = 0; i < list.length; i++) {
+        this.setState({ shUp: { n: i + 1, of: list.length } });
+        const [w, h] = await this.dims(list[i]);
+        const fd = new FormData(); fd.append('file', list[i]); fd.append('w', String(w)); fd.append('h', String(h));
+        const r = await fetch('/api/site/showcase/' + id + '/shot', { method: 'POST', body: fd });
+        if (!r.ok) throw new Error(r.status === 415 || r.status === 413 ? 'shType' : r.status === 409 ? 'shFull' : 'net');
+      }
+      this.setState({ shUp: null });
+      if (this.act.shotsAdded) await this.act.shotsAdded();
+      if (this.act.refresh) this.act.refresh();
+    } catch (e) {
+      this.setState({ shUp: null, err: LX.ERR[e && e.message] ? e.message : 'net', errK: 'sc' });
+      if (this.act.refresh) this.act.refresh();
+    }
+  }
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, tx = (x) => this.tx(x), tf = (x, o) => this.tf(x, o);
+    const all = this.scAll(), cur = all.find((x) => x.id === s.scSel) || all[0] || null;
+    const id = cur ? cur.id : '', shots = (cur && cur.shots) || [], max = (this.d.shotLook && this.d.shotLook.max) || 8;
+    const edit = (o) => async () => { if (!id) return; await this.run('sc', () => this.act.editShot({ id, ...o })); };
+    return {
+      ...base,
+      shots: shots.map((sh, n) => ({
+        src: sh.src, alt: tf('Screen {n}', { n: n + 1 }), n: String(n + 1), isWeb: sh.kind === 'web', isPhone: sh.kind === 'phone',
+        webCls: sh.kind === 'web' ? 'on' : '', phoneCls: sh.kind === 'phone' ? 'on' : '', shape: sh.kind === 'phone' ? 'ph' : 'wb',
+        web: edit({ n, kind: 'web' }), phone: edit({ n, kind: 'phone' }),
+        up: edit({ n, to: n - 1 }), down: edit({ n, to: n + 1 }), first: n === 0, last: n === shots.length - 1,
+        rm: async () => { const k = id + ':' + n; if (s.shArm !== k) { this.setState({ shArm: k }); return; } this.setState({ shArm: '' }); await edit({ n, remove: true })(); },
+        rmL: tx(s.shArm === id + ':' + n ? 'Click again to remove' : 'Remove'), rmOn: s.shArm === id + ':' + n, rmOff: s.shArm !== id + ':' + n,
+        size: sh.w && sh.h ? sh.w + ' × ' + sh.h : '',
+      })),
+      hasShots: shots.length > 0, shCanAdd: !!id && shots.length < max && !s.shUp,
+      shUping: !!s.shUp, shUpT: s.shUp ? tf('Uploading {n} of {m}…', { n: s.shUp.n, m: s.shUp.of }) : '',
+      shCount: tf('{n} of {m}', { n: shots.length, m: max }),
+      shNote: tx(shots.length ? 'The site shows these screens in a browser or phone frame: long screens scroll slowly, several screens follow one another. Until a showcase has screens, the card shows its drawing.' : 'No screens yet: the card shows its drawing. Add full-page captures of the product (about 1440 px wide for web, 390 px for phones).'),
+      shFile: (e) => { const f = e.target.files; const list = f ? Array.from(f) : []; e.target.value = ''; if (id && list.length) this.uploadShots(id, list, shots.length); },
+    };
+  }
+}
+
+// ---- studio search (tools/admin-live-search.py): one field finds pages, leads, clients and
+// projects, invoices, messages, showcases, stories and reviews; the keyboard drives it and ⌘K / Ctrl+K
+// or "/" jump to it from anywhere.
+const GSX = {
+  fold: (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+  MAX: 5,
+};
+
+class Component extends ShotsAdmin {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.state, gq: '', gOn: false, gAct: 0, gTop: 120, gLeft: 16 };
+    this.onGKey = (e) => {
+      const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.focusG(); }
+      else if (e.key === '/' && !typing) { e.preventDefault(); this.focusG(); }
+    };
+  }
+  componentDidMount() { super.componentDidMount(); window.addEventListener('keydown', this.onGKey); }
+  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('keydown', this.onGKey); }
+  focusG() {
+    const el = [...document.querySelectorAll('.xsearch input')].find((x) => x.offsetParent);
+    if (el) { el.focus(); el.select(); }
+  }
+  placeG(el) {
+    if (!el) return;
+    const r = (el.closest('.xsearch') || el).getBoundingClientRect(), rtl = getComputedStyle(el).direction === 'rtl';
+    this.setState({ gTop: Math.round(r.bottom + 8), gLeft: Math.round(rtl ? Math.max(16, window.innerWidth - r.right) : Math.max(16, r.left)) });
+  }
+  // Every result: what it is, where it opens, and the words it is found by.
+  gAll() {
+    const d = this.d, tx = (k) => this.tx(k), tf = (k, o) => this.tf(k, o), lang = this.props.lang === 'ar' ? 'ar' : this.props.lang === 'fr' ? 'fr' : 'en';
+    const out = [];
+    const views = [['today', 'Today', IC.home], ['inbox', 'Inbox', IC.inbox], ['pipeline', 'Pipeline', IC.kanban], ['invoices', 'Invoices', IC.receipt], ['showcases', 'Showcases', IC.image], ['stories', 'Stories', IC.quote], ['reviews', 'Reviews', IC.star], ['site', 'Site content', IC.globe]];
+    views.forEach(([k, t, ic]) => out.push({ g: 'Go to', t: tx(t), sub: tx('Page'), ic, tone: 0, find: t + ' ' + tx(t), run: () => this.setState({ view: k, dealOpen: false }) }));
+    (d.leads || []).filter((l) => l.status !== 'lost').forEach((l) => out.push({ g: 'Leads', t: l.business || l.name, sub: [l.name, l.title || l.idea].filter(Boolean).join(' · '), ic: IC.lead || IC.users, tone: 1,
+      find: [l.business, l.name, l.title, l.idea, l.email, l.phone].join(' '), run: () => this.setState((s) => ({ view: 'pipeline', dealId: l.id, dealOpen: true, dk: (s.dk || 0) + 1, loseArm: '' })) }));
+    const items = this.items();
+    const seen = {};
+    (d.projects || []).forEach((p) => {
+      out.push({ g: 'Clients and projects', t: p.client, sub: p.title, ic: IC.folder || IC.users, tone: 2, find: [p.client, p.title, p.field].join(' '),
+        run: () => { const x = items.find((it) => it.from === p.client || (it.t && it.t.client === p.client)); if (x) this.open(x); else this.setState({ view: 'inbox' }); } });
+      seen[p.client] = 1;
+    });
+    (d.invoices || []).forEach((i) => out.push({ g: 'Invoices', t: i.number + ' · ' + i.client, sub: i.title + ' · ' + this.money(i.amount) + ' MRU', ic: IC.receipt, tone: 3, find: [i.number, i.client, i.title, i.project, i.amount].join(' '),
+      run: () => this.setState({ view: 'invoices', invFilt: 'all', q: i.number }) }));
+    items.forEach((x) => out.push({ g: 'Messages', t: x.subj, sub: x.from + (x.prev ? ' · ' + x.prev : ''), ic: IC.inbox, tone: 4, find: [x.from, x.subj, x.prev].join(' '), run: () => { this.setState({ q: '' }); this.open(x); } }));
+    this.scAll().forEach((x) => { const m = this.scOf(x); const t = (m.title && (m.title[lang] || m.title.en || m.title.fr)) || m.client; out.push({ g: 'Showcases', t, sub: m.client + ' · ' + tx(m.published ? 'Published' : 'Draft'), ic: IC.image, tone: 5, find: [m.client, ...Object.values(m.title || {})].join(' '), run: () => this.setState({ view: 'showcases', scSel: x.id }) }); });
+    (d.stories || []).forEach((x) => out.push({ g: 'Stories', t: x.name, sub: x.company + ' · ' + tx(x.published ? 'Published' : 'Draft'), ic: IC.quote, tone: 6, find: [x.name, x.company].join(' '), run: () => this.setState({ view: 'stories', sySel: x.id }) }));
+    (d.reviews || []).forEach((r) => out.push({ g: 'Reviews', t: r.name + (r.client ? ' · ' + r.client : ''), sub: r.text || tf('{n} out of 5 stars', { n: r.stars }), ic: IC.star, tone: 7, find: [r.name, r.client, r.project, r.text].join(' '), run: () => this.setState({ view: 'reviews' }) }));
+    return out;
+  }
+  gFound() {
+    const q = GSX.fold(this.state.gq.trim());
+    const all = this.gAll();
+    if (!q) return all.filter((x) => x.g === 'Go to');
+    const words = q.split(/\s+/).filter(Boolean);
+    const groups = {};
+    all.forEach((x) => {
+      const f = GSX.fold(x.t + ' ' + x.find + ' ' + x.sub);
+      if (!words.every((w) => f.includes(w))) return;
+      const score = GSX.fold(x.t).startsWith(words[0]) ? 0 : GSX.fold(x.t).includes(words[0]) ? 1 : 2;
+      (groups[x.g] = groups[x.g] || []).push({ ...x, score });
+    });
+    return Object.values(groups).flatMap((g) => g.sort((a, b) => a.score - b.score).slice(0, GSX.MAX));
+  }
+  // the inbox is no longer filtered by the sidebar field: search finds messages itself
+  shown(all) {
+    const s = this.state;
+    return all.filter((x) => (s.mf === 'all' || x.box === s.mf) && (!s.unreadOnly || !x.read));
+  }
+  gRun(x) {
+    if (!x) return;
+    this.setState({ gOn: false, gq: '', gAct: 0, q: '' });
+    x.run();
+    const el = document.activeElement; if (el && el.blur) el.blur();
+  }
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, tx = (k) => this.tx(k);
+    const found = this.gFound();
+    const act = Math.min(s.gAct, Math.max(0, found.length - 1));
+    const TONES = [['#EEEEF6', '#29275F'], ['#FDF1F1', '#CA2228'], ['#E9F3EE', '#0A5E3E'], ['#E6F1F7', '#0E5A8A'], ['#F3EEFB', '#6B3FB5'], ['#FBF1DA', '#8A5E00'], ['#EEF3F6', '#2C5468'], ['#FBF4E3', '#B07A00']];
+    const q = s.gq.trim();
+    const mark = (t) => {
+      const w = GSX.fold(q.split(/\s+/)[0] || ''), i = w ? GSX.fold(t).indexOf(w) : -1;
+      return i < 0 ? [t, '', ''] : [t.slice(0, i), t.slice(i, i + w.length), t.slice(i + w.length)];
+    };
+    const groups = [];
+    found.forEach((x, i) => {
+      let g = groups[groups.length - 1];
+      if (!g || g.key !== x.g) { g = { key: x.g, t: tx(x.g), items: [] }; groups.push(g); }
+      const [t1, t2, t3] = mark(String(x.t || ''));
+      g.items.push({ id: 'xgs-o' + i, t1, t2, t3, sub: x.sub, ic: x.ic, bg: TONES[x.tone][0], fg: TONES[x.tone][1], on: i === act, cls: i === act ? 'on' : '',
+        run: () => this.gRun(x), hover: () => { if (this.state.gAct !== i) this.setState({ gAct: i }); } });
+    });
+    const keys = (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ gOn: true, gAct: found.length ? (act + 1) % found.length : 0 }); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ gOn: true, gAct: found.length ? (act - 1 + found.length) % found.length : 0 }); }
+      else if (e.key === 'Enter') { e.preventDefault(); this.gRun(found[act]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (s.gq) this.setState({ gq: '', gAct: 0 }); else { this.setState({ gOn: false }); e.target.blur(); } }
+    };
+    setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
+    return {
+      ...base,
+      gq: s.gq, gOn: s.gOn, gTop: s.gTop, gLeft: s.gLeft, gHas: found.length > 0, gNone: !!q && !found.length, gEmpty: !q,
+      gNoneT: this.tf('Nothing found for “{q}”', { q }), gGroups: groups, gAct: found.length ? 'xgs-o' + act : '',
+      onGq: (e) => this.setState({ gq: e.target.value, gOn: true, gAct: 0 }),
+      onGFocus: (e) => { this.placeG(e.target); this.setState({ gOn: true }); },
+      onGBlur: (e) => { const el = e.target; setTimeout(() => { if (document.activeElement !== el) this.setState({ gOn: false }); }, 120); },
+      onGKey: keys, gKeep: (e) => e.preventDefault(),
+      qOn: !!s.q && s.view === 'invoices', qChip: this.tf('Showing “{q}”', { q: s.q }), qClear: () => this.setState({ q: '' }),
     };
   }
 }

@@ -498,6 +498,9 @@ model Showcase {
   /// { "en": "...", "fr": "...", "ar": "..." }
   title     Json
   outcome   Json
+  /// Real screens of the product, shown in a browser or phone frame on the site:
+  /// [{ "key": storage key, "kind": "web" | "phone", "mime": "image/png", "w": 1440, "h": 3200 }]
+  shots     Json     @default("[]")
   published Boolean  @default(false)
   position  Int      @default(0)
   projectId String?

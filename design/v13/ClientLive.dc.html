@@ -679,6 +679,31 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 .xtr em{max-width:none!important}
 @media (max-width:1366px){.xpp2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1180px){.xfbk{grid-template-columns:minmax(0,1fr)!important}}
+.xgs{position:fixed;z-index:70;width:min(480px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;border:1px solid #E6E6EF;box-shadow:0 34px 80px -28px rgba(20,19,46,.5),0 6px 18px -6px rgba(20,19,46,.14);overflow:hidden;color:#0E1512;animation:xgsin .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xgsin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.xgsl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:#CFCEDD transparent}
+.xgsl>*{flex-shrink:0}
+.xgsg{padding:4px 0 6px}
+.xgsg>small{display:block;padding:8px 10px 6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A89A6}
+.xgsi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:none;border-radius:12px;background:transparent;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.xgsi.on{background:#F1F1F8}
+.xgsi>i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.xgsi>i svg{width:16px;height:16px}
+.xgsi>span{flex:1;min-width:0}
+.xgsi b{display:block;font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.xgsi b mark:empty{display:none}
+.xgsi b mark{background:#FDECC8;color:inherit;border-radius:4px;padding:0 1px}
+.xgsi small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;color:#6B6A85;margin-top:2px;line-height:1.35}
+.xgsi kbd{flex:none;font:inherit;font-size:11px;font-weight:700;color:#8A89A6;border:1px solid #E6E6EF;border-radius:6px;padding:2px 6px;opacity:0}
+.xgsi.on kbd{opacity:1}
+.xgsnone{padding:28px 18px;text-align:center;color:#6B6A85;font-size:14px}
+.xgsnone b{display:block;color:#14132E;font-size:15px;margin-bottom:4px}
+.xgsft{flex:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 16px;border-top:1px solid #EEEEF3;background:#FAFAFC;font-size:12px;color:#6B6A85}
+.xgsft kbd{font:inherit;font-size:11px;font-weight:700;color:#29275F;background:#FFFFFF;border:1px solid #E1E0EC;border-radius:6px;padding:1px 6px;margin-inline-end:4px}
+.xsearch kbd{font:inherit;font-size:11px;font-weight:700;color:#8F8EAA;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:1px 6px;flex:none}
+.xsearch input::-webkit-search-cancel-button{display:none}
+.xqchip{display:flex;align-items:center;gap:8px;margin:0 18px 10px;padding:6px 8px 6px 12px;border-radius:999px;background:#EEEEF6;color:#29275F;font-size:13px;font-weight:600;align-self:flex-start;width:max-content;max-width:calc(100% - 36px)}
+.xqchip button{border:none;background:#FFFFFF;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;color:#29275F;flex:none}
 </style>
 </helmet>
 <div class="pg" dir="{{dir}}" lang="{{lang}}">
@@ -699,10 +724,11 @@ label.xdrop,label.xbtn,label.btn{cursor:pointer}
 <path d="M0 900 C 300 840 520 900 760 860 S 1160 800 1440 860 V1100 H0Z" fill="url(#xd3)"></path>
 </svg>
 <div class="xwin">
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ false }}"><div class="xgs" style="top: {{gTop}}px; inset-inline-start: {{gLeft}}px" onMouseDown="{{gKeep}}"><div class="xgsl" id="xgs-list" role="listbox" aria-label="Search results"><sc-for list="{{gGroups}}" as="gg" hint-placeholder-count="2"><div class="xgsg" role="group" aria-label="{{gg.t}}"><small>{{gg.t}}</small><sc-for list="{{gg.items}}" as="gi" hint-placeholder-count="3"><button type="button" tabindex="-1" class="xgsi {{gi.cls}}" id="{{gi.id}}" role="option" aria-selected="{{gi.on}}" onClick="{{gi.run}}" onMouseMove="{{gi.hover}}"><i style="background: {{gi.bg}}; color: {{gi.fg}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{gi.ic}}"></path></svg></i><span><b><bdi>{{gi.t1}}<mark>{{gi.t2}}</mark>{{gi.t3}}</bdi></b><small><bdi>{{gi.sub}}</bdi></small></span><kbd aria-hidden="true">↵</kbd></button></sc-for></div></sc-for><sc-if value="{{gNone}}" hint-placeholder-val="{{ false }}"><div class="xgsnone"><b>{{gNoneT}}</b>Try a file name, an invoice number or a word from a message.</div></sc-if></div><div class="xgsft" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>to move</span><span><kbd>↵</kbd>to open</span><span><kbd>esc</kbd>to close</span><span><kbd>/</kbd>to search from anywhere</span></div></div></sc-if>
 <aside class="xsb" aria-label="Client space">
 <div class="xtl"><i style="background: #FF5F57"></i><i style="background: #FEBC2E"></i><i style="background: #28C840"></i><span class="xsp"></span><button class="xib" aria-label="Hide sidebar"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.sidebar}}"></path></svg></button></div>
 <button class="xproj" aria-label="Switch project" onClick="{{nextProject}}"><span class="xapp"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#0D5C3F"></path><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#E0A526"></path></svg></span><span><b>{{P.client}}</b><small>{{P.title}}</small></span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{xi.updown}}"></path></svg></button>
-<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" aria-label="Search your project" value="{{q}}" onChange="{{onQ}}" type="search"><kbd>⌘K</kbd></label>
+<label class="xsearch"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input placeholder="Search" aria-label="Search your project" type="search" role="combobox" aria-expanded="{{gOn}}" aria-controls="xgs-list" aria-autocomplete="list" aria-activedescendant="{{gAct}}" autocomplete="off" value="{{gq}}" onChange="{{onGq}}" onFocus="{{onGFocus}}" onBlur="{{onGBlur}}" onKeyDown="{{onGKey}}"><kbd aria-hidden="true">/</kbd></label>
 <nav class="xnav" aria-label="Sections">
 <span class="xgl">{{P.client}}</span>
 <sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="xit {{n.cls}}" onClick="{{n.pick}}" aria-current="{{n.cur}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span>{{n.label}}</span><em>{{n.badge}}</em></button></sc-for>
@@ -1286,7 +1312,7 @@ const PAY_C = { paid: '#0D7A50', checking: '#0E5A8A', due: '#8A5E00', rejected: 
 const INV_C = { due: ['#FBF1DA', '#8A5E00', 'DUE', '#C27A00'], checking: ['#E6F1F7', '#0E5A8A', 'CHECKING', '#0E5A8A'], paid: ['#E4F4EC', '#0A5E3E', 'PAID', '#0D7A50'], rejected: ['#FDECEC', '#B4462F', 'REJECTED', '#B4462F'] };
 const HEALTH_C = { ok: ['#E4F4EC', '#0A5E3E'], wait: ['#FBF1DA', '#8A5E00'], risk: ['#FDECEC', '#B4462F'] };
 
-class Component extends LiveBase {
+class ClientMain extends LiveBase {
   constructor(p) {
     super(p);
     const d = p.data || {};
@@ -1578,6 +1604,97 @@ class Component extends LiveBase {
       fbThanks: s.consent ? fb.thanksPublic : fb.thanksPrivate,
       reviewPreview: s.review.trim() || tx('Your words will show here.'),
       previewName: s.consent ? fb.name : fb.hiddenName, previewRole: s.consent ? fb.role : fb.onlyBjb,
+    };
+  }
+}
+
+// ---- client space search (tools/make-client-live.py): the sidebar field finds pages, messages,
+// files, invoices and milestones of the client's project; the keyboard drives it, "/" or ⌘K / Ctrl+K
+// jump to it.
+const CSX = { fold: (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), MAX: 5 };
+
+class Component extends ClientMain {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.state, gq: '', gOn: false, gAct: 0, gTop: 120, gLeft: 16 };
+    this.onGKey = (e) => {
+      const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.focusG(); }
+      else if (e.key === '/' && !typing) { e.preventDefault(); this.focusG(); }
+    };
+  }
+  componentDidMount() { super.componentDidMount(); window.addEventListener('keydown', this.onGKey); }
+  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('keydown', this.onGKey); }
+  focusG() {
+    const el = [...document.querySelectorAll('.xsearch input')].find((x) => x.offsetParent);
+    if (el) { el.focus(); el.select(); }
+  }
+  placeG(el) {
+    if (!el) return;
+    const r = (el.closest('.xsearch') || el).getBoundingClientRect(), rtl = getComputedStyle(el).direction === 'rtl';
+    this.setState({ gTop: Math.round(r.bottom + 8), gLeft: Math.round(rtl ? Math.max(16, window.innerWidth - r.right) : Math.max(16, r.left)) });
+  }
+  gAll() {
+    const d = this.d || {}, tx = (k) => this.tx(k), out = [];
+    if (d.empty) return out;
+    const go = (o) => () => this.setState(o);
+    [['home', 'Home', IC.home], ['inbox', 'Inbox', IC.inbox], ['project', 'Project', IC.kanban || IC.layers], ['files', 'Files', IC.folder], ['invoices', 'Invoices', IC.receipt]]
+      .forEach(([k, t, ic]) => out.push({ g: 'Go to', t: tx(t), sub: tx('Page'), ic, tone: 0, find: t, run: go(k === 'inbox' ? { view: k, box: 'all' } : { view: k }) }));
+    (d.threads || []).forEach((t) => out.push({ g: 'Messages', t: tx(t.subj), sub: [t.from, tx(t.prev || '')].filter(Boolean).join(' · '), ic: IC.msg || IC.inbox, tone: 4, find: [t.subj, t.from, t.prev, t.p1].join(' '),
+      run: () => { this.setState((s) => ({ view: 'inbox', box: 'all', mf: 'all', tid: t.id, mk: s.mk + 1, draft: '', chg: false, err: '' })); this.markRead(t.id); } }));
+    (d.files || []).forEach((f) => out.push({ g: 'Files', t: f.n, sub: [tx(f.folder), f.s, f.d].filter(Boolean).join(' · '), ic: IC.file || IC.folder, tone: 2, find: [f.n, f.folder, f.note, f.by].join(' '),
+      run: () => { const rows = (d.files || []); this.setState((s) => ({ view: 'files', folder: 'all', fsel: Math.max(0, rows.indexOf(f)), fk: (s.fk || 0) + 1 })); } }));
+    (d.invoices || []).forEach((i) => out.push({ g: 'Invoices', t: i.no + ' · ' + tx(i.what), sub: i.amt + ' MRU · ' + tx(i.stL || ''), ic: IC.receipt, tone: 3, find: [i.no, i.what, i.amount, i.stL].join(' '),
+      run: () => this.setState((s) => ({ view: 'invoices', inv: i.id, ik: (s.ik || 0) + 1 })) }));
+    (d.ms || []).forEach((m) => out.push({ g: 'Milestones', t: tx(m.name), sub: [tx(m.state || ''), m.date].filter(Boolean).join(' · '), ic: IC.target || IC.flag, tone: 5, find: [m.name, m.state].join(' '), run: go({ view: 'project' }) }));
+    return out;
+  }
+  gFound() {
+    const q = CSX.fold(this.state.gq.trim()), all = this.gAll();
+    if (!q) return all.filter((x) => x.g === 'Go to');
+    const words = q.split(/\s+/).filter(Boolean), groups = {};
+    all.forEach((x) => {
+      if (!words.every((w) => CSX.fold(x.t + ' ' + x.find + ' ' + x.sub).includes(w))) return;
+      const ft = CSX.fold(x.t), score = ft.startsWith(words[0]) ? 0 : ft.includes(words[0]) ? 1 : 2;
+      (groups[x.g] = groups[x.g] || []).push({ ...x, score });
+    });
+    return Object.values(groups).flatMap((g) => g.sort((a, b) => a.score - b.score).slice(0, CSX.MAX));
+  }
+  gRun(x) {
+    if (!x) return;
+    this.setState({ gOn: false, gq: '', gAct: 0, q: '' });
+    x.run();
+    const el = document.activeElement; if (el && el.blur) el.blur();
+  }
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, tx = (k) => this.tx(k), found = this.gFound();
+    const act = Math.min(s.gAct, Math.max(0, found.length - 1)), q = s.gq.trim();
+    const TONES = [['#EEEEF6', '#29275F'], ['#FDF1F1', '#CA2228'], ['#E9F3EE', '#0A5E3E'], ['#E6F1F7', '#0E5A8A'], ['#F3EEFB', '#6B3FB5'], ['#FBF1DA', '#8A5E00']];
+    const mark = (t) => { const w = CSX.fold(q.split(/\s+/)[0] || ''), i = w ? CSX.fold(t).indexOf(w) : -1; return i < 0 ? [t, '', ''] : [t.slice(0, i), t.slice(i, i + w.length), t.slice(i + w.length)]; };
+    const groups = [];
+    found.forEach((x, i) => {
+      let g = groups[groups.length - 1];
+      if (!g || g.key !== x.g) { g = { key: x.g, t: tx(x.g), items: [] }; groups.push(g); }
+      const [t1, t2, t3] = mark(String(x.t || ''));
+      g.items.push({ id: 'xgs-o' + i, t1, t2, t3, sub: x.sub, ic: x.ic, bg: TONES[x.tone][0], fg: TONES[x.tone][1], on: i === act, cls: i === act ? 'on' : '',
+        run: () => this.gRun(x), hover: () => { if (this.state.gAct !== i) this.setState({ gAct: i }); } });
+    });
+    const keys = (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ gOn: true, gAct: found.length ? (act + 1) % found.length : 0 }); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ gOn: true, gAct: found.length ? (act - 1 + found.length) % found.length : 0 }); }
+      else if (e.key === 'Enter') { e.preventDefault(); this.gRun(found[act]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (s.gq) this.setState({ gq: '', gAct: 0 }); else { this.setState({ gOn: false }); e.target.blur(); } }
+    };
+    setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
+    return {
+      ...base,
+      gq: s.gq, gOn: s.gOn, gTop: s.gTop, gLeft: s.gLeft, gNone: !!q && !found.length,
+      gNoneT: this.tf('Nothing found for “{q}”', { q }), gGroups: groups, gAct: found.length ? 'xgs-o' + act : '',
+      onGq: (e) => this.setState({ gq: e.target.value, gOn: true, gAct: 0 }),
+      onGFocus: (e) => { this.placeG(e.target); this.setState({ gOn: true }); },
+      onGBlur: (e) => { const el = e.target; setTimeout(() => { if (document.activeElement !== el) this.setState({ gOn: false }); }, 120); },
+      onGKey: keys, gKeep: (e) => e.preventDefault(),
     };
   }
 }

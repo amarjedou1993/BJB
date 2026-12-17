@@ -78,3 +78,5 @@
 .bjp-sheet .bjp-cal{padding:4px 10px 6px}
 .bjp-sheet .bjp-day{height:44px}
 @media (prefers-reduced-motion:reduce){.bjp-card,.bjp-sheet,.bjp-sheetbg,.bjp-days.nx,.bjp-days.pv{animation:none}.bjp-chev,.bjp-tick{transition:none}}
+
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}

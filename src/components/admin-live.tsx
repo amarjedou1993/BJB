@@ -26,7 +26,7 @@ export function AdminLive({ data }: { data: AdminSpaceData }) {
       recordPartPayment: A.recordPartPayment,
       askAboutReceipt: A.askAboutReceipt,
       inviteReview: A.inviteReview,
-      newShowcase: A.newShowcase,
+      newShowcase: A.newShowcase, editShot: A.editShot, shotsAdded: A.shotsAdded,
       saveShowcase: A.saveShowcase,
       translateShowcase: A.translateShowcase,
       deleteShowcase: A.deleteShowcase,

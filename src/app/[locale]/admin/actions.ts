@@ -9,6 +9,7 @@ import { notifyClient, sendWhatsApp } from "@/lib/notify";
 import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
 import { putFile, removeFile } from "@/lib/storage";
 import { MAX_STORIES, STORY_ICON_KEYS, STORY_SWATCHES } from "@/lib/story-look";
+import { shotsOf } from "@/lib/shots";
 
 type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" };
 
@@ -478,6 +479,38 @@ export async function translateShowcase(input: { id: string }): Promise<Result> 
   return { ok: true };
 }
 
+/** Product screens of a showcase: order, frame (browser or phone) and removal. Uploads go to /api/site/showcase/[id]/shot. */
+const shotSchema = z.object({ id: z.string().min(1), n: z.number().int().min(0), to: z.number().int().min(0).optional(), kind: z.enum(["web", "phone"]).optional(), remove: z.boolean().optional() });
+export async function editShot(input: z.input<typeof shotSchema>): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  const p = shotSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const x = await db.showcase.findUnique({ where: { id: p.data.id } });
+  if (!x) return { ok: false, error: "invalid" };
+  const shots = shotsOf(x.shots);
+  const { n, to, kind, remove } = p.data;
+  if (!shots[n]) return { ok: false, error: "invalid" };
+  if (remove) {
+    const [gone] = shots.splice(n, 1);
+    await removeFile(gone.key).catch(() => {});
+  } else if (kind) shots[n] = { ...shots[n], kind };
+  else if (to !== undefined && to < shots.length) { const [it] = shots.splice(n, 1); shots.splice(to, 0, it); }
+  await db.showcase.update({ where: { id: x.id }, data: { shots } });
+  if (x.published) updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+/** Refreshes the studio and the site after screens were uploaded. */
+export async function shotsAdded(): Promise<Result> {
+  const v = await team();
+  if (isResult(v)) return v;
+  updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
 /** Deletes a showcase that is not on the site. */
 export async function deleteShowcase(input: { id: string }): Promise<Result> {
   const v = await team();
@@ -486,6 +519,7 @@ export async function deleteShowcase(input: { id: string }): Promise<Result> {
   if (!x) return { ok: false, error: "invalid" };
   if (x.published) return { ok: false, error: "state" };
   await db.showcase.delete({ where: { id: x.id } });
+  for (const sh of shotsOf(x.shots)) await removeFile(sh.key).catch(() => {});
   refresh();
   return { ok: true };
 }
