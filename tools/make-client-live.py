@@ -347,7 +347,7 @@ rep('<span class="mut" style="font-size: 12.5px">Sample client and review</span>
 # ---------------------------------------------------------------- logic
 start = src.index("const area = (vals, w, h, pad) => {")
 end = src.index("</script>", start)
-logic = open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/client-live.logic.js", encoding="utf-8").read() + "\n" + open("tools/client-live-search.logic.js", encoding="utf-8").read()
+logic = open("tools/form-errors.js", encoding="utf-8").read() + "\n" + open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/client-live.logic.js", encoding="utf-8").read() + "\n" + open("tools/client-live-search.logic.js", encoding="utf-8").read()
 src = src[:start] + logic.strip() + "\n" + src[end:]
 open("design/v13/ClientLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")
@@ -415,7 +415,7 @@ rep('<a class="btn bo" href="SignIn.dc.html" style="min-height: 52px; color: #8A
 
 start = src.index("const MSGS = [")
 end = src.index("</script>", start)
-logic = open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/mobile-client-live.logic.js", encoding="utf-8").read()
+logic = open("tools/form-errors.js", encoding="utf-8").read() + "\n" + open("tools/client-live.common.js", encoding="utf-8").read() + "\n" + open("tools/mobile-client-live.logic.js", encoding="utf-8").read()
 src = src[:start] + logic.strip() + "\n" + src[end:]
 open("design/v13/MobileClientLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok mobile")

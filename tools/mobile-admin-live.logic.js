@@ -5,7 +5,7 @@ const MX = {
   REQ_K: { feature: 'New feature', change: 'Change', bug: 'Bug', project: 'New project' },
   TILE: ['#29275F', '#0E5A8A', '#C27A00', '#6B3FA0', '#B4462F', '#0D7A50'],
   K: { lead: ['spark', '#3A2A10', '#F0C25A'], receipt: ['receipt', '#1E2A4D', '#A9C4F5'], late: ['flag', '#4A1E14', '#F5A08C'], review: ['star', '#4A3A10', '#F0C25A'], msg: ['msg', '#2A2550', '#C9C8E4'], request: ['plus', '#1E3A4D', '#A8D2E9'] },
-  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the text and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write a few words first.' },
+  ERR: { net: 'Something went wrong. Check your connection and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words (5 characters or more).' },
 };
 const mHash = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const mTile = (n) => MX.TILE[mHash(n) % MX.TILE.length];
@@ -29,18 +29,21 @@ class Component extends SampleMobileAdmin {
   when(iso) { if (!iso) return ''; const d = new Date(iso), now = new Date(this.d.now); return d.toDateString() === now.toDateString() ? this.date(iso, { hour: '2-digit', minute: '2-digit' }) : now - d < 6 * MDAY ? this.date(iso, { weekday: 'short' }) : this.date(iso); }
   days(a, b) { return Math.round((new Date(b) - new Date(a)) / MDAY); }
   async run(key, fn) {
-    this.setState({ busy: key, err: '', errK: '' });
+    this.setState({ busy: key, err: '', errK: '', errF: '', errI: '' });
     try {
       const r = await fn();
-      if (r && r.ok === false) throw new Error(r.error || 'net');
+      if (r && r.ok === false) { const e = new Error(r.error || 'net'); e.field = r.field; e.issue = r.issue; throw e; }
       this.setState({ busy: '' });
       if (this.act.refresh) this.act.refresh();
       return r || { ok: true };
     } catch (e) {
       const m = e && e.message;
-      this.setState({ busy: '', err: MX.ERR[m] ? m : 'net', errK: key });
+      this.setState({ busy: '', err: MX.ERR[m] || CODE_ERR[m] ? m : 'net', errK: key, errF: (e && e.field) || '', errI: (e && e.issue) || '' });
+      if ((m === 'state' || m === 'gone') && this.act.refresh) this.act.refresh();
       return null;
     }
+  }
+  errText() { const s = this.state, own = s.err !== 'invalid' && MX.ERR[s.err]; return this.tx(own || formErrText(s.err, s.errF, s.errI) || MX.ERR.net);
   }
 
   items() {
@@ -139,7 +142,7 @@ class Component extends SampleMobileAdmin {
       kpis: [[tx('Active'), String(active.length), tf('{n} at risk', { n: active.filter((p) => p.health === 'risk').length }), '#C9C8E4'], [tx('Leads'), String((d.stats && d.stats.leads30) || 0), tx('last 30 days'), '#C9C8E4'], [tx('Unpaid'), this.kMoney(open.reduce((a, i) => a + i.amount - (i.paidPart || 0), 0)), late.length ? tf('{n} late', { n: late.length }) : tx('Nothing late'), late.length ? '#F5A08C' : '#A8D9BE']].map(([l, v, dd, c]) => ({ l, v, d: dd, c })),
       needCount: needs.length, allDone: needs.length === 0,
       needs: needs.slice(0, 6).map((it) => { const kk = k(it); return { t: it.t, d: it.sub, a: tx(ACT[it.kind]), i: IC[kk[0]] || IC.check, bg: kk[1], c: kk[2], busy: busyK('n' + it.key), done: () => (['lead', 'msg', 'request'].includes(it.kind) || (it.kind === 'review' && !it.r.publicOk) ? this.open(it) : this.doAct(it, 'n')), open: () => this.open(it) }; }),
-      errToday: s.errK === 'n' && !!s.err, errT: tx(MX.ERR[s.err] || MX.ERR.net),
+      errToday: s.errK === 'n' && !!s.err, errT: this.errText(),
       noPrj: !active.length,
       projects: active.slice(0, 5).map((p) => { const h = HL[p.health] || 'On track'; return { l: mIni(p.client).slice(0, 1), t: p.title, bg: mTile(p.client), w: p.pct + '%', s: tx(h), sbg: st[h][0], sc: st[h][1], bar: st[h][2] }; }),
       noItems: !shown.length, noItemsT: tx(q ? 'Nothing matches your search.' : 'All caught up. New leads, receipts and messages land here.'),

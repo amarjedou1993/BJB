@@ -272,6 +272,101 @@ class SampleAdmin extends DCLogic {
   }
 }
 
+/* What to say when the server refuses a form. The server names the field at fault and what is wrong
+   with it (src/lib/form-error.ts): "invoice.lines.amount" + "range". The most precise entry wins:
+   "field:issue", then "field", then the same without the form's name, then the code. */
+const FORM_ERR = {
+  // messages and notes
+  'body': 'Write your message first.',
+  'body:long': 'This message is too long. Keep it under 5,000 characters.',
+  'reject.note': 'Write at least a few words so the client knows what to fix.',
+  'reject.note:long': 'Keep the note under 500 characters.',
+  // a new topic for a client
+  'thread.projectId': 'Pick the project this message is for.',
+  'thread.subject': 'Write a subject of 2 to 160 characters.',
+  'thread.subject:long': 'Keep the subject under 160 characters.',
+  'thread.milestoneId': 'Pick the milestone the client should approve.',
+  // invoices
+  'invoice.projectId': 'Pick the project to invoice.',
+  'invoice.title': 'Give the invoice a title of 2 to 120 characters.',
+  'invoice.dueOn': 'Pick a due date.',
+  'invoice.lines': 'Add at least one line to the invoice.',
+  'invoice.lines.title': 'Give each line a title of 2 to 120 characters.',
+  'invoice.lines.detail': 'Keep each line’s detail under 200 characters.',
+  'invoice.lines.amount': 'Write each line’s amount in MRU, from 1,000 to 100,000,000.',
+  'part.amount': 'Write the amount received in MRU. It must be less than the invoice total: for the full amount, confirm the payment instead.',
+  // leads and deals
+  'lead.name': 'Write the contact’s name (2 to 80 characters).',
+  'lead.business': 'Write the business name (2 to 120 characters).',
+  'lead.phone': 'Write a phone number with 8 to 16 digits.',
+  'lead.email': 'Write a valid email address, like name@company.mr, or leave it empty.',
+  'lead.title': 'Write what they want to build (2 to 120 characters).',
+  'lead.idea': 'Describe the project in a few words (5 characters or more).',
+  'lead.value': 'Write the value in MRU, numbers only.',
+  'lead.source': 'Pick where the lead came from.',
+  'lead.status': 'Pick the stage of the deal.',
+  'lead.replyIn': 'Pick the language to reply in.',
+  'deal.value': 'Write the value in MRU, numbers only, up to 1,000,000,000.',
+  'deal.title': 'Write what they want to build (2 to 120 characters).',
+  // opening a client space
+  'space.email': 'Write the client’s email address, like name@company.mr. The sign-in link goes there.',
+  'space.name': 'Write the client’s name (2 to 80 characters).',
+  'space.company': 'Write the company name (2 to 120 characters).',
+  'space.project': 'Write the project name (2 to 120 characters).',
+  // showcases
+  'showcase.client': 'Write the client’s name. To hide it on the site, use “Hide the client’s name” in the case study.',
+  'showcase.client:long': 'Keep the client’s name under 80 characters.',
+  'showcase.title': 'Keep the title under 300 characters.',
+  'showcase.outcome': 'Keep the result under 300 characters.',
+  'showcase.slug': 'Keep the page address under 60 characters.',
+  // client stories
+  'story.name': 'Keep the name under 60 characters.',
+  'story.company': 'Keep the company under 60 characters.',
+  'story.role': 'Keep the job title under 80 characters.',
+  'story.quote': 'Keep what they say under 600 characters.',
+  'story.statLabel': 'Keep the label under 80 characters.',
+  'story.statValue': 'Keep the figure short: 24 characters at most.',
+  'story.metrics.v': 'Keep each figure short: 24 characters at most.',
+  'story.metrics.l': 'Keep each label under 80 characters.',
+  // logos and the figures on the home page
+  'logo.name': 'Give the logo a name: the company it belongs to.',
+  'logo.name:long': 'Keep the logo’s name under 60 characters.',
+  'logo.file': 'Use an SVG, PNG or WebP file up to 1 MB.',
+  'logo.shape': 'Upload a logo file or pick a mark.',
+  'stats.stats.v': 'Each figure needs a value of up to 12 characters.',
+  'stats.stats.l': 'Keep each label under 300 characters.',
+  // client space
+  'request.description': 'Describe what you need in a sentence or two (10 characters or more).',
+  'request.description:long': 'Keep the description under 5,000 characters. Attach a file for the details.',
+  'request.budgetMru': 'Pick a budget between 50,000 and 1,500,000 MRU.',
+  'request.kind': 'Pick what kind of request this is.',
+  'request.timing': 'Pick when you need it.',
+  'request.fileIds': 'Attach 20 files at most.',
+  'review.stars': 'Pick a star rating from 1 to 5.',
+  'review.text': 'Keep your review under 2,000 characters.',
+  'receipt.method': 'Pick how you paid.',
+  'receipt.fileId': 'Add a photo or PDF of your receipt.',
+};
+const CODE_ERR = {
+  invalid: 'Something in this form is not right. Check it and try again.',
+  gone: 'This was deleted or moved in the meantime. The page now shows the latest version.',
+  auth: 'You were signed out. Sign in again to continue.',
+  forbidden: 'Your account cannot do this.',
+  state: 'This was already handled. The page now shows the latest state.',
+};
+/** The words for a refused form, or '' when there are none (the caller then falls back on its own). */
+function formErrText(code, field, issue) {
+  if (code === 'invalid' && field) {
+    // story.quote.fr -> story.quote.fr, story.quote, then the same without the form's name: quote.fr, quote
+    const parts = String(field).split('.'), names = [];
+    for (let i = parts.length; i > 1; i--) names.push(parts.slice(0, i).join('.'));
+    for (let i = parts.length; i > 1; i--) names.push(parts.slice(1, i).join('.'));
+    names.push(parts[parts.length - 1]);
+    for (const n of names) { if (issue && FORM_ERR[n + ':' + issue]) return FORM_ERR[n + ':' + issue]; if (FORM_ERR[n]) return FORM_ERR[n]; }
+  }
+  return CODE_ERR[code] || '';
+}
+
 // ---- studio (admin) on real data: written by tools/make-admin-live.py
 // The sample board above (SampleAdmin) still drives the pipeline, showcases, reviews and site
 // views. This class swaps in real values for Today, the studio inbox and the invoices.
@@ -287,7 +382,7 @@ const LX = {
   METHOD: { bankily: 'Bankily', masrvi: 'Masrvi', sedad: 'Sedad', transfer: 'Bank transfer', '': '—' },
   METHOD_C: { bankily: '#5B9BE8', masrvi: '#F0965E', sedad: '#3EDC97', transfer: '#A09FB5' },
   TILE: ['#29275F', '#0E5A8A', '#B01D22', '#6B3FA0', '#B4462F', '#0D7A50'],
-  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client.', amount: 'Write the amount in MRU, at least 1,000.', title: 'Give the invoice a title.', due: 'Pick a due date.' },
+  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client (5 characters or more).', nvProject: 'Pick the project to invoice.', amount: 'Write the amount in MRU, numbers only, at least 1,000.', amountMax: 'The amount can be 100,000,000 MRU at most.', title: 'Give the invoice a title (2 letters or more).', due: 'Pick a due date.' },
 };
 const LDAY = 864e5;
 const hashN = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -329,21 +424,21 @@ class LiveAdmin extends SampleAdmin {
 
   /** Runs one server call; `key` names the busy button and where an error shows. */
   async run(key, fn) {
-    this.setState({ busy: key, err: '', errK: '' });
+    this.setState({ busy: key, err: '', errK: '', errF: '', errI: '' });
     try {
       const r = await fn();
-      if (r && r.ok === false) throw new Error(r.error || 'net');
+      if (r && r.ok === false) { const e = new Error(r.error || 'net'); e.field = r.field; e.issue = r.issue; throw e; }
       this.setState({ busy: '' });
       if (this.act.refresh) this.act.refresh();
       return r || { ok: true };
     } catch (e) {
       const m = e && e.message;
-      this.setState({ busy: '', err: LX.ERR[m] ? m : 'net', errK: key });
-      if (m === 'state' && this.act.refresh) this.act.refresh();
+      this.setState({ busy: '', err: LX.ERR[m] || CODE_ERR[m] ? m : 'net', errK: key, errF: (e && e.field) || '', errI: (e && e.issue) || '' });
+      if ((m === 'state' || m === 'gone') && this.act.refresh) this.act.refresh();
       return null;
     }
   }
-  errText() { return this.tx(LX.ERR[this.state.err] || LX.ERR.net); }
+  errText() { const s = this.state, own = s.err !== 'invalid' && LX.ERR[s.err]; return this.tx(own || formErrText(s.err, s.errF, s.errI) || LX.ERR.net); }
 
   // ------------------------------------------------------------ studio inbox items
   items() {
@@ -470,7 +565,7 @@ class LiveAdmin extends SampleAdmin {
   async sendInvoice() {
     const s = this.state;
     const amount = Number(String(s.nvA).replace(/[^\d]/g, ''));
-    const err = !s.nvT.trim() || s.nvT.trim().length < 2 ? 'title' : !amount || amount < 1000 ? 'amount' : !s.nvD ? 'due' : '';
+    const err = !s.nvP ? 'nvProject' : !s.nvT.trim() || s.nvT.trim().length < 2 ? 'title' : !amount || amount < 1000 ? 'amount' : amount > 100000000 ? 'amountMax' : !s.nvD ? 'due' : '';
     if (err) { this.setState({ err, errK: 'nv' }); return; }
     const r = await this.run('nv', () => this.act.createInvoice({ projectId: s.nvP, milestoneId: s.nvM || undefined, title: s.nvT.trim(), dueOn: s.nvD, lines: [{ title: s.nvT.trim(), amount }] }));
     if (r) this.setState({ sheet: false, view: 'invoices', invFilt: 'all' });
@@ -774,13 +869,13 @@ const VX = {
   COL_OF: { new: 0, contacted: 1, call_booked: 1, plan_sent: 2, won: 3 },
   NEXT: { new: ['contacted', 'Move to Scoping'], contacted: ['plan_sent', 'Move to Proposal'], call_booked: ['plan_sent', 'Move to Proposal'], plan_sent: ['won', 'Mark as won'] },
   COL_STATUS: ['new', 'contacted', 'plan_sent', 'won'],
-  SOURCES: [['site', 'Start form on the site'], ['referral', 'Referral'], ['whatsapp', 'WhatsApp'], ['client', 'Existing client'], ['other', 'Other']],
+  SOURCES: [['site', 'Start form on the site'], ['contact', 'Contact page message'], ['referral', 'Referral'], ['whatsapp', 'WhatsApp'], ['client', 'Existing client'], ['other', 'Other']],
   CATS: ['Web platform', 'Mobile app', 'AI assistant', 'Design system'],
   ARTS: [['map', 'Map'], ['learn', 'Lessons'], ['chat', 'Chat'], ['energy', 'Energy dashboard'], ['health', 'Health booking'], ['ds', 'Design kit']],
   SWATCH: [['Navy', '#29275F', '#E9E9F3', '#29275F'], ['Night', '#14132E', '#E4E4EC', '#14132E'], ['Saffron', 'linear-gradient(160deg,#ED636A 0%,#CA2228 100%)', '#FBE9EA', '#B01D22'], ['Sky', 'linear-gradient(160deg,#E3EEF5 0%,#C7DCEA 100%)', '#E6F1F7', '#0E5A8A'], ['Violet', 'linear-gradient(160deg,#EEF2FA 0%,#DCE4F3 100%)', '#F1ECFB', '#6B3FA0'], ['Sand', 'linear-gradient(160deg,#F1F0F6 0%,#E6AEB1 100%)', '#F1F0F6', '#8A2F34']],
   SHAPES: [['Triangle', 'M6 28 L20 10 L34 28 Z M13 28 L20 19 L27 28'], ['Cross', 'M20 6 V34 M6 20 H34'], ['Book', 'M8 9 H20 V31 H8 Z M20 9 H32 V31 H20'], ['Wave', 'M4 28 C12 18 18 18 22 24 S32 30 36 22'], ['Bolt', 'M20 5 L12 22 H20 L16 35 L30 16 H21 L26 5 Z'], ['Lines', 'M7 12 H33 M7 20 H33 M7 28 H33'], ['Rings', 'M20 6 a14 14 0 1 0 0.1 0 M20 13 a7 7 0 1 0 0.1 0'], ['Peak', 'M6 30 L20 8 L34 30 M12 22 H28']],
   LANGS: [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']],
-  ERR: { noai: 'BJB AI is not set up yet. Add ANTHROPIC_API_KEY to .env.local and restart the app.', needTitle: 'Write a title before you publish.', name: 'Write the contact name and the business.', phone: 'Write a phone number with 8 to 16 digits.', email: 'Check the email address.', deal: 'Write what they want to build.', value: 'Write the value in MRU, numbers only.', file: 'Use an SVG, PNG or WebP file up to 1 MB.', shape: 'Upload a logo file or pick a mark.', company: 'Write the company and project names.', figure: 'Each figure needs a value and an English label.', invite: 'Pick a project and write a short message.' },
+  ERR: { noai: 'BJB AI is not set up yet. Add ANTHROPIC_API_KEY to .env.local and restart the app.', needTitle: 'Write a title before you publish.', leadName: 'Write the contact’s name (2 letters or more).', leadBusiness: 'Write the business name (2 letters or more).', leadEmail: 'Write a valid email address, like name@company.mr, or leave it empty.', spName: 'Write the client’s name (2 letters or more).', spCompany: 'Write the company name (2 letters or more).', spProject: 'Write the project name (2 letters or more).', phone: 'Write a phone number with 8 to 16 digits.', email: 'Write the client’s email address, like name@company.mr. The sign-in link goes there.', deal: 'Write what they want to build (2 letters or more).', value: 'Write the value in MRU, numbers only.', file: 'Use an SVG, PNG or WebP file up to 1 MB.', shape: 'Upload a logo file or pick a mark.', figure: 'Each figure needs a value and a label.', logoName: 'Give the logo a name: the company it belongs to.', invProject: 'Pick the project the review is about.', invite: 'Write a short message to the client (5 characters or more).' },
 };
 Object.assign(LX.ERR, VX.ERR);
 
@@ -825,23 +920,31 @@ class ViewsAdmin extends LiveAdmin {
   }
   async sendLead() {
     const ls = this.state.ls, value = Number(String(ls.value || '').replace(/[^\d]/g, '') || 0);
-    if (ls.value && !/^[\d\s,.]+$/.test(ls.value)) return this.setState({ err: 'value', errK: 'sh' });
-    if (!ls.title || ls.title.trim().length < 2) return this.setState({ err: 'deal', errK: 'sh' });
+    const bad = (err) => this.setState({ err, errK: 'sh' });
+    // checked in the order the fields are shown
+    if (!ls.id) {
+      if (ls.name.trim().length < 2) return bad('leadName');
+      if (ls.business.trim().length < 2) return bad('leadBusiness');
+      if (!/^[0-9 +]{8,16}$/.test(ls.phone.trim())) return bad('phone');
+      if (ls.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ls.email.trim())) return bad('leadEmail');
+    }
+    if (!ls.title || ls.title.trim().length < 2) return bad('deal');
+    if (ls.value && !/^[\d\s,.]+$/.test(ls.value)) return bad('value');
     if (ls.id) {
       const r = await this.run('sh', () => this.act.saveDeal({ leadId: ls.id, title: ls.title.trim(), value }));
       if (r) this.closeAll();
       return;
     }
-    if (ls.name.trim().length < 2 || ls.business.trim().length < 2) return this.setState({ err: 'name', errK: 'sh' });
-    if (!/^[0-9 +]{8,16}$/.test(ls.phone.trim())) return this.setState({ err: 'phone', errK: 'sh' });
-    if (ls.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ls.email.trim())) return this.setState({ err: 'email', errK: 'sh' });
     const r = await this.run('sh', () => this.act.addLead({ name: ls.name.trim(), business: ls.business.trim(), phone: ls.phone.trim(), email: ls.email.trim(), title: ls.title.trim(), idea: (ls.idea || '').trim().length >= 5 ? ls.idea.trim() : ls.title.trim() + '.', value, source: ls.source, status: ls.status, replyIn: ls.replyIn }));
     if (r) { this.closeAll(); this.setState((s) => ({ dealId: r.id || s.dealId, dk: s.dk + 1, view: 'pipeline' })); }
   }
   async sendSpace() {
     const cs = this.state.cs;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(cs.email || '').trim())) return this.setState({ err: 'email', errK: 'sh' });
-    if ([cs.name, cs.company, cs.project].some((x) => String(x || '').trim().length < 2)) return this.setState({ err: 'company', errK: 'sh' });
+    const bad = (err) => this.setState({ err, errK: 'sh' }), short = (x) => String(x || '').trim().length < 2;
+    if (short(cs.name)) return bad('spName');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(cs.email || '').trim())) return bad('email');
+    if (short(cs.company)) return bad('spCompany');
+    if (short(cs.project)) return bad('spProject');
     const r = await this.run('sh', () => this.act.openClientSpace({ leadId: cs.leadId, email: cs.email.trim(), name: cs.name.trim(), company: cs.company.trim(), project: cs.project.trim(), locale: cs.locale }));
     if (r) this.closeAll();
   }
@@ -895,7 +998,7 @@ class ViewsAdmin extends LiveAdmin {
   }
   async sendLogo() {
     const g = this.state.lgs, f = this.logoFile;
-    if (!g.name || !g.name.trim()) return this.setState({ err: 'name', errK: 'sh' });
+    if (!g.name || !g.name.trim()) return this.setState({ err: 'logoName', errK: 'sh' });
     if (f && (!['image/svg+xml', 'image/png', 'image/webp'].includes(f.type) || f.size > 1024 * 1024)) return this.setState({ err: 'file', errK: 'sh' });
     if (!f && !g.path) return this.setState({ err: 'shape', errK: 'sh' });
     const fd = new FormData();
@@ -1093,7 +1196,7 @@ class ViewsAdmin extends LiveAdmin {
         ...s.iv, projects: projs.map((p) => ({ id: p.id, t: p.client + ' · ' + p.title })),
         onProject: (e) => { const p = projs.find((x) => x.id === e.target.value); this.setState((s2) => ({ iv: { project: e.target.value, body: p ? this.inviteText(p) : s2.iv.body } })); },
         onBody: (e) => { const val = e.target.value; this.setState((s2) => ({ iv: { ...s2.iv, body: val } })); },
-        send: async () => { if (!ivProject || String(s.iv.body || '').trim().length < 5) { this.setState({ err: 'invite', errK: 'sh' }); return; } const r = await this.run('sh', () => this.act.inviteReview({ projectId: ivProject.id, body: s.iv.body.trim() })); if (r) this.closeAll(); },
+        send: async () => { if (!ivProject) { this.setState({ err: 'invProject', errK: 'sh' }); return; } if (String(s.iv.body || '').trim().length < 5) { this.setState({ err: 'invite', errK: 'sh' }); return; } const r = await this.run('sh', () => this.act.inviteReview({ projectId: ivProject.id, body: s.iv.body.trim() })); if (r) this.closeAll(); },
       },
       // site content
       logos: logos.map((g, pos) => ({

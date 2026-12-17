@@ -21,6 +21,8 @@ test("the contact dropdown works with the keyboard and keeps the page still", as
   const field = page.getByRole("combobox").filter({ visible: true }).first();
   await field.scrollIntoViewIfNeeded();
   const y = await page.evaluate(() => scrollY);
+  // replies default to the page's language
+  await expect(field).toHaveText("Français");
   await field.focus();
   await page.keyboard.press("ArrowDown");
   const list = page.getByRole("listbox");
@@ -31,14 +33,14 @@ test("the contact dropdown works with the keyboard and keeps the page still", as
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(list).toBeHidden();
-  await expect(field).toHaveText("Français");
+  await expect(field).toHaveText("العربية");
   await expect(field).toBeFocused();
   // Escape closes without choosing; a click outside closes too
   await field.click();
   await expect(list).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
-  await expect(field).toHaveText("Français");
+  await expect(field).toHaveText("العربية");
 });
 
 test("in Arabic the list opens right-aligned under or over its field", async ({ page }) => {

@@ -11,20 +11,30 @@ def rep(old, new, count=1):
     src = src.replace(old, new)
 
 rep('<textarea class="ta" rows="5">A booking app for our 3 clinics in Nouakchott. Patients book in Arabic or French, staff see the day\'s list, and patients get a WhatsApp reminder the day before.</textarea>',
-    '<textarea class="ta {{ideaCls}}" rows="5" value="{{f.idea}}" onChange="{{onIdea}}" aria-invalid="{{ideaBad}}" aria-describedby="ideaerr" placeholder="For example: a booking app for our 3 clinics. Patients book in Arabic or French and get a WhatsApp reminder."></textarea>')
+    '<textarea class="ta {{ideaCls}}" rows="5" value="{{f.idea}}" onChange="{{onIdea}}" maxlength="4000" aria-invalid="{{ideaBad}}" aria-describedby="ideaerr" placeholder="For example: a booking app for our 3 clinics. Patients book in Arabic or French and get a WhatsApp reminder."></textarea>')
 rep('A voice note works too.</span></label>',
     'A voice note works too.</span><sc-if value="{{ideaBad}}"><span class="err" id="ideaerr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Describe your idea in a sentence or two.</span></sc-if></label>')
 rep('<button type="button" class="btn bo" style="min-height: 48px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.mic}}"></path></svg> Record a voice note</button>',
     '<a class="btn bo" href="{{waVoice}}" style="min-height: 48px"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.mic}}"></path></svg> Record a voice note</a>')
-rep('<input class="inp" value="Clinique Al Amal">',
-    '<input class="inp {{orgCls}}" value="{{f.org}}" onChange="{{onOrg}}" autocomplete="organization" aria-invalid="{{orgBad}}">')
-rep('<input class="inp" value="Aminata Ba" autocomplete="name">',
-    '<input class="inp {{nameCls}}" value="{{f.name}}" onChange="{{onName}}" autocomplete="name" aria-invalid="{{nameBad}}">')
+rep('<input class="inp" value="Clinique Al Amal"></label>',
+    '<input class="inp {{orgCls}}" value="{{f.org}}" onChange="{{onOrg}}" autocomplete="organization" maxlength="200" aria-invalid="{{orgBad}}" aria-describedby="orgerr"><sc-if value="{{orgBad}}"><span class="err" id="orgerr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Write the name of your business or organisation.</span></sc-if></label>')
+rep('<div class="chips" role="group" aria-label="{{t.fieldsL}}">',
+    '<div class="chips" role="group" aria-label="{{t.fieldsL}}" tabindex="-1" aria-invalid="{{fieldBad}}" aria-describedby="fielderr">')
+rep('<button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div>\n<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 14px">Languages your users need</b>',
+    '<button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div><sc-if value="{{fieldBad}}"><span class="err" id="fielderr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Pick the field closest to your business.</span></sc-if></div>\n<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 14px">Languages your users need</b>')
+rep('<div class="chips" role="group" aria-label="{{t.langsL}}">',
+    '<div class="chips" role="group" aria-label="{{t.langsL}}" tabindex="-1" aria-invalid="{{langsBad}}" aria-describedby="langserr">')
+rep('<button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div>\n<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 14px">When do you want to launch?</b>',
+    '<button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div><sc-if value="{{langsBad}}"><span class="err" id="langserr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Pick at least one language your users need.</span></sc-if></div>\n<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 14px">When do you want to launch?</b>')
+rep('<input class="inp" value="Aminata Ba" autocomplete="name"></label>',
+    '<input class="inp {{nameCls}}" value="{{f.name}}" onChange="{{onName}}" autocomplete="name" maxlength="120" aria-invalid="{{nameBad}}" aria-describedby="nameerr"><sc-if value="{{nameBad}}"><span class="err" id="nameerr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Write your full name, so we know who to ask for.</span></sc-if></label>')
 rep('value="{{phoneVal}}" inputmode="tel"', 'value="{{f.phone}}" onChange="{{onPhone}}" inputmode="tel" dir="ltr"')
 rep('WhatsApp number<span class="row" style="gap: 8px">', 'WhatsApp number<span class="row" dir="ltr" style="gap: 8px">')
-rep('<input class="inp" type="email" placeholder="you@example.mr" autocomplete="email">',
-    '<input class="inp {{emailCls}}" type="email" value="{{f.email}}" onChange="{{onEmail}}" placeholder="you@example.mr" autocomplete="email" dir="ltr" aria-invalid="{{emailBad}}">')
-rep('<input type="checkbox" checked style=', '<input type="checkbox" checked="{{f.consent}}" onChange="{{onConsent}}" style=')
+rep('<input class="inp" type="email" placeholder="you@example.mr" autocomplete="email"></label>',
+    '<input class="inp {{emailCls}}" type="email" value="{{f.email}}" onChange="{{onEmail}}" placeholder="you@example.mr" autocomplete="email" dir="ltr" maxlength="200" aria-invalid="{{emailBad}}" aria-describedby="emailerr"><sc-if value="{{emailBad}}"><span class="err" id="emailerr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Check the email address, for example you@example.mr, or leave it empty.</span></sc-if></label>')
+rep('<input type="checkbox" checked style=', '<input type="checkbox" checked="{{f.consent}}" onChange="{{onConsent}}" aria-invalid="{{consentBad}}" aria-describedby="consenterr" style=')
+rep('<a href="Privacy.dc.html">privacy notice</a>.</span></label>',
+    '<a href="Privacy.dc.html">privacy notice</a>.</span></label><sc-if value="{{consentBad}}"><span class="err" id="consenterr"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg> Tick this box so we can contact you about your project.</span></sc-if>')
 rep('<b class="d" style="font-size: 22px">Clinic booking app</b>', '<b class="d" style="font-size: 22px">{{dTitle}}</b>', 2)
 rep('<span class="tag" style="background: rgba(255,255,255,.12); color: #FFFFFF">Likely package: Standard</span><span class="tag" style="background: rgba(255,255,255,.12); color: #FFFFFF">About 8 to 10 weeks</span>',
     '<span class="tag" style="background: rgba(255,255,255,.12); color: #FFFFFF">{{dPkg}}</span><span class="tag" style="background: rgba(255,255,255,.12); color: #FFFFFF">{{dWeeks}}</span>', 2)
@@ -115,13 +125,16 @@ class Component extends DCLogic {
   async send() {
     const s = this.state, f = s.form;
     const payload = { idea: f.idea.trim(), kinds: s.k, business: f.org.trim(), field: s.f, langs: s.l, when: s.w, name: f.name.trim(), phone: f.phone.replace(/\D/g, ''), email: f.email.trim(), replyIn: REPLY_K[s.r], reach: s.re, consent: f.consent === true, locale: this.props.lang || 'fr' };
-    this.setState({ busy: true, failed: false });
+    this.setState({ busy: true, failed: false, srvBad: false });
     try {
       const res = this.props.submit ? await this.props.submit(payload) : { ok: false };
       if (res && res.ok) {
         try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
         this.setState({ busy: false, ref: res.ref, step: 5 });
         window.scrollTo({ top: 0 });
+      } else if (res && res.error === 'invalid') {
+        const st = { idea: 1, kinds: 1, business: 2, field: 2, langs: 2, when: 2, name: 3, phone: 3, email: 3, replyIn: 3, reach: 3, consent: 3 }[res.field] || 1;
+        this.persist({ step: st, tried: st }); this.setState({ busy: false, failed: false, srvBad: true }); this.focusFirstError();
       } else this.setState({ busy: false, failed: true });
     } catch (e) { this.setState({ busy: false, failed: true }); }
   }
@@ -153,6 +166,7 @@ class Component extends DCLogic {
       onIdea: this.setField('idea'), onOrg: this.setField('org'), onName: this.setField('name'), onPhone: this.setField('phone'), onEmail: this.setField('email'), onConsent: this.setField('consent'),
       ideaBad: !!err.idea, ideaCls: err.idea ? 'bad' : '', orgBad: !!err.org, orgCls: err.org ? 'bad' : '', nameBad: !!err.name, nameCls: err.name ? 'bad' : '',
       phoneBad: !!err.phone, phoneCls: err.phone ? 'bad' : '', emailBad: !!err.email, emailCls: err.email ? 'bad' : '',
+      fieldBad: !!err.field, langsBad: !!err.langs, consentBad: !!err.consent,
       waVoice: 'Contact.dc.html',
       noDraft: !s.drafted && !s.drafting, drafting: s.drafting, hasDraft: s.drafted && !s.drafting,
       draft: () => { this.setState({ drafting: true }); setTimeout(() => this.persist({ drafting: false, drafted: true }), 700); },
@@ -169,8 +183,8 @@ class Component extends DCLogic {
         { n: 4, t: 'You decide', d: 'Nothing to pay until you sign.' }],
       canBack: step > 1 && step < 5, back: go(step - 1),
       nextT: s.busy ? 'Sending…' : step === 4 ? 'Send my project' : 'Continue', busy: s.busy,
-      saveT: s.failed ? 'Could not send. Check your connection and try again.' : s.saved ? 'Saved on this device' : '',
-      saveC: s.failed ? '#B3261E' : '#5D5C75',
+      saveT: s.failed ? 'Could not send. Check your connection and try again.' : s.srvBad ? 'One answer on this step needs a fix before we can send.' : s.saved ? 'Saved on this device' : '',
+      saveC: s.failed || s.srvBad ? '#B3261E' : '#5D5C75',
       next2: () => {
         if (s.busy) return;
         if (step === 4) { this.send(); return; }

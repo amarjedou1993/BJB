@@ -250,8 +250,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 </sc-if>
 <sc-if value="{{tCode}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #2B332F">{{t.codeP}}</p>
-<div class="code {{codeCls}}"><sc-for list="{{digits}}" as="d" hint-placeholder-count="6"><span class="cell {{d.c}}" aria-hidden="true">{{d.v}}</span></sc-for><input value="{{code}}" onChange="{{onCode}}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="{{t.codeL}}" aria-invalid="{{codeBad}}" autofocus></div>
-<sc-if value="{{codeBad}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color: #B3261E; font-size: 14px; font-weight: 600">{{t.badCode}}</span></sc-if>
+<div class="code {{codeCls}}"><sc-for list="{{digits}}" as="d" hint-placeholder-count="6"><span class="cell {{d.c}}" aria-hidden="true">{{d.v}}</span></sc-for><input value="{{code}}" onChange="{{onCode}}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="{{t.codeL}}" aria-invalid="{{codeBad}}" aria-describedby="cderr" autofocus></div>
+<sc-if value="{{codeBad}}" hint-placeholder-val="{{ false }}"><span role="alert" id="cderr" style="color: #B3261E; font-size: 14px; font-weight: 600">{{errText}}</span></sc-if>
 <button class="btn bp" onClick="{{verify}}" disabled="{{busy}}" aria-busy="{{busy}}" style="min-height: 54px">{{t.verify}}</button>
 <label class="row" style="gap: 10px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{trust}}" onChange="{{onTrust}}" style="width: 22px; height: 22px; accent-color: #0D5C3F; margin: 0">{{t.trust}}</label>
 <button class="lnk" onClick="{{toBackup}}">{{backupT}}</button>
@@ -363,9 +363,9 @@ const T = {
   newHere: 'جديد في BJB؟', start: 'ابدأ مشروعا' } };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MSG = {
-  en: { email: 'Enter a valid email address.', pass: 'Wrong email or password.', code: 'That code did not work. Try the newest code in your app.', net: 'Something went wrong. Check your connection and try again.', backup: 'Use a backup code instead', totp: 'Use the code from my app' },
-  fr: { email: 'Saisissez une adresse e-mail valide.', pass: 'E-mail ou mot de passe incorrect.', code: 'Ce code ne fonctionne pas. Essayez le code le plus récent de votre application.', net: 'Un problème est survenu. Vérifiez votre connexion et réessayez.', backup: 'Utiliser plutôt un code de secours', totp: 'Utiliser le code de mon application' },
-  ar: { email: 'أدخل بريدًا إلكترونيًا صحيحًا.', pass: 'البريد أو كلمة المرور غير صحيحة.', code: 'هذا الرمز غير صحيح. جرّب أحدث رمز في تطبيقك.', net: 'حدث خطأ. تحقق من اتصالك وحاول مجددًا.', backup: 'استخدم رمزًا احتياطيًا بدلًا من ذلك', totp: 'استخدم الرمز من تطبيقي' },
+  en: { email: 'Enter a valid email address, like name@company.mr.', tEmail0: 'Enter your work email.', tEmail: 'Enter a valid work email, like name@bjb.mr.', tPass0: 'Enter your password.', pass: 'Wrong email or password.', many: 'Too many tries. Wait a minute, then try again.', code6: 'Enter the 6 digits shown in your authenticator app.', backup0: 'Enter one of your backup codes.', backupBad: 'That backup code did not work. Each code works once.', code: 'That code did not work. Try the newest code in your app.', net: 'Something went wrong. Check your connection and try again.', backup: 'Use a backup code instead', totp: 'Use the code from my app' },
+  fr: { email: 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.mr.', tEmail0: 'Saisissez votre e-mail professionnel.', tEmail: 'Saisissez un e-mail professionnel valide, par exemple nom@bjb.mr.', tPass0: 'Saisissez votre mot de passe.', many: 'Trop de tentatives. Attendez une minute, puis réessayez.', code6: 'Saisissez les 6 chiffres affichés dans votre application d’authentification.', backup0: 'Saisissez l’un de vos codes de secours.', backupBad: 'Ce code de secours ne fonctionne pas. Chaque code ne sert qu’une fois.', pass: 'E-mail ou mot de passe incorrect.', code: 'Ce code ne fonctionne pas. Essayez le code le plus récent de votre application.', net: 'Un problème est survenu. Vérifiez votre connexion et réessayez.', backup: 'Utiliser plutôt un code de secours', totp: 'Utiliser le code de mon application' },
+  ar: { email: 'أدخل بريدًا إلكترونيًا صحيحًا، مثل \u2066name@company.mr\u2069.', tEmail0: 'أدخل بريد العمل.', tEmail: 'أدخل بريد عمل صحيحًا، مثل \u2066name@bjb.mr\u2069.', tPass0: 'أدخل كلمة المرور.', many: 'محاولات كثيرة. انتظر دقيقة ثم حاول مجددًا.', code6: 'أدخل الأرقام الستة الظاهرة في تطبيق المصادقة.', backup0: 'أدخل أحد رموزك الاحتياطية.', backupBad: 'هذا الرمز الاحتياطي غير صحيح. كل رمز يُستخدم مرة واحدة.', pass: 'البريد أو كلمة المرور غير صحيحة.', code: 'هذا الرمز غير صحيح. جرّب أحدث رمز في تطبيقك.', net: 'حدث خطأ. تحقق من اتصالك وحاول مجددًا.', backup: 'استخدم رمزًا احتياطيًا بدلًا من ذلك', totp: 'استخدم الرمز من تطبيقي' },
 };
 const WAIT = 45;
 const SC = {
@@ -399,27 +399,30 @@ class Component extends DCLogic {
     const l = this.lang();
     const { error } = await this.auth.signIn.magicLink({ email, callbackURL: '/' + l + '/client', errorCallbackURL: '/' + l + '/link-expired' });
     // An unknown email gets the same answer as a known one, so nobody can test who has an account.
-    if (error && error.status >= 500) { this.setState({ busy: false, err: 'net' }); return; }
+    if (error && (error.status >= 500 || error.status === 429)) { this.setState({ busy: false, err: error.status === 429 ? 'many' : 'net' }); return; }
     this.setState({ busy: false, view: 'cSent' });
     this.countdown();
   }
   async signInTeam() {
     const email = this.state.email.trim();
-    if (!EMAIL_RE.test(email) || !this.state.pass) { this.setState({ err: 'pass' }); return; }
+    if (!email) { this.setState({ err: 'tEmail0' }); return; }
+    if (!EMAIL_RE.test(email)) { this.setState({ err: 'tEmail' }); return; }
+    if (!this.state.pass) { this.setState({ err: 'tPass0' }); return; }
     this.setState({ busy: true, err: '' });
     const { data, error } = await this.auth.signIn.email({ email, password: this.state.pass });
-    if (error) { this.setState({ busy: false, err: error.status >= 500 ? 'net' : 'pass' }); return; }
+    if (error) { this.setState({ busy: false, err: error.status >= 500 ? 'net' : error.status === 429 ? 'many' : 'pass' }); return; }
     if (data && data.twoFactorRedirect) { this.setState({ busy: false, view: 'tCode', code: '', pass: '' }); return; }
     window.location.assign('/' + this.lang() + '/admin');
   }
   async verify() {
     const code = this.state.code.trim();
-    if (!this.state.backup && !/^\d{6}$/.test(code)) { this.setState({ err: 'code' }); return; }
+    if (this.state.backup && !code) { this.setState({ err: 'backup0' }); return; }
+    if (!this.state.backup && !/^\d{6}$/.test(code)) { this.setState({ err: 'code6' }); return; }
     this.setState({ busy: true, err: '' });
     const res = this.state.backup
       ? await this.auth.twoFactor.verifyBackupCode({ code, trustDevice: this.state.trust })
       : await this.auth.twoFactor.verifyTotp({ code, trustDevice: this.state.trust });
-    if (res.error) { this.setState({ busy: false, err: res.error.status >= 500 ? 'net' : 'code', code: '' }); return; }
+    if (res.error) { this.setState({ busy: false, err: res.error.status >= 500 ? 'net' : res.error.status === 429 ? 'many' : this.state.backup ? 'backupBad' : 'code', code: '' }); return; }
     window.location.assign('/' + this.lang() + '/admin');
   }
   renderVals() {
@@ -432,7 +435,7 @@ class Component extends DCLogic {
     const em = s.email.trim(), at = em.indexOf('@');
     const masked = at > 0 ? em[0] + '••••' + em.slice(at) : em;
     const digits = s.backup ? [] : Array.from({ length: 6 }, (_, i) => ({ v: s.code[i] || '', c: i === Math.min(s.code.length, 5) ? 'cur' : '' }));
-    const codeBad = s.err === 'code';
+    const codeBad = ['code', 'code6', 'backup0', 'backupBad'].includes(s.err) || (['net', 'many'].includes(s.err) && v === 'tCode');
     return {
       rootCls: P.phone === 'yes' ? 'ph' : '', sc: SC[lang] || SC.en, ic: IC, t, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
       langs: [['en', 'EN'], ['fr', 'FR'], ['ar', 'ع']].map(([c, l]) => ({ code: c, t: l, on: lang === c, pick: () => {} })),
@@ -444,7 +447,7 @@ class Component extends DCLogic {
       pass: s.pass, onPass: (e) => this.setState({ pass: e.target.value, err: '' }),
       code: s.code, onCode: (e) => { const val = s.backup ? e.target.value.slice(0, 11) : e.target.value.replace(/\D/g, '').slice(0, 6); this.setState({ code: val, err: '' }, () => { if (!this.state.backup && val.length === 6) this.verify(); }); },
       trust: s.trust, onTrust: (e) => this.setState({ trust: e.target.checked }),
-      emailBad: s.err === 'email' || (s.err === 'net' && v === 'cEmail'), passBad: s.err === 'pass' || (s.err === 'net' && v === 'tPass'), codeBad, codeCls: codeBad ? 'bad' : '',
+      emailBad: s.err === 'email' || (['net', 'many'].includes(s.err) && v === 'cEmail'), passBad: ['pass', 'tEmail0', 'tEmail', 'tPass0'].includes(s.err) || (['net', 'many'].includes(s.err) && v === 'tPass'), codeBad, codeCls: codeBad ? 'bad' : '',
       errText: m[s.err] || '',
       busy: s.busy,
       sendLink: () => this.sendLink(), enterLink: enter(() => this.sendLink()),

@@ -13,7 +13,7 @@ const LX = {
   METHOD: { bankily: 'Bankily', masrvi: 'Masrvi', sedad: 'Sedad', transfer: 'Bank transfer', '': '—' },
   METHOD_C: { bankily: '#5B9BE8', masrvi: '#F0965E', sedad: '#3EDC97', transfer: '#9FB5A9' },
   TILE: ['#0D5C3F', '#0E5A8A', '#C27A00', '#6B3FA0', '#B4462F', '#0D7A50'],
-  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client.', amount: 'Write the amount in MRU, at least 1,000.', title: 'Give the invoice a title.', due: 'Pick a due date.' },
+  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client (5 characters or more).', nvProject: 'Pick the project to invoice.', amount: 'Write the amount in MRU, numbers only, at least 1,000.', amountMax: 'The amount can be 100,000,000 MRU at most.', title: 'Give the invoice a title (2 letters or more).', due: 'Pick a due date.' },
 };
 const LDAY = 864e5;
 const hashN = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -55,21 +55,21 @@ class LiveAdmin extends SampleAdmin {
 
   /** Runs one server call; `key` names the busy button and where an error shows. */
   async run(key, fn) {
-    this.setState({ busy: key, err: '', errK: '' });
+    this.setState({ busy: key, err: '', errK: '', errF: '', errI: '' });
     try {
       const r = await fn();
-      if (r && r.ok === false) throw new Error(r.error || 'net');
+      if (r && r.ok === false) { const e = new Error(r.error || 'net'); e.field = r.field; e.issue = r.issue; throw e; }
       this.setState({ busy: '' });
       if (this.act.refresh) this.act.refresh();
       return r || { ok: true };
     } catch (e) {
       const m = e && e.message;
-      this.setState({ busy: '', err: LX.ERR[m] ? m : 'net', errK: key });
-      if (m === 'state' && this.act.refresh) this.act.refresh();
+      this.setState({ busy: '', err: LX.ERR[m] || CODE_ERR[m] ? m : 'net', errK: key, errF: (e && e.field) || '', errI: (e && e.issue) || '' });
+      if ((m === 'state' || m === 'gone') && this.act.refresh) this.act.refresh();
       return null;
     }
   }
-  errText() { return this.tx(LX.ERR[this.state.err] || LX.ERR.net); }
+  errText() { const s = this.state, own = s.err !== 'invalid' && LX.ERR[s.err]; return this.tx(own || formErrText(s.err, s.errF, s.errI) || LX.ERR.net); }
 
   // ------------------------------------------------------------ studio inbox items
   items() {
@@ -196,7 +196,7 @@ class LiveAdmin extends SampleAdmin {
   async sendInvoice() {
     const s = this.state;
     const amount = Number(String(s.nvA).replace(/[^\d]/g, ''));
-    const err = !s.nvT.trim() || s.nvT.trim().length < 2 ? 'title' : !amount || amount < 1000 ? 'amount' : !s.nvD ? 'due' : '';
+    const err = !s.nvP ? 'nvProject' : !s.nvT.trim() || s.nvT.trim().length < 2 ? 'title' : !amount || amount < 1000 ? 'amount' : amount > 100000000 ? 'amountMax' : !s.nvD ? 'due' : '';
     if (err) { this.setState({ err, errK: 'nv' }); return; }
     const r = await this.run('nv', () => this.act.createInvoice({ projectId: s.nvP, milestoneId: s.nvM || undefined, title: s.nvT.trim(), dueOn: s.nvD, lines: [{ title: s.nvT.trim(), amount }] }));
     if (r) this.setState({ sheet: false, view: 'invoices', invFilt: 'all' });

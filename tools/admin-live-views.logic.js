@@ -4,13 +4,13 @@ const VX = {
   COL_OF: { new: 0, contacted: 1, call_booked: 1, plan_sent: 2, won: 3 },
   NEXT: { new: ['contacted', 'Move to Scoping'], contacted: ['plan_sent', 'Move to Proposal'], call_booked: ['plan_sent', 'Move to Proposal'], plan_sent: ['won', 'Mark as won'] },
   COL_STATUS: ['new', 'contacted', 'plan_sent', 'won'],
-  SOURCES: [['site', 'Start form on the site'], ['referral', 'Referral'], ['whatsapp', 'WhatsApp'], ['client', 'Existing client'], ['other', 'Other']],
+  SOURCES: [['site', 'Start form on the site'], ['contact', 'Contact page message'], ['referral', 'Referral'], ['whatsapp', 'WhatsApp'], ['client', 'Existing client'], ['other', 'Other']],
   CATS: ['Web platform', 'Mobile app', 'AI assistant', 'Design system'],
   ARTS: [['map', 'Map'], ['learn', 'Lessons'], ['chat', 'Chat'], ['energy', 'Energy dashboard'], ['health', 'Health booking'], ['ds', 'Design kit']],
   SWATCH: [['Navy', '#29275F', '#E9E9F3', '#29275F'], ['Night', '#14132E', '#E4E4EC', '#14132E'], ['Saffron', 'linear-gradient(160deg,#EDC163 0%,#C98A12 100%)', '#FBF1DA', '#C27A00'], ['Sky', 'linear-gradient(160deg,#E3EEF5 0%,#C7DCEA 100%)', '#E6F1F7', '#0E5A8A'], ['Violet', 'linear-gradient(160deg,#EEF2FA 0%,#DCE4F3 100%)', '#F1ECFB', '#6B3FA0'], ['Sand', 'linear-gradient(160deg,#F5EBD6 0%,#E6D3AE 100%)', '#F5EBD6', '#8A6A2F']],
   SHAPES: [['Triangle', 'M6 28 L20 10 L34 28 Z M13 28 L20 19 L27 28'], ['Cross', 'M20 6 V34 M6 20 H34'], ['Book', 'M8 9 H20 V31 H8 Z M20 9 H32 V31 H20'], ['Wave', 'M4 28 C12 18 18 18 22 24 S32 30 36 22'], ['Bolt', 'M20 5 L12 22 H20 L16 35 L30 16 H21 L26 5 Z'], ['Lines', 'M7 12 H33 M7 20 H33 M7 28 H33'], ['Rings', 'M20 6 a14 14 0 1 0 0.1 0 M20 13 a7 7 0 1 0 0.1 0'], ['Peak', 'M6 30 L20 8 L34 30 M12 22 H28']],
   LANGS: [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']],
-  ERR: { noai: 'BJB AI is not set up yet. Add ANTHROPIC_API_KEY to .env.local and restart the app.', needTitle: 'Write a title before you publish.', name: 'Write the contact name and the business.', phone: 'Write a phone number with 8 to 16 digits.', email: 'Check the email address.', deal: 'Write what they want to build.', value: 'Write the value in MRU, numbers only.', file: 'Use an SVG, PNG or WebP file up to 1 MB.', shape: 'Upload a logo file or pick a mark.', company: 'Write the company and project names.', figure: 'Each figure needs a value and an English label.', invite: 'Pick a project and write a short message.' },
+  ERR: { noai: 'BJB AI is not set up yet. Add ANTHROPIC_API_KEY to .env.local and restart the app.', needTitle: 'Write a title before you publish.', leadName: 'Write the contact’s name (2 letters or more).', leadBusiness: 'Write the business name (2 letters or more).', leadEmail: 'Write a valid email address, like name@company.mr, or leave it empty.', spName: 'Write the client’s name (2 letters or more).', spCompany: 'Write the company name (2 letters or more).', spProject: 'Write the project name (2 letters or more).', phone: 'Write a phone number with 8 to 16 digits.', email: 'Write the client’s email address, like name@company.mr. The sign-in link goes there.', deal: 'Write what they want to build (2 letters or more).', value: 'Write the value in MRU, numbers only.', file: 'Use an SVG, PNG or WebP file up to 1 MB.', shape: 'Upload a logo file or pick a mark.', figure: 'Each figure needs a value and a label.', logoName: 'Give the logo a name: the company it belongs to.', invProject: 'Pick the project the review is about.', invite: 'Write a short message to the client (5 characters or more).' },
 };
 Object.assign(LX.ERR, VX.ERR);
 
@@ -55,23 +55,31 @@ class ViewsAdmin extends LiveAdmin {
   }
   async sendLead() {
     const ls = this.state.ls, value = Number(String(ls.value || '').replace(/[^\d]/g, '') || 0);
-    if (ls.value && !/^[\d\s,.]+$/.test(ls.value)) return this.setState({ err: 'value', errK: 'sh' });
-    if (!ls.title || ls.title.trim().length < 2) return this.setState({ err: 'deal', errK: 'sh' });
+    const bad = (err) => this.setState({ err, errK: 'sh' });
+    // checked in the order the fields are shown
+    if (!ls.id) {
+      if (ls.name.trim().length < 2) return bad('leadName');
+      if (ls.business.trim().length < 2) return bad('leadBusiness');
+      if (!/^[0-9 +]{8,16}$/.test(ls.phone.trim())) return bad('phone');
+      if (ls.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ls.email.trim())) return bad('leadEmail');
+    }
+    if (!ls.title || ls.title.trim().length < 2) return bad('deal');
+    if (ls.value && !/^[\d\s,.]+$/.test(ls.value)) return bad('value');
     if (ls.id) {
       const r = await this.run('sh', () => this.act.saveDeal({ leadId: ls.id, title: ls.title.trim(), value }));
       if (r) this.closeAll();
       return;
     }
-    if (ls.name.trim().length < 2 || ls.business.trim().length < 2) return this.setState({ err: 'name', errK: 'sh' });
-    if (!/^[0-9 +]{8,16}$/.test(ls.phone.trim())) return this.setState({ err: 'phone', errK: 'sh' });
-    if (ls.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ls.email.trim())) return this.setState({ err: 'email', errK: 'sh' });
     const r = await this.run('sh', () => this.act.addLead({ name: ls.name.trim(), business: ls.business.trim(), phone: ls.phone.trim(), email: ls.email.trim(), title: ls.title.trim(), idea: (ls.idea || '').trim().length >= 5 ? ls.idea.trim() : ls.title.trim() + '.', value, source: ls.source, status: ls.status, replyIn: ls.replyIn }));
     if (r) { this.closeAll(); this.setState((s) => ({ dealId: r.id || s.dealId, dk: s.dk + 1, view: 'pipeline' })); }
   }
   async sendSpace() {
     const cs = this.state.cs;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(cs.email || '').trim())) return this.setState({ err: 'email', errK: 'sh' });
-    if ([cs.name, cs.company, cs.project].some((x) => String(x || '').trim().length < 2)) return this.setState({ err: 'company', errK: 'sh' });
+    const bad = (err) => this.setState({ err, errK: 'sh' }), short = (x) => String(x || '').trim().length < 2;
+    if (short(cs.name)) return bad('spName');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(cs.email || '').trim())) return bad('email');
+    if (short(cs.company)) return bad('spCompany');
+    if (short(cs.project)) return bad('spProject');
     const r = await this.run('sh', () => this.act.openClientSpace({ leadId: cs.leadId, email: cs.email.trim(), name: cs.name.trim(), company: cs.company.trim(), project: cs.project.trim(), locale: cs.locale }));
     if (r) this.closeAll();
   }
@@ -125,7 +133,7 @@ class ViewsAdmin extends LiveAdmin {
   }
   async sendLogo() {
     const g = this.state.lgs, f = this.logoFile;
-    if (!g.name || !g.name.trim()) return this.setState({ err: 'name', errK: 'sh' });
+    if (!g.name || !g.name.trim()) return this.setState({ err: 'logoName', errK: 'sh' });
     if (f && (!['image/svg+xml', 'image/png', 'image/webp'].includes(f.type) || f.size > 1024 * 1024)) return this.setState({ err: 'file', errK: 'sh' });
     if (!f && !g.path) return this.setState({ err: 'shape', errK: 'sh' });
     const fd = new FormData();
@@ -323,7 +331,7 @@ class ViewsAdmin extends LiveAdmin {
         ...s.iv, projects: projs.map((p) => ({ id: p.id, t: p.client + ' · ' + p.title })),
         onProject: (e) => { const p = projs.find((x) => x.id === e.target.value); this.setState((s2) => ({ iv: { project: e.target.value, body: p ? this.inviteText(p) : s2.iv.body } })); },
         onBody: (e) => { const val = e.target.value; this.setState((s2) => ({ iv: { ...s2.iv, body: val } })); },
-        send: async () => { if (!ivProject || String(s.iv.body || '').trim().length < 5) { this.setState({ err: 'invite', errK: 'sh' }); return; } const r = await this.run('sh', () => this.act.inviteReview({ projectId: ivProject.id, body: s.iv.body.trim() })); if (r) this.closeAll(); },
+        send: async () => { if (!ivProject) { this.setState({ err: 'invProject', errK: 'sh' }); return; } if (String(s.iv.body || '').trim().length < 5) { this.setState({ err: 'invite', errK: 'sh' }); return; } const r = await this.run('sh', () => this.act.inviteReview({ projectId: ivProject.id, body: s.iv.body.trim() })); if (r) this.closeAll(); },
       },
       // site content
       logos: logos.map((g, pos) => ({
