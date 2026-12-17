@@ -82,6 +82,7 @@ class ClientMain extends LiveBase {
   }
   async postReview() {
     const s = this.state, fb = this.d.fb || {};
+    if (!s.stars) { this.setState({ err: 'stars', errK: 'fb' }); return; }
     const r = await this.run('fb', () => this.act.submitReview({
       projectId: this.d.P.id, milestoneId: fb.milestoneId || undefined, stars: s.stars, aspects: s.aspects.map((i) => ASPECTS[i][0]), text: s.review.trim(), publicOk: s.consent,
     }));

@@ -17,7 +17,8 @@ export async function POST(req: Request) {
   const file = form?.get("file");
   const projectId = String(form?.get("projectId") ?? "");
   if (!(file instanceof File) || !projectId) return NextResponse.json({ error: "bad" }, { status: 400 });
-  if (file.size === 0 || file.size > MAX_UPLOAD) return NextResponse.json({ error: "size" }, { status: 413 });
+  if (file.size === 0) return NextResponse.json({ error: "empty" }, { status: 422 });
+  if (file.size > MAX_UPLOAD) return NextResponse.json({ error: "size" }, { status: 413 });
   if (!(await canSeeProject(viewer, projectId))) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const folder = FOLDERS.includes(String(form?.get("folder"))) ? String(form?.get("folder")) : "Requirements";
   const threadId = String(form?.get("threadId") ?? "") || null;

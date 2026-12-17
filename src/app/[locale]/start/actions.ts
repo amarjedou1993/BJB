@@ -2,27 +2,22 @@
 
 import { startSchema } from "@/lib/start-schema";
 import { db } from "@/lib/db";
+import { nextLeadRef } from "@/lib/lead-ref";
 import { sendMail } from "@/lib/mail";
+import { bad, type Bad } from "@/lib/form-error";
 
-export type StartResult = { ok: true; ref: string } | { ok: false };
+export type StartResult = { ok: true; ref: string } | Bad | { ok: false; error?: "net" };
 
 const TEAM_INBOX = process.env.TEAM_INBOX ?? "team@bjb.mr";
 
-/** Next free reference for this month: BJB-YYMM-001, -002, … */
-async function nextRef(now: Date) {
-  const prefix = `BJB-${String(now.getUTCFullYear()).slice(2)}${String(now.getUTCMonth() + 1).padStart(2, "0")}-`;
-  const last = await db.lead.findFirst({ where: { ref: { startsWith: prefix } }, orderBy: { ref: "desc" }, select: { ref: true } });
-  const n = last ? Number(last.ref.slice(prefix.length)) + 1 : 1;
-  return prefix + String(n).padStart(3, "0");
-}
 
 /** Saves a project brief from "Start a project" and tells the team. */
 export async function submitStart(raw: unknown): Promise<StartResult> {
   const parsed = startSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false };
+  if (!parsed.success) return bad(parsed.error, raw);
   const d = parsed.data;
   for (let attempt = 0; attempt < 3; attempt++) {
-    const ref = await nextRef(new Date());
+    const ref = await nextLeadRef(new Date());
     try {
       await db.lead.create({
         data: {

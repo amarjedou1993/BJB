@@ -63,7 +63,7 @@ rep('{{tb.n}}</span>', '{{tb.n}}</span>')
 
 rep('class Component extends DCLogic {', 'class SampleMobileAdmin extends DCLogic {')
 end = src.index("</script>", src.index("class SampleMobileAdmin"))
-logic = open("tools/mobile-admin-live.logic.js", encoding="utf-8").read()
+logic = open("tools/form-errors.js", encoding="utf-8").read() + "\n" + open("tools/mobile-admin-live.logic.js", encoding="utf-8").read()
 src = src[:end] + "\n" + logic.strip() + "\n" + src[end:]
 open("design/v13/MobileAdminLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")

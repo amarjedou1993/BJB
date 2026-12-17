@@ -2,8 +2,10 @@
 
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
+import { bad, gone, type Bad } from "@/lib/form-error";
 import { getViewer, isTeam, type Viewer } from "@/lib/access";
 import { db } from "@/lib/db";
+import { nextLeadRef } from "@/lib/lead-ref";
 import { sendMail } from "@/lib/mail";
 import { notifyClient, sendWhatsApp } from "@/lib/notify";
 import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
@@ -12,7 +14,7 @@ import { MAX_STORIES, STORY_ICON_KEYS, STORY_SWATCHES } from "@/lib/story-look";
 import { SLUG_RE, slugify, studyOf } from "@/lib/study";
 import { shotsOf } from "@/lib/shots";
 
-type Result = { ok: true; id?: string } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" | "noai" | "slug" | "slugTaken" };
+type Result = { ok: true; id?: string } | Bad | { ok: false; error: "auth" | "forbidden" | "gone" | "state" | "noai" | "slug" | "slugTaken" };
 
 /** Every studio action is for the BJB team only. */
 async function team(): Promise<Viewer | Result> {
@@ -30,7 +32,7 @@ const markSchema = z.object({ key: z.string().min(3).max(120), read: z.boolean()
 /** Read, archive or flag one studio inbox item, for the signed-in team member only. */
 export async function mark(input: z.input<typeof markSchema>): Promise<Result> {
   const p = markSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const now = new Date();
@@ -48,11 +50,11 @@ const threadReplySchema = z.object({ threadId: z.string().min(1), body: text });
 /** Answers a client in one of their inbox topics. They get an email with a link. */
 export async function replyThread(input: z.input<typeof threadReplySchema>): Promise<Result> {
   const p = threadReplySchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const t = await db.thread.findUnique({ where: { id: p.data.threadId } });
-  if (!t) return { ok: false, error: "invalid" };
+  if (!t) return gone;
   await db.message.create({ data: { projectId: t.projectId, threadId: t.id, authorId: v.id, body: p.data.body } });
   await db.inboxMark.upsert({ where: { userId_key: { userId: v.id, key: `thread:${t.id}` } }, create: { userId: v.id, key: `thread:${t.id}`, readAt: new Date() }, update: { readAt: new Date() } });
   await notifyClient(t.projectId, `${v.name.split(" ")[0]} replied: ${t.subject}`, p.data.body);
@@ -65,11 +67,11 @@ const leadReplySchema = z.object({ leadId: z.string().min(1), body: text });
 /** Answers a brief from the start form, on the channel the person chose (WhatsApp, phone or email). */
 export async function replyLead(input: z.input<typeof leadReplySchema>): Promise<Result> {
   const p = leadReplySchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
-  if (!l) return { ok: false, error: "invalid" };
+  if (!l) return gone;
   const byEmail = l.reach === 2 && !!l.email;
   if (byEmail) await sendMail({ to: l.email!, subject: `BJB · ${l.ref}`, text: p.data.body });
   else await sendWhatsApp(l.phone, p.data.body);
@@ -84,11 +86,11 @@ const leadStatusSchema = z.object({ leadId: z.string().min(1), status: z.enum(["
 /** Moves a brief along: contacted, call booked, plan sent, won or lost. */
 export async function setLead(input: z.input<typeof leadStatusSchema>): Promise<Result> {
   const p = leadStatusSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
-  if (!l) return { ok: false, error: "invalid" };
+  if (!l) return gone;
   await db.lead.update({ where: { id: l.id }, data: { status: p.data.status, ownerId: l.ownerId ?? v.id, ...(l.status !== p.data.status ? { stageAt: new Date() } : {}) } });
   refresh();
   return { ok: true };
@@ -99,11 +101,11 @@ const requestReplySchema = z.object({ requestId: z.string().min(1), body: text }
 /** Answers a client's "New request": the answer opens a topic in their inbox. */
 export async function replyRequest(input: z.input<typeof requestReplySchema>): Promise<Result> {
   const p = requestReplySchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const r = await db.clientRequest.findUnique({ where: { id: p.data.requestId } });
-  if (!r || !r.projectId) return { ok: false, error: "invalid" };
+  if (!r || !r.projectId) return gone;
   const subject = `About your request: ${r.description.split(/[.?!\n]/)[0].slice(0, 70)}`;
   await db.thread.create({ data: { projectId: r.projectId, kind: "message", subject, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
   await db.clientRequest.update({ where: { id: r.id }, data: { status: r.status === "new" ? "scoped" : r.status } });
@@ -117,12 +119,12 @@ const invoiceIdSchema = z.object({ invoiceId: z.string().min(1) });
 /** The receipt is right: the invoice is paid, and the client sees it as paid. */
 export async function confirmReceipt(input: z.input<typeof invoiceIdSchema>): Promise<Result> {
   const p = invoiceIdSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId }, include: { receipts: { orderBy: { createdAt: "desc" } } } });
   const r = inv?.receipts[0];
-  if (!inv || !r) return { ok: false, error: "invalid" };
+  if (!inv || !r) return gone;
   if (inv.status === "paid") return { ok: false, error: "state" };
   await db.$transaction([
     db.receipt.update({ where: { id: r.id }, data: { status: "accepted", checkedAt: new Date() } }),
@@ -138,12 +140,12 @@ const rejectSchema = z.object({ invoiceId: z.string().min(1), note: z.string().t
 /** The receipt does not match: the client is told why and asked for a new one. */
 export async function rejectReceipt(input: z.input<typeof rejectSchema>): Promise<Result> {
   const p = rejectSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "reject");
   const v = await team();
   if (isResult(v)) return v;
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId }, include: { receipts: { orderBy: { createdAt: "desc" } } } });
   const r = inv?.receipts[0];
-  if (!inv || !r) return { ok: false, error: "invalid" };
+  if (!inv || !r) return gone;
   if (inv.status !== "receipt_uploaded") return { ok: false, error: "state" };
   await db.$transaction([
     db.receipt.update({ where: { id: r.id }, data: { status: "rejected", note: p.data.note, checkedAt: new Date() } }),
@@ -159,7 +161,7 @@ const remindSchema = z.object({ invoiceId: z.string().min(1), body: text });
 /** A friendly reminder for an unpaid invoice: it shows in the client's inbox with the pay button. */
 export async function remind(input: z.input<typeof remindSchema>): Promise<Result> {
   const p = remindSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
@@ -175,11 +177,11 @@ const reviewSchema = z.object({ reviewId: z.string().min(1), status: z.enum(["pe
 /** Shows a client review on the site, features it on the home page, or hides it. */
 export async function setReview(input: z.input<typeof reviewSchema>): Promise<Result> {
   const p = reviewSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const r = await db.review.findUnique({ where: { id: p.data.reviewId } });
-  if (!r) return { ok: false, error: "invalid" };
+  if (!r) return gone;
   if ((p.data.status === "published" || p.data.status === "featured") && !r.publicOk) return { ok: false, error: "state" };
   await db.review.update({ where: { id: r.id }, data: { status: p.data.status } });
   updateTag("site");
@@ -199,11 +201,11 @@ const newThreadSchema = z.object({
 /** A new topic in a client's inbox: a message, or work to approve (the milestone goes to review). */
 export async function newThread(input: z.input<typeof newThreadSchema>): Promise<Result> {
   const p = newThreadSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "thread");
   const v = await team();
   if (isResult(v)) return v;
   const project = await db.project.findUnique({ where: { id: p.data.projectId }, include: { milestones: true } });
-  if (!project) return { ok: false, error: "invalid" };
+  if (!project) return gone;
   const ms = p.data.kind === "approve" ? project.milestones.find((m) => m.id === p.data.milestoneId) : undefined;
   if (p.data.kind === "approve" && (!ms || ms.status === "approved")) return { ok: false, error: "state" };
   const t = await db.thread.create({
@@ -236,13 +238,13 @@ async function nextNumber() {
 /** Bills a client: the invoice is sent to their space with the ways to pay. */
 export async function createInvoice(input: z.input<typeof invoiceSchema>): Promise<Result> {
   const p = invoiceSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "invoice");
   const v = await team();
   if (isResult(v)) return v;
   const project = await db.project.findUnique({ where: { id: p.data.projectId }, include: { milestones: true } });
-  if (!project) return { ok: false, error: "invalid" };
+  if (!project) return gone;
   const ms = p.data.milestoneId ? project.milestones.find((m) => m.id === p.data.milestoneId) : undefined;
-  if (p.data.milestoneId && !ms) return { ok: false, error: "invalid" };
+  if (p.data.milestoneId && !ms) return gone;
   const amount = p.data.lines.reduce((a, l) => a + l.amount, 0);
   for (let attempt = 0; attempt < 3; attempt++) {
     const number = await nextNumber();
@@ -269,15 +271,8 @@ export async function createInvoice(input: z.input<typeof invoiceSchema>): Promi
 // ================================================================== pipeline
 
 const trS = z.object({ en: z.string().trim().max(300), fr: z.string().trim().max(300), ar: z.string().trim().max(300) });
-const SOURCES = ["site", "referral", "whatsapp", "client", "other"] as const;
+const SOURCES = ["site", "contact", "referral", "whatsapp", "client", "other"] as const;
 
-/** Next free brief reference for this month: BJB-YYMM-001, -002, … (same series as the start form). */
-async function nextRef(now: Date) {
-  const prefix = `BJB-${String(now.getUTCFullYear()).slice(2)}${String(now.getUTCMonth() + 1).padStart(2, "0")}-`;
-  const last = await db.lead.findFirst({ where: { ref: { startsWith: prefix } }, orderBy: { ref: "desc" }, select: { ref: true } });
-  const n = last ? Number(last.ref.slice(prefix.length)) + 1 : 1;
-  return prefix + String(n).padStart(3, "0");
-}
 
 const addLeadSchema = z.object({
   name: z.string().trim().min(2).max(80),
@@ -295,12 +290,12 @@ const addLeadSchema = z.object({
 /** A lead that did not come through the start form: a referral, a call, a WhatsApp message. */
 export async function addLead(input: z.input<typeof addLeadSchema>): Promise<Result> {
   const p = addLeadSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "lead");
   const v = await team();
   if (isResult(v)) return v;
   const d = p.data;
   for (let attempt = 0; attempt < 3; attempt++) {
-    const ref = await nextRef(new Date());
+    const ref = await nextLeadRef(new Date());
     try {
       const l = await db.lead.create({
         data: {
@@ -322,11 +317,11 @@ const dealSchema = z.object({ leadId: z.string().min(1), value: z.number().int()
 /** The deal's value and short name, as the team estimates them. */
 export async function saveDeal(input: z.input<typeof dealSchema>): Promise<Result> {
   const p = dealSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "deal");
   const v = await team();
   if (isResult(v)) return v;
   const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
-  if (!l) return { ok: false, error: "invalid" };
+  if (!l) return gone;
   await db.lead.update({ where: { id: l.id }, data: { ...(p.data.value !== undefined ? { valueMru: p.data.value || null } : {}), ...(p.data.title ? { title: p.data.title } : {}) } });
   refresh();
   return { ok: true };
@@ -337,7 +332,7 @@ const openSpaceSchema = z.object({ leadId: z.string().min(1), email: z.email(), 
 /** A won deal becomes a client: their company, their sign-in and their project space. */
 export async function openClientSpace(input: z.input<typeof openSpaceSchema>): Promise<Result> {
   const p = openSpaceSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "space");
   const v = await team();
   if (isResult(v)) return v;
   const d = p.data;
@@ -372,15 +367,15 @@ const partSchema = z.object({ invoiceId: z.string().min(1), amount: z.number().i
 /** The receipt is real but for less than the invoice: record it, the rest stays due. */
 export async function recordPartPayment(input: z.input<typeof partSchema>): Promise<Result> {
   const p = partSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "part");
   const v = await team();
   if (isResult(v)) return v;
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId }, include: { receipts: { orderBy: { createdAt: "desc" } } } });
   const r = inv?.receipts[0];
-  if (!inv || !r) return { ok: false, error: "invalid" };
+  if (!inv || !r) return gone;
   if (inv.status !== "receipt_uploaded") return { ok: false, error: "state" };
   const paid = inv.paidMru + p.data.amount;
-  if (paid >= inv.amountMru) return { ok: false, error: "invalid" };
+  if (paid >= inv.amountMru) return { ok: false, error: "invalid", field: "part.amount", issue: "range" };
   await db.$transaction([
     db.receipt.update({ where: { id: r.id }, data: { status: "accepted", amountMru: p.data.amount, checkedAt: new Date(), note: `Part payment: ${money(p.data.amount)} MRU` } }),
     db.invoice.update({ where: { id: inv.id }, data: { status: "sent", paidMru: paid } }),
@@ -395,11 +390,11 @@ const askSchema = z.object({ invoiceId: z.string().min(1), body: text });
 /** A question about a receipt, sent to the client's inbox without accepting or rejecting it. */
 export async function askAboutReceipt(input: z.input<typeof askSchema>): Promise<Result> {
   const p = askSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
-  if (!inv) return { ok: false, error: "invalid" };
+  if (!inv) return gone;
   await db.thread.create({ data: { projectId: inv.projectId, kind: "invoice", invoiceId: inv.id, subject: `About your receipt for ${inv.number}`, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
   await notifyClient(inv.projectId, `About your receipt for ${inv.number}`, p.data.body);
   refresh();
@@ -413,11 +408,11 @@ const inviteSchema = z.object({ projectId: z.string().min(1), body: text });
 /** Asks a client for a review: a message in their inbox that opens the review form. */
 export async function inviteReview(input: z.input<typeof inviteSchema>): Promise<Result> {
   const p = inviteSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const v = await team();
   if (isResult(v)) return v;
   const project = await db.project.findUnique({ where: { id: p.data.projectId } });
-  if (!project) return { ok: false, error: "invalid" };
+  if (!project) return gone;
   await db.thread.create({ data: { projectId: project.id, kind: "message", subject: "Would you write us a short review?", body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
   await notifyClient(project.id, "Would you write us a short review?", `${p.data.body}\n\nOpen "Write a review" in your client space.`);
   refresh();
@@ -464,11 +459,11 @@ const showcaseSchema = z.object({
 /** Saves a showcase. Publishing needs a title and a result in English at least. */
 export async function saveShowcase(input: z.input<typeof showcaseSchema>): Promise<Result> {
   const p = showcaseSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "showcase");
   const v = await team();
   if (isResult(v)) return v;
   const x = await db.showcase.findUnique({ where: { id: p.data.id } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   const { id, slug: askSlug, study, ...data } = p.data;
   const title = (data.title ?? x.title) as Tr;
   if ((data.published ?? x.published) && !title.en.trim() && !title.fr.trim() && !title.ar.trim()) return { ok: false, error: "state" };
@@ -493,7 +488,7 @@ export async function translateShowcase(input: { id: string }): Promise<Result> 
   if (isResult(v)) return v;
   if (!hasAi()) return { ok: false, error: "noai" };
   const x = await db.showcase.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   // the card and its case study page: every text, in one request
   const st = studyOf(x.study);
   const slots: Array<[Tr, (t: Tr) => void]> = [];
@@ -526,15 +521,15 @@ export async function editShot(input: z.input<typeof shotSchema>): Promise<Resul
   const v = await team();
   if (isResult(v)) return v;
   const p = shotSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const x = await db.showcase.findUnique({ where: { id: p.data.id } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   const shots = shotsOf(x.shots);
   // the captions of the case study page follow their screen
   const study = studyOf(x.study);
   const caps = shots.map((_, i) => study.caps[i] ?? { en: "", fr: "", ar: "" });
   const { n, to, kind, remove } = p.data;
-  if (!shots[n]) return { ok: false, error: "invalid" };
+  if (!shots[n]) return gone;
   if (remove) {
     const [gone] = shots.splice(n, 1);
     caps.splice(n, 1);
@@ -561,7 +556,7 @@ export async function deleteShowcase(input: { id: string }): Promise<Result> {
   const v = await team();
   if (isResult(v)) return v;
   const x = await db.showcase.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   if (x.published) return { ok: false, error: "state" };
   await db.showcase.delete({ where: { id: x.id } });
   for (const sh of shotsOf(x.shots)) await removeFile(sh.key).catch(() => {});
@@ -608,11 +603,11 @@ const anyLang = (t: Tr) => !!(t.en.trim() || t.fr.trim() || t.ar.trim());
 /** Saves a story. Publishing needs a name, a company and a quote in one language at least, and room on the home page. */
 export async function saveStory(input: z.input<typeof storySchema>): Promise<Result> {
   const p = storySchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "story");
   const v = await team();
   if (isResult(v)) return v;
   const x = await db.story.findUnique({ where: { id: p.data.id } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   const { id, ...data } = p.data;
   if (data.published ?? x.published) {
     const name = data.name ?? x.name, company = data.company ?? x.company, quote = (data.quote ?? x.quote) as Tr;
@@ -646,7 +641,7 @@ export async function translateStory(input: { id: string }): Promise<Result> {
   if (isResult(v)) return v;
   if (!hasAi()) return { ok: false, error: "noai" };
   const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   const mets = (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [];
   const items = [x.role as Tr, x.quote as Tr, x.statValue as Tr, x.statLabel as Tr, ...mets.flatMap((m) => [m.v, m.l])];
   const out = await fillTranslations(items, "These come from a client story on the home page. Item 1 is the person's job and company; item 2 is their quote; item 3 is a headline figure and item 4 its short label; the rest are pairs of a result figure (such as '2 weeks' or '31%') and its short label (such as 'ahead of plan'). Write figures the way each language writes numbers and units.");
@@ -662,7 +657,7 @@ export async function removeStoryVideo(input: { id: string }): Promise<Result> {
   const v = await team();
   if (isResult(v)) return v;
   const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   await db.story.update({ where: { id: x.id }, data: { videoKey: null, videoMime: null, videoName: null, videoSecs: null } });
   if (x.videoKey) await removeFile(x.videoKey).catch(() => {});
   if (x.published) updateTag("site");
@@ -684,7 +679,7 @@ export async function deleteStory(input: { id: string }): Promise<Result> {
   const v = await team();
   if (isResult(v)) return v;
   const x = await db.story.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!x) return { ok: false, error: "invalid" };
+  if (!x) return gone;
   if (x.published) return { ok: false, error: "state" };
   await db.story.delete({ where: { id: x.id } });
   if (x.videoKey) await removeFile(x.videoKey).catch(() => {});
@@ -699,12 +694,12 @@ const logoSchema = z.object({ id: z.string().min(1), name: z.string().trim().min
 /** Shows, hides, renames or moves a logo in the draft. */
 export async function saveLogo(input: z.input<typeof logoSchema>): Promise<Result> {
   const p = logoSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "logo");
   const v = await team();
   if (isResult(v)) return v;
   const all = await db.siteLogo.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
   const i = all.findIndex((l) => l.id === p.data.id);
-  if (i < 0) return { ok: false, error: "invalid" };
+  if (i < 0) return gone;
   if (p.data.move) {
     const j = i + p.data.move;
     if (j < 0 || j >= all.length) return { ok: false, error: "state" };
@@ -727,14 +722,14 @@ export async function addLogo(form: FormData): Promise<Result> {
   const name = String(form.get("name") ?? "").trim();
   const path = String(form.get("path") ?? "").trim();
   const file = form.get("file");
-  if (name.length < 1 || name.length > 60) return { ok: false, error: "invalid" };
-  if (!/^[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]*$/.test(path) || path.length > 400) return { ok: false, error: "invalid" };
+  if (name.length < 1 || name.length > 60) return { ok: false, error: "invalid", field: "logo.name", issue: name ? "long" : "missing" };
+  if (!/^[MLHVCSQTAZmlhvcsqtaz0-9 .,\-]*$/.test(path) || path.length > 400) return { ok: false, error: "invalid", field: "logo.shape", issue: "format" };
   let storageKey: string | undefined, mime: string | undefined;
   if (file instanceof File && file.size > 0) {
-    if (!LOGO_TYPES[file.type] || file.size > 1024 * 1024) return { ok: false, error: "invalid" };
+    if (!LOGO_TYPES[file.type] || file.size > 1024 * 1024) return { ok: false, error: "invalid", field: "logo.file", issue: "format" };
     storageKey = await putFile(file, "site/logos");
     mime = file.type;
-  } else if (!path) return { ok: false, error: "invalid" };
+  } else if (!path) return { ok: false, error: "invalid", field: "logo.shape", issue: "missing" };
   const last = await db.siteLogo.findFirst({ orderBy: { position: "desc" } });
   const l = await db.siteLogo.create({ data: { name, path, fill: "none", storageKey, mime, shown: true, position: (last?.position ?? -1) + 1 } });
   refresh();
@@ -746,7 +741,7 @@ export async function deleteLogo(input: { id: string }): Promise<Result> {
   const v = await team();
   if (isResult(v)) return v;
   const l = await db.siteLogo.findUnique({ where: { id: String(input?.id ?? "") } });
-  if (!l) return { ok: false, error: "invalid" };
+  if (!l) return gone;
   await db.siteLogo.delete({ where: { id: l.id } });
   const pub = await db.sitePublish.findUnique({ where: { id: 1 } });
   const content = pub?.content as { logos?: Array<{ id: string }> } | null;
@@ -764,7 +759,7 @@ const statsSchema = z.object({ stats: z.array(z.object({ v: z.string().trim().mi
 /** Saves the four home page figures in the draft. */
 export async function saveStats(input: z.input<typeof statsSchema>): Promise<Result> {
   const p = statsSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "stats");
   const v = await team();
   if (isResult(v)) return v;
   await db.$transaction(p.data.stats.map((s, position) => db.siteStat.upsert({ where: { position }, create: { position, value: s.v, label: s.l }, update: { value: s.v, label: s.l } })));

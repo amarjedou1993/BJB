@@ -2,11 +2,12 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
+import { bad, gone, type Bad } from "@/lib/form-error";
 import { canSeeProject, getViewer, isTeam, type Viewer } from "@/lib/access";
 import { db } from "@/lib/db";
 import { notifyTeam } from "@/lib/notify";
 
-type Result = { ok: true } | { ok: false; error: "auth" | "forbidden" | "invalid" | "state" };
+type Result = { ok: true } | Bad | { ok: false; error: "auth" | "forbidden" | "gone" | "state" };
 
 async function viewerFor(projectId: string): Promise<Viewer | Result> {
   const v = await getViewer();
@@ -23,7 +24,7 @@ async function threadFor(threadId: string) {
 /** Marks an inbox topic as read for the signed-in person. */
 export async function markRead(threadId: string): Promise<Result> {
   const t = await threadFor(threadId);
-  if (!t) return { ok: false, error: "invalid" };
+  if (!t) return gone;
   const v = await viewerFor(t.projectId);
   if (isResult(v)) return v;
   await db.threadRead.upsert({ where: { userId_threadId: { userId: v.id, threadId } }, create: { userId: v.id, threadId }, update: { readAt: new Date() } });
@@ -35,9 +36,9 @@ const replySchema = z.object({ threadId: z.string().min(1), body: z.string().tri
 /** Replies in an inbox topic. With `changes`, it also asks for changes on the milestone under review. */
 export async function reply(input: z.input<typeof replySchema>): Promise<Result> {
   const p = replySchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const t = await threadFor(p.data.threadId);
-  if (!t) return { ok: false, error: "invalid" };
+  if (!t) return gone;
   const v = await viewerFor(t.projectId);
   if (isResult(v)) return v;
   await db.message.create({ data: { projectId: t.projectId, threadId: t.id, authorId: v.id, body: p.data.body } });
@@ -58,7 +59,7 @@ export async function reply(input: z.input<typeof replySchema>): Promise<Result>
 /** Approves the milestone attached to an approval topic. */
 export async function approve(threadId: string): Promise<Result> {
   const t = await threadFor(threadId);
-  if (!t || t.kind !== "approve" || !t.milestone) return { ok: false, error: "invalid" };
+  if (!t || t.kind !== "approve" || !t.milestone) return gone;
   const v = await viewerFor(t.projectId);
   if (isResult(v)) return v;
   if (t.milestone.status !== "in_review") return { ok: false, error: "state" };
@@ -83,14 +84,14 @@ const receiptSchema = z.object({
 /** Sends a payment receipt (a file already uploaded to the project) for an invoice. */
 export async function sendReceipt(input: z.input<typeof receiptSchema>): Promise<Result> {
   const p = receiptSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "receipt");
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
-  if (!inv) return { ok: false, error: "invalid" };
+  if (!inv) return gone;
   const v = await viewerFor(inv.projectId);
   if (isResult(v)) return v;
   if (inv.status === "paid" || inv.status === "draft") return { ok: false, error: "state" };
   const f = await db.fileAsset.findUnique({ where: { id: p.data.fileId } });
-  if (!f || f.projectId !== inv.projectId) return { ok: false, error: "invalid" };
+  if (!f || f.projectId !== inv.projectId) return gone;
   await db.$transaction([
     db.fileAsset.update({ where: { id: f.id }, data: { folder: "Contracts", note: `Receipt for ${inv.number}` } }),
     db.receipt.create({ data: { invoiceId: inv.id, method: p.data.method, storageKey: f.storageKey, fileName: f.name, uploadedBy: v.id } }),
@@ -113,7 +114,7 @@ const requestSchema = z.object({
 /** "New request": a new feature, a change, a bug or a new project. */
 export async function submitRequest(input: z.input<typeof requestSchema>): Promise<Result> {
   const p = requestSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "request");
   const v = await viewerFor(p.data.projectId);
   if (isResult(v)) return v;
   const project = await db.project.findUniqueOrThrow({ where: { id: p.data.projectId } });
@@ -140,7 +141,7 @@ const reviewSchema = z.object({
 /** Saves (or updates) the client's review of the last finished milestone. */
 export async function submitReview(input: z.input<typeof reviewSchema>): Promise<Result> {
   const p = reviewSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input, "review");
   const v = await viewerFor(p.data.projectId);
   if (isResult(v)) return v;
   const existing = await db.review.findFirst({ where: { userId: v.id, projectId: p.data.projectId, milestoneId: p.data.milestoneId } });
@@ -157,9 +158,9 @@ const threadStateSchema = z.object({ threadId: z.string().min(1), archived: z.bo
 /** Archives (hides until something new arrives) or flags an inbox topic, for the signed-in person only. */
 export async function setThread(input: z.input<typeof threadStateSchema>): Promise<Result> {
   const p = threadStateSchema.safeParse(input);
-  if (!p.success) return { ok: false, error: "invalid" };
+  if (!p.success) return bad(p.error, input);
   const t = await threadFor(p.data.threadId);
-  if (!t) return { ok: false, error: "invalid" };
+  if (!t) return gone;
   const v = await viewerFor(t.projectId);
   if (isResult(v)) return v;
   const data = {

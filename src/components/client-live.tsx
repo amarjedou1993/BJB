@@ -16,7 +16,7 @@ async function upload(file: File, o: UploadOpts) {
   if (o.threadId) fd.set("threadId", o.threadId);
   if (o.silent) fd.set("silent", "1");
   const res = await fetch("/api/files", { method: "POST", body: fd });
-  if (!res.ok) throw new Error(res.status === 413 ? "big" : "net");
+  if (!res.ok) throw new Error(({ 401: "auth", 403: "forbidden", 413: "big", 422: "empty" } as Record<number, string>)[res.status] ?? "net");
   return (await res.json()) as { id: string; name: string };
 }
 

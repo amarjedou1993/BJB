@@ -34,8 +34,10 @@ const PAY_HELP = {
 };
 const ERRS = {
   big: 'Files must be 50 MB or less.',
+  empty: 'This file is empty. Pick another one.',
+  stars: 'Pick a star rating from 1 to 5.',
   net: 'Something went wrong. Check your connection and try again.',
-  desc: 'Describe it in at least a few words.',
+  desc: 'Describe what you need in a sentence or two (10 characters or more).',
   mic: 'The microphone is not available on this device.',
 };
 
@@ -46,24 +48,27 @@ class LiveBase extends DCLogic {
   tf(s, o) { return String(this.tx(s)).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : '')); }
   /** Runs one server call; `key` names the busy button and where an error shows. */
   async run(key, fn) {
-    this.setState({ busy: key, err: '', errK: '' });
+    this.setState({ busy: key, err: '', errK: '', errF: '', errI: '' });
     try {
       const r = await fn();
-      if (r && r.ok === false) throw new Error(r.error || 'net');
+      if (r && r.ok === false) { const e = new Error(r.error || 'net'); e.field = r.field; e.issue = r.issue; throw e; }
       this.setState({ busy: '' });
       return r || { ok: true };
     } catch (e) {
-      this.setState({ busy: '', err: e && e.message === 'big' ? 'big' : e && e.message === 'desc' ? 'desc' : 'net', errK: key });
+      const m = e && e.message;
+      this.setState({ busy: '', err: ERRS[m] || CODE_ERR[m] ? m : 'net', errK: key, errF: (e && e.field) || '', errI: (e && e.issue) || '' });
+      if ((m === 'state' || m === 'gone') && this.act.refresh) this.act.refresh();
       return null;
     }
   }
   async put(file, o) {
     if (file.size > MAX_UPLOAD) throw new Error('big');
+    if (file.size === 0) throw new Error('empty');
     const r = await this.act.upload(file, o);
     if (!r || !r.id) throw new Error('net');
     return r;
   }
-  errText() { return this.tx(ERRS[this.state.err] || ERRS.net); }
+  errText() { const s = this.state, own = s.err !== 'invalid' && ERRS[s.err]; return this.tx(own || formErrText(s.err, s.errF, s.errI) || ERRS.net); }
   invStateL(i) { return !i ? null : this.state.paidL.includes(i.id) && (i.st === 'due' || i.st === 'rejected') ? 'checking' : i.st; }
   threadNeeds(t) {
     if (t.kind === 'approve') return t.needs && !this.state.okL.includes(t.id);

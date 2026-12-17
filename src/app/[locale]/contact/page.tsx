@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Board } from "@/components/v13/boards";
+import { submitContact } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
@@ -11,5 +12,5 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
 export default async function Page({ params }: PageProps<"/[locale]/contact">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Board name="contact" />;
+  return <Board name="contact" props={{ submit: submitContact }} />;
 }
