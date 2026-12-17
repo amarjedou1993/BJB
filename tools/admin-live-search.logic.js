@@ -100,7 +100,7 @@ class Component extends ShotsAdmin {
       else if (e.key === 'Enter') { e.preventDefault(); this.gRun(found[act]); }
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (s.gq) this.setState({ gq: '', gAct: 0 }); else { this.setState({ gOn: false }); e.target.blur(); } }
     };
-    setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
+    if (typeof document !== 'undefined') setTimeout(() => { const el = document.getElementById('xgs-o' + act), box = el && el.closest('.xgsl'); if (!box || !s.gOn) return; const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top) box.scrollTop -= b.top - r.top + 8; else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 8; }, 0);
     return {
       ...base,
       gq: s.gq, gOn: s.gOn, gTop: s.gTop, gLeft: s.gLeft, gHas: found.length > 0, gNone: !!q && !found.length, gEmpty: !q,
