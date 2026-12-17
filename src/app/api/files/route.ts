@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     },
   });
   if (!isTeam(viewer) && form?.get("silent") !== "1") {
-    await notifyTeam(projectId, `New file from ${viewer.name}: ${row.name}`, `${viewer.name} shared “${row.name}” in ${folder}.`);
+    await notifyTeam(projectId, "team.file", { vars: { name: viewer.name, file: row.name, folder } });
   }
   return NextResponse.json({ id: row.id, name: row.name });
 }

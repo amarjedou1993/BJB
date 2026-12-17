@@ -3,12 +3,12 @@
 import { startSchema } from "@/lib/start-schema";
 import { db } from "@/lib/db";
 import { nextLeadRef } from "@/lib/lead-ref";
-import { sendMail } from "@/lib/mail";
+import { notifyTeam } from "@/lib/notify";
+
+const REPLY = { ar: "العربية", fr: "Français", en: "English" } as const;
 import { bad, type Bad } from "@/lib/form-error";
 
 export type StartResult = { ok: true; ref: string } | Bad | { ok: false; error?: "net" };
-
-const TEAM_INBOX = process.env.TEAM_INBOX ?? "team@bjb.mr";
 
 
 /** Saves a project brief from "Start a project" and tells the team. */
@@ -26,10 +26,9 @@ export async function submitStart(raw: unknown): Promise<StartResult> {
           reach: d.reach, locale: d.locale,
         },
       });
-      await sendMail({
-        to: TEAM_INBOX,
-        subject: `New project brief ${ref}: ${d.business}`,
-        text: `${d.name}, ${d.business}\nWhatsApp +222 ${d.phone}${d.email ? `\nEmail ${d.email}` : ""}\nReply in: ${d.replyIn}\n\n${d.idea}`,
+      await notifyTeam(null, "team.brief", {
+        vars: { ref, name: d.name, business: d.business, contact: `WhatsApp +222 ${d.phone}${d.email ? ` · ${d.email}` : ""}`, replyIn: REPLY[d.replyIn] },
+        quote: d.idea, by: d.name,
       });
       return { ok: true, ref };
     } catch (e) {

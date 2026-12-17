@@ -210,7 +210,7 @@ ATTRCASE = {a.lower(): a for a in [
     "noValidate", "srcSet", "allowFullScreen", "playsInline", "autoPlay", "onClick", "onChange", "onSubmit",
     "onInput", "onMouseMove", "onMouseLeave", "onMouseEnter", "onAnimationEnd", "onKeyDown", "onFocus", "onBlur",
     "onScroll", "onMouseDown", "onPointerDown", "onPointerUp", "onTransitionEnd", "accessKey", "formNoValidate", "hrefLang",
-    "itemProp", "useMap", "fetchPriority", "popoverTarget", "onDragOver", "onDragLeave", "onDragEnter", "onDrop"]}
+    "itemProp", "useMap", "srcDoc", "fetchPriority", "popoverTarget", "onDragOver", "onDragLeave", "onDragEnter", "onDrop"]}
 SPECIAL = {"class": "className", "for": "htmlFor", "xlink:href": "xlinkHref", "xml:space": "xmlSpace",
            "xmlns:xlink": "xmlnsXlink", "http-equiv": "httpEquiv", "accept-charset": "acceptCharset"}
 TEXT_ATTRS = {"aria-label", "placeholder", "title", "alt", "aria-description", "aria-roledescription"}
@@ -451,7 +451,52 @@ def fix_links(raw):
     raw = raw.replace('<a href="#case" class="wk pop"', '<a href="CaseStudy.dc.html" class="wk pop"')
     if 'id="work"' not in raw:
         raw = re.sub(r'href="#work"([^>]*>\s*\{\{tx\.pkWork\}\})', r'href="WorkIndex.dc.html"\1', raw)
+    # every footer's "Cookies" link opens the cookies section of the privacy page
+    raw = raw.replace('<a href="#top">Cookies</a>', '<a href="Privacy.dc.html#cookies">Cookies</a>')
+    raw = add_cookies(raw)
+    # the giant footer word rises into place as the page scrolls; until it settles it lies over the
+    # footer's bottom links (Privacy, Cookies...), so it must let clicks through
+    raw = raw.replace(".ft-word{position:relative;", ".ft-word{position:relative;pointer-events:none;")
+    # the legal pages' "On this page" list is sticky beside the text; on a phone it sits above
+    # the text, where sticking would cover what scrolls under it
+    if '<nav aria-label="On this page" style="position: sticky' in raw and "lgnav" not in raw:
+        raw = raw.replace('<nav aria-label="On this page" style="', '<nav aria-label="On this page" class="lgnav" style="', 1)
+        raw = raw.replace("</helmet>", "<style>@media (max-width:900px){.lgnav{position:static!important}}</style></helmet>", 1)
     return re.sub(r'href="#top"([^>]*>\s*\{\{tx\.write\}\})', r'href="Contact.dc.html#contact"\1', raw)
+
+
+COOKIE_ROWS = [
+    ("better-auth.session_token", "Keeps you signed in to your client space or the studio.", "30 days, or until you sign out"),
+    ("NEXT_LOCALE", "Remembers the language you chose: English, French or Arabic.", "Until you close the browser"),
+    ("better-auth.two_factor", "BJB team only: holds the sign-in while the authenticator code is typed.", "10 minutes"),
+    ("better-auth.trust_device", "BJB team only: skips the authenticator code on a computer marked as trusted.", "30 days"),
+]
+
+
+def add_cookies(raw):
+    """The privacy page gets a Cookies section (before "Your rights") and a link to it in its
+    "On this page" list. The site only sets the cookies it needs to work, so it shows no banner."""
+    # recolour() has already run, so match the section and its nav link whatever their colours
+    m = re.search(r'<div id="p6" (style="[^"]*")><h2 ([^>]*)>Your rights</h2>', raw)
+    if not m or 'id="cookies"' in raw:
+        return raw
+    anchor, h2 = m.group(0), m.group(2)
+    # one card per cookie: name and duration on top, what it does below (reads well at any width)
+    rows = "".join(
+        '<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; background: #F3F4F1">'
+        '<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">'
+        '<code dir="ltr" style="font-size: 14px; font-weight: 600; color: #0E1512; white-space: nowrap">%s</code>'
+        '<span style="font-size: 13.5px; color: #5B635E">%s</span></div>'
+        '<p style="margin: 0; font-size: 15px; line-height: 1.55">%s</p></div>' % (n, h, w)
+        for n, w, h in COOKIE_ROWS)
+    section = (
+        '<div id="cookies" style="display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 100px"><h2 ' + h2 + '>Cookies</h2>'
+        '<p style="margin: 0">We only use the cookies the site needs to work. No advertising, no tracking across sites, and nothing is sold or shared. That is why we do not ask you to accept cookies.</p>'
+        '<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">' + rows + '</div>'
+        '<p style="margin: 0">The start form also keeps your answers on your own device (in your browser, not in a cookie) so you can finish later. It is deleted when you send the form.</p>'
+        '<p style="margin: 0">Visit statistics, when we add them, will be counted without cookies and without identifying you. If we ever need a cookie for anything else, we will ask you first.</p></div>')
+    raw = raw.replace(anchor, recolour(section) + anchor)
+    return re.sub(r'<a href="#p6"([^>]*)>Your rights</a>', lambda n: '<a href="#cookies"' + n.group(1) + '>Cookies</a>' + n.group(0), raw, count=1)
 
 
 def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=False):

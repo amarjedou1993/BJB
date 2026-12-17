@@ -5,18 +5,8 @@ import { nextCookies } from "better-auth/next-js";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
 import { db } from "./db";
-import { sendMail } from "./mail";
-
-const SUBJECT: Record<string, string> = {
-  fr: "Votre lien de connexion BJB",
-  ar: "رابط الدخول إلى BJB",
-  en: "Your BJB sign-in link",
-};
-const BODY: Record<string, (url: string) => string> = {
-  fr: (u) => `Bonjour,\n\nOuvrez ce lien pour vous connecter à votre espace client BJB. Il est valable 15 minutes et une seule fois.\n\n${u}\n\nSi vous n’avez rien demandé, ignorez cet e-mail.`,
-  ar: (u) => `مرحبًا،\n\nافتح هذا الرابط لتسجيل الدخول إلى مساحتك على BJB. الرابط صالح لمدة 15 دقيقة ولمرة واحدة.\n\n${u}\n\nإن لم تطلب ذلك، تجاهل هذه الرسالة.`,
-  en: (u) => `Hello,\n\nOpen this link to sign in to your BJB client space. It works for 15 minutes and only once.\n\n${u}\n\nIf you did not ask for it, ignore this email.`,
-};
+import { sendNotice } from "./mail";
+import { asLocale } from "./notices";
 
 function localeOf(url: string) {
   const cb = new URL(url).searchParams.get("callbackURL") ?? "";
@@ -47,7 +37,7 @@ export const auth = betterAuth({
       disableSignUp: true,
       sendMagicLink: async ({ email, url }) => {
         const l = localeOf(url);
-        await sendMail({ to: email, subject: SUBJECT[l], text: BODY[l](url), link: url });
+        await sendNotice({ to: email, kind: "auth.link", locale: asLocale(l), url });
       },
     }),
     twoFactor({ issuer: "BJB" }),

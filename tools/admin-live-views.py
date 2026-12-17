@@ -215,6 +215,7 @@ rep('<em class="xpill" style="background: rgba(255,255,255,.1); color: #F2C45A">
 rep('</aside>\n</div>\n</sc-if>', '</div></aside></sc-if>\n</div>\n</sc-if>')
 rep('<b>{{deal.fit}} / 100</b>', '<b><bdi dir="ltr">{{deal.fit}} / 100</bdi></b>')
 exec(open("tools/admin-live-stories.py", encoding="utf-8").read())
+exec(open("tools/admin-live-sent.py", encoding="utf-8").read())
 exec(open("tools/admin-live-shots.py", encoding="utf-8").read())
 exec(open("tools/admin-live-case.py", encoding="utf-8").read())
 exec(open("tools/admin-live-search.py", encoding="utf-8").read())

@@ -42,6 +42,7 @@ export function AdminLive({ data }: { data: AdminSpaceData }) {
       deleteLogo: A.deleteLogo,
       saveStats: A.saveStats,
       publishSite: A.publishSite,
+      retrySend: A.retrySend,
       refresh: () => router.refresh(),
     }),
     [router],

@@ -2,13 +2,13 @@
 
 import { contactSchema, EMAIL_RE } from "@/lib/contact-schema";
 import { db } from "@/lib/db";
-import { sendMail } from "@/lib/mail";
+import { notifyTeam } from "@/lib/notify";
 import { nextLeadRef } from "@/lib/lead-ref";
 import { bad, type Bad } from "@/lib/form-error";
 
 export type ContactResult = { ok: true; ref: string } | Bad | { ok: false; error: "net" };
 
-const TEAM_INBOX = process.env.TEAM_INBOX ?? "team@bjb.mr";
+const REPLY = { ar: "العربية", fr: "Français", en: "English" } as const;
 
 /** Saves a message from the contact page as a lead (source "contact") and tells the team. */
 export async function submitContact(raw: unknown): Promise<ContactResult> {
@@ -27,10 +27,9 @@ export async function submitContact(raw: unknown): Promise<ContactResult> {
           source: "contact", title: "Message from the contact page",
         },
       });
-      await sendMail({
-        to: TEAM_INBOX,
-        subject: `New message ${ref} from ${d.name}`,
-        text: `${d.name}\n${isEmail ? `Email ${d.reach}` : `Phone +222 ${phone}`}\nReply in: ${d.replyIn}\n\n${d.message}`,
+      await notifyTeam(null, "team.contact", {
+        vars: { ref, name: d.name, contact: isEmail ? d.reach : `+222 ${phone}`, replyIn: REPLY[d.replyIn] },
+        quote: d.message, by: d.name,
       });
       return { ok: true, ref };
     } catch (e) {
