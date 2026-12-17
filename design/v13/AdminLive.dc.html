@@ -1350,7 +1350,7 @@ a.xbchip{text-decoration:none}
 <label class="xfld">What they want to build<input value="{{ls.title}}" onChange="{{ls.onTitle}}" placeholder="Farm co-op marketplace app" maxlength="120"></label>
 <sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><label class="xfld">Notes<textarea value="{{ls.idea}}" onChange="{{ls.onIdea}}" placeholder="What they told you, in a few lines." maxlength="2000"></textarea></label></sc-if>
 <div class="xrow2"><label class="xfld">Value (MRU)<input inputmode="numeric" value="{{ls.value}}" onChange="{{ls.onValue}}" placeholder="600000" maxlength="13"></label><sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><label class="xfld">Came from<select value="{{ls.source}}" onChange="{{ls.onSource}}"><sc-for list="{{ls.sources}}" as="so" hint-placeholder-count="5"><option value="{{so.k}}">{{so.t}}</option></sc-for></select></label></sc-if></div>
-<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><div class="xrow2"><label class="xfld">Stage<select value="{{ls.status}}" onChange="{{ls.onStatus}}"><sc-for list="{{ls.stages}}" as="sg" hint-placeholder-count="4"><option value="{{sg.k}}">{{sg.t}}</option></sc-for></select></label><label class="xfld">Write to them in<select value="{{ls.replyIn}}" onChange="{{ls.onReplyIn}}"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></label></div></sc-if>
+<sc-if value="{{ls.isNew}}" hint-placeholder-val="{{ true }}"><div class="xrow2"><label class="xfld">Stage<select value="{{ls.status}}" onChange="{{ls.onStatus}}"><sc-for list="{{ls.stages}}" as="sg" hint-placeholder-count="4"><option value="{{sg.k}}" data-dot="{{sg.dot}}">{{sg.t}}</option></sc-for></select></label><label class="xfld">Write to them in<select value="{{ls.replyIn}}" onChange="{{ls.onReplyIn}}"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></label></div></sc-if>
 <sc-if value="{{errSh}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if>
 <div class="mrow" style="gap: 8px; justify-content: flex-end"><button class="btn bo" onClick="{{closeSheet}}">Cancel</button><button class="btn bp" onClick="{{ls.send}}" disabled="{{busySh}}" aria-busy="{{busySh}}">{{ls.btn}}</button></div>
 </div>
@@ -1391,7 +1391,7 @@ a.xbchip{text-decoration:none}
 <label class="xfld">Project<select value="{{nv.project}}" onChange="{{nv.onProject}}"><sc-for list="{{nv.projects}}" as="np" hint-placeholder-count="2"><option value="{{np.id}}">{{np.t}}</option></sc-for></select></label>
 <label class="xfld">Milestone<select value="{{nv.ms}}" onChange="{{nv.onMs}}"><option value="">None, another kind of invoice</option><sc-for list="{{nv.mss}}" as="nm" hint-placeholder-count="2"><option value="{{nm.id}}">{{nm.t}}</option></sc-for></select></label>
 <label class="xfld">Title<input value="{{nv.title}}" onChange="{{nv.onTitle}}" placeholder="Milestone 4 · Beta"></label>
-<div class="xrow2"><label class="xfld">Amount (MRU)<input inputmode="numeric" value="{{nv.amount}}" onChange="{{nv.onAmount}}" placeholder="135000"></label><label class="xfld">Due date<input type="date" value="{{nv.due}}" onChange="{{nv.onDue}}"></label></div>
+<div class="xrow2"><label class="xfld">Amount (MRU)<input inputmode="numeric" value="{{nv.amount}}" onChange="{{nv.onAmount}}" placeholder="135000"></label><label class="xfld">Due date<input type="date" min="today" value="{{nv.due}}" onChange="{{nv.onDue}}"></label></div>
 <sc-if value="{{errNv}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{nv.err}}</span></sc-if>
 <div class="mrow" style="gap: 8px; justify-content: flex-end"><button class="btn bo" onClick="{{closeSheet}}">Cancel</button><button class="btn bp" onClick="{{nv.send}}" disabled="{{busyNv}}" aria-busy="{{busyNv}}">Send the invoice</button></div>
 </div>
@@ -2450,7 +2450,7 @@ class ViewsAdmin extends LiveAdmin {
       leadOn: s.sh === 'lead', leadOnH: tx(s.ls.id ? 'Edit the deal' : 'Add a lead'),
       ls: {
         ...s.ls, edit: !!s.ls.id, isNew: !s.ls.id, sub: tx(s.ls.id ? 'Change what they want to build and its value.' : 'A lead you met in person, by phone or on WhatsApp. It goes to the pipeline like a brief from the site.'),
-        sources: VX.SOURCES.map(([k, t]) => ({ k, t: tx(t) })), stages: [['new', 'New'], ['contacted', 'Scoping'], ['plan_sent', 'Proposal'], ['won', 'Won']].map(([k, t]) => ({ k, t: tx(t) })),
+        sources: VX.SOURCES.map(([k, t]) => ({ k, t: tx(t) })), stages: [['new', 'New'], ['contacted', 'Scoping'], ['plan_sent', 'Proposal'], ['won', 'Won']].map(([k, t], c) => ({ k, t: tx(t), dot: ['#8A89A6', '#E0A526', '#29275F', '#1FA971'][c] })),
         btn: tx(s.ls.id ? 'Save' : 'Add to the pipeline'), send: () => this.sendLead(),
         ...Object.fromEntries(['name', 'business', 'phone', 'email', 'title', 'idea', 'value', 'source', 'status', 'replyIn'].map((k) => ['on' + k[0].toUpperCase() + k.slice(1), (e) => { const val = e.target.value; this.setState((s2) => ({ ls: { ...s2.ls, [k]: val } })); }])),
       },

@@ -284,7 +284,7 @@ class ViewsAdmin extends LiveAdmin {
       leadOn: s.sh === 'lead', leadOnH: tx(s.ls.id ? 'Edit the deal' : 'Add a lead'),
       ls: {
         ...s.ls, edit: !!s.ls.id, isNew: !s.ls.id, sub: tx(s.ls.id ? 'Change what they want to build and its value.' : 'A lead you met in person, by phone or on WhatsApp. It goes to the pipeline like a brief from the site.'),
-        sources: VX.SOURCES.map(([k, t]) => ({ k, t: tx(t) })), stages: [['new', 'New'], ['contacted', 'Scoping'], ['plan_sent', 'Proposal'], ['won', 'Won']].map(([k, t]) => ({ k, t: tx(t) })),
+        sources: VX.SOURCES.map(([k, t]) => ({ k, t: tx(t) })), stages: [['new', 'New'], ['contacted', 'Scoping'], ['plan_sent', 'Proposal'], ['won', 'Won']].map(([k, t], c) => ({ k, t: tx(t), dot: ['#8A89A6', '#E0A526', '#29275F', '#1FA971'][c] })),
         btn: tx(s.ls.id ? 'Save' : 'Add to the pipeline'), send: () => this.sendLead(),
         ...Object.fromEntries(['name', 'business', 'phone', 'email', 'title', 'idea', 'value', 'source', 'status', 'replyIn'].map((k) => ['on' + k[0].toUpperCase() + k.slice(1), (e) => { const val = e.target.value; this.setState((s2) => ({ ls: { ...s2.ls, [k]: val } })); }])),
       },

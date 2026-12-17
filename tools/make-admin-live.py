@@ -326,7 +326,7 @@ rep('</main>\n</div>', '''</main>
 <label class="xfld">Project<select value="{{nv.project}}" onChange="{{nv.onProject}}"><sc-for list="{{nv.projects}}" as="np" hint-placeholder-count="2"><option value="{{np.id}}">{{np.t}}</option></sc-for></select></label>
 <label class="xfld">Milestone<select value="{{nv.ms}}" onChange="{{nv.onMs}}"><option value="">None, another kind of invoice</option><sc-for list="{{nv.mss}}" as="nm" hint-placeholder-count="2"><option value="{{nm.id}}">{{nm.t}}</option></sc-for></select></label>
 <label class="xfld">Title<input value="{{nv.title}}" onChange="{{nv.onTitle}}" placeholder="Milestone 4 · Beta"></label>
-<div class="xrow2"><label class="xfld">Amount (MRU)<input inputmode="numeric" value="{{nv.amount}}" onChange="{{nv.onAmount}}" placeholder="135000"></label><label class="xfld">Due date<input type="date" value="{{nv.due}}" onChange="{{nv.onDue}}"></label></div>
+<div class="xrow2"><label class="xfld">Amount (MRU)<input inputmode="numeric" value="{{nv.amount}}" onChange="{{nv.onAmount}}" placeholder="135000"></label><label class="xfld">Due date<input type="date" min="today" value="{{nv.due}}" onChange="{{nv.onDue}}"></label></div>
 <sc-if value="{{errNv}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{nv.err}}</span></sc-if>
 <div class="mrow" style="gap: 8px; justify-content: flex-end"><button class="btn bo" onClick="{{closeSheet}}">Cancel</button><button class="btn bp" onClick="{{nv.send}}" disabled="{{busyNv}}" aria-busy="{{busyNv}}">Send the invoice</button></div>
 </div></div></sc-if>

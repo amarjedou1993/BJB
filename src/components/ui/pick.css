@@ -1,0 +1,80 @@
+/* BJB dropdown (Pick) and date field (DatePick): see pick.tsx. Navy #29275F, ink #0E1512. */
+.bjp-field{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px 0 14px;border:1px solid #E3E5E1;border-radius:12px;background:#FFFFFF;color:#0E1512;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;text-align:start;transition:border-color .18s,box-shadow .18s,background .18s}
+.bjp-field:dir(rtl){padding:0 14px 0 12px}
+.bjp-field:hover{border-color:#C9C8DA;background:#FCFCFE}
+.bjp-field:focus-visible,.bjp-field.open{border-color:#29275F;box-shadow:0 0 0 4px rgba(41,39,95,.12);outline:none}
+.bjp-field:disabled{opacity:.55;cursor:not-allowed}
+.bjp-val{flex:1;min-width:0;overflow-wrap:anywhere;padding:10px 0;line-height:1.35}
+.bjp-val.ph{color:#8A89A6;font-weight:400}
+.bjp-chev{flex:none;fill:none;stroke:#5B5A78;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.bjp-field.open .bjp-chev{transform:rotate(180deg)}
+.bjp-calic{flex:none;fill:none;stroke:#29275F;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bjp-dot{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 3px rgba(41,39,95,.06)}
+
+.bjp-card{z-index:1000;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6E6EF;border-radius:16px;box-shadow:0 28px 60px -22px rgba(20,19,46,.38),0 4px 14px -4px rgba(20,19,46,.1);overflow:hidden;font-family:var(--font-sans);color:#0E1512;transform-origin:top center;animation:bjpin .2s cubic-bezier(.2,.8,.2,1) both}
+.bjp-card.up{transform-origin:bottom center;animation-name:bjpup}
+.bjp-card[dir="rtl"],.bjp-sheetbg[dir="rtl"]{font-family:var(--font-arabic)}
+@keyframes bjpin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes bjpup{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.bjp-scroll{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:6px;outline:none;scrollbar-width:thin;scrollbar-color:#CFCEDD transparent;min-height:0}
+.bjp-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:500;line-height:1.35;cursor:pointer;color:#232235;transition:background .12s}
+.bjp-opt.act{background:#F1F1F8}
+.bjp-opt.on{color:#29275F;font-weight:650}
+.bjp-opt[aria-disabled]{opacity:.45;cursor:not-allowed}
+.bjp-lab{flex:1;min-width:0;overflow-wrap:anywhere}
+.bjp-hint{color:#8A89A6;font-size:12.5px;font-weight:500}
+.bjp-tick{flex:none;fill:none;stroke:#29275F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s}
+.bjp-opt.on .bjp-tick{opacity:1;transform:none}
+.bjp-none{padding:18px 12px;text-align:center;color:#8A89A6;font-size:14px}
+.bjp-search{display:flex;align-items:center;gap:8px;margin:8px 8px 2px;padding:0 12px;border-radius:10px;background:#F4F4F8;flex:none}
+.bjp-search svg{flex:none;fill:none;stroke:#8A89A6;stroke-width:2;stroke-linecap:round}
+.bjp-search input{all:unset;flex:1;min-width:0;height:38px;font:inherit;font-size:14px;color:#0E1512}
+.bjp-search input::placeholder{color:#8A89A6}
+
+/* calendar */
+.bjp-calcard{width:316px}
+.bjp-cal{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.bjp-calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px}
+.bjp-month{font-family:var(--font-display);font-stretch:112%;font-weight:700;font-size:16px;color:#14132E;text-transform:capitalize;flex:1;text-align:center}
+[dir="rtl"] .bjp-month{font-family:var(--font-arabic-display);font-stretch:100%}
+.bjp-nav{all:unset;box-sizing:border-box;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;border:1px solid #E6E6EF;transition:background .15s,border-color .15s}
+.bjp-nav:hover{background:#F1F1F8;border-color:#D7D6E6}
+.bjp-nav:focus-visible{box-shadow:0 0 0 3px rgba(41,39,95,.2)}
+.bjp-nav svg{fill:none;stroke:#29275F;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bjp-wk,.bjp-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.bjp-wk span{text-align:center;font-size:11.5px;font-weight:650;color:#8A89A6;text-transform:uppercase;padding:4px 0}
+.bjp-days{display:flex;flex-direction:column;gap:2px}
+.bjp-days.nx{animation:bjpnx .26s cubic-bezier(.2,.8,.2,1)}
+.bjp-days.pv{animation:bjppv .26s cubic-bezier(.2,.8,.2,1)}
+[dir="rtl"] .bjp-days.nx{animation-name:bjppv}
+[dir="rtl"] .bjp-days.pv{animation-name:bjpnx}
+@keyframes bjpnx{from{opacity:0;transform:translateX(14px)}}
+@keyframes bjppv{from{opacity:0;transform:translateX(-14px)}}
+.bjp-day{all:unset;box-sizing:border-box;height:38px;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:550;color:#232235;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;transition:background .12s,color .12s}
+.bjp-day:hover{background:#F1F1F8}
+.bjp-day.out{color:#B3B2C6}
+.bjp-day.now{color:#CA2228;font-weight:750}
+.bjp-day.now::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:#CA2228}
+.bjp-day.on{background:#29275F;color:#FFFFFF;font-weight:700;box-shadow:0 8px 18px -8px rgba(41,39,95,.7)}
+.bjp-day.on::after{background:#FFFFFF}
+.bjp-day:focus-visible{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #29275F}
+.bjp-day:disabled{color:#CFCEDD;cursor:not-allowed;background:none;text-decoration:line-through;text-decoration-color:rgba(138,137,166,.5)}
+.bjp-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:10px;margin-top:4px;border-top:1px solid #EEEEF3}
+.bjp-chip{all:unset;box-sizing:border-box;padding:7px 10px;text-align:center;border-radius:999px;background:#F4F4F8;font-size:12.5px;font-weight:600;color:#29275F;cursor:pointer;transition:background .15s}
+.bjp-chip:hover{background:#E9E9F3}
+.bjp-chip.on{background:#29275F;color:#FFFFFF}
+.bjp-chip:focus-visible{box-shadow:0 0 0 3px rgba(41,39,95,.25)}
+.bjp-chip:disabled{opacity:.4;cursor:not-allowed}
+
+/* phones: a bottom sheet */
+.bjp-sheetbg{position:fixed;inset:0;z-index:1000;background:rgba(14,13,36,.46);display:flex;align-items:flex-end;animation:bjpfade .22s ease both;font-family:var(--font-sans)}
+@keyframes bjpfade{from{opacity:0}}
+.bjp-sheet{box-sizing:border-box;width:100%;max-height:min(78vh,640px);display:flex;flex-direction:column;background:#FFFFFF;border-radius:24px 24px 0 0;padding:8px 8px max(12px,env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(20,19,46,.4);overflow:hidden;animation:bjpsheet .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bjpsheet{from{transform:translateY(100%)}}
+.bjp-grip{width:40px;height:5px;border-radius:99px;background:#D7D6E6;align-self:center;margin:4px 0 8px;flex:none}
+.bjp-stitle{font-size:16px;font-weight:700;color:#14132E;padding:2px 14px 8px;flex:none}
+.bjp-sheetin{display:flex;flex-direction:column;min-height:0;flex:1}
+.bjp-sheet .bjp-opt{padding:14px;font-size:16px}
+.bjp-sheet .bjp-cal{padding:4px 10px 6px}
+.bjp-sheet .bjp-day{height:44px}
+@media (prefers-reduced-motion:reduce){.bjp-card,.bjp-sheet,.bjp-sheetbg,.bjp-days.nx,.bjp-days.pv{animation:none}.bjp-chev,.bjp-tick{transition:none}}
