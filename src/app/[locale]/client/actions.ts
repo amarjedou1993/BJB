@@ -46,11 +46,9 @@ export async function reply(input: z.input<typeof replySchema>): Promise<Result>
     await db.milestone.update({ where: { id: t.milestone.id }, data: { status: "in_progress", changeNote: p.data.body } });
   }
   if (!isTeam(v)) {
-    await notifyTeam(
-      t.projectId,
-      p.data.changes ? `Changes asked on ${t.milestone?.title ?? t.subject}` : `New reply from ${v.name}: ${t.subject}`,
-      `${v.name} wrote:\n\n${p.data.body}`,
-    );
+    await notifyTeam(t.projectId, p.data.changes ? "team.changes" : "team.reply", {
+      vars: { name: v.name, subject: t.subject, title: t.milestone?.title ?? t.subject }, quote: p.data.body, by: v.name,
+    });
   }
   refresh();
   return { ok: true };
@@ -70,7 +68,7 @@ export async function approve(threadId: string): Promise<Result> {
       data: { status: "in_progress" },
     }),
   ]);
-  await notifyTeam(t.projectId, `${t.milestone.title} approved`, `${v.name} approved “${t.milestone.title}”.`);
+  await notifyTeam(t.projectId, "team.approved", { vars: { name: v.name, title: t.milestone.title } });
   refresh();
   return { ok: true };
 }
@@ -97,7 +95,7 @@ export async function sendReceipt(input: z.input<typeof receiptSchema>): Promise
     db.receipt.create({ data: { invoiceId: inv.id, method: p.data.method, storageKey: f.storageKey, fileName: f.name, uploadedBy: v.id } }),
     db.invoice.update({ where: { id: inv.id }, data: { status: "receipt_uploaded" } }),
   ]);
-  await notifyTeam(inv.projectId, `Receipt for ${inv.number}`, `${v.name} sent a ${p.data.method} receipt for ${inv.number} (${inv.amountMru.toLocaleString("en-US")} MRU). Check it in the admin.`);
+  await notifyTeam(inv.projectId, "team.receipt", { vars: { name: v.name, method: p.data.method, number: inv.number, amount: inv.amountMru } });
   refresh();
   return { ok: true };
 }
@@ -121,11 +119,9 @@ export async function submitRequest(input: z.input<typeof requestSchema>): Promi
   await db.clientRequest.create({
     data: { ...p.data, clientId: project.clientId, userId: v.id },
   });
-  await notifyTeam(
-    p.data.projectId,
-    `New ${p.data.kind} request from ${v.name}`,
-    `${v.name} (${project.title}) asked for a ${p.data.kind}.\nBudget: ${p.data.budgetMru.toLocaleString("en-US")} MRU · When: ${p.data.timing}\n\n${p.data.description}`,
-  );
+  await notifyTeam(p.data.projectId, "team.request", {
+    vars: { name: v.name, project: project.title, kind: p.data.kind, budget: p.data.budgetMru, timing: p.data.timing }, quote: p.data.description, by: v.name,
+  });
   return { ok: true };
 }
 
@@ -148,7 +144,7 @@ export async function submitReview(input: z.input<typeof reviewSchema>): Promise
   const data = { stars: p.data.stars, aspects: p.data.aspects, text: p.data.text, publicOk: p.data.publicOk, status: "pending" };
   if (existing) await db.review.update({ where: { id: existing.id }, data });
   else await db.review.create({ data: { ...data, projectId: p.data.projectId, milestoneId: p.data.milestoneId, userId: v.id } });
-  await notifyTeam(p.data.projectId, `New ${p.data.stars}-star review from ${v.name}`, p.data.text || "(no text)");
+  await notifyTeam(p.data.projectId, "team.review", { vars: { name: v.name, stars: p.data.stars }, quote: p.data.text || undefined, by: v.name });
   refresh();
   return { ok: true };
 }

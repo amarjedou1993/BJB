@@ -129,7 +129,7 @@ class LiveAdmin extends SampleAdmin {
   }
   componentDidMount() {
     const v = new URLSearchParams(window.location.search).get('view');
-    if (v && ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'stories', 'reviews', 'site'].includes(v)) this.setState({ view: v });
+    if (v && ['today', 'inbox', 'pipeline', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'].includes(v)) this.setState({ view: v });
   }
   componentDidUpdate(pp, ps) {
     if (this.state.view === 'inbox' && (ps.view !== 'inbox' || ps.sel !== this.state.sel)) {
@@ -222,7 +222,7 @@ class LiveAdmin extends SampleAdmin {
     const errOn = (k) => s.errK === k && !!s.err;
 
     // ---------------------------------------------------------- sidebar
-    const views = ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'stories', 'reviews', 'site'];
+    const views = ['today', 'inbox', 'pipeline', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'];
     const v = {}, go = {}; views.forEach((k) => { v[k] = s.view === k; go[k] = set({ view: k }); });
     const nv = (k, label, icon, badge, bc) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc: bc || '#1FA971', cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) });
     const toCheck = inv.filter((i) => this.invState(i) === 'receipt').length;
@@ -424,7 +424,7 @@ class LiveAdmin extends SampleAdmin {
       ...base,
       dir: this.L === 'ar' ? 'rtl' : 'ltr', lang: this.L, ic, v, go,
       q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
-      nav: [nv('today', 'Today', IC.home), nv('inbox', 'Inbox', IC.inbox, unread), nv('pipeline', 'Pipeline', IC.kanban, base.nav[2].badge), nv('invoices', 'Invoices', IC.receipt, toCheck, '#2D7FB8')],
+      nav: [nv('today', 'Today', IC.home), nv('inbox', 'Inbox', IC.inbox, unread), nv('pipeline', 'Pipeline', IC.kanban, base.nav[2].badge), nv('invoices', 'Invoices', IC.receipt, toCheck, '#2D7FB8'), nv('sent', 'Sent', IC.send, (d.sent || []).filter((m) => ['failed', 'bounced', 'complained'].includes(m.status)).length, '#EF3B42')],
       sl: { n: String(st.leads30 || 0), sub: tf('{n} the month before', { n: st.leadsPrev30 || 0 }), spark: sparkL, ar: tx('Arabic') + ' ' + pc(langs.ar || 0), fr: tx('French') + ' ' + pc(langs.fr || 0), en: tx('English') + ' ' + pc(langs.en || 0) },
       crew: team.slice(0, 3).map((u) => ({ av: AV(u.a) })), crewT: tf('{n} people on the team', { n: team.length }),
       meN: { name: me.name, sub: me.title || tx('BJB team') }, me: AV(me.a), signOut: () => this.signOut(),

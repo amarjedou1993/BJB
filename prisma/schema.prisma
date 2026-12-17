@@ -472,17 +472,32 @@ model Receipt {
 /// Every email and WhatsApp message the app sends. In development nothing leaves:
 /// open /dev/outbox to read them.
 model Outbox {
-  id        String    @id @default(cuid())
-  channel   String // email | whatsapp
-  to        String
-  subject   String?
-  body      String
-  link      String?
-  sentAt    DateTime?
-  error     String?
-  createdAt DateTime  @default(now())
+  id         String    @id @default(cuid())
+  channel    String // email | whatsapp
+  to         String
+  subject    String?
+  /// Plain text: the email's text part, or the WhatsApp message
+  body       String
+  /// The email as sent (branded HTML)
+  html       String?
+  link       String?
+  locale     String    @default("fr")
+  /// What it is about, e.g. "invoice.new", "auth.link": shown in the studio
+  kind       String?
+  /// queued (not sent yet, or kept locally) | sent | delivered | read | failed | bounced | complained
+  status     String    @default("queued")
+  attempts   Int       @default(0)
+  nextTryAt  DateTime?
+  /// Resend email id or WhatsApp message id, to match delivery reports
+  providerId String?
+  sentAt     DateTime?
+  statusAt   DateTime?
+  error      String?
+  createdAt  DateTime  @default(now())
 
   @@index([createdAt])
+  @@index([status, nextTryAt])
+  @@index([providerId])
 }
 
 /// A project shown on the public site (home and work page), edited in the studio.

@@ -6,7 +6,7 @@ const GSX = {
   MAX: 5,
 };
 
-class Component extends CaseAdmin {
+class Component extends SentAdmin {
   constructor(p) {
     super(p);
     this.state = { ...this.state, gq: '', gOn: false, gAct: 0, gTop: 120, gLeft: 16 };

@@ -2,6 +2,7 @@ import "server-only";
 import { MAX_SHOTS, SHOT_MAX, SHOT_TYPES, shotsOf } from "@/lib/shots";
 import { studyOf } from "@/lib/study";
 import { db } from "./db";
+import { canSend } from "./outbox";
 import { hasAi } from "./ai";
 import type { Viewer } from "./access";
 import { MAX_STORIES, STORY_ICONS, STORY_SWATCHES, STORY_VIDEO_MAX, STORY_VIDEO_TYPES } from "./story-look";
@@ -44,7 +45,7 @@ export type AdminSpaceData = Awaited<ReturnType<typeof loadAdminSpace>>;
 
 export async function loadAdminSpace(viewer: Viewer) {
   const now = new Date();
-  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published, stories] = await Promise.all([
+  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published, stories, sent] = await Promise.all([
     db.project.findMany({
       orderBy: { createdAt: "asc" },
       include: {
@@ -73,6 +74,7 @@ export async function loadAdminSpace(viewer: Viewer) {
     db.siteStat.findMany({ orderBy: { position: "asc" } }),
     db.sitePublish.findUnique({ where: { id: 1 } }),
     db.story.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
+    db.outbox.findMany({ where: { createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 200 }),
   ]);
 
   const pById = new Map(projects.map((p) => [p.id, p]));
@@ -228,6 +230,11 @@ export async function loadAdminSpace(viewer: Viewer) {
       metrics: (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [], published: x.published, position: x.position,
       video: x.videoKey ? { name: x.videoName ?? "", secs: x.videoSecs ?? 0 } : null, updatedAt: iso(x.updatedAt)!,
     })),
+    sent: sent.map((m) => ({
+      id: m.id, channel: m.channel, to: m.to, subject: m.subject ?? "", body: m.body, kind: m.kind ?? "", status: m.status,
+      attempts: m.attempts, error: m.error ?? "", at: iso(m.createdAt)!, statusAt: iso(m.statusAt), nextTryAt: iso(m.nextTryAt),
+    })),
+    sending: { email: canSend("email"), whatsapp: canSend("whatsapp") },
     shotLook: { max: MAX_SHOTS, types: SHOT_TYPES, maxBytes: SHOT_MAX },
     storyLook: { swatches: STORY_SWATCHES, icons: STORY_ICONS, max: MAX_STORIES, videoTypes: STORY_VIDEO_TYPES, videoMax: STORY_VIDEO_MAX },
     site: {

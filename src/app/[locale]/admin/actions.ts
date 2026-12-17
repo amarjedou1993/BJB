@@ -6,7 +6,9 @@ import { bad, gone, type Bad } from "@/lib/form-error";
 import { getViewer, isTeam, type Viewer } from "@/lib/access";
 import { db } from "@/lib/db";
 import { nextLeadRef } from "@/lib/lead-ref";
-import { sendMail } from "@/lib/mail";
+import { sendNotice } from "@/lib/mail";
+import { deliver } from "@/lib/outbox";
+import { asLocale } from "@/lib/notices";
 import { notifyClient, sendWhatsApp } from "@/lib/notify";
 import { fillTranslations, hasAi, type Tr } from "@/lib/ai";
 import { putFile, removeFile } from "@/lib/storage";
@@ -57,7 +59,7 @@ export async function replyThread(input: z.input<typeof threadReplySchema>): Pro
   if (!t) return gone;
   await db.message.create({ data: { projectId: t.projectId, threadId: t.id, authorId: v.id, body: p.data.body } });
   await db.inboxMark.upsert({ where: { userId_key: { userId: v.id, key: `thread:${t.id}` } }, create: { userId: v.id, key: `thread:${t.id}`, readAt: new Date() }, update: { readAt: new Date() } });
-  await notifyClient(t.projectId, `${v.name.split(" ")[0]} replied: ${t.subject}`, p.data.body);
+  await notifyClient(t.projectId, "thread.reply", { vars: { first: v.name.split(" ")[0], subject: t.subject }, quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true };
 }
@@ -73,8 +75,8 @@ export async function replyLead(input: z.input<typeof leadReplySchema>): Promise
   const l = await db.lead.findUnique({ where: { id: p.data.leadId } });
   if (!l) return gone;
   const byEmail = l.reach === 2 && !!l.email;
-  if (byEmail) await sendMail({ to: l.email!, subject: `BJB · ${l.ref}`, text: p.data.body });
-  else await sendWhatsApp(l.phone, p.data.body);
+  if (byEmail) await sendNotice({ to: l.email!, kind: "lead.reply", locale: asLocale(l.replyIn), vars: { ref: l.ref }, quote: p.data.body, by: `${v.name} · BJB` });
+  else await sendWhatsApp(l.phone, p.data.body, { locale: asLocale(l.replyIn), kind: "lead.reply" });
   const replies = [...(Array.isArray(l.replies) ? (l.replies as object[]) : []), { by: v.name, at: new Date().toISOString(), t: p.data.body, via: byEmail ? "email" : "whatsapp" }];
   await db.lead.update({ where: { id: l.id }, data: { replies, status: l.status === "new" ? "contacted" : l.status, ownerId: l.ownerId ?? v.id } });
   refresh();
@@ -109,7 +111,7 @@ export async function replyRequest(input: z.input<typeof requestReplySchema>): P
   const subject = `About your request: ${r.description.split(/[.?!\n]/)[0].slice(0, 70)}`;
   await db.thread.create({ data: { projectId: r.projectId, kind: "message", subject, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
   await db.clientRequest.update({ where: { id: r.id }, data: { status: r.status === "new" ? "scoped" : r.status } });
-  await notifyClient(r.projectId, subject, p.data.body);
+  await notifyClient(r.projectId, "request.reply", { vars: { request: r.description.split(/[.?!\n]/)[0].slice(0, 70) }, quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true };
 }
@@ -130,7 +132,7 @@ export async function confirmReceipt(input: z.input<typeof invoiceIdSchema>): Pr
     db.receipt.update({ where: { id: r.id }, data: { status: "accepted", checkedAt: new Date() } }),
     db.invoice.update({ where: { id: inv.id }, data: { status: "paid", paidOn: new Date() } }),
   ]);
-  await notifyClient(inv.projectId, `Payment confirmed: ${inv.number}`, `We received ${money(inv.amountMru)} MRU for ${inv.number}. Thank you. The invoice now shows as paid, and the receipt is saved in Files under Contracts.`);
+  await notifyClient(inv.projectId, "payment.confirmed", { vars: { number: inv.number, amount: inv.amountMru } });
   refresh();
   return { ok: true };
 }
@@ -151,7 +153,7 @@ export async function rejectReceipt(input: z.input<typeof rejectSchema>): Promis
     db.receipt.update({ where: { id: r.id }, data: { status: "rejected", note: p.data.note, checkedAt: new Date() } }),
     db.invoice.update({ where: { id: inv.id }, data: { status: "rejected" } }),
   ]);
-  await notifyClient(inv.projectId, `Receipt not accepted: ${inv.number}`, `${p.data.note}\n\nPlease upload a new receipt from the invoice in your client space.`);
+  await notifyClient(inv.projectId, "receipt.rejected", { vars: { number: inv.number }, quote: p.data.note });
   refresh();
   return { ok: true };
 }
@@ -167,7 +169,7 @@ export async function remind(input: z.input<typeof remindSchema>): Promise<Resul
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
   if (!inv || inv.status === "paid" || inv.status === "draft") return { ok: false, error: "state" };
   await db.thread.create({ data: { projectId: inv.projectId, kind: "invoice", invoiceId: inv.id, subject: `Reminder: ${inv.number}`, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
-  await notifyClient(inv.projectId, `Reminder: ${inv.number}`, p.data.body);
+  await notifyClient(inv.projectId, "invoice.reminder", { vars: { number: inv.number }, quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true };
 }
@@ -215,7 +217,7 @@ export async function newThread(input: z.input<typeof newThreadSchema>): Promise
   if (p.data.fileIds.length) {
     await db.fileAsset.updateMany({ where: { id: { in: p.data.fileIds }, projectId: project.id }, data: { threadId: t.id, ...(ms ? { folder: "Designs" } : {}) } });
   }
-  await notifyClient(project.id, p.data.subject, p.data.body);
+  await notifyClient(project.id, "thread.new", { vars: { subject: p.data.subject, first: v.name.split(" ")[0] }, quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true, id: t.id };
 }
@@ -258,7 +260,7 @@ export async function createInvoice(input: z.input<typeof invoiceSchema>): Promi
       await db.thread.create({
         data: { projectId: project.id, kind: "invoice", invoiceId: inv.id, milestoneId: ms?.id, subject: `Invoice ${number} for ${p.data.title}`, body: `Here is invoice ${number} for ${p.data.title}: ${money(amount)} MRU. You can pay it from this message with Bankily, Masrvi, Sedad or a bank transfer.`, authorId: v.id, sign: v.name.split(" ")[0] },
       });
-      await notifyClient(project.id, `Invoice ${number}: ${money(amount)} MRU`, `A new invoice is ready for ${p.data.title}: ${money(amount)} MRU.`);
+      await notifyClient(project.id, "invoice.new", { vars: { number, title: p.data.title, amount } });
       refresh();
       return { ok: true, id: inv.id };
     } catch (e) {
@@ -355,7 +357,7 @@ export async function openClientSpace(input: z.input<typeof openSpaceSchema>): P
   });
   const site = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
   const link = `${site}/${d.locale}/sign-in`;
-  await sendMail({ to: email, subject: `Your BJB project space is ready: ${d.project}`, text: `Hello ${d.name.split(" ")[0]},\n\nYour project space for ${d.project} is open. Sign in with this email address, and we send you a link to open it. No password needed.\n\n${link}`, link });
+  await sendNotice({ to: email, kind: "space.ready", locale: asLocale(d.locale), vars: { first: d.name.split(" ")[0], project: d.project }, url: link });
   refresh();
   return { ok: true, id: project.id };
 }
@@ -380,7 +382,7 @@ export async function recordPartPayment(input: z.input<typeof partSchema>): Prom
     db.receipt.update({ where: { id: r.id }, data: { status: "accepted", amountMru: p.data.amount, checkedAt: new Date(), note: `Part payment: ${money(p.data.amount)} MRU` } }),
     db.invoice.update({ where: { id: inv.id }, data: { status: "sent", paidMru: paid } }),
   ]);
-  await notifyClient(inv.projectId, `Part payment received: ${inv.number}`, `We received ${money(p.data.amount)} MRU for ${inv.number}. Thank you. ${money(inv.amountMru - paid)} MRU is still due; you can pay it from the invoice in your client space.`);
+  await notifyClient(inv.projectId, "payment.part", { vars: { number: inv.number, amount: p.data.amount, left: inv.amountMru - paid } });
   refresh();
   return { ok: true };
 }
@@ -396,7 +398,7 @@ export async function askAboutReceipt(input: z.input<typeof askSchema>): Promise
   const inv = await db.invoice.findUnique({ where: { id: p.data.invoiceId } });
   if (!inv) return gone;
   await db.thread.create({ data: { projectId: inv.projectId, kind: "invoice", invoiceId: inv.id, subject: `About your receipt for ${inv.number}`, body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
-  await notifyClient(inv.projectId, `About your receipt for ${inv.number}`, p.data.body);
+  await notifyClient(inv.projectId, "receipt.note", { vars: { number: inv.number }, quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true };
 }
@@ -414,7 +416,7 @@ export async function inviteReview(input: z.input<typeof inviteSchema>): Promise
   const project = await db.project.findUnique({ where: { id: p.data.projectId } });
   if (!project) return gone;
   await db.thread.create({ data: { projectId: project.id, kind: "message", subject: "Would you write us a short review?", body: p.data.body, authorId: v.id, sign: v.name.split(" ")[0] } });
-  await notifyClient(project.id, "Would you write us a short review?", `${p.data.body}\n\nOpen "Write a review" in your client space.`);
+  await notifyClient(project.id, "review.ask", { quote: p.data.body, by: `${v.name} · BJB` });
   refresh();
   return { ok: true };
 }
@@ -791,6 +793,23 @@ export async function publishSite(): Promise<Result> {
   };
   await db.sitePublish.upsert({ where: { id: 1 }, create: { id: 1, content, by: v.name, publishedAt: new Date() }, update: { content, by: v.name, publishedAt: new Date() } });
   updateTag("site");
+  refresh();
+  return { ok: true };
+}
+
+// ================================================================== sent messages
+
+const retrySchema = z.array(z.string().min(1)).min(1).max(200);
+
+/** Sends again emails and WhatsApp messages that failed or wait for a retry (not one marked as spam). */
+export async function retrySend(ids: string[]): Promise<Result> {
+  const p = retrySchema.safeParse(ids);
+  if (!p.success) return bad(p.error, ids);
+  const v = await team();
+  if (isResult(v)) return v;
+  const rows = await db.outbox.findMany({ where: { id: { in: p.data }, status: { in: ["failed", "bounced", "queued", "local"] } } });
+  if (!rows.length) return { ok: false, error: "state" };
+  for (const m of rows) await deliver({ ...m, attempts: 0 });
   refresh();
   return { ok: true };
 }
