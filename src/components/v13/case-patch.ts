@@ -69,6 +69,23 @@ const weeksT = (n: number, l: Lang) => (n === 1 ? TX.weeks[l][0] : fill(TX.weeks
 export const whoOf = (x: PublicShowcase, l: Lang) => (x.study.anon ? pick(x.study.alias, l) || CAT_L[l][x.category] || "" : x.client);
 
 let opener: HTMLElement | null = null;
+/** While the full-size viewer is open, a key pressed before focus reaches it (the page is still
+ *  settling) is handed to the viewer instead of being lost. */
+let keyGuard: ((e: KeyboardEvent) => void) | null = null;
+const KEYS = ["ArrowRight", "ArrowLeft", "Escape", "Home", "End"];
+function guardKeys(on: boolean) {
+  if (keyGuard) document.removeEventListener("keydown", keyGuard, true);
+  keyGuard = null;
+  if (!on) return;
+  keyGuard = (e) => {
+    const lb = document.querySelector(".cslb") as HTMLElement | null;
+    if (!lb || lb.contains(document.activeElement) || !KEYS.includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    lb.focus();
+    lb.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true, cancelable: true }));
+  };
+  document.addEventListener("keydown", keyGuard, true);
+}
 let downX: number | null = null;
 let moved = false;
 
@@ -122,12 +139,14 @@ export function patchCase(name: string, v: Vals, self: Self | undefined, site: P
       opener = document.activeElement as HTMLElement | null;
       document.documentElement.style.overflow = "hidden";
       setTimeout(() => (document.querySelector(".cslb") as HTMLElement | null)?.focus(), 30);
+      guardKeys(true);
     }
     set({ cs: i, lb: true });
   };
   const close = () => {
     if (typeof document !== "undefined") {
       document.documentElement.style.overflow = "";
+      guardKeys(false);
       const back = opener;
       setTimeout(() => back?.focus?.(), 30);
     }
