@@ -129,7 +129,7 @@ class LiveAdmin extends SampleAdmin {
   }
   componentDidMount() {
     const v = new URLSearchParams(window.location.search).get('view');
-    if (v && ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'reviews', 'site'].includes(v)) this.setState({ view: v });
+    if (v && ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'stories', 'reviews', 'site'].includes(v)) this.setState({ view: v });
   }
   componentDidUpdate(pp, ps) {
     if (this.state.view === 'inbox' && (ps.view !== 'inbox' || ps.sel !== this.state.sel)) {
@@ -222,7 +222,7 @@ class LiveAdmin extends SampleAdmin {
     const errOn = (k) => s.errK === k && !!s.err;
 
     // ---------------------------------------------------------- sidebar
-    const views = ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'reviews', 'site'];
+    const views = ['today', 'inbox', 'pipeline', 'invoices', 'showcases', 'stories', 'reviews', 'site'];
     const v = {}, go = {}; views.forEach((k) => { v[k] = s.view === k; go[k] = set({ view: k }); });
     const nv = (k, label, icon, badge, bc) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc: bc || '#1FA971', cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) });
     const toCheck = inv.filter((i) => this.invState(i) === 'receipt').length;

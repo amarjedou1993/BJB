@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "./db";
 import { hasAi } from "./ai";
 import type { Viewer } from "./access";
+import { MAX_STORIES, STORY_ICONS, STORY_SWATCHES, STORY_VIDEO_MAX, STORY_VIDEO_TYPES } from "./story-look";
 
 /**
  * Everything the studio (admin) board shows, read from the database for one team member.
@@ -41,7 +42,7 @@ export type AdminSpaceData = Awaited<ReturnType<typeof loadAdminSpace>>;
 
 export async function loadAdminSpace(viewer: Viewer) {
   const now = new Date();
-  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published] = await Promise.all([
+  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published, stories] = await Promise.all([
     db.project.findMany({
       orderBy: { createdAt: "asc" },
       include: {
@@ -69,6 +70,7 @@ export async function loadAdminSpace(viewer: Viewer) {
     db.siteLogo.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
     db.siteStat.findMany({ orderBy: { position: "asc" } }),
     db.sitePublish.findUnique({ where: { id: 1 } }),
+    db.story.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
   ]);
 
   const pById = new Map(projects.map((p) => [p.id, p]));
@@ -218,6 +220,13 @@ export async function loadAdminSpace(viewer: Viewer) {
     threads: ths,
     requests: rqs,
     showcases: showcases.map((x) => ({ id: x.id, client: x.client, category: x.category, swatch: x.swatch, art: x.art, title: x.title as Tr, outcome: x.outcome as Tr, published: x.published, position: x.position, updatedAt: iso(x.updatedAt)! })),
+    stories: stories.map((x) => ({
+      id: x.id, name: x.name, company: x.company, avatar: x.avatar, swatch: x.swatch, icon: x.icon,
+      role: x.role as Tr, quote: x.quote as Tr, statLabel: x.statLabel as Tr, statValue: x.statValue as Tr,
+      metrics: (x.metrics as Array<{ v: Tr; l: Tr }>) ?? [], published: x.published, position: x.position,
+      video: x.videoKey ? { name: x.videoName ?? "", secs: x.videoSecs ?? 0 } : null, updatedAt: iso(x.updatedAt)!,
+    })),
+    storyLook: { swatches: STORY_SWATCHES, icons: STORY_ICONS, max: MAX_STORIES, videoTypes: STORY_VIDEO_TYPES, videoMax: STORY_VIDEO_MAX },
     site: {
       logos: logos.map((l) => ({ id: l.id, name: l.name, path: l.path, fill: l.fill, file: !!l.storageKey, shown: l.shown, position: l.position })),
       stats: figures.map((x) => ({ v: x.value, l: x.label as Tr })),

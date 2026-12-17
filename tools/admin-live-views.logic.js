@@ -14,7 +14,7 @@ const VX = {
 };
 Object.assign(LX.ERR, VX.ERR);
 
-class Component extends LiveAdmin {
+class ViewsAdmin extends LiveAdmin {
   constructor(p) {
     super(p);
     this.state = {
@@ -242,7 +242,7 @@ class Component extends LiveAdmin {
     return {
       ...base,
       nav: base.nav.map((n, i) => (i === 2 ? { ...n, badge: newLeads ? String(newLeads) : '', bd: newLeads ? 'inline-grid' : 'none' } : n)),
-      nav2: [['showcases', 'Showcases', IC.image, scs.filter((x) => !x.published).length, '#8A89A6'], ['reviews', 'Reviews', IC.star, pendingT, '#E0A526'], ['site', 'Site content', IC.globe, dirty && site.published ? '•' : '', '#EF3B42']].map(([k, label, icon, badge, bc]) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc, cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) })),
+      nav2: [['showcases', 'Showcases', IC.image, scs.filter((x) => !x.published).length, '#8A89A6'], ['stories', 'Stories', IC.quote, (d.stories || []).filter((x) => !x.published).length, '#8A89A6'], ['reviews', 'Reviews', IC.star, pendingT, '#E0A526'], ['site', 'Site content', IC.globe, dirty && site.published ? '•' : '', '#EF3B42']].map(([k, label, icon, badge, bc]) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc, cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) })),
       checks, rc: { ...base.rc, amtPh: this.money(due), amtH: tx('Optional. Type the amount you read on the receipt to check it.') },
       rcAmt: ra.amt, onRcAmt: (e) => setRa({ amt: e.target.value }),
       rcMis: mis, rcPartOk: amt > 0 && amt < due, cfOff: busy('cf') || mis,

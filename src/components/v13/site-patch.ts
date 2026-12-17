@@ -1,11 +1,13 @@
 import type { PublicSite } from "@/lib/site-content";
+import { STORY_ICONS, STORY_SWATCHES } from "@/lib/story-look";
 
 /**
  * Puts the studio's content (src/lib/site-content.ts) into the public boards: the work cards,
- * the logo strip, the home page figures and the review wall. The admin edits these in
+ * the logo strip, the home page figures, the client stories and the review wall. The admin edits these in
  * Showcases, Site content and Reviews. Without a database the boards keep their own content.
  */
 type Vals = Record<string, unknown>;
+type Self = { state?: Record<string, unknown>; setState?: (o: Record<string, unknown>) => void };
 type Lang = "en" | "fr" | "ar";
 
 export const PUBLIC_BOARDS = new Set([
@@ -49,7 +51,62 @@ function row<T>(list: T[], min = 5) {
   return out.concat(out);
 }
 
-export function patchPublic(name: string, v: Vals, self: { state?: Record<string, unknown> } | undefined, site: PublicSite | null, lang: string): Vals {
+const WATCH: Record<Lang, string> = { en: "Watch {n}’s story", fr: "Voir l’histoire de {n}", ar: "شاهد قصة {n}" };
+const AVG: Record<Lang, [string, string, string]> = {
+  en: ["Average from 1 review", "Average from {n} reviews", "{a} out of 5 stars"],
+  fr: ["Moyenne sur 1 avis", "Moyenne sur {n} avis", "{a} sur 5 étoiles"],
+  ar: ["المتوسط من تقييم واحد", "المتوسط من {n} تقييمات", "{a} من 5 نجوم"],
+};
+const fmtAvg = (a: number, l: Lang) => (l === "fr" ? a.toFixed(1).replace(".", ",") : a.toFixed(1));
+const secsL = (n: number) => (n ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}` : "");
+const first = (name: string) => { const w = name.trim().split(/\s+/); return /^(dr|pr)\.?$/i.test(w[0] ?? "") && w[1] ? `${w[0]} ${w[1]}` : w[0] ?? ""; };
+
+/** The client stories on the home page: the board's player, tabs and auto-advance, on the studio's stories. */
+function patchStories(v: Vals, self: Self | undefined, site: PublicSite, l: Lang) {
+  const S = site.stories;
+  const sc = site.score;
+  v.rsScore = sc.n > 0;
+  if (sc.n > 0) {
+    const a = Math.round(sc.avg * 10) / 10;
+    v.rsAvg = fmtAvg(a, l);
+    v.rsAvgT = sc.n === 1 ? AVG[l][0] : AVG[l][1].replace("{n}", String(sc.n));
+    v.rsAvgL = AVG[l][2].replace("{a}", fmtAvg(a, l));
+    for (let i = 1; i <= 5; i++) v["rs" + "S" + i] = i <= Math.round(a) ? "#E0A526" : "#D9D9E3";
+  }
+  v.hasStories = S.length > 0;
+  if (!S.length) { v.vidOn = false; return; }
+  const n = S.length;
+  const st = (Number(self?.state?.st ?? 0) % n + n) % n;
+  const sk = Number(self?.state?.sk ?? 0);
+  const set = (o: Record<string, unknown>) => self?.setState?.(o);
+  const x = S[st];
+  const sw = STORY_SWATCHES[x.swatch] ?? STORY_SWATCHES[0];
+  const mets = x.metrics.map((m) => ({ v: pick(m.v, l), l: pick(m.l, l) })).filter((m) => m.v || m.l);
+  const statV = pick(x.statValue, l), statL = pick(x.statLabel, l);
+  v.story = {
+    n: x.name, r: pick(x.role, l), co: x.company, av: AV(x.avatar), bg: sw[1], dot: sw[2], len: secsL(x.secs),
+    sk: statL, sv: statV, icon: (STORY_ICONS.find((i) => i[0] === x.icon) ?? STORY_ICONS[0])[2], q: pick(x.quote, l),
+    watch: WATCH[l].replace("{n}", first(x.name)), mets, hasStat: !!(statV || statL), hasMets: mets.length > 0,
+    metCols: `repeat(${Math.max(1, mets.length)},1fr)`, hasVid: x.video,
+    play: () => set({ vid: x.id, pzWas: !!self?.state?.pz, pz: true }),
+  };
+  v.stories = S.map((y, i) => ({
+    n: y.name, co: y.company, av: AV(y.avatar), on: st === i, cls: st === i ? "on" : "", pg: st === i ? (sk % 2 ? "pA" : "pB") : "",
+    pick: () => set({ st: i, sk: sk + 1 }),
+    end: () => { if ((Number(self?.state?.st ?? 0) % n + n) % n === i && !self?.state?.vid) set({ st: (i + 1) % n, sk: Number(self?.state?.sk ?? 0) + 1 }); },
+  }));
+  v.rsCols = `repeat(${n <= 4 ? n : 3},minmax(0,1fr))`;
+  const vid = String(self?.state?.vid ?? "");
+  const playing = S.find((y) => y.id === vid && y.video);
+  const close = () => set({ vid: "", pz: !!self?.state?.pzWas });
+  v.vidOn = !!playing;
+  v.vidSrc = playing ? `/api/site/story/${playing.id}/video` : "";
+  v.vidClose = close;
+  v.vidBg = (e: { target: unknown; currentTarget: unknown }) => { if (e.target === e.currentTarget) close(); };
+  v.vidKey = (e: { key: string }) => { if (e.key === "Escape") close(); };
+}
+
+export function patchPublic(name: string, v: Vals, self: Self | undefined, site: PublicSite | null, lang: string): Vals {
   if (!site || !PUBLIC_BOARDS.has(name)) return v;
   const l = (["en", "fr", "ar"].includes(lang) ? lang : "en") as Lang;
   const cards = site.showcases.map((x) => workCard(x, l));
@@ -84,7 +141,10 @@ export function patchPublic(name: string, v: Vals, self: { state?: Record<string
     });
   }
 
-  // review wall: approved reviews, featured first
+  if (name === "main" && "stories" in v) patchStories(v, self, site, l);
+
+  // review wall: approved reviews, featured first; none yet, no wall (never the sample reviews)
+  if ("hasWall" in v) v.hasWall = site.reviews.length > 0;
   if (Array.isArray(v.rw1) && site.reviews.length) {
     const R = site.reviews.map((r) => {
       const st: Record<string, string> = {};

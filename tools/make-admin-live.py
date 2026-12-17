@@ -155,12 +155,17 @@ a.xbchip{text-decoration:none}
 .zdeal{position:fixed;top:16px;bottom:16px;inset-inline-end:16px;z-index:51;width:min(420px,calc(100vw - 32px));padding:0;gap:0;overflow:hidden;min-width:0;animation:zdin .4s cubic-bezier(.2,.8,.2,1) both}
 .zdin{display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:12px 6px 12px 0;padding:12px 18px 12px 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 .zdin:dir(rtl){margin:12px 0 12px 6px;padding:12px 24px 12px 18px}
+.zdin>*{flex-shrink:0}
+.xpage.fade{animation-fill-mode:backwards}
 @keyframes zdin{from{opacity:0;transform:translateY(14px) scale(.985)}}
 .zdeal b{overflow-wrap:anywhere}
 .zdin>b.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .zdx{width:34px;height:34px;border-radius:11px;border:none;background:rgba(255,255,255,.1);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
 .zdx:hover{background:rgba(255,255,255,.2)}
 .xhd{flex-wrap:wrap;row-gap:12px}.xhd>span{min-width:0}
+/* names and titles are never cut short (Amar, 16 Dec): they wrap instead. Only message previews keep two lines. */
+.xmr2,.xmn small,.xfq b,.xft b,.zprn b,.zdc b,.zirn b,.zirn small,.zfile span,.zkpi b,.zkpi em,.zkpi small,.zdn small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+.zdc .zdn b,.zdc .zdt,.zdin>b.d{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
 .zsc{grid-template-columns:220px minmax(0,1fr) 320px}.zsce,.zscp{min-width:0}.zrst>span{min-width:0}.zrg{grid-template-columns:repeat(2,minmax(0,1fr))}.zrc2{min-width:0}.zrc2 p{overflow-wrap:anywhere}.zsite{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.zlg,.zsr{min-width:0}.zlr b{overflow-wrap:anywhere}.zlr>span{min-width:0}.zstg{grid-template-columns:repeat(2,minmax(0,1fr))}.zste input{min-width:0;width:100%;box-sizing:border-box}.zpst{grid-template-columns:repeat(4,minmax(0,1fr))}.zpst small{overflow-wrap:anywhere}.zplg{flex-wrap:wrap}
 @media (max-width:1366px){.zsc{grid-template-columns:200px minmax(0,1fr)}.zscp{grid-column:2}.zpst{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1180px){.zkpis{gap:10px}.zkpi{padding:14px 14px}.zkpi b{font-size:21px}.zcol{min-height:320px}.zsc{grid-template-columns:minmax(0,1fr)}.zscp{grid-column:auto}.zscl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.zsci{min-width:0}.zrst{grid-template-columns:repeat(2,minmax(0,1fr))}.zrg{grid-template-columns:minmax(0,1fr)}.zsite{grid-template-columns:minmax(0,1fr)}}
@@ -176,7 +181,7 @@ rep('@keyframes zfit{to{stroke-dasharray:121 132}}', '@keyframes zfit{to{stroke-
 # ---------------------------------------------------------------- frame and sidebar
 rep('<div class="pg" dir="ltr" lang="en">', '<div class="pg" dir="{{dir}}" lang="{{lang}}">')
 rep('<input placeholder="Search clients, leads, invoices" aria-label="Search the studio"><kbd>⌘K</kbd>',
-    '<input placeholder="Search clients, leads, invoices" aria-label="Search the studio" type="search" value="{{q}}" onChange="{{onQ}}">')
+    '<input placeholder="Search" title="Search clients, leads, invoices" aria-label="Search the studio" type="search" value="{{q}}" onChange="{{onQ}}">')
 cut('<div class="zlive">', '</div>\n<div class="xonl">',
     '<div class="zlive">\n<span class="mrow" style="justify-content: space-between"><span class="mrow" style="gap: 7px"><i class="zlp"></i><b>Leads, last 30 days</b></span></span>\n'
     '<span class="mrow" style="align-items: flex-end; justify-content: space-between"><span><b class="d zln">{{sl.n}}</b><small>{{sl.sub}}</small></span><svg width="96" height="34" viewBox="0 0 96 34" aria-hidden="true"><path class="zlsp" d="{{sl.spark}}" fill="none" stroke="#3EDC97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>\n'
@@ -334,6 +339,7 @@ rep('class Component extends DCLogic {', 'class SampleAdmin extends DCLogic {')
 end = src.index("</script>", src.index("class SampleAdmin"))
 logic = open("tools/admin-live.logic.js", encoding="utf-8").read()
 logic += "\n" + open("tools/admin-live-views.logic.js", encoding="utf-8").read()
+logic += "\n" + open("tools/admin-live-stories.logic.js", encoding="utf-8").read()
 src = src[:end] + "\n" + logic.strip() + "\n" + src[end:]
 open("design/v13/AdminLive.dc.html", "w", encoding="utf-8").write(src)
 print("ok")
