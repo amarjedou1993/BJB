@@ -60,7 +60,8 @@ for (const path of PAGES.filter((p) => !p.startsWith("/sign-in") && p !== "/star
     const dead = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLAnchorElement>("a[href^='#']")]
         .map((a) => a.getAttribute("href")!)
-        .filter((h) => h.length > 1 && h !== "#top" && !document.getElementById(h.slice(1))),
+        // "#cookie-settings" opens the cookie settings panel (src/components/cookie-consent.tsx)
+        .filter((h) => h.length > 1 && h !== "#top" && h !== "#cookie-settings" && !document.getElementById(h.slice(1))),
     );
     expect(dead).toEqual([]);
   });

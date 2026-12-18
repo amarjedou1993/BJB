@@ -7,7 +7,7 @@ import { TEAM_STATE } from "./global-setup";
 
 /**
  * Sending: the branded emails, the delivery reports from Resend and WhatsApp, the retry sweep,
- * the studio's Sent view and the privacy page's Cookies section.
+ * and the studio's Sent view.
  *
  * The signed-webhook tests need the same secrets in the app and here: start the app with
  * RESEND_WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN and CRON_SECRET set (any values)
@@ -155,22 +155,42 @@ test.describe("the studio's Sent view", () => {
       await drop(rid);
     }
   });
-});
 
-test.describe("cookies", () => {
-  for (const locale of ["fr", "ar", "en"]) {
-    test(`the footer's Cookies link opens the privacy page's Cookies section, ${locale}`, async ({ page }) => {
-      await page.goto(`/${locale}`);
-      const link = page.locator('footer a[href$="/privacy#cookies"]').filter({ visible: true }).first();
-      await expect(link).toBeVisible();
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/privacy#cookies$`));
-      const section = page.locator("#cookies").filter({ visible: true });
-      await expect(section).toBeVisible();
-      for (const name of ["better-auth.session_token", "NEXT_LOCALE", "better-auth.two_factor", "better-auth.trust_device"]) {
-        await expect(section.getByText(name, { exact: true })).toBeVisible();
-      }
-      await expect(page.locator('nav a[href$="#cookies"]').filter({ visible: true })).toHaveCount(1);
-    });
-  }
+  test("groups a message sent to several people, finds it by search, and shows its timeline and previews", async ({ page }) => {
+    const subject = "E2E team alert " + id();
+    const ids = [] as string[];
+    for (const to of ["e2e-a@bjb.local", "e2e-b@bjb.local", "e2e-c@bjb.local"]) {
+      const rid = id();
+      ids.push(rid);
+      await one(
+        `insert into "Outbox" (id, channel, "to", subject, body, kind, status, "sentAt", "statusAt", locale, attempts)
+         values ($1, 'email', $2, $3, 'Body', 'team.reply', 'delivered', now(), now(), 'en', 1)`,
+        [rid, to, subject],
+      );
+    }
+    try {
+      await page.goto("/en/admin?view=sent");
+      const main = page.locator(".zsn").filter({ visible: true });
+      await main.getByRole("searchbox").fill(subject);
+      const rows = main.locator(".zsnr", { hasText: subject });
+      await expect(rows).toHaveCount(1);
+      await expect(rows).toContainText("3 people");
+      await rows.getByRole("button", { name: "Show the people" }).click();
+      const people = main.locator(".zsnppl button");
+      await expect(people).toHaveCount(3);
+      await people.filter({ hasText: "e2e-b@bjb.local" }).click();
+      const panel = main.locator(".zsnp");
+      await expect(panel.locator(".zsnto").first()).toContainText("e2e-b@bjb.local");
+      await expect(panel.locator(".zsntl li.done")).toHaveCount(3);
+      await panel.getByRole("button", { name: "Phone" }).click();
+      await expect(panel.locator(".zsnph2 iframe")).toBeVisible();
+      // the type chip narrows the list; a search with no match says so
+      await main.getByRole("group", { name: "Type" }).getByRole("button", { name: /^Team alerts/ }).click();
+      await expect(rows).toHaveCount(1);
+      await main.getByRole("searchbox").fill("no such message " + id());
+      await expect(main.getByText("Nothing matches")).toBeVisible();
+    } finally {
+      for (const rid of ids) await drop(rid);
+    }
+  });
 });

@@ -18,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "off",
+    // A visitor who already answered the cookie banner; tests/e2e/cookies.spec.ts starts without it.
+    storageState: ".local/e2e/consent.json",
     // Only to point at a browser installed somewhere else; leave unset on your computer.
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },

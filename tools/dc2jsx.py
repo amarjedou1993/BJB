@@ -452,7 +452,7 @@ def fix_links(raw):
     if 'id="work"' not in raw:
         raw = re.sub(r'href="#work"([^>]*>\s*\{\{tx\.pkWork\}\})', r'href="WorkIndex.dc.html"\1', raw)
     # every footer's "Cookies" link opens the cookies section of the privacy page
-    raw = raw.replace('<a href="#top">Cookies</a>', '<a href="Privacy.dc.html#cookies">Cookies</a>')
+    raw = raw.replace('<a href="#top">Cookies</a>', '<a href="#cookie-settings">Cookie settings</a>')
     raw = add_cookies(raw)
     # how long job applications are kept (the Careers page links here)
     raw = re.sub(r'(<div id="p5" [^>]*><h2 [^>]*>How long we keep it</h2><p [^>]*>[^<]*</p>)', lambda m: m.group(1) + '<p style="margin: 0">Job applications and CVs: 12 months after your last exchange with us, then deleted. Only the people hiring see them.</p>' if 'Job applications and CVs' not in raw else m.group(1), raw, count=1)
@@ -474,12 +474,13 @@ COOKIE_ROWS = [
     ("NEXT_LOCALE", "Remembers the language you chose: English, French or Arabic.", "Until you close the browser"),
     ("better-auth.two_factor", "BJB team only: holds the sign-in while the authenticator code is typed.", "10 minutes"),
     ("better-auth.trust_device", "BJB team only: skips the authenticator code on a computer marked as trusted.", "30 days"),
+    ("bjb_consent", "Remembers what you chose in the cookie settings, so we do not ask again.", "12 months"),
 ]
 
 
 def add_cookies(raw):
     """The privacy page gets a Cookies section (before "Your rights") and a link to it in its
-    "On this page" list. The site only sets the cookies it needs to work, so it shows no banner."""
+    "On this page" list, with a button that opens the cookie settings (src/components/cookie-consent.tsx)."""
     # recolour() has already run, so match the section and its nav link whatever their colours
     m = re.search(r'<div id="p6" (style="[^"]*")><h2 ([^>]*)>Your rights</h2>', raw)
     if not m or 'id="cookies"' in raw:
@@ -495,10 +496,11 @@ def add_cookies(raw):
         for n, w, h in COOKIE_ROWS)
     section = (
         '<div id="cookies" style="display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 100px"><h2 ' + h2 + '>Cookies</h2>'
-        '<p style="margin: 0">We only use the cookies the site needs to work. No advertising, no tracking across sites, and nothing is sold or shared. That is why we do not ask you to accept cookies.</p>'
+        '<p style="margin: 0">The cookies below are the ones the site needs to work, so they are always on. No advertising, no tracking across sites, and nothing is sold or shared. Visit statistics and preferences are only used if you accept them.</p>'
         '<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">' + rows + '</div>'
         '<p style="margin: 0">The start form also keeps your answers on your own device (in your browser, not in a cookie) so you can finish later. It is deleted when you send the form.</p>'
-        '<p style="margin: 0">Visit statistics, when we add them, will be counted without cookies and without identifying you. If we ever need a cookie for anything else, we will ask you first.</p></div>')
+        '<p style="margin: 0">Visit statistics are counted without identifying you, and only if you accept them. You can change your choice at any time.</p>'
+        '<a href="#cookie-settings" class="btn bo" style="align-self: flex-start; min-height: 46px">Cookie settings</a></div>')
     raw = raw.replace(anchor, recolour(section) + anchor)
     return re.sub(r'<a href="#p6"([^>]*)>Your rights</a>', lambda n: '<a href="#cookies"' + n.group(1) + '>Cookies</a>' + n.group(0), raw, count=1)
 

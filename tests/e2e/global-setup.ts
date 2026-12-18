@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { base32 } from "@better-auth/utils/base32";
 import { createOTP } from "@better-auth/utils/otp";
 import path from "node:path";
@@ -17,6 +17,18 @@ export function teamLogin() {
   return { email: get("Email"), password: get("Password"), secret: get("Secret") };
 }
 export const TEAM_STATE = path.join(".local", "e2e", "team.json");
+/** A visitor who already answered the cookie banner (the default for every test, see playwright.config.ts). */
+export const CONSENT_STATE = path.join(".local", "e2e", "consent.json");
+const consentCookie = (baseURL: string) => ({
+  name: "bjb_consent", value: encodeURIComponent(JSON.stringify({ v: 1, stats: false, prefs: false, at: "2026-12-18T00:00:00.000Z" })),
+  domain: new URL(baseURL).hostname, path: "/", expires: Math.floor(Date.now() / 1000) + 86_400 * 365, httpOnly: false, secure: false, sameSite: "Lax" as const,
+});
+/** Adds the answered cookie banner to a saved sign-in, so the banner does not cover what the tests click. */
+function withConsent(file: string, baseURL: string) {
+  const st = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { cookies: [], origins: [] };
+  st.cookies = [...st.cookies.filter((c: { name: string }) => c.name !== "bjb_consent"), consentCookie(baseURL)];
+  writeFileSync(file, JSON.stringify(st));
+}
 
 /**
  * Before the tests: rebuild the test client's sample project (so approving or paying starts
@@ -56,6 +68,7 @@ export default async function globalSetup(config: FullConfig) {
   }
   await signInTeam(browser, use.baseURL!);
   await browser.close();
+  for (const f of [TEAM_STATE, CONSENT_STATE, stateFile(E2E_CLIENT), stateFile(OTHER_CLIENT)]) withConsent(f, use.baseURL!);
 }
 
 /** Signs in as the seeded team account once (password, then a code from the authenticator secret). */
