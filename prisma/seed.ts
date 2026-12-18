@@ -455,7 +455,25 @@ async function seedSite() {
       await db.story.create({ data: { name: x.name, company: x.company, avatar: x.avatar, swatch: x.swatch, icon: x.icon, role: tr(x.role), quote: tr(x.quote), statValue: tr(x.stat[0]), statLabel: tr(x.stat[1]), metrics: x.mets.map(([v, l]) => ({ v: tr(v), l: tr(l) })), published: true, position } });
     }
   }
-  console.log("• Site content: showcases, client stories, logos and home page figures.");
+  if (!(await db.jobPost.count())) {
+    // Two sample roles, as drafts: the Careers page shows nothing until the team opens one
+    const T = (en: string, fr: string, ar: string) => ({ en, fr, ar });
+    await db.jobPost.create({ data: {
+      slug: "flutter-developer", status: "draft", kind: "full", place: "onsite", team: "engineering", position: 0,
+      title: T("Flutter developer", "Développeur Flutter", "مطوّر Flutter"),
+      summary: T("Build the mobile apps our clients use every day, in Arabic, French and English, on weak networks too.", "Construisez les applications mobiles que nos clients utilisent chaque jour, en arabe, français et anglais, même sur un réseau faible.", "ابنِ تطبيقات الهاتف التي يستخدمها عملاؤنا كل يوم، بالعربية والفرنسية والإنجليزية، حتى مع شبكة ضعيفة."),
+      tasks: T("Build new screens from our Figma designs\nMake apps work offline and on slow 3G\nWrite tests and ship weekly builds to clients\nReview code with the team", "Construire de nouveaux écrans à partir de nos maquettes Figma\nFaire fonctionner les applications hors ligne et en 3G lente\nÉcrire des tests et livrer une version chaque semaine aux clients\nRelire le code avec l’équipe", "بناء شاشات جديدة من تصاميم Figma\nجعل التطبيقات تعمل دون اتصال وعلى شبكة 3G بطيئة\nكتابة الاختبارات وتسليم نسخة أسبوعية للعملاء\nمراجعة الشيفرة مع الفريق"),
+      needs: T("2 years or more with Flutter and Dart\nAn app in a store you can show us\nArabic or French, and enough English to read docs\nCare for details: spacing, motion, right-to-left", "2 ans ou plus avec Flutter et Dart\nUne application en ligne que vous pouvez nous montrer\nArabe ou français, et assez d’anglais pour lire la documentation\nLe souci du détail : espacements, animations, droite à gauche", "سنتان أو أكثر مع Flutter وDart\nتطبيق منشور يمكنك أن تُريَنا إياه\nالعربية أو الفرنسية، وإنجليزية تكفي لقراءة التوثيق\nالاهتمام بالتفاصيل: المسافات والحركة والاتجاه من اليمين إلى اليسار"),
+    } });
+    await db.jobPost.create({ data: {
+      slug: "product-design-intern", status: "draft", kind: "intern", place: "hybrid", team: "design", position: 1,
+      title: T("Product design intern", "Stagiaire en design produit", "متدرّب في تصميم المنتجات"),
+      summary: T("Six months in the design team: real client projects, weekly critiques and a mentor at your side.", "Six mois dans l’équipe design : de vrais projets clients, des revues chaque semaine et un mentor à vos côtés.", "ستة أشهر في فريق التصميم: مشاريع حقيقية لعملاء، ومراجعات أسبوعية، ومرشد إلى جانبك."),
+      tasks: T("Draw flows and screens with a senior designer\nTest designs with real users in Nouakchott\nKeep our design system tidy", "Dessiner des parcours et des écrans avec un designer senior\nTester les maquettes avec de vrais utilisateurs à Nouakchott\nGarder notre design system en ordre", "رسم المسارات والشاشات مع مصمم خبير\nاختبار التصاميم مع مستخدمين حقيقيين في نواكشوط\nالحفاظ على نظام التصميم مرتبًا"),
+      needs: T("A portfolio, even from school projects\nFigma basics\nCuriosity about how people use their phones", "Un portfolio, même de projets d’école\nLes bases de Figma\nDe la curiosité pour la façon dont les gens utilisent leur téléphone", "ملف أعمال، ولو من مشاريع الدراسة\nأساسيات Figma\nفضول لمعرفة كيف يستخدم الناس هواتفهم"),
+    } });
+  }
+  console.log("• Site content: showcases, client stories, logos, home page figures and two draft roles.");
 }
 
 async function main() {

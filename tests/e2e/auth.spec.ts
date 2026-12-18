@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test, type BrowserContext } from "@playwright/test";
 import { open } from "./helpers";
+import { TEAM_STATE } from "./global-setup";
 import { base32 } from "@better-auth/utils/base32";
 import { createOTP } from "@better-auth/utils/otp";
 
@@ -38,11 +39,23 @@ test("a client signs in with an email link", async ({ page }) => {
   await page.goto(link!);
   await expect(page).toHaveURL(/\/fr\/client$/);
 
-  // A client cannot open the admin: they see the 403 page, with a way back to their space.
-  // (The page streams, so the status line is already sent: the 403 shows in the page, which is noindex.)
+  // A client who opens the studio goes to their own space: the browser is signed in as them.
   await page.goto("/fr/admin");
-  await expect(page.locator(".ep-403")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Aller à mon espace/ })).toHaveAttribute("href", "/fr/client");
+  await expect(page).toHaveURL(/\/fr\/client$/);
+
+  // Signed in already: the sign-in page takes them straight to their space.
+  await page.goto("/fr/sign-in");
+  await expect(page).toHaveURL(/\/fr\/client$/);
+
+  // Another tab signs in as the team: this tab follows, with a note, instead of failing later.
+  const team = JSON.parse(readFileSync(TEAM_STATE, "utf8")) as { cookies: Parameters<BrowserContext["addCookies"]>[0] };
+  await page.context().clearCookies();
+  await page.context().addCookies(team.cookies);
+  const other = await page.context().newPage();
+  await other.goto("/fr/admin");
+  await expect(page.locator(".sfollow")).toContainText("équipe");
+  await expect(page).toHaveURL(/\/fr\/admin$/);
+  await other.close();
 });
 
 test("the team signs in with a password and an authenticator code", async ({ page }) => {

@@ -740,6 +740,93 @@ button.zcadd:hover{background:rgba(255,255,255,.7);color:#29275F}
 .zsnwa{padding:16px;border-radius:14px;background:#E9E3D8;min-height:160px}
 .zsnwa p{margin:0;max-width:92%;padding:10px 12px;border-radius:12px 12px 12px 4px;background:#FFFFFF;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 @media (max-width:1180px){.zsn{grid-template-columns:minmax(0,1fr)}.zsnp{position:static}}
+.zkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:20px;align-items:start}
+.zkr.one{grid-template-columns:minmax(0,1fr)}
+.zkrl{display:flex;flex-direction:column;gap:16px;min-width:0}
+.zkrbar{display:flex;flex-direction:column;gap:12px;padding:16px 18px 12px}
+.zkrbar>span{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zkrbar b{font-size:16px}
+.zkrpick{width:240px;max-width:100%}
+.zkrchips{display:flex;flex-wrap:wrap;gap:6px}
+.zkrchips button{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid #E1E4DF;background:#FFFFFF;font:inherit;font-size:12.5px;font-weight:600;color:#47504B;cursor:pointer;transition:all .2s}
+.zkrchips button:hover{border-color:#29275F;color:#29275F}
+.zkrchips button.on{background:#29275F;border-color:#29275F;color:#FFFFFF}
+.zkrr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;border:none;border-top:1px solid #EFEFF4;background:transparent;text-align:start;cursor:pointer;font:inherit;color:#0E1512;transition:background .2s}
+.zkrr:hover{background:#F8F8FB}
+.zkrr.on{background:#F1F1F8;box-shadow:inset 3px 0 0 #29275F}
+[dir="rtl"] .zkrr.on{box-shadow:inset -3px 0 0 #29275F}
+.zkrr>i{position:relative;width:38px;height:38px;border-radius:50%;background:#EEEEF6;color:#29275F;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}
+.zkrr.new>i::after{content:"";position:absolute;top:0;inset-inline-end:0;width:10px;height:10px;border-radius:50%;background:#EF3B42;box-shadow:0 0 0 2px #FFFFFF}
+.zkrr>span{flex:1;min-width:0}
+.zkrr b{display:block;font-size:14px;overflow-wrap:anywhere}
+.zkrr small{display:block;font-size:12.5px;color:#6B736E;overflow-wrap:anywhere}
+.zkrr time{flex:none;font-size:12px;color:#6B736E;white-space:nowrap}
+.zkrr .xpill{flex:none}
+.zkrp{position:sticky;top:0;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:24px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 12px 30px -22px rgba(14,21,18,.35)}
+.zkrp>*{flex-shrink:0}
+.zkrhd{display:flex;align-items:flex-start;gap:14px}
+.zkrhd>i{width:52px;height:52px;border-radius:50%;background:#29275F;color:#FFFFFF;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:700;flex:none}
+.zkrhd>span{flex:1;min-width:0}
+.zkrhd h2{margin:0;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.zkrhd small{display:block;margin-top:3px;font-size:13px;color:#6B736E;overflow-wrap:anywhere}
+.zkrct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zkrct>a,.zkrct>span{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 12px;border-radius:12px;background:#F6F6F9;font-size:13px;color:#29275F;text-decoration:none;overflow-wrap:anywhere}
+.zkrct>a:hover{background:#EEEEF6}
+.zkrct svg{flex:none;color:#6B6A8A}
+.zkrct bdi{min-width:0;overflow-wrap:anywhere}
+.zkrst{display:flex;align-items:stretch;gap:4px;padding:4px;border-radius:14px;background:#F3F3F7}
+.zkrst button{flex:1;min-width:0;min-height:36px;padding:0 6px;border:none;border-radius:10px;background:transparent;font:inherit;font-size:12px;font-weight:650;color:#6B6A8A;cursor:pointer;transition:all .2s;overflow-wrap:anywhere;line-height:1.2}
+.zkrst button.done{color:#29275F}
+.zkrst button.done::before{content:"✓ "}
+.zkrst button.on{background:#29275F;color:#FFFFFF;box-shadow:0 6px 14px -8px rgba(41,39,95,.8)}
+.zkrst button:disabled{cursor:default}
+.zkrdec{align-self:flex-start;border:none;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:#B4462F;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.zkrdec.on{color:#5D5C75}
+.zkrq{margin:0;padding:14px 16px;border-radius:14px;background:#F6F6F9;border-inline-start:3px solid #CA2228;font-size:14px;line-height:1.6;color:#2B2A44;white-space:pre-wrap;overflow-wrap:anywhere}
+.zkrcv{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;box-shadow:inset 0 0 0 1px #EBEBF2;flex-wrap:wrap}
+.zkrcv>i{width:40px;height:40px;border-radius:11px;background:#FDECEC;color:#B4462F;display:grid;place-items:center;flex:none}
+.zkrcv>span{flex:1 1 160px;min-width:0}
+.zkrcv b{display:block;font-size:13.5px;overflow-wrap:anywhere}.zkrcv small{display:block;font-size:12px;color:#6B736E}
+.zkrpdf{width:100%;height:460px;border:0;border-radius:14px;background:#F3F3F7}
+.zkrrep{display:flex;flex-wrap:wrap;gap:6px}
+.zkrrep button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid #E1E4DF;background:#FFFFFF;font:inherit;font-size:12.5px;font-weight:650;color:#29275F;cursor:pointer;transition:all .2s}
+.zkrrep button:hover{border-color:#29275F}
+.zkrrep button.on{background:#EEEEF6;border-color:#29275F}
+.zkrcmp{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#F6F6F9;animation:xin .35s cubic-bezier(.2,.8,.2,1) both}
+.zkrcmp b{font-size:14px}.zkrcmp small{font-size:12.5px;color:#6B736E;line-height:1.5}
+.zkrcmp textarea,.zkrnt textarea{font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid #E1E4DF;background:#FFFFFF;color:#0E1512;resize:vertical;outline:none;min-height:84px;width:100%;box-sizing:border-box}
+.zkrcmp textarea:focus,.zkrnt textarea:focus{border-color:#29275F;box-shadow:0 0 0 3px rgba(41,39,95,.12)}
+.zkrlog{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.zkrlog li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+.zkrlog li>i{width:8px;height:8px;border-radius:50%;background:#29275F;margin-top:5px;flex:none}
+.zkrlog li>span{min-width:0;flex:1}
+.zkrlog small{display:block;font-size:12px;color:#6B736E}
+.zkrlog p{margin:4px 0 0;padding:8px 10px;border-radius:10px;background:#FFF8E6;white-space:pre-wrap;overflow-wrap:anywhere}
+.zkrnt{display:flex;flex-direction:column;gap:8px}
+.zkrft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #EFEFF4;font-size:12.5px;color:#6B736E}
+.zkrj{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:none;background:transparent;text-align:start;cursor:pointer;color:#0E1512;font:inherit;transition:background .2s}
+.zkrj:hover{background:rgba(14,21,18,.04)}
+.zkrj.on{background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.06),0 12px 24px -18px rgba(14,21,18,.5)}
+.zkrj>i{width:10px;height:10px;border-radius:50%;flex:none}
+.zkrj>span{flex:1;min-width:0}
+.zkrj b{display:block;font-size:14px;overflow-wrap:anywhere}.zkrj small{display:block;font-size:12px;color:#6B736E}
+.zkr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zkrpv{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:#FFFFFF;overflow:hidden;position:relative}
+.zkrpv::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#29275F,#4A4880 60%,#CA2228)}
+.zkrpv h3{margin:0;font-size:24px;line-height:1.12;color:#14132E;overflow-wrap:anywhere}
+.zkrpv p{margin:0;font-size:13.5px;line-height:1.55;color:#3F3E5C}
+.zkrpv .ph{color:#9C9BB5}
+.zkrpv ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.zkrpv li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:#2B2A44}
+.zkrpv li i{width:18px;height:18px;border-radius:50%;background:#EEEEF6;color:#29275F;display:grid;place-items:center;flex:none;margin-top:1px}
+.zkrpv li i svg{width:11px;height:11px}
+.zkrpv .tg{display:flex;gap:6px;flex-wrap:wrap}
+.zkrpv .tg span{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:650;background:#EEEEF6;color:#29275F}
+.zkrpv .tg span+span{background:#F3F3F7;color:#5D5C75}
+.zkrpv>b{font-size:13px;color:#14132E}
+@media (max-width:1366px){.zkr{grid-template-columns:minmax(0,1fr) minmax(0,440px)}}
+@media (max-width:1180px){.zkr{grid-template-columns:minmax(0,1fr)}.zkrp{position:static}}
+@media (max-width:760px){.zkrct,.zkr3{grid-template-columns:minmax(0,1fr)}}
 /* product screens */
 .zshots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .zshot{position:relative;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#F6F6F9;box-shadow:inset 0 0 0 1px #ECECF2;min-width:0}
@@ -1326,6 +1413,67 @@ a.xbchip{text-decoration:none}
 </div>
 </sc-if>
 </div>
+</sc-if><sc-if value="{{v.careers}}" hint-placeholder-val="{{ false }}">
+<div class="xpage fade">
+<header class="xhd"><span><small>Roles on the Careers page and the people who applied</small><h1 class="d">Careers</h1></span><span class="mrow" style="gap: 8px"><a class="btn bo xbtn" href="{{krSite}}" target="_blank" rel="noopener"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.eye}}"></path></svg>View on the site</a><button class="btn bp xbtn" onClick="{{krNewRole}}" disabled="{{busyKrNew}}" aria-busy="{{busyKrNew}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New role</button></span></header>
+<div class="seg xseg" style="align-self: flex-start; margin-bottom: 18px; width: max-content; max-width: 100%"><sc-for list="{{krTabs}}" as="kt" hint-placeholder-count="2"><button class="{{kt.cls}}" onClick="{{kt.pick}}" aria-pressed="{{kt.on}}">{{kt.t}}</button></sc-for></div>
+<sc-if value="{{krApps}}" hint-placeholder-val="{{ true }}"><div class="zkr {{krOne}}">
+<div class="zkrl">
+<div class="zkg"><sc-for list="{{krKpis}}" as="kk" hint-placeholder-count="4"><div class="zkt"><small>{{kk.k}}</small><b class="d">{{kk.v}}</b><span style="color: {{kk.c}}">{{kk.d}}</span></div></sc-for></div>
+<div class="xbox zil">
+<div class="zkrbar"><span><b>{{krH}}</b><span class="zkrpick"><select value="{{krRoleV}}" onChange="{{krOnRole}}" aria-label="Role"><sc-for list="{{krRoleOpts}}" as="kro" hint-placeholder-count="3"><option value="{{kro.v}}">{{kro.t}}</option></sc-for></select></span></span><div class="zkrchips" role="group" aria-label="Stage"><sc-for list="{{krStages}}" as="ks" hint-placeholder-count="7"><button class="{{ks.cls}}" onClick="{{ks.pick}}" aria-pressed="{{ks.on}}">{{ks.t}}</button></sc-for></div></div>
+<sc-for list="{{krRows}}" as="kr" hint-placeholder-count="5"><button class="zkrr {{kr.cls}}" onClick="{{kr.pick}}" aria-pressed="{{kr.on}}"><i aria-hidden="true">{{kr.ini}}</i><span><b dir="auto">{{kr.name}}</b><small dir="auto">{{kr.role}}</small></span><time>{{kr.at}}</time><em class="xpill" style="background: {{kr.pb}}; color: {{kr.pf}}">{{kr.state}}</em></button></sc-for>
+<sc-if value="{{krNone}}" hint-placeholder-val="{{ false }}"><div class="zempty2" style="height: auto"><b>{{krNoneH}}</b><span>{{krNoneT}}</span></div></sc-if>
+</div>
+</div>
+<sc-if value="{{krHas}}" hint-placeholder-val="{{ true }}"><aside class="zkrp" aria-label="{{ap.name}}">
+<div class="zkrhd"><i aria-hidden="true">{{ap.ini}}</i><span><h2 class="d" dir="auto">{{ap.name}}</h2><small><bdi>{{ap.role}}</bdi> · <bdi>{{ap.ref}}</bdi></small></span><em class="xpill" style="background: {{ap.pb}}; color: {{ap.pf}}; flex: none">{{ap.state}}</em></div>
+<div class="zkrct"><a href="{{ap.mail}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.send}}"></path></svg><bdi>{{ap.email}}</bdi></a><sc-if value="{{ap.hasPhone}}" hint-placeholder-val="{{ false }}"><a href="{{ap.tel}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.phone}}"></path></svg><bdi dir="ltr">{{ap.phone}}</bdi></a></sc-if><sc-if value="{{ap.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{ap.href}}" target="_blank" rel="noopener noreferrer"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.link}}"></path></svg><bdi dir="ltr">{{ap.link}}</bdi></a></sc-if><span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.globe}}"></path></svg>{{ap.lang}}</span><span><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.cal}}"></path></svg>{{ap.at}}</span></div>
+<span class="zfl2">Stage</span>
+<div class="zkrst" role="group" aria-label="Stage"><sc-for list="{{ap.steps}}" as="kp" hint-placeholder-count="5"><button class="{{kp.cls}}" onClick="{{kp.pick}}" aria-pressed="{{kp.on}}" disabled="{{busyKrSt}}">{{kp.t}}</button></sc-for></div>
+<button class="zkrdec {{ap.decCls}}" onClick="{{ap.decline}}" disabled="{{busyKrSt}}">{{ap.declineL}}</button>
+<sc-if value="{{errKrSt}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if>
+<span class="zfl2">Their message</span>
+<p class="zkrq" dir="auto">{{ap.message}}</p>
+<sc-if value="{{ap.hasCv}}" hint-placeholder-val="{{ true }}"><span class="zfl2">CV</span>
+<div class="zkrcv"><i><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.file}}"></path></svg></i><span><b dir="auto">{{ap.cvName}}</b><small>{{ap.cvSize}}</small></span><span class="mrow" style="gap: 6px"><a class="btn bo" style="min-height: 34px; padding: 0 12px; font-size: 12.5px" href="{{ap.cvSrc}}" target="_blank" rel="noopener"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.eye}}"></path></svg>Open</a><a class="btn bo" style="min-height: 34px; padding: 0 12px; font-size: 12.5px" href="{{ap.cvDl}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Download</a></span></div>
+<iframe class="zkrpdf" title="{{ap.cvName}}" src="{{ap.cvSrc}}" loading="lazy"></iframe></sc-if>
+<span class="zfl2">Write to them</span>
+<div class="zkrrep"><sc-for list="{{krReps}}" as="kw" hint-placeholder-count="3"><button class="{{kw.cls}}" onClick="{{kw.pick}}" aria-pressed="{{kw.on}}" aria-expanded="{{kw.on}}">{{kw.t}}</button></sc-for></div>
+<sc-if value="{{ap.repOpen}}" hint-placeholder-val="{{ false }}"><div class="zkrcmp"><b>{{ap.repH}}</b><small>{{ap.repD}}</small><textarea rows="4" value="{{krRepT}}" onChange="{{krOnRep}}" placeholder="{{ap.repPh}}" maxlength="3000" dir="auto" aria-label="{{ap.repH}}"></textarea><sc-if value="{{errKrR}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if><span class="mrow" style="gap: 8px; flex-wrap: wrap"><button class="btn bp" style="min-height: 38px; font-size: 13.5px" onClick="{{krSendRep}}" disabled="{{busyKrR}}" aria-busy="{{busyKrR}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.send}}"></path></svg>{{ap.repSend}}</button><button class="btn bo" style="min-height: 38px; font-size: 13.5px" onClick="{{krCancelRep}}">Cancel</button></span></div></sc-if>
+<ul class="zkrlog"><sc-for list="{{ap.replies}}" as="kh" hint-placeholder-count="1"><li><i></i><span>{{kh.t}}<small>{{kh.by}} · {{kh.at}}</small></span></li></sc-for></ul>
+<span class="zfl2">Team notes <small style="font-weight: 500">(only the team sees them)</small></span>
+<div class="zkrnt"><textarea rows="2" value="{{krNoteV}}" onChange="{{krOnNote}}" placeholder="What you thought, what to ask in the call…" maxlength="2000" dir="auto" aria-label="New note"></textarea><sc-if value="{{errKrN}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if><button class="btn bo" style="min-height: 36px; font-size: 13px; align-self: flex-start" onClick="{{krAddNote}}" disabled="{{busyKrN}}" aria-busy="{{busyKrN}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add note</button></div>
+<sc-if value="{{ap.hasNotes}}" hint-placeholder-val="{{ false }}"><ul class="zkrlog"><sc-for list="{{ap.notes}}" as="kn" hint-placeholder-count="2"><li><i style="background: #E0A526"></i><span><small>{{kn.by}} · {{kn.at}}</small><p dir="auto">{{kn.t}}</p></span></li></sc-for></ul></sc-if>
+<div class="zkrft"><span>{{ap.keep}}</span><button class="btn bo" style="min-height: 34px; padding: 0 12px; font-size: 12.5px; color: #B4462F" onClick="{{krDelApp}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>{{ap.delL}}</button></div>
+</aside></sc-if>
+</div></sc-if>
+<sc-if value="{{krRoles}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{krNoRoles}}" hint-placeholder-val="{{ false }}"><div class="zpempty"><i><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.brief}}"></path></svg></i><b>No roles yet</b><span>A role is a job you are hiring for. Write it in one language, translate it, then open it: it shows on the Careers page and the footer links there.</span><button class="btn bp" onClick="{{krNewRole}}">New role</button></div></sc-if>
+<sc-if value="{{krHasRoles}}" hint-placeholder-val="{{ true }}"><div class="zsc">
+<div class="zsyl zscl"><sc-for list="{{krJobList}}" as="kj" hint-placeholder-count="3"><button class="zkrj {{kj.cls}}" onClick="{{kj.pick}}" aria-pressed="{{kj.on}}"><i style="background: {{kj.c}}"></i><span><b dir="auto">{{kj.t}}</b><small>{{kj.st}} · {{kj.n}}</small></span></button></sc-for></div>
+<div class="xbox zsce">
+<div class="zsyhd"><span><b dir="auto">{{jb.title}}</b><small>{{jb.sub}}</small></span><span class="mrow" style="gap: 10px; flex: none"><span class="zsymv"><button class="xib" onClick="{{krUp}}" aria-label="Move up" title="Move up" disabled="{{jb.first}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.up}}"></path></svg></button><button class="xib" onClick="{{krDown}}" aria-label="Move down" title="Move down" disabled="{{jb.last}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.down}}"></path></svg></button></span></span></div>
+<div class="seg xseg" role="group" aria-label="Status"><sc-for list="{{krSt}}" as="kz" hint-placeholder-count="3"><button class="{{kz.cls}}" onClick="{{kz.pick}}" aria-pressed="{{kz.on}}" disabled="{{busyKrSs}}">{{kz.t}}</button></sc-for></div>
+<div class="zkr3"><label class="zfld"><small>Team</small><select value="{{jb.team}}" onChange="{{krOn.team}}"><sc-for list="{{krTeamOpts}}" as="ko" hint-placeholder-count="5"><option value="{{ko.v}}">{{ko.t}}</option></sc-for></select></label><label class="zfld"><small>Type</small><select value="{{jb.kind}}" onChange="{{krOn.kind}}"><sc-for list="{{krKindOpts}}" as="ky" hint-placeholder-count="3"><option value="{{ky.v}}">{{ky.t}}</option></sc-for></select></label><label class="zfld"><small>Where</small><select value="{{jb.place}}" onChange="{{krOn.place}}"><sc-for list="{{krPlaceOpts}}" as="kl" hint-placeholder-count="3"><option value="{{kl.v}}">{{kl.t}}</option></sc-for></select></label></div>
+<div class="seg xseg"><sc-for list="{{krLangs}}" as="kg" hint-placeholder-count="3"><button class="{{kg.cls}}" onClick="{{kg.pick}}" aria-pressed="{{kg.on}}"><i class="zdot" style="background: {{kg.dot}}"></i>{{kg.label}}</button></sc-for></div>
+<label class="zfld"><small>Title · {{jb.langName}}</small><input value="{{jb.tt}}" onChange="{{krOn.title}}" dir="{{jb.dir}}" placeholder="{{jb.ph.title}}" maxlength="90"></label>
+<label class="zfld"><small>Summary on the role’s card · {{jb.langName}}</small><textarea rows="2" value="{{jb.sm}}" onChange="{{krOn.summary}}" dir="{{jb.dir}}" placeholder="{{jb.ph.summary}}" maxlength="300"></textarea></label>
+<label class="zfld"><small>What they will do, one per line · {{jb.langName}}</small><textarea rows="5" value="{{jb.tk}}" onChange="{{krOn.tasks}}" dir="{{jb.dir}}" placeholder="{{jb.ph.tasks}}" maxlength="3000"></textarea></label>
+<label class="zfld"><small>What you look for, one per line · {{jb.langName}}</small><textarea rows="5" value="{{jb.nd}}" onChange="{{krOn.needs}}" dir="{{jb.dir}}" placeholder="{{jb.ph.needs}}" maxlength="3000"></textarea></label>
+<span class="zfl2">Translations</span>
+<div class="ztr"><sc-for list="{{krTrans}}" as="kq" hint-placeholder-count="3"><span><small>{{kq.n}}</small><span class="zprog"><i style="width: {{kq.w}}; background: {{kq.c}}"></i></span></span></sc-for></div>
+<div class="zscbar"><button class="btn bo" style="min-height: 38px; font-size: 13.5px" onClick="{{krTranslate}}" disabled="{{busyKrTr}}" aria-busy="{{busyKrTr}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.spark}}"></path></svg>Translate the missing languages with BJB AI</button><sc-if value="{{jb.canDel}}" hint-placeholder-val="{{ false }}"><button class="btn bo" style="min-height: 38px; font-size: 13.5px; color: #B4462F" onClick="{{krDel}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>{{jb.delL}}</button></sc-if><span class="zscnote" role="status">{{jb.saveT}}</span></div>
+<sc-if value="{{errKr}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if>
+</div>
+<div class="zscp">
+<span class="zfl2" style="color: #A9A8C2">Live preview · {{jb.langName}}</span>
+<div class="zkrpv" dir="{{jb.dir}}"><div class="tg"><span>{{jb.pTeam}}</span><span>{{jb.pMeta}}</span></div><h3 class="d">{{jb.pTitle}}</h3><p>{{jb.pSum}}</p><b>What you will do</b><ul><sc-for list="{{jb.pTasks}}" as="kv" hint-placeholder-count="2"><li><i><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></i><span>{{kv.t}}</span></li></sc-for></ul><b>What we look for</b><ul><sc-for list="{{jb.pNeeds}}" as="kx" hint-placeholder-count="2"><li><i><svg class="i" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></i><span>{{kx.t}}</span></li></sc-for></ul></div>
+<span class="zscn">{{jb.note}}</span>
+</div>
+</div></sc-if>
+</sc-if>
+</div>
 </sc-if><sc-if value="{{v.invoices}}" hint-placeholder-val="{{ false }}">
 <div class="xpage fade">
 <header class="xhd"><span><small>All clients, all payment methods</small><h1 class="d">Invoices</h1></span><span class="mrow" style="gap: 8px"><button class="btn bo xbtn" onClick="{{exportInv}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Export for the accountant</button><button class="btn bp xbtn" onClick="{{openSheet}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New invoice</button></span></header>
@@ -1871,6 +2019,19 @@ const FORM_ERR = {
   'showcase.outcome': 'Keep the result under 300 characters.',
   'showcase.slug': 'Keep the page address under 60 characters.',
   // client stories
+  // careers: roles and applications
+  'job.title': 'Write the role’s title in at least one language (3 to 90 characters).',
+  'job.title:long': 'Keep the role’s title under 90 characters.',
+  'job.summary': 'Write a short summary of the role in at least one language (10 to 300 characters).',
+  'job.summary:long': 'Keep the summary under 300 characters.',
+  'job.tasks': 'List what the person will do, one item per line, in at least one language.',
+  'job.tasks:long': 'Keep the list of tasks under 3,000 characters.',
+  'job.needs': 'List what you look for, one item per line, in at least one language.',
+  'job.needs:long': 'Keep the list under 3,000 characters.',
+  'note.text': 'Write the note first.',
+  'note.text:long': 'Keep the note under 2,000 characters.',
+  'applyReply.text': 'Write the message to send.',
+  'applyReply.text:long': 'Keep the message under 3,000 characters.',
   'story.name': 'Keep the name under 60 characters.',
   'story.company': 'Keep the company under 60 characters.',
   'story.role': 'Keep the job title under 80 characters.',
@@ -1933,7 +2094,7 @@ const LX = {
   METHOD: { bankily: 'Bankily', masrvi: 'Masrvi', sedad: 'Sedad', transfer: 'Bank transfer', '': '—' },
   METHOD_C: { bankily: '#5B9BE8', masrvi: '#F0965E', sedad: '#3EDC97', transfer: '#9FB5A9' },
   TILE: ['#0D5C3F', '#0E5A8A', '#C27A00', '#6B3FA0', '#B4462F', '#0D7A50'],
-  ERR: { net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client (5 characters or more).', nvProject: 'Pick the project to invoice.', amount: 'Write the amount in MRU, numbers only, at least 1,000.', amountMax: 'The amount can be 100,000,000 MRU at most.', title: 'Give the invoice a title (2 letters or more).', due: 'Pick a due date.' },
+  ERR: { forbidden: 'This browser is now signed in with an account outside the BJB team, maybe a client link you opened. Sign out, then sign in again with your team account.', net: 'Something went wrong. Check your connection and try again.', invalid: 'Check the fields and try again.', state: 'This was already handled. The page now shows the latest state.', note: 'Write at least a few words for the client (5 characters or more).', nvProject: 'Pick the project to invoice.', amount: 'Write the amount in MRU, numbers only, at least 1,000.', amountMax: 'The amount can be 100,000,000 MRU at most.', title: 'Give the invoice a title (2 letters or more).', due: 'Pick a due date.' },
 };
 const LDAY = 864e5;
 const hashN = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -2049,7 +2210,7 @@ class LiveAdmin extends SampleAdmin {
   }
   componentDidMount() {
     const v = new URLSearchParams(window.location.search).get('view');
-    if (v && ['today', 'inbox', 'pipeline', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'].includes(v)) this.setState({ view: v });
+    if (v && ['today', 'inbox', 'pipeline', 'careers', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'].includes(v)) this.setState({ view: v });
   }
   componentDidUpdate(pp, ps) {
     if (this.state.view === 'inbox' && (ps.view !== 'inbox' || ps.sel !== this.state.sel)) {
@@ -2142,7 +2303,7 @@ class LiveAdmin extends SampleAdmin {
     const errOn = (k) => s.errK === k && !!s.err;
 
     // ---------------------------------------------------------- sidebar
-    const views = ['today', 'inbox', 'pipeline', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'];
+    const views = ['today', 'inbox', 'pipeline', 'careers', 'invoices', 'sent', 'showcases', 'stories', 'reviews', 'site'];
     const v = {}, go = {}; views.forEach((k) => { v[k] = s.view === k; go[k] = set({ view: k }); });
     const nv = (k, label, icon, badge, bc) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc: bc || '#1FA971', cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) });
     const toCheck = inv.filter((i) => this.invState(i) === 'receipt').length;
@@ -2344,7 +2505,7 @@ class LiveAdmin extends SampleAdmin {
       ...base,
       dir: this.L === 'ar' ? 'rtl' : 'ltr', lang: this.L, ic, v, go,
       q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
-      nav: [nv('today', 'Today', IC.home), nv('inbox', 'Inbox', IC.inbox, unread), nv('pipeline', 'Pipeline', IC.kanban, base.nav[2].badge), nv('invoices', 'Invoices', IC.receipt, toCheck, '#2D7FB8'), nv('sent', 'Sent', IC.send, (d.sent || []).filter((m) => ['failed', 'bounced', 'complained'].includes(m.status)).length, '#EF3B42')],
+      nav: [nv('today', 'Today', IC.home), nv('inbox', 'Inbox', IC.inbox, unread), nv('pipeline', 'Pipeline', IC.kanban, base.nav[2].badge), nv('careers', 'Careers', IC.brief, (d.apps || []).filter((a) => a.stage === 'new').length, '#29275F'), nv('invoices', 'Invoices', IC.receipt, toCheck, '#2D7FB8'), nv('sent', 'Sent', IC.send, (d.sent || []).filter((m) => ['failed', 'bounced', 'complained'].includes(m.status)).length, '#EF3B42')],
       sl: { n: String(st.leads30 || 0), sub: tf('{n} the month before', { n: st.leadsPrev30 || 0 }), spark: sparkL, ar: tx('Arabic') + ' ' + pc(langs.ar || 0), fr: tx('French') + ' ' + pc(langs.fr || 0), en: tx('English') + ' ' + pc(langs.en || 0) },
       crew: team.slice(0, 3).map((u) => ({ av: AV(u.a) })), crewT: tf('{n} people on the team', { n: team.length }),
       meN: { name: me.name, sub: me.title || tx('BJB team') }, me: AV(me.a), signOut: () => this.signOut(),
@@ -3220,6 +3381,194 @@ class SentAdmin extends CaseAdmin {
   }
 }
 
+// ---- Careers: the roles on the Careers page and the people who applied (tools/admin-live-careers.py)
+const KRX = {
+  LANGS: [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']],
+  TEAMS: [['engineering', 'Engineering'], ['design', 'Design'], ['ai', 'AI'], ['product', 'Product'], ['sales', 'Sales']],
+  KINDS: [['full', 'Full time'], ['intern', 'Internship'], ['freelance', 'Freelance']],
+  PLACES: [['onsite', 'In Nouakchott'], ['hybrid', 'Hybrid, Nouakchott'], ['remote', 'Remote']],
+  // stage: [label, pill background, pill text]
+  STAGES: [
+    ['new', 'New', '#EEEEF6', '#29275F'], ['shortlisted', 'Shortlisted', '#E6F1F7', '#0E5A8A'], ['interview', 'Interview', '#FBF1DA', '#8A5A00'],
+    ['offer', 'Offer', '#F3E8FB', '#6B2FA0'], ['hired', 'Hired', '#E4F4EC', '#0A5E3E'], ['declined', 'Not retained', '#F1F1F4', '#5D5C75'],
+  ],
+  // role status: [label, colour]
+  STATUS: { draft: ['Draft', '#8A8AA3'], open: ['Open', '#1FA971'], closed: ['Closed', '#B4462F'] },
+  PH: {
+    en: { title: 'Flutter developer', summary: 'One or two lines that make the right person want to read on.', tasks: 'Build new screens from our designs\nShip a build to clients every week', needs: '2 years or more with Flutter\nAn app in a store you can show us' },
+    fr: { title: 'Développeur Flutter', summary: 'Une ou deux lignes qui donnent envie à la bonne personne de lire la suite.', tasks: 'Construire de nouveaux écrans à partir de nos maquettes\nLivrer une version aux clients chaque semaine', needs: '2 ans ou plus avec Flutter\nUne application en ligne à nous montrer' },
+    ar: { title: 'مطوّر Flutter', summary: 'سطر أو سطران يجعلان الشخص المناسب يرغب في متابعة القراءة.', tasks: 'بناء شاشات جديدة من تصاميمنا\nتسليم نسخة للعملاء كل أسبوع', needs: 'سنتان أو أكثر مع Flutter\nتطبيق منشور يمكنك أن تُريَنا إياه' },
+  },
+  REPLY: {
+    interview: ['Invite to an interview', 'Suggest two or three times, and say where or how you will meet.', 'Send the invitation'],
+    declined: ['Not retained', 'They get a kind, clear answer in their language. Add a personal word if you like.', 'Send the answer'],
+    message: ['Write to them', 'A plain message about their application. They can answer by email.', 'Send the message'],
+  },
+};
+
+class CareersAdmin extends SentAdmin {
+  constructor(p) {
+    super(p);
+    this.state = { ...this.state, krTab: 'apps', krStage: 'all', krRole: 'all', krSel: '', krJob: '', krLang: this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr', krEd: {}, krSave: '', krArm: '', krNote: '', krRep: '', krRepT: '' };
+  }
+  krJobs() { return (this.d.jobs || []).slice().sort((a, b) => a.position - b.position); }
+  krOf(x) {
+    const e = this.state.krEd[x.id] || {};
+    const tr = (k) => ({ ...x[k], ...(e[k] || {}) });
+    return { ...x, ...e, title: tr('title'), summary: tr('summary'), tasks: tr('tasks'), needs: tr('needs') };
+  }
+  editKr(id, patch) {
+    this.setState((s) => {
+      const cur = s.krEd[id] || {}, next = { ...cur };
+      for (const [k, v] of Object.entries(patch)) next[k] = v && typeof v === 'object' ? { ...(cur[k] || {}), ...v } : v;
+      return { krEd: { ...s.krEd, [id]: next }, krSave: 'dirty' };
+    });
+    clearTimeout(this.timers.kr);
+    this.timers.kr = setTimeout(() => this.saveKr(id), 700);
+  }
+  async saveKr(id) {
+    const x = (this.d.jobs || []).find((y) => y.id === id);
+    const e = this.state.krEd[id];
+    if (!x || !e) return;
+    const m = this.krOf(x);
+    this.setState({ krSave: 'saving' });
+    const sent = JSON.stringify(e);
+    const r = await this.run('kr', () => this.act.saveJob({ id, kind: m.kind, place: m.place, team: m.team, title: m.title, summary: m.summary, tasks: m.tasks, needs: m.needs }));
+    this.setState((s) => {
+      if (!r) return { krSave: '' };
+      const ed = { ...s.krEd };
+      if (JSON.stringify(s.krEd[id]) === sent) delete ed[id];
+      return { krEd: ed, krSave: 'saved' };
+    });
+  }
+  async flushKr() { clearTimeout(this.timers.kr); const id = this.state.krJob || (this.krJobs()[0] || {}).id; if (id && this.state.krEd[id]) await this.saveKr(id); }
+
+  renderVals() {
+    const base = super.renderVals();
+    const s = this.state, d = this.d, tx = (x) => this.tx(x), tf = (x, o) => this.tf(x, o);
+    const busy = (k) => s.busy === k, errOn = (k) => s.errK === k && !!s.err;
+    const L = this.props.lang === 'ar' ? 'ar' : this.props.lang === 'en' ? 'en' : 'fr';
+    const fb = (t, l) => { t = t || {}; l = l || L; return String(t[l] || t.fr || t.en || t.ar || '').trim(); };
+    const lab = (list, k) => tx((list.find((x) => x[0] === k) || [k, k])[1]);
+    const stg = (k) => KRX.STAGES.find((x) => x[0] === k) || KRX.STAGES[0];
+    const when = (iso) => this.date(iso, { day: 'numeric', month: 'short' });
+    const jobs = this.krJobs().map((x) => this.krOf(x));
+    const jobById = Object.fromEntries(jobs.map((j) => [j.id, j]));
+    const apps = d.apps || [];
+    const roleOf = (a) => (a.jobId && jobById[a.jobId] ? fb(jobById[a.jobId].title) || tx('Untitled role') : tx('Open application'));
+
+    // ---------------- applications
+    const byRole = apps.filter((a) => s.krRole === 'all' || (s.krRole === 'open' ? !a.jobId : a.jobId === s.krRole));
+    const rows = byRole.filter((a) => s.krStage === 'all' || a.stage === s.krStage);
+    const cur = rows.find((a) => a.id === s.krSel) || rows[0] || null;
+    const count = (k) => apps.filter((a) => a.stage === k).length;
+    const kpis = [
+      { k: tx('New'), v: String(count('new')), d: count('new') ? tx('Waiting for a first read') : tx('All read'), c: count('new') ? '#29275F' : '#0A7A4F' },
+      { k: tx('In progress'), v: String(count('shortlisted') + count('interview')), d: tf('{s} shortlisted · {i} interviews', { s: count('shortlisted'), i: count('interview') }), c: '#6B736E' },
+      { k: tx('Offers out'), v: String(count('offer')), d: tx('Waiting for their answer'), c: '#6B2FA0' },
+      { k: tx('Hired'), v: String(count('hired')), d: (apps.length === 1 ? tx('1 application in all') : tf('{n} applications in all', { n: apps.length })), c: '#0A7A4F' },
+    ];
+    const age = (iso) => { const n = Math.max(0, Math.floor((new Date(d.now) - new Date(iso)) / 86400000)); return n === 0 ? tx('Today') : n === 1 ? tx('Yesterday') : tf('{n} days ago', { n }); };
+    const kb = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+    const LANGN = { fr: 'Writes in French', ar: 'Writes in Arabic', en: 'Writes in English' };
+    const ap = cur ? (() => {
+      const st = stg(cur.stage), idx = KRX.STAGES.findIndex((x) => x[0] === cur.stage);
+      const rep = s.krRep && KRX.REPLY[s.krRep];
+      return {
+        id: cur.id, name: cur.name, ref: cur.ref, ini: cur.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(), decCls: cur.stage === 'declined' ? 'on' : '', role: roleOf(cur), at: tf('Applied {d}', { d: this.date(cur.at, { day: 'numeric', month: 'long', year: 'numeric' }) }),
+        state: tx(st[1]), pb: st[2], pf: st[3], email: cur.email, mail: 'mailto:' + cur.email,
+        hasPhone: !!cur.phone, phone: cur.phone ? '+222 ' + cur.phone.replace(/^\+?222/, '').replace(/(\d{2})(?=\d)/g, '$1 ').trim() : '', tel: 'tel:+222' + cur.phone.replace(/^\+?222/, ''),
+        hasLink: !!cur.link, link: cur.link.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: /^https?:\/\//.test(cur.link) ? cur.link : 'https://' + cur.link,
+        lang: tx(LANGN[cur.locale] || LANGN.fr), message: cur.message,
+        hasCv: !!cur.cv, cvName: cur.cv ? cur.cv.name : '', cvSize: cur.cv ? '\u2066' + kb(cur.cv.size) + ' · PDF\u2069' : '', cvSrc: '/api/careers/cv/' + cur.id, cvDl: '/api/careers/cv/' + cur.id + '?dl=1',
+        steps: KRX.STAGES.filter((x) => x[0] !== 'declined').map((x, i) => ({
+          t: tx(x[1]), cls: (x[0] === cur.stage ? 'on ' : '') + (cur.stage !== 'declined' && i < idx ? 'done' : ''), on: x[0] === cur.stage,
+          pick: () => x[0] !== cur.stage && this.run('krSt', () => this.act.setStage({ id: cur.id, stage: x[0] })),
+        })),
+        declined: cur.stage === 'declined', declineL: tx(cur.stage === 'declined' ? 'Not retained' : 'Mark as not retained'),
+        decline: () => this.run('krSt', () => this.act.setStage({ id: cur.id, stage: cur.stage === 'declined' ? 'new' : 'declined' })),
+        notes: (cur.notes || []).slice().reverse().map((n) => ({ by: n.by, at: this.date(n.at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), t: n.t })),
+        hasNotes: (cur.notes || []).length > 0,
+        replies: (cur.replies || []).slice().reverse().map((r) => ({ t: tx({ received: 'Confirmation sent', interview: 'Interview invitation sent', declined: 'Answer sent: not retained', message: 'Message sent' }[r.kind] || 'Message sent'), by: r.by, at: this.date(r.at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) })),
+        repOpen: !!rep, repH: rep ? tx(rep[0]) : '', repD: rep ? tx(rep[1]) : '', repSend: rep ? tx(rep[2]) : '', repPh: tx(s.krRep === 'declined' ? 'A personal word (optional)' : 'Your message'),
+        keep: tf('Kept until {d}, then deleted with the CV', { d: this.date(cur.keepUntil, { day: 'numeric', month: 'long', year: 'numeric' }) }),
+        delL: tx(s.krArm === 'app:' + cur.id ? 'Click again to delete now' : 'Delete now'),
+      };
+    })() : null;
+
+    // ---------------- roles
+    const j0 = jobs.find((x) => x.id === s.krJob) || jobs[0] || null;
+    const lk = s.krLang, ph = KRX.PH[lk];
+    const pick = (t) => (t[lk] || '');
+    const trP = (x, k) => { const f = [x.title, x.summary, x.tasks, x.needs]; const u = f.filter((t) => ['en', 'fr', 'ar'].some((l) => (t[l] || '').trim())); return u.length ? Math.round(u.filter((t) => (t[k] || '').trim()).length / u.length * 100) : 0; };
+    const trC = (p) => (p === 100 ? '#1FA971' : p ? '#E0A526' : '#E5484D');
+    const jidx = j0 ? jobs.indexOf(j0) : -1;
+    const lines = (t) => String(t || '').split(/\r?\n/).map((y) => y.replace(/^\s*[-•*·]\s*/, '').trim()).filter(Boolean);
+    const jid = j0 ? j0.id : '';
+    const on = (k, wrap) => (e) => { if (!jid) return; const val = e.target.value; this.editKr(jid, wrap ? { [k]: { [lk]: val } } : { [k]: val }); };
+    const setStatus = (status) => async () => { if (!jid) return; await this.flushKr(); this.run('krSs', () => this.act.setJobStatus({ id: jid, status })); };
+    const jb = j0 ? {
+      title: fb(j0.title) || tx('New role'), status: j0.status, statusL: tx(KRX.STATUS[j0.status][0]), statusC: KRX.STATUS[j0.status][1],
+      sub: j0.status === 'open' ? tf(j0.apps === 1 ? 'On the Careers page since {d} · 1 application' : 'On the Careers page since {d} · {n} applications', { d: when(j0.openedAt), n: j0.apps }) : j0.status === 'closed' ? tf(j0.apps === 1 ? 'Closed {d} · 1 application' : 'Closed {d} · {n} applications', { d: when(j0.closedAt), n: j0.apps }) : tx('Only the team sees drafts'),
+      first: jidx <= 0, last: jidx === jobs.length - 1,
+      tt: pick(j0.title), sm: pick(j0.summary), tk: pick(j0.tasks), nd: pick(j0.needs), ph, dir: lk === 'ar' ? 'rtl' : 'ltr', langName: (KRX.LANGS.find((x) => x[0] === lk) || KRX.LANGS[0])[1],
+      team: j0.team, kind: j0.kind, place: j0.place,
+      pTitle: fb(j0.title, lk) || ph.title, pSum: fb(j0.summary, lk) || ph.summary, pTeam: lab(KRX.TEAMS, j0.team), pMeta: lab(KRX.KINDS, j0.kind) + ' · ' + lab(KRX.PLACES, j0.place),
+      pTasks: (lines(fb(j0.tasks, lk)).length ? lines(fb(j0.tasks, lk)) : lines(ph.tasks)).map((t) => ({ t })), pNeeds: (lines(fb(j0.needs, lk)).length ? lines(fb(j0.needs, lk)) : lines(ph.needs)).map((t) => ({ t })),
+      saveT: tx({ dirty: 'Unsaved changes', saving: 'Saving…', saved: 'Saved' }[s.krSave] || ''),
+      note: tx(j0.status === 'open' ? 'This role is live on the Careers page. Changes show there as soon as they are saved.' : j0.status === 'closed' ? 'Closed roles leave the Careers page. Their applications stay here.' : 'Open the role to show it on the Careers page and add Careers to the footer.'),
+      canDel: j0.status !== 'open', delL: tx(s.krArm === 'job:' + jid ? 'Click again to delete' : 'Delete role'),
+      siteHref: '/' + L + '/careers#roles',
+    } : null;
+
+    const roleFilter = [['all', tx('All roles')], ...jobs.filter((j) => apps.some((a) => a.jobId === j.id) || j.status === 'open').map((j) => [j.id, fb(j.title) || tx('Untitled role')]), ['open', tx('Open applications')]];
+    return {
+      ...base,
+      krTabs: [['apps', tf('Applications · {n}', { n: apps.length })], ['roles', tf('Roles · {n}', { n: jobs.length })]].map(([k, l]) => ({ t: l, on: s.krTab === k, cls: s.krTab === k ? 'on' : '', pick: async () => { await this.flushKr(); this.setState({ krTab: k, err: '', errK: '' }); } })),
+      krApps: s.krTab === 'apps', krOne: ap ? '' : 'one', krRoles: s.krTab === 'roles',
+      krNewRole: async () => { await this.flushKr(); const r = await this.run('krNew', () => this.act.newJob()); if (r && r.id) this.setState({ krTab: 'roles', krJob: r.id }); },
+      busyKrNew: busy('krNew'),
+      krSite: '/' + L + '/careers',
+      krKpis: kpis,
+      krStages: [['all', 'All'], ...KRX.STAGES.map((x) => [x[0], x[1]])].map(([k, l]) => ({ t: tx(l) + (k === 'all' ? '' : ' · ' + byRole.filter((a) => a.stage === k).length), on: s.krStage === k, cls: s.krStage === k ? 'on' : '', pick: () => this.setState({ krStage: k, krSel: '', krRep: '' }) })),
+      krRoleOpts: roleFilter.map(([v, t]) => ({ v, t })), krRoleV: s.krRole, krOnRole: (e) => this.setState({ krRole: e.target.value, krSel: '', krRep: '' }),
+      krH: (rows.length === 1 ? tx('1 application') : tf('{n} applications', { n: rows.length })),
+      krRows: rows.map((a) => {
+        const st = stg(a.stage);
+        return { name: a.name, role: roleOf(a), at: age(a.at), state: tx(st[1]), pb: st[2], pf: st[3], ini: a.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(), on: !!cur && cur.id === a.id, cls: (cur && cur.id === a.id ? 'on ' : '') + (a.stage === 'new' ? 'new' : ''), pick: () => this.setState({ krSel: a.id, krRep: '', krNote: '' }) };
+      }),
+      krNone: !rows.length, krNoneH: tx(apps.length ? 'No application here' : 'No applications yet'),
+      krNoneT: tx(apps.length ? 'Try another stage or role.' : 'When someone applies on the Careers page, they show up here and you get an email.'),
+      krHas: !!ap, ap: ap || {},
+      krNoteV: s.krNote, krOnNote: (e) => this.setState({ krNote: e.target.value }),
+      krAddNote: async () => { if (!cur) return; const t = s.krNote.trim(); if (!t) { this.setState({ err: 'invalid', errK: 'krN', errF: 'note.text', errI: 'missing' }); return; } const r = await this.run('krN', () => this.act.noteApplication({ id: cur.id, text: t })); if (r) this.setState({ krNote: '' }); },
+      busyKrN: busy('krN'), errKrN: errOn('krN'),
+      krReps: Object.keys(KRX.REPLY).map((k) => ({ t: tx(KRX.REPLY[k][0]), on: s.krRep === k, cls: s.krRep === k ? 'on' : '', pick: () => this.setState({ krRep: s.krRep === k ? '' : k, krRepT: '', err: '', errK: '' }) })),
+      krRepT: s.krRepT, krOnRep: (e) => this.setState({ krRepT: e.target.value }),
+      krSendRep: async () => { if (!cur || !s.krRep) return; const r = await this.run('krR', () => this.act.replyApplicant({ id: cur.id, kind: s.krRep, text: s.krRepT.trim() })); if (r) this.setState({ krRep: '', krRepT: '' }); },
+      krCancelRep: () => this.setState({ krRep: '', krRepT: '' }),
+      busyKrR: busy('krR'), errKrR: errOn('krR'), errKrSt: errOn('krSt'), busyKrSt: busy('krSt'),
+      krDelApp: () => { if (!cur) return; if (s.krArm !== 'app:' + cur.id) { this.setState({ krArm: 'app:' + cur.id }); return; } this.setState({ krArm: '' }); this.run('krSt', () => this.act.deleteApplication({ id: cur.id })); },
+
+      krNoRoles: !jobs.length, krHasRoles: jobs.length > 0,
+      krJobList: jobs.map((j) => ({ t: fb(j.title) || tx('New role'), st: tx(KRX.STATUS[j.status][0]), c: KRX.STATUS[j.status][1], n: (j.apps === 1 ? tx('1 application') : tf('{n} applications', { n: j.apps })), on: !!j0 && j0.id === j.id, cls: j0 && j0.id === j.id ? 'on' : '', pick: async () => { await this.flushKr(); this.setState({ krJob: j.id, err: '', errK: '' }); } })),
+      jb: jb || {},
+      krLangs: KRX.LANGS.map(([k, l]) => { const p = j0 ? trP(j0, k) : 0; return { label: l, dot: trC(p), on: lk === k, cls: lk === k ? 'on' : '', pick: () => this.setState({ krLang: k }) }; }),
+      krTrans: KRX.LANGS.map(([k, l]) => { const p = j0 ? trP(j0, k) : 0; return { n: l + ' · ' + p + '%', w: p + '%', c: trC(p) }; }),
+      krOn: { title: on('title', true), summary: on('summary', true), tasks: on('tasks', true), needs: on('needs', true), team: on('team'), kind: on('kind'), place: on('place') },
+      krTeamOpts: KRX.TEAMS.map(([v, t]) => ({ v, t: tx(t) })), krKindOpts: KRX.KINDS.map(([v, t]) => ({ v, t: tx(t) })), krPlaceOpts: [['onsite', 'In Nouakchott'], ['hybrid', 'Hybrid'], ['remote', 'Remote']].map(([v, t]) => ({ v, t: tx(t) })),
+      krSt: ['draft', 'open', 'closed'].map((k) => ({ t: tx(KRX.STATUS[k][0]), on: !!j0 && j0.status === k, cls: j0 && j0.status === k ? 'on' : '', pick: j0 && j0.status !== k ? setStatus(k) : () => {} })),
+      busyKrSs: busy('krSs'),
+      krUp: async () => { if (!jid) return; await this.flushKr(); this.run('kr', () => this.act.moveJob({ id: jid, move: -1 })); },
+      krDown: async () => { if (!jid) return; await this.flushKr(); this.run('kr', () => this.act.moveJob({ id: jid, move: 1 })); },
+      krTranslate: async () => { if (!jid) return; await this.flushKr(); this.run('krTr', () => this.act.translateJob({ id: jid })); },
+      busyKrTr: busy('krTr'),
+      krDel: () => { if (!jid) return; if (s.krArm !== 'job:' + jid) { this.setState({ krArm: 'job:' + jid }); return; } this.setState({ krArm: '', krJob: '' }); this.run('kr', () => this.act.deleteJob({ id: jid })); },
+      errKr: errOn('kr') || errOn('krSs') || errOn('krTr'),
+    };
+  }
+}
+
 // ---- studio search (tools/admin-live-search.py): one field finds pages, leads, clients and
 // projects, invoices, messages, showcases, stories and reviews; the keyboard drives it and ⌘K / Ctrl+K
 // or "/" jump to it from anywhere.
@@ -3228,7 +3577,7 @@ const GSX = {
   MAX: 5,
 };
 
-class Component extends SentAdmin {
+class Component extends CareersAdmin {
   constructor(p) {
     super(p);
     this.state = { ...this.state, gq: '', gOn: false, gAct: 0, gTop: 120, gLeft: 16 };

@@ -13,7 +13,7 @@ type Lang = "en" | "fr" | "ar";
 
 export const PUBLIC_BOARDS = new Set([
   "main", "mobile-home", "work-index", "services", "packages", "how-we-work", "about", "contact",
-  "privacy", "terms", "client-space", "not-found", "ai", "case-study", "mobile-case",
+  "privacy", "terms", "careers", "client-space", "not-found", "ai", "case-study", "mobile-case",
 ]);
 
 /** Category of a showcase: label on the card and the work page filter it belongs to. */
@@ -128,6 +128,11 @@ export function patchPublic(name: string, v: Vals, self: Self | undefined, site:
   const cards = site.showcases.map((x) => workCard(x, l));
 
   if (name === "case-study" || name === "mobile-case") patchCase(name, v, self, site, l);
+
+  // footer: Careers joins the Company column while a role is open
+  if (Array.isArray(v.footCols) && site.jobs?.length) {
+    v.footCols = (v.footCols as Array<Record<string, unknown>>).map((c) => (c.ah === "About.dc.html" ? { ...c, e: "Careers", eh: "/careers" } : c));
+  }
 
   // footer: "Case study" opens the first project on the site
   if (Array.isArray(v.footCols) && site.showcases.length) {

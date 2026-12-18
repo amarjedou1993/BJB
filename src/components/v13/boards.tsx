@@ -17,6 +17,7 @@ const BOARDS = {
   "how-we-work": d(() => import("./gen/how-we-work")),
   about: d(() => import("./gen/about")),
   contact: d(() => import("./gen/contact-live")),
+  careers: d(() => import("./gen/careers-live")),
   privacy: d(() => import("./gen/privacy")),
   terms: d(() => import("./gen/terms")),
   "client-space": d(() => import("./gen/client-space")),

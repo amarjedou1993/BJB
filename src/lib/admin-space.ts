@@ -45,7 +45,7 @@ export type AdminSpaceData = Awaited<ReturnType<typeof loadAdminSpace>>;
 
 export async function loadAdminSpace(viewer: Viewer) {
   const now = new Date();
-  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published, stories, sent] = await Promise.all([
+  const [projects, invoices, leads, reviews, threads, requests, marks, team, showcases, logos, figures, published, stories, sent, jobs, apps] = await Promise.all([
     db.project.findMany({
       orderBy: { createdAt: "asc" },
       include: {
@@ -75,6 +75,8 @@ export async function loadAdminSpace(viewer: Viewer) {
     db.sitePublish.findUnique({ where: { id: 1 } }),
     db.story.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
     db.outbox.findMany({ where: { createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 200 }),
+    db.jobPost.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }], include: { _count: { select: { apps: true } } } }),
+    db.application.findMany({ where: { keepUntil: { gte: now } }, orderBy: { createdAt: "desc" }, take: 500 }),
   ]);
 
   const pById = new Map(projects.map((p) => [p.id, p]));
@@ -235,6 +237,18 @@ export async function loadAdminSpace(viewer: Viewer) {
       attempts: m.attempts, error: m.error ?? "", at: iso(m.createdAt)!, statusAt: iso(m.statusAt), nextTryAt: iso(m.nextTryAt),
     })),
     sending: { email: canSend("email"), whatsapp: canSend("whatsapp") },
+    jobs: jobs.map((j) => ({
+      id: j.id, slug: j.slug, status: j.status, kind: j.kind, place: j.place, team: j.team,
+      title: j.title as Tr, summary: j.summary as Tr, tasks: j.tasks as Tr, needs: j.needs as Tr,
+      position: j.position, apps: j._count.apps, openedAt: iso(j.openedAt), closedAt: iso(j.closedAt), updatedAt: iso(j.updatedAt)!,
+    })),
+    apps: apps.map((a) => ({
+      id: a.id, ref: a.ref, jobId: a.jobId ?? "", name: a.name, email: a.email, phone: a.phone ?? "", link: a.link ?? "",
+      message: a.message, locale: a.locale, cv: a.cvKey ? { name: a.cvName ?? "cv.pdf", size: a.cvSize ?? 0 } : null,
+      stage: a.stage, stageAt: iso(a.stageAt)!, at: iso(a.createdAt)!, keepUntil: iso(a.keepUntil)!,
+      notes: (Array.isArray(a.notes) ? a.notes : []) as Array<{ by: string; at: string; t: string }>,
+      replies: (Array.isArray(a.replies) ? a.replies : []) as Array<{ by: string; at: string; kind: string; t?: string }>,
+    })),
     shotLook: { max: MAX_SHOTS, types: SHOT_TYPES, maxBytes: SHOT_MAX },
     storyLook: { swatches: STORY_SWATCHES, icons: STORY_ICONS, max: MAX_STORIES, videoTypes: STORY_VIDEO_TYPES, videoMax: STORY_VIDEO_MAX },
     site: {

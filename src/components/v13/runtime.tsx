@@ -8,7 +8,7 @@ export class DCLogic<P = Record<string, unknown>, S = Record<string, unknown>> e
 
 const ROUTES: Record<string, string> = {
   Main: "/", WorkIndex: "/work", Services: "/services", AI: "/ai", HowWeWork: "/how-we-work",
-  About: "/about", Packages: "/packages", Privacy: "/privacy", Terms: "/terms",
+  About: "/about", Packages: "/packages", Privacy: "/privacy", Careers: "/careers", Terms: "/terms",
   SignIn: "/sign-in", SignInTeam: "/sign-in/team", StartProject: "/start", StartReview: "/start",
   CaseStudy: "/work/fleetline", Contact: "/contact", ClientSpace: "/client-space", Client: "/client",
   Admin: "/admin", NotFound: "/404",
