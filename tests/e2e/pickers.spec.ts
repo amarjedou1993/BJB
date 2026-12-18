@@ -94,6 +94,8 @@ test.describe("in the studio", () => {
     await expect(cal).toBeVisible();
     const t = new Date();
     const today = cal.getByRole("gridcell", { name: new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(t), exact: true });
+    // the calendar opens on the default due date (in 14 days), which can be next month
+    if (!(await today.count())) await cal.getByRole("button", { name: "Previous month" }).click();
     await expect(today).toHaveAttribute("aria-current", "date");
     if (t.getDate() > 1) {
       const y = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1);

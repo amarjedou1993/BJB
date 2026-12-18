@@ -12,6 +12,7 @@ import "@fontsource/tajawal/arabic-800.css";
 import "../globals.css";
 import "@/components/ui/pick.css";
 import { ServiceWorker } from "@/components/service-worker";
+import { CookieConsent, StatsScript } from "@/components/cookie-consent";
 import { SiteProvider } from "@/components/v13/site-context";
 import { getPublicSite } from "@/lib/site-content";
 
@@ -51,6 +52,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </a>
           <main id="main">{children}</main>
           <ServiceWorker />
+          <CookieConsent locale={locale} />
+          <StatsScript />
           </SiteProvider>
         </NextIntlClientProvider>
       </body>

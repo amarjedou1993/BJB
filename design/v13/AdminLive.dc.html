@@ -715,31 +715,143 @@ button.zcadd:hover{background:rgba(255,255,255,.7);color:#29275F}
 .zsym{display:grid;gap:8px}
 .zsym>span{padding:10px 10px 11px;border-radius:12px;background:rgba(255,255,255,.07);min-width:0}
 .zsym b{display:block;font-size:15px;color:#FFFFFF;overflow-wrap:anywhere}.zsym small{display:block;font-size:11px;line-height:1.35;color:#A9A8C2;overflow-wrap:break-word}
-.zsn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start}
+.zsn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px;align-items:start}
 .zsnl{display:flex;flex-direction:column;gap:16px;min-width:0}
-.zsnw{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:16px;background:#EEEEF6;color:#3F3E5C;font-size:13.5px;line-height:1.5}
-.zsnw>svg{flex:none;margin-top:2px}
-.zsnw b{display:block;font-size:14px;color:#29275F}
-.zsnw code{font-size:12.5px;background:rgba(0,0,0,.06);padding:1px 6px;border-radius:6px}
-.zsnr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;border:none;border-top:1px solid #EFEFF4;background:transparent;text-align:start;cursor:pointer;font:inherit;color:#0E1512;transition:background .2s}
-.zsnr:hover{background:#F8F8FB}
-.zsnr.on{background:#F1F1F8;box-shadow:inset 3px 0 0 #29275F}
-[dir="rtl"] .zsnr.on{box-shadow:inset -3px 0 0 #29275F}
-.zsnr>i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
-.zsnr>span{flex:1;min-width:0}
-.zsnr b{display:block;font-size:14px;overflow-wrap:anywhere}
-.zsnr small{display:block;font-size:12.5px;color:#6B736E;overflow-wrap:anywhere}
-.zsnr time{flex:none;font-size:12px;color:#6B736E;white-space:nowrap}
-.zsnr .xpill{flex:none}
-.zsnp{position:sticky;top:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.05)}
-.zsnp h2{margin:0;font-size:17px;overflow-wrap:anywhere}
-.zsnmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px}
-.zsnmeta dt{color:#6B736E}.zsnmeta dd{margin:0;overflow-wrap:anywhere}
-.zsnerr{padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8A2A1D;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
-.zsnf{width:100%;height:520px;border:0;border-radius:14px;background:#F3F3F7}
-.zsnwa{padding:16px;border-radius:14px;background:#E9E3D8;min-height:160px}
-.zsnwa p{margin:0;max-width:92%;padding:10px 12px;border-radius:12px 12px 12px 4px;background:#FFFFFF;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.zsnw{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:#EEEEF6;color:#3F3E5C;font-size:13px;line-height:1.45}
+.zsnw>svg{flex:none}
+.zsnw>span{flex:1;min-width:0}
+.zsnw b{color:#29275F;margin-inline-end:6px}
+.zsnw button{flex:none;width:32px;height:32px;border-radius:9px;border:none;background:transparent;color:#5D5C75;display:grid;place-items:center;cursor:pointer}
+.zsnw button:hover{background:rgba(41,39,95,.08);color:#29275F}
+.zsno{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.8fr);gap:14px}
+.zsnc{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.05);min-width:0}
+.zsnc>small{font-size:12.5px;font-weight:650;color:#6B736E;text-transform:uppercase;letter-spacing:.06em}
+.zsnc>b{font-size:26px;line-height:1.1}
+.zsnc>span{font-size:12.5px;color:#6B736E;line-height:1.45}
+.zsnch{position:relative;display:flex;align-items:flex-end;gap:5px;height:96px;padding-top:6px}
+.zsnch>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;position:relative}
+.zsnch i{display:block;border-radius:4px;min-height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.zsnch i.e{background:#29275F}.zsnch i.w{background:#1FA971}
+.zsnch>div.today i.e{background:#CA2228}
+.zsnch>div:hover i{filter:brightness(1.25)}
+.zsnch>div::after{content:"";position:absolute;inset:0;border-radius:4px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(14,21,18,.05) 23px 24px);z-index:-1}
+.zsnax{display:flex;gap:5px;margin-top:-4px}
+.zsnax span{flex:1;min-width:0;text-align:center;font-size:10.5px;color:#8A8AA3}
+.zsnlg{display:flex;gap:14px;font-size:12px;color:#5D5C75}
+.zsnlg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.zsnfu{display:flex;flex-direction:column;gap:12px}
+.zsnfu>div{display:flex;flex-direction:column;gap:6px}
+.zsnfu>div>span{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.zsnfu>div>span b{font-size:15px}
+.zsnfu>div>span em{font-style:normal;color:#6B736E;font-size:12.5px}
+.zsnfu>div>i{display:block;height:8px;border-radius:99px;background:#EFEFF4;overflow:hidden}
+.zsnfu>div>i>u{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.zsnpr{justify-content:space-between}
+.zsnpr>i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.zsnpr.ok>i{background:#E4F4EC;color:#0A7A4F}.zsnpr.wait>i{background:#FBF1DA;color:#8A5A00}.zsnpr.bad>i{background:#FDECEC;color:#B4462F}
+.zsnpr.bad{box-shadow:0 0 0 1.5px #F1B9B0}
+.zsnpr .btn{align-self:flex-start;min-height:34px;font-size:13px;padding:0 14px}
+.zsnbar{display:flex;flex-direction:column;gap:12px;padding:16px 18px 12px;border-bottom:1px solid #EFEFF4}
+.zsnbar>span{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.zsnq{position:relative;display:flex;align-items:center}
+.zsnq>svg{position:absolute;inset-inline-start:14px;color:#8A8AA3;pointer-events:none}
+.zsnq input{width:100%;height:42px;border-radius:12px;border:1px solid #E1E4DF;background:#F8F8FB;padding:0 44px;font:inherit;font-size:14px;color:#0E1512;outline:none;transition:all .2s}
+.zsnq input:focus{background:#FFFFFF;border-color:#29275F;box-shadow:0 0 0 3px rgba(41,39,95,.12)}
+.zsnq button{position:absolute;inset-inline-end:6px;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:#6B736E;display:grid;place-items:center;cursor:pointer}
+.zsnty{display:flex;flex-wrap:wrap;gap:6px}
+.zsnty button{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid #E1E4DF;background:#FFFFFF;font:inherit;font-size:12.5px;font-weight:650;color:#3F3E5C;cursor:pointer;transition:all .2s}
+.zsnty button em{font-style:normal;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#F1F1F6;color:#5D5C75;display:inline-grid;place-items:center}
+.zsnty button:hover{border-color:#29275F}
+.zsnty button.on{background:#29275F;border-color:#29275F;color:#FFFFFF}
+.zsnty button.on em{background:rgba(255,255,255,.18);color:#FFFFFF}
+.zsnday{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;padding:9px 18px;background:rgba(248,248,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid #EFEFF4;font-size:12.5px;font-weight:700;color:#29275F;text-transform:capitalize}
+.zsnday small{font-weight:500;color:#8A8AA3;text-transform:none}
+.zsnr{position:relative;display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #F3F3F6;transition:background .2s}
+.zsnr:first-of-type{border-top:none}
+.zsnr:hover{background:#FAFAFC}
+.zsnr.on{background:#F3F3F9}
+.zsnr.on::before{content:"";position:absolute;inset-block:8px;inset-inline-start:0;width:3px;border-radius:0 3px 3px 0;background:#29275F}
+[dir="rtl"] .zsnr.on::before{border-radius:3px 0 0 3px}
+.zsnr>button.zsnhit{position:absolute;inset:0;border:none;background:transparent;cursor:pointer;z-index:0}
+.zsnr>*:not(.zsnhit){position:relative;z-index:1;pointer-events:none}
+.zsnr>.zsnmore{pointer-events:auto}
+.zsnch2{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.zsnch2.mail{background:#EEEEF6;color:#29275F}.zsnch2.wa{background:#E4F4EC;color:#0A7A4F}
+.zsnr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zsnr b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.zsnr small{font-size:12.5px;color:#6B736E;overflow-wrap:anywhere}
+.zsnr time{flex:none;font-size:12px;color:#6B736E;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zsntr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+[dir="rtl"] .zsntr{align-items:flex-start}
+.zsntk{display:flex;align-items:center;gap:3px}
+.zsntk i{width:12px;height:4px;border-radius:99px;background:#E4E4EC}
+.zsntk i.on{background:#1FA971}.zsntk i.hold{background:#B9B8CC}.zsntk i.bad{background:#CA2228}
+.zsnmore{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:99px;border:1px solid #E1E4DF;background:#FFFFFF;font:inherit;font-size:12px;font-weight:650;color:#29275F;cursor:pointer}
+.zsnmore svg{transition:transform .2s}
+.zsnmore.open svg{transform:rotate(90deg)}
+[dir="rtl"] .zsnmore svg{transform:scaleX(-1)}
+[dir="rtl"] .zsnmore.open svg{transform:rotate(90deg)}
+.zsnppl{display:flex;flex-direction:column;padding:2px 18px 10px 68px;animation:xin .25s ease both}
+[dir="rtl"] .zsnppl{padding:2px 68px 10px 18px}
+.zsnppl button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:0 10px;border:none;border-radius:10px;background:transparent;font:inherit;font-size:13px;color:#3F3E5C;cursor:pointer;text-align:start}
+.zsnppl button:hover{background:#F3F3F7}
+.zsnppl button.on{background:#EEEEF6;color:#29275F;font-weight:650}
+.zsnppl bdi{overflow-wrap:anywhere;min-width:0}
+.zsnp{position:sticky;top:0;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:22px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,21,18,.05),0 24px 48px -32px rgba(20,19,46,.35)}
+.zsnph{display:flex;gap:12px;align-items:flex-start}
+.zsnph>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.zsnph h2{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.zsnph small{font-size:12.5px;color:#6B736E}
+.zsnto{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:#F6F6F9;font-size:13px;min-width:0}
+.zsnto>small{flex:none;color:#6B736E}
+.zsnto>bdi{flex:1;min-width:0;overflow-wrap:anywhere}
+.zsncp{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px;border-radius:8px;border:1px solid #E1E4DF;background:#FFFFFF;font:inherit;font-size:11.5px;font-weight:650;color:#29275F;cursor:pointer;transition:all .2s}
+.zsncp:hover{border-color:#29275F}
+.zsncp.ok{background:#E4F4EC;border-color:#BFE3CF;color:#0A5E3E}
+.zsntl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.zsntl li{position:relative;display:flex;gap:12px;padding-bottom:14px}
+.zsntl li:last-child{padding-bottom:0}
+.zsntl li::before{content:"";position:absolute;inset-inline-start:7px;top:18px;bottom:-2px;width:2px;background:#E9E9F0}
+.zsntl li:last-child::before{display:none}
+.zsntl li>i{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:2px solid #D3D3DF;background:#FFFFFF;box-sizing:border-box}
+.zsntl li.done>i{border-color:#1FA971;background:#1FA971;box-shadow:inset 0 0 0 3px #FFFFFF}
+.zsntl li.done::before{background:#BFE3CF}
+.zsntl li.hold>i{border-color:#C27A00;background:#FFFFFF}
+.zsntl li.bad>i{border-color:#CA2228;background:#CA2228;box-shadow:inset 0 0 0 3px #FFFFFF}
+.zsntl li>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.zsntl b{font-size:13.5px}
+.zsntl small{font-size:12.5px;color:#6B736E;overflow-wrap:anywhere}
+.zsntl li:not(.done):not(.bad):not(.hold) b{color:#8A8AA3}
+.zsnerr{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8A2A1D;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.zsnerr b{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.zsnact{display:flex;flex-wrap:wrap;gap:8px}
+.zsnact .btn{min-height:38px;font-size:13px;padding:0 14px}
+.zsnpv{display:flex;flex-direction:column;gap:10px}
+.zsnpv>span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zsnpv>span>b{font-size:13px;color:#3F3E5C}
+.zsnpv .seg button{display:inline-flex;align-items:center;gap:6px}
+.zsnstage{display:grid;place-items:center;padding:16px;border-radius:16px;background:linear-gradient(160deg,#F3F3F8,#E9E9F2);overflow:hidden}
+.zsnstage.desk{padding:12px}
+.zsnbr{width:100%;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 18px 36px -20px rgba(20,19,46,.45)}
+.zsnbr>span{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#F3F3F7;border-bottom:1px solid #E9E9F0}
+.zsnbr>span i{width:8px;height:8px;border-radius:50%;background:#D3D3DF}
+.zsnf{display:block;width:100%;height:520px;border:0;background:#FFFFFF}
+.zsnph2{width:268px;max-width:100%;padding:10px;border-radius:38px;background:#14132E;box-shadow:0 24px 44px -22px rgba(20,19,46,.7),inset 0 0 0 2px #2C2B4A}
+.zsnph2>div{position:relative;border-radius:30px;overflow:hidden;background:#FFFFFF;height:520px}
+.zsnph2>div::before{content:"";position:absolute;top:8px;left:50%;width:76px;height:20px;margin-left:-38px;border-radius:99px;background:#14132E;z-index:3}
+.zsnph2 .zsnf{height:100%;padding-top:34px;box-sizing:border-box}
+.zsnwa{display:flex;flex-direction:column;height:100%;background:#EFE7DD}
+.zsnwah{display:flex;align-items:center;gap:8px;padding:38px 12px 10px;background:#0B5E4A;color:#FFFFFF}
+.zsnwah>i{width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#29275F;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
+.zsnwah b{font-size:13.5px;display:block}.zsnwah small{font-size:11px;opacity:.8}
+.zsnwab{flex:1;overflow:auto;padding:14px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.zsnwab>em{align-self:center;font-style:normal;font-size:11px;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.75);color:#5D5C75}
+.zsnwab>p{position:relative;margin:0;max-width:88%;padding:8px 10px 18px;border-radius:4px 12px 12px 12px;background:#FFFFFF;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.08);color:#0E1512}
+.zsnwab>p>small{position:absolute;inset-inline-end:8px;bottom:4px;font-size:10.5px;color:#8A8AA3;display:inline-flex;gap:3px;align-items:center}
+.zsnwab>p>small.read{color:#34B7F1}
+@media (max-width:1380px){.zsno{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.zsno>.zsnc:first-child{grid-column:1 / -1}}
 @media (max-width:1180px){.zsn{grid-template-columns:minmax(0,1fr)}.zsnp{position:static}}
+@media (prefers-reduced-motion:reduce){.zsnch i,.zsnfu u,.zsnppl{transition:none;animation:none}}
 .zkr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:20px;align-items:start}
 .zkr.one{grid-template-columns:minmax(0,1fr)}
 .zkrl{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -1043,6 +1155,7 @@ button.zcadd:hover{background:rgba(255,255,255,.7);color:#29275F}
 .zfgd{animation:zfit 1.6s cubic-bezier(.2,.8,.2,1) .3s forwards}
 .xshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .zrcimg{position:absolute;inset:30px 0 0;width:100%;height:calc(100% - 30px);object-fit:contain;background:#FFFFFF}
+.zrc>*,.zrcl>span{flex-shrink:0}.zrc{overflow:hidden auto;scrollbar-width:thin}.zrcl>span{gap:8px}.zrcl>span>*{min-width:0}.zrcl>span>b{text-align:end;overflow-wrap:anywhere}
 a.xbchip{text-decoration:none}
 .xerr{font-size:13px;font-weight:600;color:#B4462F}
 .xnote{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1px solid #E3E5E1;border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.55;background:#FFFFFF;color:inherit}
@@ -1577,24 +1690,34 @@ a.xbchip{text-decoration:none}
 </sc-if><sc-if value="{{v.sent}}" hint-placeholder-val="{{ false }}">
 <div class="xpage fade">
 <header class="xhd"><span><small>Emails and WhatsApp messages the app sent</small><h1 class="d">Sent</h1></span><span class="mrow" style="gap: 8px"><button class="btn bo xbtn" onClick="{{snRetryAll}}" disabled="{{snNoRetry}}" aria-busy="{{busySnAll}}"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg>{{snRetryAllT}}</button></span></header>
-<div class="zsn">
-<div class="zsnl">
-<sc-if value="{{snLocal}}" hint-placeholder-val="{{ false }}"><div class="zsnw" role="note"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg><span><b>{{snLocalH}}</b>{{snLocalT}}</span></div></sc-if>
-<div class="zkg"><sc-for list="{{snKpis}}" as="sk" hint-placeholder-count="4"><div class="zkt"><small>{{sk.k}}</small><b class="d">{{sk.v}}</b><span style="color: {{sk.c}}">{{sk.d}}</span></div></sc-for></div>
-<div class="xbox zil">
-<span class="mrow" style="justify-content: space-between; padding: 16px 18px 10px; flex-wrap: wrap; row-gap: 10px"><b style="font-size: 16px">{{snH}}</b><div class="seg xseg" style="width: 360px; max-width: 100%"><sc-for list="{{snFilters}}" as="sf" hint-placeholder-count="4"><button class="{{sf.cls}}" onClick="{{sf.pick}}" aria-pressed="{{sf.on}}">{{sf.label}}</button></sc-for></div></span>
-<sc-for list="{{snRows}}" as="sr" hint-placeholder-count="6"><button class="zsnr {{sr.cls}}" onClick="{{sr.pick}}" aria-pressed="{{sr.on}}"><i style="background: {{sr.bg}}; color: {{sr.fg}}"><svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{sr.icon}}"></path></svg></i><span><b dir="auto">{{sr.subject}}</b><small><bdi>{{sr.to}}</bdi> · {{sr.kind}}</small></span><time>{{sr.at}}</time><em class="xpill" style="background: {{sr.pb}}; color: {{sr.pf}}">{{sr.state}}</em></button></sc-for>
-<sc-if value="{{snNone}}" hint-placeholder-val="{{ false }}"><div class="zempty2" style="height: auto"><b>{{snNoneH}}</b><span>{{snNoneT}}</span></div></sc-if>
+<div class="zsnl" style="margin-bottom: 20px">
+<sc-if value="{{snLocal}}" hint-placeholder-val="{{ false }}"><div class="zsnw" role="note"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg><span><b>{{snLocalH}}</b>{{snLocalT}}</span><button type="button" onClick="{{snLocalOff}}" aria-label="Hide this note"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.x}}"></path></svg></button></div></sc-if>
+<div class="zsno">
+<section class="zsnc" aria-label="Messages per day"><small>Last 14 days</small><b class="d">{{sn14}}</b><div class="zsnch" role="img" aria-label="{{sn14}}"><sc-for list="{{snBars}}" as="bb" hint-placeholder-count="14"><div class="{{bb.cls}}" title="{{bb.tip}}"><i class="w" style="height: {{bb.w}}"></i><i class="e" style="height: {{bb.e}}"></i></div></sc-for></div><div class="zsnax" aria-hidden="true"><sc-for list="{{snBars}}" as="bx" hint-placeholder-count="14"><span>{{bx.lab}}</span></sc-for></div><div class="zsnlg"><span><i style="background: #29275F"></i>Email</span><span><i style="background: #1FA971"></i>WhatsApp</span><span><i style="background: #CA2228"></i>Today</span></div></section>
+<section class="zsnc" aria-label="{{snFunH}}"><small>{{snFunH}}</small><div class="zsnfu"><sc-for list="{{snFunnel}}" as="fu" hint-placeholder-count="3"><div><span><b>{{fu.k}}</b><em><bdi>{{fu.v}}</bdi> · <bdi>{{fu.pl}}</bdi></em></span><i><u style="width: {{fu.p}}; background: {{fu.c}}"></u></i></div></sc-for></div><span>{{snFunT}}</span></section>
+<section class="zsnc zsnpr {{snProbCls}}" aria-label="Problems"><i><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg></i><b class="d" style="font-size: 20px">{{snProbH}}</b><span>{{snProbT}}</span><sc-if value="{{snProbAny}}" hint-placeholder-val="{{ false }}"><button class="btn bo" onClick="{{snProbGo}}">{{snProbGoT}}</button></sc-if></section>
 </div>
+</div>
+<div class="zsn">
+<div class="xbox zil" style="overflow: visible">
+<div class="zsnbar"><span><b style="font-size: 16px">{{snH}}</b><div class="seg xseg" style="width: 380px; max-width: 100%"><sc-for list="{{snFilters}}" as="sf" hint-placeholder-count="4"><button class="{{sf.cls}}" onClick="{{sf.pick}}" aria-pressed="{{sf.on}}">{{sf.label}}</button></sc-for></div></span>
+<label class="zsnq"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.search}}"></path></svg><input type="search" value="{{snQ}}" onChange="{{snOnQ}}" placeholder="{{snQPh}}" aria-label="{{snQPh}}" dir="auto"><sc-if value="{{snHasQ}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{snClearQ}}" aria-label="{{snClearQL}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.x}}"></path></svg></button></sc-if></label>
+<div class="zsnty" role="group" aria-label="Type"><sc-for list="{{snTypes}}" as="ty" hint-placeholder-count="4"><button type="button" class="{{ty.cls}}" onClick="{{ty.pick}}" aria-pressed="{{ty.on}}">{{ty.t}}<em>{{ty.n}}</em></button></sc-for></div></div>
+<sc-for list="{{snDays}}" as="dy" hint-placeholder-count="2"><div role="list" aria-label="{{dy.t}}"><div class="zsnday"><span>{{dy.t}}</span><small>{{dy.nT}}</small></div><sc-for list="{{dy.rows}}" as="sr" hint-placeholder-count="4"><div class="zsnr {{sr.cls}}" role="listitem"><button type="button" class="zsnhit" onClick="{{sr.pick}}" aria-pressed="{{sr.on}}" aria-label="{{sr.subject}}"></button><i class="zsnch2 {{sr.chan}}" title="{{sr.chanL}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{sr.icon}}"></path></svg></i><span><b dir="auto">{{sr.subject}}</b><small><bdi>{{sr.sub}}</bdi></small></span><sc-if value="{{sr.many}}" hint-placeholder-val="{{ false }}"><button type="button" class="zsnmore {{sr.openCls}}" onClick="{{sr.toggle}}" aria-expanded="{{sr.open}}" aria-label="{{sr.openL}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.chev}}"></path></svg></button></sc-if><span class="zsntr"><time>{{sr.at}}</time><em class="xpill" style="background: {{sr.pb}}; color: {{sr.pf}}">{{sr.state}}</em><span class="zsntk" title="{{sr.trackL}}" aria-hidden="true"><sc-for list="{{sr.track}}" as="tk" hint-placeholder-count="4"><i class="{{tk.cls}}"></i></sc-for></span></span></div><sc-if value="{{sr.open}}" hint-placeholder-val="{{ false }}"><div class="zsnppl"><sc-for list="{{sr.people}}" as="pp" hint-placeholder-count="3"><button type="button" class="{{pp.cls}}" onClick="{{pp.pick}}" aria-pressed="{{pp.on}}"><bdi>{{pp.to}}</bdi><em class="xpill" style="background: {{pp.pb}}; color: {{pp.pf}}">{{pp.state}}</em></button></sc-for></div></sc-if></sc-for></div></sc-for>
+<sc-if value="{{snNone}}" hint-placeholder-val="{{ false }}"><div class="zempty2" style="height: auto; padding: 40px 18px"><b>{{snNoneH}}</b><span>{{snNoneT}}</span></div></sc-if>
 </div>
 <sc-if value="{{snHas}}" hint-placeholder-val="{{ true }}"><aside class="zsnp" aria-label="{{sn.aria}}">
-<span class="mrow" style="justify-content: space-between; gap: 10px; align-items: flex-start"><h2 class="d" dir="auto">{{sn.subject}}</h2><em class="xpill" style="background: {{sn.pb}}; color: {{sn.pf}}; flex: none">{{sn.state}}</em></span>
-<dl class="zsnmeta"><dt>{{sn.toL}}</dt><dd><bdi>{{sn.to}}</bdi></dd><dt>{{sn.whenL}}</dt><dd>{{sn.when}}</dd><dt>{{sn.stepL}}</dt><dd>{{sn.step}}</dd></dl>
-<sc-if value="{{sn.hasErr}}" hint-placeholder-val="{{ false }}"><div class="zsnerr">{{sn.err}}</div></sc-if>
-<sc-if value="{{sn.canRetry}}" hint-placeholder-val="{{ false }}"><button class="btn bp" style="min-height: 40px; font-size: 13.5px; align-self: flex-start" onClick="{{snRetry}}" disabled="{{busySn}}" aria-busy="{{busySn}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg>{{sn.retryT}}</button></sc-if>
+<div class="zsnph"><i class="zsnch2 {{sn.chan}}" title="{{sn.chanL}}"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{sn.icon}}"></path></svg></i><span><h2 class="d" dir="auto">{{sn.subject}}</h2><small>{{sn.kind}} · {{sn.lang}}</small></span><em class="xpill" style="background: {{sn.pb}}; color: {{sn.pf}}; flex: none">{{sn.state}}</em></div>
+<div class="zsnto"><small>To</small><bdi>{{sn.to}}</bdi><button type="button" class="zsncp {{sn.toCls}}" onClick="{{sn.copyTo}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.copy}}"></path></svg>{{sn.copyToL}}</button></div>
+<sc-if value="{{sn.hasId}}" hint-placeholder-val="{{ false }}"><div class="zsnto"><small>{{sn.idL}}</small><bdi style="font-family: ui-monospace, monospace; font-size: 12px">{{sn.pid}}</bdi><button type="button" class="zsncp {{sn.idCls}}" onClick="{{sn.copyId}}"><svg class="i" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.copy}}"></path></svg>{{sn.copyIdL}}</button></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; color: #3F3E5C">{{sn.stepsL}}</b><ol class="zsntl"><sc-for list="{{sn.steps}}" as="tp" hint-placeholder-count="4"><li class="{{tp.cls}}"><i></i><span><b>{{tp.t}}</b><small>{{tp.at}}</small></span></li></sc-for></ol></div>
+<sc-if value="{{sn.hasErr}}" hint-placeholder-val="{{ false }}"><div class="zsnerr"><b>{{sn.errL}}</b><span>{{sn.err}}</span></div></sc-if>
+<div class="zsnact"><sc-if value="{{sn.canRetry}}" hint-placeholder-val="{{ false }}"><button class="btn bp" onClick="{{snRetry}}" disabled="{{busySn}}" aria-busy="{{busySn}}"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.refresh}}"></path></svg>{{sn.retryT}}</button></sc-if><sc-if value="{{sn.hasLink}}" hint-placeholder-val="{{ false }}"><a class="btn bo" href="{{sn.linkHref}}" target="{{sn.linkTarget}}" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{snI.ext}}"></path></svg>{{sn.linkT}}</a></sc-if></div>
 <sc-if value="{{errSn}}" hint-placeholder-val="{{ false }}"><span class="xerr" role="alert">{{errT}}</span></sc-if>
-<sc-if value="{{sn.isMail}}" hint-placeholder-val="{{ true }}"><iframe class="zsnf" title="{{sn.aria}}" src="{{sn.src}}" sandbox="" loading="lazy"></iframe></sc-if>
-<sc-if value="{{sn.isWa}}" hint-placeholder-val="{{ false }}"><div class="zsnwa"><p dir="auto">{{sn.body}}</p></div></sc-if>
+<div class="zsnpv">
+<sc-if value="{{sn.isMail}}" hint-placeholder-val="{{ true }}"><span><b>Preview</b><div class="seg xseg" role="group" aria-label="Preview size"><sc-for list="{{sn.devs}}" as="dv" hint-placeholder-count="2"><button type="button" class="{{dv.cls}}" onClick="{{dv.pick}}" aria-pressed="{{dv.on}}"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{dv.ic}}"></path></svg>{{dv.t}}</button></sc-for></div></span><div class="zsnstage {{sn.frameCls}}"><sc-if value="{{sn.isDesk}}" hint-placeholder-val="{{ true }}"><div class="zsnbr"><span aria-hidden="true"><i></i><i></i><i></i></span><iframe class="zsnf" title="{{sn.aria}}" src="{{sn.src}}" sandbox="" loading="lazy"></iframe></div></sc-if><sc-if value="{{sn.isPhone}}" hint-placeholder-val="{{ false }}"><div class="zsnph2"><div><iframe class="zsnf" title="{{sn.aria}}" src="{{sn.src}}" sandbox="" loading="lazy"></iframe></div></div></sc-if></div></sc-if>
+<sc-if value="{{sn.isWa}}" hint-placeholder-val="{{ false }}"><span><b>Preview</b></span><div class="zsnstage"><div class="zsnph2"><div><div class="zsnwa"><div class="zsnwah"><i>BJB</i><span><b>BJB</b><small>WhatsApp Business</small></span></div><div class="zsnwab"><em>{{sn.waTime}}</em><p dir="auto">{{sn.body}}<small class="{{sn.waTick}}">{{sn.waTime}} ✓✓</small></p></div></div></div></div></div></sc-if>
+</div>
 </aside></sc-if>
 </div>
 </div>
@@ -3298,80 +3421,183 @@ class CaseAdmin extends ShotsAdmin {
 
 // ---- Sent: emails and WhatsApp messages and whether they arrived (tools/admin-live-sent.py)
 const SNX = {
-  // status: [label, pill background, pill text]
+  // status: [label, pill background, pill text, step reached on the track: 0 queued, 1 sent, 2 delivered, 3 read, -1 failed]
   ST: {
-    delivered: ['Delivered', '#E4F4EC', '#0A5E3E'], read: ['Read', '#E6F1F7', '#0E5A8A'], sent: ['Sent', '#EEEEF6', '#29275F'],
-    queued: ['Waiting to retry', '#FBF1DA', '#8A5A00'], failed: ['Not sent', '#FDECEC', '#B4462F'], bounced: ['Bounced', '#FDECEC', '#B4462F'],
-    complained: ['Marked as spam', '#FDECEC', '#B4462F'], local: ['Kept on this computer', '#F1F1F4', '#5D5C75'],
+    delivered: ['Delivered', '#E4F4EC', '#0A5E3E', 2], read: ['Was read', '#E6F1F7', '#0E5A8A', 3], sent: ['Sent', '#EEEEF6', '#29275F', 1],
+    queued: ['Waiting to retry', '#FBF1DA', '#8A5A00', 0], failed: ['Not sent', '#FDECEC', '#B4462F', -1], bounced: ['Bounced', '#FDECEC', '#B4462F', -1],
+    complained: ['Marked as spam', '#FDECEC', '#B4462F', -1], local: ['Kept on this computer', '#F1F1F4', '#5D5C75', 0],
   },
   KIND: {
     'auth.link': 'Sign-in link', 'space.ready': 'Space ready', 'thread.reply': 'Reply', 'thread.new': 'New message', 'request.reply': 'Answer to a request',
     'invoice.new': 'New invoice', 'invoice.reminder': 'Invoice reminder', 'payment.confirmed': 'Payment confirmed', 'payment.part': 'Part payment',
     'receipt.rejected': 'Receipt not accepted', 'receipt.note': 'About a receipt', 'review.ask': 'Review request', 'lead.reply': 'Reply to a lead',
-    'team.reply': 'Team alert', 'team.changes': 'Team alert', 'team.approved': 'Team alert', 'team.receipt': 'Team alert', 'team.request': 'Team alert',
-    'team.review': 'Team alert', 'team.file': 'Team alert', 'team.brief': 'Team alert', 'team.contact': 'Team alert',
+    'apply.received': 'Application received', 'apply.interview': 'Interview invitation', 'apply.declined': 'Application not retained', 'apply.message': 'Message to an applicant',
   },
+  // type filters: [key, label, kinds that start with one of these]
+  TYPES: [
+    ['invoices', 'Invoices', ['invoice.', 'payment.', 'receipt.']], ['signin', 'Sign-in links', ['auth.', 'space.']],
+    ['team', 'Team alerts', ['team.']], ['careers', 'Applications', ['apply.']], ['clients', 'Client replies', ['thread.', 'request.', 'review.', 'lead.']],
+  ],
+  // where "Open what it is about" goes, by type
+  OPEN: { invoices: 'Open the invoice', team: 'Open in the studio', careers: 'Open the application', clients: 'Open the conversation' },
   BAD: ['failed', 'bounced', 'complained'],
+  I: {
+    mail: 'M4 6h16v12H4zM4 7l8 6 8-6', wa: 'M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-1.9-.9-.8.8a4 4 0 0 1-2.6-2.6l.8-.8-.9-1.9z',
+    copy: 'M9 9h10v10H9zM5 15V5h10', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', desk: 'M3 5h18v11H3zM8 20h8M12 16v4',
+    phone: 'M7 3h10v18H7zM11 18h2', ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', x: 'M6 6l12 12M18 6 6 18', chev: 'M9 6l6 6-6 6',
+  },
 };
 
 class SentAdmin extends CaseAdmin {
   constructor(p) {
     super(p);
-    this.state = { ...this.state, snF: 'all', snSel: '' };
+    this.state = { ...this.state, snF: 'all', snT: '', snQ: '', snSel: '', snOpen: '', snDev: 'desk', snLocalOff: false, snCopied: '' };
+  }
+  snCopy(key, text) {
+    try { navigator.clipboard.writeText(text); } catch (e) {}
+    this.setState({ snCopied: key });
+    clearTimeout(this.snCopyT);
+    this.snCopyT = setTimeout(() => this.setState({ snCopied: '' }), 1600);
   }
   renderVals() {
     const base = super.renderVals();
     const s = this.state, tx = (x) => this.tx(x), tf = (x, o) => this.tf(x, o);
-    const all = this.d.sent || [], cfg = this.d.sending || { email: false, whatsapp: false };
+    const all = this.d.sent || [], cfg = this.d.sending || { email: false, whatsapp: false }, st = this.d.sentStats || { days: [], status: [] };
     const bad = (m) => SNX.BAD.includes(m.status);
-    const F = { all: () => true, problems: (m) => bad(m) || m.status === 'queued', email: (m) => m.channel === 'email', whatsapp: (m) => m.channel === 'whatsapp' };
-    const rows = all.filter(F[s.snF] || F.all);
-    const cur = rows.find((m) => m.id === s.snSel) || rows[0] || null;
+    const typeOf = (m) => (m.kind.startsWith('team.') ? 'team' : (SNX.TYPES.find((t) => t[2].some((p) => m.kind.startsWith(p))) || [''])[0]);
+    const kindL = (m) => tx(m.kind.startsWith('team.') ? 'Team alert' : SNX.KIND[m.kind] || (m.channel === 'whatsapp' ? 'WhatsApp' : 'Email'));
+    const subj = (m) => m.subject || m.body.split('\n')[0].replace(/\*/g, '').slice(0, 90);
     const pill = (m) => SNX.ST[m.status] || SNX.ST.sent;
     const when = (iso) => (iso ? this.date(iso, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
-    const out = all.filter((m) => m.status !== 'local');
-    const arrived = out.filter((m) => ['delivered', 'read'].includes(m.status)).length;
-    const problems = all.filter(bad).length, waiting = all.filter((m) => m.status === 'queued').length;
-    const retryable = all.filter((m) => bad(m) || m.status === 'queued').filter((m) => m.status !== 'complained');
-    const kpis = [
-      { k: tx('Sent in the last 30 days'), v: String(all.length), d: tf('{e} emails · {w} WhatsApp', { e: all.filter((m) => m.channel === 'email').length, w: all.filter((m) => m.channel === 'whatsapp').length }), c: '#6B736E' },
-      { k: tx('Arrived'), v: out.length ? Math.round((arrived / out.length) * 100) + '%' : '—', d: tf('{n} confirmed by the provider', { n: arrived }), c: '#0A7A4F' },
-      { k: tx('Waiting to retry'), v: String(waiting), d: tx('Tried again automatically'), c: '#8A5A00' },
-      { k: tx('Problems'), v: String(problems), d: problems ? tx('Check the address, then retry') : tx('Nothing to fix'), c: problems ? '#B4462F' : '#0A7A4F' },
+    const hm = (iso) => (iso ? this.date(iso, { hour: '2-digit', minute: '2-digit' }) : '');
+    const q = s.snQ.trim().toLowerCase();
+
+    // ---- overview: 14 days of sends, the delivery funnel, problems
+    const sum = (f) => st.status.filter(f).reduce((n, x) => n + x.n, 0);
+    const total = sum(() => true), outN = sum((x) => x.status !== 'local' && x.status !== 'queued');
+    const delivered = sum((x) => x.status === 'delivered' || x.status === 'read'), read = sum((x) => x.status === 'read');
+    const problems = sum((x) => SNX.BAD.includes(x.status)), waiting = sum((x) => x.status === 'queued'), localN = sum((x) => x.status === 'local');
+    const today = new Date(this.d.now || Date.now());
+    const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setUTCDate(d.getUTCDate() - 13 + i); return d.toISOString().slice(0, 10); });
+    const per = days.map((d) => ({ d, e: st.days.filter((x) => x.d === d && x.channel === 'email').reduce((n, x) => n + x.n, 0), w: st.days.filter((x) => x.d === d && x.channel === 'whatsapp').reduce((n, x) => n + x.n, 0) }));
+    const peak = Math.max(1, ...per.map((x) => x.e + x.w));
+    const n14 = per.reduce((n, x) => n + x.e + x.w, 0);
+    const bars = per.map((x, i) => ({
+      e: (x.e / peak) * 100 + '%', w: (x.w / peak) * 100 + '%', n: x.e + x.w,
+      tip: this.date(x.d + 'T12:00:00Z', { day: 'numeric', month: 'short' }) + ' · ' + tf('{e} emails · {w} WhatsApp', { e: x.e, w: x.w }),
+      lab: i % 2 === 1 || i === 13 ? this.date(x.d + 'T12:00:00Z', { day: 'numeric' }) : '', cls: i === 13 ? 'today' : '',
+    }));
+    const pc = (n, of) => (of ? Math.round((n / of) * 100) + '%' : '—');
+    const funnel = [
+      { k: tx('Sent'), v: String(outN), p: outN ? '100%' : '0%', pl: outN ? '100%' : tx('No reports yet'), c: '#29275F' },
+      { k: tx('Delivered'), v: String(delivered), p: outN ? (delivered / outN) * 100 + '%' : '0%', pl: pc(delivered, outN), c: '#1FA971' },
+      { k: tx('Was read'), v: String(read), p: outN ? (read / outN) * 100 + '%' : '0%', pl: pc(read, outN), c: '#0E5A8A' },
     ];
-    const local = !cfg.email || !cfg.whatsapp;
-    const step = (m) => {
-      if (m.status === 'queued') return m.nextTryAt ? tf('Try {n} of {max}, next one {t}', { n: m.attempts + 1, max: 6, t: when(m.nextTryAt) }) : tx('Waiting to be sent');
-      if (m.status === 'local') return tx('Not sent: this computer has no sending keys');
-      if (m.attempts > 1) return tf('Sent after {n} tries', { n: m.attempts });
-      return m.statusAt ? tf('Last update {t}', { t: when(m.statusAt) }) : '';
+
+    // ---- list: filters, search, grouped sends, days
+    const typeCount = (k) => all.filter((m) => typeOf(m) === k).length;
+    const F = { all: () => true, problems: (m) => bad(m) || m.status === 'queued', email: (m) => m.channel === 'email', whatsapp: (m) => m.channel === 'whatsapp' };
+    const rows = all
+      .filter(F[s.snF] || F.all)
+      .filter((m) => !s.snT || typeOf(m) === s.snT)
+      .filter((m) => !q || (subj(m) + ' ' + m.to + ' ' + kindL(m)).toLowerCase().includes(q));
+    // the same message to several people within two minutes is one send
+    const groups = [];
+    for (const m of rows) {
+      const g = groups.find((x) => x.kind === m.kind && x.subj === subj(m) && x.channel === m.channel && Math.abs(new Date(x.at) - new Date(m.at)) < 120000);
+      if (g) g.items.push(m); else groups.push({ id: m.id, kind: m.kind, subj: subj(m), channel: m.channel, at: m.at, items: [m] });
+    }
+    const curId = s.snSel || (groups[0] && groups[0].id) || '';
+    const cur = rows.find((m) => m.id === curId) || (groups[0] && groups[0].items[0]) || null;
+    const dayKey = (iso) => iso.slice(0, 10);
+    const todayK = today.toISOString().slice(0, 10), yest = new Date(today); yest.setUTCDate(yest.getUTCDate() - 1);
+    const dayName = (k) => (k === todayK ? tx('Today') : k === yest.toISOString().slice(0, 10) ? tx('Yesterday') : this.date(k + 'T12:00:00Z', { weekday: 'long', day: 'numeric', month: 'long' }));
+    const track = (m) => {
+      const r = pill(m)[3];
+      if (r < 0) return [0, 1, 2, 3].map((i) => ({ cls: i === 0 ? 'on' : i === 1 ? 'bad' : '' }));
+      return [0, 1, 2, 3].map((i) => ({ cls: i <= r && m.status !== 'local' ? 'on' : m.status === 'local' && i === 0 ? 'hold' : '' }));
     };
+    const rowOf = (m, g) => {
+      const p = pill(m), wa = m.channel === 'whatsapp', many = g && g.items.length > 1;
+      const open = many && s.snOpen === g.id;
+      const anyBad = many ? g.items.some(bad) : bad(m);
+      return {
+        subject: subj(m), kind: kindL(m), at: hm(m.at), sub: many ? tf('{k} · {n} people', { k: kindL(m), n: g.items.length }) : m.to,
+        to: many ? '' : m.to, many, open, openCls: open ? 'open' : '', openL: open ? tx('Hide the people') : tx('Show the people'),
+        state: tx(many && anyBad ? 'Some failed' : p[0]), pb: many && anyBad ? '#FDECEC' : p[1], pf: many && anyBad ? '#B4462F' : p[2],
+        track: track(m), trackL: tx('Queued, sent, delivered, read'),
+        icon: wa ? SNX.I.wa : SNX.I.mail, chan: wa ? 'wa' : 'mail', chanL: wa ? 'WhatsApp' : tx('Email'),
+        on: !!cur && (cur.id === m.id || (many && g.items.some((x) => x.id === cur.id))), cls: cur && (cur.id === m.id || (many && g.items.some((x) => x.id === cur.id))) ? 'on' : '',
+        pick: () => this.setState({ snSel: m.id }),
+        toggle: (e) => { e.stopPropagation(); this.setState({ snOpen: open ? '' : g.id, snSel: m.id }); },
+        people: many ? g.items.map((x) => ({ to: x.to, state: tx(pill(x)[0]), pb: pill(x)[1], pf: pill(x)[2], cls: cur && cur.id === x.id ? 'on' : '', on: !!cur && cur.id === x.id, pick: () => this.setState({ snSel: x.id }) })) : [],
+      };
+    };
+    const byDay = [];
+    for (const g of groups) {
+      const k = dayKey(g.at);
+      let d = byDay.find((x) => x.k === k);
+      if (!d) { d = { k, t: dayName(k), rows: [], n: 0 }; byDay.push(d); }
+      d.rows.push(rowOf(g.items[0], g));
+      d.n += g.items.length;
+    }
+    for (const d of byDay) d.nT = d.n === 1 ? tx('1 message') : tf('{n} messages', { n: d.n });
+
+    // ---- detail
+    const retryable = all.filter((m) => bad(m) || m.status === 'queued').filter((m) => m.status !== 'complained');
+    const steps = (m) => {
+      const r = pill(m)[3], out = [{ t: tx('Created'), at: when(m.at), cls: 'done' }];
+      if (m.status === 'local') { out.push({ t: tx('Kept on this computer'), at: tx('No sending keys'), cls: 'hold' }); return out; }
+      if (m.status === 'queued') { out.push({ t: tx('Waiting to retry'), at: m.nextTryAt ? tf('Try {n} of {max}, next one {t}', { n: m.attempts + 1, max: 6, t: when(m.nextTryAt) }) : tx('Waiting to be sent'), cls: 'hold' }); return out; }
+      if (r < 0) {
+        if (m.sentAt) out.push({ t: tx('Sent'), at: when(m.sentAt), cls: 'done' });
+        out.push({ t: tx(pill(m)[0]), at: when(m.statusAt) || (m.attempts > 1 ? tf('After {n} tries', { n: m.attempts }) : ''), cls: 'bad' });
+        return out;
+      }
+      out.push({ t: tx('Sent'), at: when(m.sentAt) || when(m.statusAt), cls: 'done' });
+      out.push({ t: tx('Delivered'), at: r >= 2 ? (r === 2 ? when(m.statusAt) : tx('Confirmed')) : tx('Waiting for the report'), cls: r >= 2 ? 'done' : '' });
+      out.push({ t: tx('Was read'), at: r >= 3 ? when(m.statusAt) : m.channel === 'email' ? tx('Email apps do not tell us') : tx('Not yet'), cls: r >= 3 ? 'done' : '' });
+      return out;
+    };
+    const ty = cur ? typeOf(cur) : '';
+    const link = cur && cur.link && SNX.OPEN[ty] ? cur.link : '';
+    const internal = link && /\/admin(\?|$)/.test(link);
     const sn = cur ? {
-      subject: cur.subject || cur.body.split('\n')[0].replace(/\*/g, ''), to: cur.to, state: tx(pill(cur)[0]), pb: pill(cur)[1], pf: pill(cur)[2],
-      toL: tx('To'), whenL: tx('Sent'), stepL: tx('Status'), when: when(cur.at), step: step(cur),
-      hasErr: !!cur.error && cur.status !== 'sent' && cur.status !== 'delivered' && cur.status !== 'read', err: cur.error || '',
+      subject: subj(cur), to: cur.to, kind: kindL(cur), state: tx(pill(cur)[0]), pb: pill(cur)[1], pf: pill(cur)[2],
+      chan: cur.channel === 'whatsapp' ? 'wa' : 'mail', chanL: cur.channel === 'whatsapp' ? 'WhatsApp' : tx('Email'), icon: cur.channel === 'whatsapp' ? SNX.I.wa : SNX.I.mail,
+      lang: tx({ fr: 'In French', ar: 'In Arabic', en: 'In English' }[cur.locale] || 'In French'),
+      steps: steps(cur), stepsL: tx('What happened'),
+      hasErr: !!cur.error && bad(cur), err: cur.error || '', errL: tx('What the provider said'),
       canRetry: retryable.some((m) => m.id === cur.id), retryT: tx('Send again now'),
+      hasLink: !!link, linkT: tx(SNX.OPEN[ty] || ''), linkHref: link ? (internal ? link.replace(/^https?:\/\/[^/]+/, '') : link) : '', linkTarget: internal ? '_self' : '_blank',
+      copyTo: () => this.snCopy('to', cur.to), copyToL: s.snCopied === 'to' ? tx('Copied') : tx('Copy the address'), toCls: s.snCopied === 'to' ? 'ok' : '',
+      hasId: !!cur.providerId, pid: cur.providerId, copyId: () => this.snCopy('id', cur.providerId), copyIdL: s.snCopied === 'id' ? tx('Copied') : tx('Copy the message id'), idCls: s.snCopied === 'id' ? 'ok' : '',
+      idL: cur.channel === 'whatsapp' ? tx('WhatsApp id') : tx('Resend id'),
       isMail: cur.channel === 'email', isWa: cur.channel === 'whatsapp', src: '/api/outbox/' + cur.id + '/preview', body: cur.body,
+      devs: [['desk', 'Desktop', SNX.I.desk], ['phone', 'Phone', SNX.I.phone]].map(([k, l, ic]) => ({ t: tx(l), ic, on: s.snDev === k, cls: s.snDev === k ? 'on' : '', pick: () => this.setState({ snDev: k }) })),
+      frameCls: s.snDev === 'phone' ? 'phone' : 'desk', isDesk: s.snDev !== 'phone', isPhone: s.snDev === 'phone', waTime: hm(cur.at), waTick: pill(cur)[3] >= 3 ? 'read' : pill(cur)[3] >= 2 ? 'got' : '',
       aria: cur.channel === 'email' ? tx('The email as the person sees it') : tx('The WhatsApp message as the person sees it'),
     } : null;
+    const local = (!cfg.email || !cfg.whatsapp) && !s.snLocalOff;
     return {
       ...base,
-      snKpis: kpis,
       snLocal: local, snLocalH: tx(!cfg.email && !cfg.whatsapp ? 'Nothing leaves this computer yet' : !cfg.email ? 'Emails stay on this computer' : 'WhatsApp messages stay on this computer'),
-      snLocalT: tx('Add the sending keys to .env.local (see .env.example) and restart the app. Until then every message is kept here and in /dev/outbox.'),
-      snH: tf('{n} messages', { n: rows.length }),
+      snLocalT: tx('Add the sending keys to .env.local and restart. Until then messages are kept here and in /dev/outbox.'),
+      snLocalOff: () => this.setState({ snLocalOff: true }),
+      snBars: bars, sn14: n14 === 1 ? tx('1 message in 14 days') : tf('{n} messages in 14 days', { n: n14 }), snPeak: String(peak),
+      snFunnel: funnel, snFunH: tx('Delivery, last 30 days'),
+      snFunT: localN ? tf('{n} kept on this computer: reports start once the sending keys are set.', { n: localN }) : tf('{n} messages in all', { n: total }),
+      snProb: problems + waiting, snProbCls: problems ? 'bad' : waiting ? 'wait' : 'ok',
+      snProbH: problems ? (problems === 1 ? tx('1 problem') : tf('{n} problems', { n: problems })) : waiting ? tf('{n} waiting to retry', { n: waiting }) : tx('No problems'),
+      snProbT: problems ? tx('A bounced address or a refused message. Check it, then send again.') : waiting ? tx('They are tried again automatically.') : tx('Every message went out or is on its way.'),
+      snProbGo: () => this.setState({ snF: 'problems', snT: '', snQ: '', snSel: '' }), snProbGoT: tx('Show them'), snProbAny: problems + waiting > 0,
+      snH: rows.length === 1 ? tx('1 message') : tf('{n} messages', { n: rows.length }),
       snFilters: [['all', 'All'], ['problems', 'Problems'], ['email', 'Email'], ['whatsapp', 'WhatsApp']].map(([k, l]) => ({ label: tx(l) + (k === 'problems' && problems + waiting ? ' · ' + (problems + waiting) : ''), on: s.snF === k, cls: s.snF === k ? 'on' : '', pick: () => this.setState({ snF: k, snSel: '' }) })),
-      snRows: rows.map((m) => {
-        const p = pill(m), wa = m.channel === 'whatsapp';
-        return {
-          subject: m.subject || m.body.split('\n')[0].replace(/\*/g, '').slice(0, 90), to: m.to, kind: tx(SNX.KIND[m.kind] || (wa ? 'WhatsApp' : 'Email')), at: when(m.at),
-          state: tx(p[0]), pb: p[1], pf: p[2], icon: wa ? IC.msg : IC.send, bg: wa ? '#E4F4EC' : '#EEEEF6', fg: wa ? '#0A7A4F' : '#29275F',
-          on: !!cur && cur.id === m.id, cls: cur && cur.id === m.id ? 'on' : '', pick: () => this.setState({ snSel: m.id }),
-        };
-      }),
-      snNone: !rows.length, snHas: !!sn, sn: sn || {},
-      snNoneH: tx(s.snF === 'problems' ? 'No problems' : 'Nothing sent yet'),
-      snNoneT: tx(s.snF === 'problems' ? 'Every message went out or is on its way.' : 'Sign-in links, invoices, replies and alerts show up here once the app sends them.'),
+      snTypes: SNX.TYPES.filter(([k]) => typeCount(k)).map(([k, l]) => ({ t: tx(l), n: String(typeCount(k)), on: s.snT === k, cls: s.snT === k ? 'on' : '', pick: () => this.setState({ snT: s.snT === k ? '' : k, snSel: '' }) })),
+      snQ: s.snQ, snOnQ: (e) => this.setState({ snQ: e.target.value, snSel: '' }), snQPh: tx('Search a subject, an address or a type'), snHasQ: !!s.snQ, snClearQ: () => this.setState({ snQ: '', snSel: '' }), snClearQL: tx('Clear the search'),
+      snDays: byDay, snNone: !rows.length, snHas: !!sn, sn: sn || {}, snI: SNX.I,
+      snNoneH: tx(q ? 'Nothing matches' : s.snF === 'problems' ? 'No problems' : 'Nothing sent yet'),
+      snNoneT: tx(q ? 'Try another word, or clear the search.' : s.snF === 'problems' ? 'Every message went out or is on its way.' : 'Sign-in links, invoices, replies and alerts show up here once the app sends them.'),
       snRetry: () => cur && this.run('sn', () => this.act.retrySend([cur.id])),
       snRetryAll: () => retryable.length && this.run('snAll', () => this.act.retrySend(retryable.map((m) => m.id))),
       snNoRetry: !retryable.length || s.busy === 'snAll', busySnAll: s.busy === 'snAll', busySn: s.busy === 'sn',

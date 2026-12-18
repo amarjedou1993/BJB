@@ -83,6 +83,7 @@ DASH_CSS = r"""
 .zfgd{animation:zfit 1.6s cubic-bezier(.2,.8,.2,1) .3s forwards}
 .xshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .zrcimg{position:absolute;inset:30px 0 0;width:100%;height:calc(100% - 30px);object-fit:contain;background:#FFFFFF}
+.zrc>*,.zrcl>span{flex-shrink:0}.zrc{overflow:hidden auto;scrollbar-width:thin}.zrcl>span{gap:8px}.zrcl>span>*{min-width:0}.zrcl>span>b{text-align:end;overflow-wrap:anywhere}
 a.xbchip{text-decoration:none}
 .xerr{font-size:13px;font-weight:600;color:#B4462F}
 .xnote{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1px solid #E3E5E1;border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.55;background:#FFFFFF;color:inherit}

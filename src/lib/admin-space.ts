@@ -74,9 +74,17 @@ export async function loadAdminSpace(viewer: Viewer) {
     db.siteStat.findMany({ orderBy: { position: "asc" } }),
     db.sitePublish.findUnique({ where: { id: 1 } }),
     db.story.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }] }),
-    db.outbox.findMany({ where: { createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 200 }),
+    db.outbox.findMany({ where: { createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 500 }),
     db.jobPost.findMany({ orderBy: [{ position: "asc" }, { createdAt: "asc" }], include: { _count: { select: { apps: true } } } }),
     db.application.findMany({ where: { keepUntil: { gte: now } }, orderBy: { createdAt: "desc" }, take: 500 }),
+  ]);
+  // The Sent view's overview: messages per day over two weeks, and every status over 30 days
+  // (counted in the database, so it stays right past the 500 rows the list shows).
+  const [sentDays, sentStatus] = await Promise.all([
+    db.$queryRaw<Array<{ d: string; channel: string; n: number }>>`
+      select to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') as d, channel, count(*)::int as n
+      from "Outbox" where "createdAt" >= date_trunc('day', now()) - interval '13 days' group by 1, 2`,
+    db.outbox.groupBy({ by: ["status", "channel"], where: { createdAt: { gte: new Date(Date.now() - 30 * 86_400_000) } }, _count: { _all: true } }),
   ]);
 
   const pById = new Map(projects.map((p) => [p.id, p]));
@@ -235,7 +243,12 @@ export async function loadAdminSpace(viewer: Viewer) {
     sent: sent.map((m) => ({
       id: m.id, channel: m.channel, to: m.to, subject: m.subject ?? "", body: m.body, kind: m.kind ?? "", status: m.status,
       attempts: m.attempts, error: m.error ?? "", at: iso(m.createdAt)!, statusAt: iso(m.statusAt), nextTryAt: iso(m.nextTryAt),
+      sentAt: iso(m.sentAt), providerId: m.providerId ?? "", link: m.link ?? "", locale: m.locale,
     })),
+    sentStats: {
+      days: sentDays.map((x) => ({ d: x.d, channel: x.channel, n: Number(x.n) })),
+      status: sentStatus.map((x) => ({ status: x.status, channel: x.channel, n: x._count._all })),
+    },
     sending: { email: canSend("email"), whatsapp: canSend("whatsapp") },
     jobs: jobs.map((j) => ({
       id: j.id, slug: j.slug, status: j.status, kind: j.kind, place: j.place, team: j.team,
