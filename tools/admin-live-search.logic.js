@@ -104,7 +104,7 @@ class Component extends CareersAdmin {
     return {
       ...base,
       gq: s.gq, gOn: s.gOn, gTop: s.gTop, gLeft: s.gLeft, gHas: found.length > 0, gNone: !!q && !found.length, gEmpty: !q,
-      gNoneT: this.tf('Nothing found for “{q}”', { q }), gGroups: groups, gAct: found.length ? 'xgs-o' + act : '',
+      gNoneT: this.tf('Nothing found for “{q}”', { q }), gGroups: groups, gAct: s.gOn && found.length ? 'xgs-o' + act : '',
       onGq: (e) => this.setState({ gq: e.target.value, gOn: true, gAct: 0 }),
       onGFocus: (e) => { this.placeG(e.target); this.setState({ gOn: true }); },
       onGBlur: (e) => { const el = e.target; setTimeout(() => { if (document.activeElement !== el) this.setState({ gOn: false }); }, 120); },

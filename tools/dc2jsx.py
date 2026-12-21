@@ -70,6 +70,33 @@ def recolour(text):
     text = re.sub(r"(rgba?)\((\s*\d+\s*,\s*\d+\s*,\s*\d+)", rgba, text)
     # %23 encoded colours inside data URIs
     text = re.sub(r"%23([0-9A-Fa-f]{6})\b", lambda m: "%23" + remap_hex(m.group(1)), text)
+    return contrast(text)
+
+
+# Text colours raised to WCAG AA (4.5:1) on the grounds they sit on. Only
+# `color:` is touched: fills, borders and backgrounds keep the mockup's look.
+TEXT_AA = {
+    "8B8AA0": "696880",  # muted grey on white, paper and blush
+    "807F8C": "9897AB", "7F7E8A": "9897AB",  # muted grey in the dark code windows
+    "6F6E7B": "8E8DA3", "4F4E5B": "8A899E",  # explorer heads, line numbers
+    "6E6D88": "64637E",  # sign-in address bar
+    "C2410C": "B33A0A",  # orange on blush
+    "ED5D64": "F06A70",  # red tags on the dark phone boards
+    "6B736E": "5D5C75", "7A837D": "5D5C75",  # studio and client small print on tinted panels
+    "8B8AA3": "696880", "8A8AA3": "696880", "8A89A6": "696880", "8A8997": "696880",  # muted grey on white
+    "AEADC8": "696880", "B3B3BA": "6E6D85", "B5B9B7": "6E6D85",  # hints and "hidden" labels
+}
+
+
+def contrast(text):
+    text = re.sub(r"(?<![-\w])(color\s*:\s*['\"]?)#(%s)\b" % "|".join(TEXT_AA),
+                  lambda m: m.group(1) + "#" + TEXT_AA[m.group(2).upper()], text, flags=re.I)
+    # greyed-out time slots: readable, and struck through to say they are taken
+    text = re.sub(r"(?<![-\w])color\s*:\s*#(?:B4B4BA|B3B3B9)\b",
+                  "color:#6E6D85;text-decoration:line-through", text, flags=re.I)
+    text = text.replace("? '#B3B3B9' : '#14132E'", "? '#6E6D85' : '#14132E'")  # taken slot in the booking widget
+    text = re.sub(r"(background\s*:\s*#E4E3F0\s*;\s*color\s*:\s*)#0D7A50", r"\1#0B6B46", text, flags=re.I)
+    text = re.sub(r"(\.hz-aib\{[^}]*background:)#1FA971", r"\1#13795B", text)
     return text
 
 
@@ -114,10 +141,26 @@ img,svg,video{max-width:100%}
 .pnl .tp{left:auto;inset-inline-end:16px;top:16px}
 .pnl.on .in{position:relative;inset:auto;padding:28px 22px}
 .pnl:not(.on) .in{display:none}
-.pstage{width:1100px;height:660px!important;zoom:.33}
+.pstage{width:1100px;height:660px!important;zoom:.3}
+.ft-top{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+.ft-mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important}
+.ft-col{min-width:0;overflow-wrap:anywhere}
+.mrow:has(>.btn){flex-wrap:wrap}
+.mrow:has(>.tag){flex-wrap:wrap;row-gap:6px}
+.mrow:has(>.tag)[style*="height"]{height:auto!important;min-height:46px;padding-block:8px!important}
+.pgrid{grid-template-columns:minmax(0,1fr)!important}
+.pgrid>*{min-width:0}
+.pst{min-width:0}
+.pst .mrow,.pkph .mrow{flex-wrap:wrap;row-gap:4px}
+.pkfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.pkfacts>*{min-width:0}
+}
+@media (max-width:390px){
+.pstage{zoom:.27}
 .pkst{min-height:0;grid-template-columns:minmax(0,1fr)!important}
 .pkx{grid-template-columns:minmax(0,1fr)!important}
 .pkseg,.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pkseg>*,.seg>*{white-space:nowrap;flex:none}
 .vbox{grid-template-columns:minmax(0,1fr)!important;height:auto}
 .vbox>*{height:440px;min-width:0}
 .ft-form{max-width:100%;min-width:0}
@@ -509,6 +552,11 @@ def compile_board(src, out, idp="", root_cls="pg", rtl_root=False, phone_patch=F
     raw = open(src, encoding="utf-8").read()
     raw = recolour(raw)
     raw = fix_links(raw)
+    # phone studio and client space: the screen title is the page's h1
+    raw = raw.replace('<b class="d" style="font-size: 21px">{{title}}</b>', '<h1 class="d" style="margin: 0; font-size: 21px">{{title}}</h1>')
+    raw = raw.replace('<b class="d" style="flex: 1; font-size: 22px">{{title}}</b>', '<h1 class="d" style="flex: 1; margin: 0; font-size: 22px">{{title}}</h1>')
+    # the site layout already holds the page's one <main>: a board's own becomes a div
+    raw = re.sub(r"<main\b", '<div data-main=""', raw).replace("</main>", "</div>").replace(".pg>main", ".pg>[data-main]")
     # BJB's Arabic type is Tajawal (Amar, 16 Dec): font stacks and the type labels shown in the boards
     raw = raw.replace("Reem Kufi", "Tajawal").replace("IBM Plex Sans Arabic", "Tajawal")
     m = re.search(r"<helmet>(.*?)</helmet>", raw, re.S)

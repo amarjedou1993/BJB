@@ -1,8 +1,12 @@
+import { alts } from "@/lib/seo";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Board } from "@/components/v13/boards";
 
-export const metadata: Metadata = { title: "Client space" };
+export async function generateMetadata({ params }: PageProps<"/[locale]/client-space">): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: "Client space", alternates: alts(locale, "/client-space") };
+}
 
 export default async function Page({ params }: PageProps<"/[locale]/client-space">) {
   const { locale } = await params;

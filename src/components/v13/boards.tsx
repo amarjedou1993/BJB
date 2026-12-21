@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import { Suspense, use, type ComponentType, type ReactNode } from "react";
 import { useBoard } from "./use-board";
 
 type Props = Record<string, unknown>;
@@ -43,28 +43,78 @@ export type BoardName = keyof typeof BOARDS;
 
 const SWITCH = `.v13-desk{display:block}.v13-mob{display:none}@media (max-width:640px){.v13-desk{display:none}.v13-mob{display:block}}`;
 
+const DESK_Q = "(min-width: 641px)";
+const MOB_Q = "(max-width: 640px)";
+const waits = new Map<string, Promise<void>>();
+
+/** A promise that settles once the media query matches; one per query. */
+function whenMatches(q: string) {
+  let p = waits.get(q);
+  if (!p) {
+    p = new Promise<void>((done) => {
+      const mq = window.matchMedia(q);
+      const on = () => {
+        if (!mq.matches) return;
+        mq.removeEventListener("change", on);
+        done();
+      };
+      mq.addEventListener("change", on);
+    });
+    waits.set(q, p);
+  }
+  return p;
+}
+
+/**
+ * Both boards are rendered on the server, since it cannot know the screen.
+ * In the browser the hidden one waits: its server HTML stays as it is and
+ * React hydrates it only when the screen turns to its size, so a phone does
+ * not pay for the desktop board on first load, and the other way round.
+ * Only for pages that never refresh in place: an update to a board that is
+ * still waiting would hold back router.refresh() (the studio and client space).
+ */
+function Gate({ q, children }: { q: string; children: ReactNode }) {
+  if (typeof window !== "undefined" && !window.matchMedia(q).matches) use(whenMatches(q));
+  return children;
+}
+
 /** Renders a v13 board, and its phone board below 640px when there is one. */
 export function Board({
   name,
   mobile,
   props,
   mobileProps,
+  lazy = false,
 }: {
   name: BoardName;
   mobile?: BoardName;
   props?: Props;
   mobileProps?: Props;
+  /** hydrate only the board that fits the screen (static pages only) */
+  lazy?: boolean;
 }) {
   const b = useBoard(name);
   const bm = useBoard(mobile ?? name);
   const Desk = BOARDS[name];
   if (!mobile) return <Desk {...b} {...props} />;
   const Mob = BOARDS[mobile];
+  if (!lazy)
+    return (
+      <>
+        <style>{SWITCH}</style>
+        <div className="v13-desk"><Desk {...b} {...props} /></div>
+        <div className="v13-mob"><Mob {...bm} {...mobileProps} /></div>
+      </>
+    );
   return (
     <>
       <style>{SWITCH}</style>
-      <div className="v13-desk"><Desk {...b} {...props} /></div>
-      <div className="v13-mob"><Mob {...bm} {...mobileProps} /></div>
+      <div className="v13-desk">
+        <Suspense fallback={null}><Gate q={DESK_Q}><Desk {...b} {...props} /></Gate></Suspense>
+      </div>
+      <div className="v13-mob">
+        <Suspense fallback={null}><Gate q={MOB_Q}><Mob {...bm} {...mobileProps} /></Gate></Suspense>
+      </div>
     </>
   );
 }

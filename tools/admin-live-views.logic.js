@@ -162,7 +162,7 @@ class ViewsAdmin extends LiveAdmin {
       const ls = byCol[c];
       return {
         n: tx(n), count: ls.length, sum: ls.length ? this.mru(ls.reduce((a, l) => a + (l.value || 0), 0)) : tx('Empty'), dot: ['#8A89A6', '#E0A526', '#29275F', '#1FA971'][c],
-        cards: ls.map((l, i) => { const fc = fitC(l.fit); const sel = s.dealOpen && !!dl && dl.id === l.id; const dd = Math.max(0, this.daysBetween(l.stageAt, d.now)); const won = l.status === 'won'; const ac = won ? '#8A89A6' : dd < 7 ? '#1FA971' : dd < 14 ? '#C98A0C' : '#D6453D'; return { cls: sel ? 'on' : '', on: sel, who: l.name, whoT: tx((VX.SOURCES.find((x) => x[0] === l.source) || VX.SOURCES[4])[1]), bar: won ? 'none' : 'block', fitL: tf('Fit {f} / 100', { f: l.fit }), ac, ageL: tx(won ? 'Won' : 'Time in this stage'), prog: Math.max(6, Math.min(100, Math.round(dd / 21 * 100))) + '%', client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
+        cards: ls.map((l, i) => { const fc = fitC(l.fit); const sel = s.dealOpen && !!dl && dl.id === l.id; const dd = Math.max(0, this.daysBetween(l.stageAt, d.now)); const won = l.status === 'won'; const ac = won ? '#696880' : dd < 7 ? '#13795B' : dd < 14 ? '#C98A0C' : '#C0392F'; return { cls: sel ? 'on' : '', on: sel, who: l.name, whoT: tx((VX.SOURCES.find((x) => x[0] === l.source) || VX.SOURCES[4])[1]), bar: won ? 'none' : 'block', fitL: tf('Fit {f} / 100', { f: l.fit }), ac, ageL: tx(won ? 'Won' : 'Time in this stage'), prog: Math.max(6, Math.min(100, Math.round(dd / 21 * 100))) + '%', client: l.business, fit: String(l.fit), t: l.title || l.idea, val: this.mru(l.value), age: this.age(l.stageAt), fb: fc[0], ff: fc[1], ini: ini(l.business), tc: tileOf(l.business), av: AV(hashN(l.name) % 8), d: (0.04 * Math.min(i, 8)).toFixed(2) + 's', pick: pickDeal(l) }; }),
         none: !ls.length, noneT: tx(c === 3 ? 'Won deals show here' : 'No leads here'),
         add: () => this.openLead(VX.COL_STATUS[c]), addL: tf('Add a lead to {s}', { s: tx(n) }),
       };
@@ -250,7 +250,7 @@ class ViewsAdmin extends LiveAdmin {
     return {
       ...base,
       nav: base.nav.map((n, i) => (i === 2 ? { ...n, badge: newLeads ? String(newLeads) : '', bd: newLeads ? 'inline-grid' : 'none' } : n)),
-      nav2: [['showcases', 'Showcases', IC.image, scs.filter((x) => !x.published).length, '#8A89A6'], ['stories', 'Stories', IC.quote, (d.stories || []).filter((x) => !x.published).length, '#8A89A6'], ['reviews', 'Reviews', IC.star, pendingT, '#E0A526'], ['site', 'Site content', IC.globe, dirty && site.published ? '•' : '', '#EF3B42']].map(([k, label, icon, badge, bc]) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc, cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) })),
+      nav2: [['showcases', 'Showcases', IC.image, scs.filter((x) => !x.published).length, '#696880'], ['stories', 'Stories', IC.quote, (d.stories || []).filter((x) => !x.published).length, '#696880'], ['reviews', 'Reviews', IC.star, pendingT, '#E0A526'], ['site', 'Site content', IC.globe, dirty && site.published ? '•' : '', '#EF3B42']].map(([k, label, icon, badge, bc]) => ({ label: tx(label), icon, badge: badge ? String(badge) : '', bd: badge ? 'inline-grid' : 'none', bc, cls: s.view === k ? 'on' : '', cur: s.view === k ? 'page' : 'false', pick: set({ view: k }) })),
       checks, rc: { ...base.rc, amtPh: this.money(due), amtH: tx('Optional. Type the amount you read on the receipt to check it.') },
       rcAmt: ra.amt, onRcAmt: (e) => setRa({ amt: e.target.value }),
       rcMis: mis, rcPartOk: amt > 0 && amt < due, cfOff: busy('cf') || mis,
@@ -335,7 +335,7 @@ class ViewsAdmin extends LiveAdmin {
       },
       // site content
       logos: logos.map((g, pos) => ({
-        name: g.name, path: g.path, fill: g.fill, img: imgOf(g), drawn: !g.file, on: g.shown, op: g.shown ? 1 : 0.5,
+        name: g.name, path: g.path, fill: g.fill, img: imgOf(g), drawn: !g.file, on: g.shown, op: 1,
         note: g.shown ? tf('Shown, position {n}', { n: shown.indexOf(g) + 1 }) : tx('Hidden from the site'), swbg: g.shown ? '#29275F' : '#D3D5DE', swx: g.shown ? '16px' : '0px',
         first: pos === 0, last: pos === logos.length - 1, up: lgAct(g, { move: -1 }), down: lgAct(g, { move: 1 }), toggle: lgAct(g, { shown: !g.shown }),
         delL: s.lgDel === g.id ? tx('Click again to remove') : tf('Remove {n}', { n: g.name }),
