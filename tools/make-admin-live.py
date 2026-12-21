@@ -41,6 +41,8 @@ DASH_CSS = r"""
 .xwall,.xtl{display:none}
 .xwin{height:100%;border-radius:0;box-shadow:none;grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:none}
 .xsb.dark{background:#14132E;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 14px 14px;gap:8px;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none}
+.xsb.dark .xgl{color:#9897AB}
+.zlr:has(.zsw[aria-checked="false"]) .zlgo{opacity:.45;filter:grayscale(1)}
 .xsb.dark>*{flex-shrink:0}.xsb.dark>.xnav{flex:1 0 auto}
 .xsb.dark::-webkit-scrollbar{display:none}
 .xsb.dark::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px}

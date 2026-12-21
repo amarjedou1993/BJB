@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { alts } from "@/lib/seo";
 import { routing, localeDir } from "@/i18n/routing";
-import "@fontsource-variable/archivo/standard.css";
-import "@fontsource-variable/instrument-sans";
+import { preload } from "react-dom";
+import "../fonts.css";
 import "@fontsource/tajawal/arabic-400.css";
 import "@fontsource/tajawal/arabic-500.css";
 import "@fontsource/tajawal/arabic-700.css";
@@ -26,9 +27,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     title: { default: t("title"), template: "%s | BJB" },
     description: t("description"),
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000"),
+    alternates: alts(locale, ""),
   };
 }
 
@@ -38,6 +38,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "nav" });
   const site = await getPublicSite();
+  // The hero is text: fetch its faces with the page instead of after the CSS.
+  const font = { as: "font", type: "font/woff2", crossOrigin: "anonymous" } as const;
+  preload("/fonts/archivo-latin-standard-normal.woff2", font);
+  preload("/fonts/instrument-sans-latin-wght-normal.woff2", font);
 
   return (
     <html lang={locale} dir={localeDir(locale)}>

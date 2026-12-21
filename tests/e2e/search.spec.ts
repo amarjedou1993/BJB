@@ -74,7 +74,8 @@ test.describe("studio", () => {
     await expect(shot.getByRole("button", { name: "Browser" })).toHaveAttribute("aria-pressed", "true");
     await shot.getByRole("button", { name: "Phone" }).click();
     await expect(shot.getByRole("button", { name: "Phone" })).toHaveAttribute("aria-pressed", "true");
-    expect((await one<{ k: string }>(`select shots->0->>'kind' as k from "Showcase" where id = $1`, [row.id]))!.k).toBe("phone");
+    // the button turns before the save lands: wait for the row
+    await expect.poll(async () => (await one<{ k: string }>(`select shots->0->>'kind' as k from "Showcase" where id = $1`, [row.id]))!.k).toBe("phone");
     const src = await shot.locator("img").getAttribute("src");
     expect((await page.request.get(src!)).status()).toBe(200);
     const anon = await browser.newContext({ storageState: { cookies: [], origins: [] } });

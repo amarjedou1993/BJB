@@ -1,3 +1,4 @@
+import { alts } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Board } from "@/components/v13/boards";
@@ -5,7 +6,7 @@ import { Board } from "@/components/v13/boards";
 export async function generateMetadata({ params }: PageProps<"/[locale]/terms">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.terms" });
-  return { title: t("h") };
+  return { alternates: alts(locale, "/terms"), title: t("h") };
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/terms">) {

@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // forbidden() and unauthorized(): the 403 and 401 pages
-  experimental: { authInterrupts: true },
+  experimental: { authInterrupts: true, inlineCss: true },
   turbopack: {
     rules: {
       "*.css": {

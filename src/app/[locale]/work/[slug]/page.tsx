@@ -1,3 +1,4 @@
+import { alts } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const x = (await getPublicSite())?.showcases.find((s) => s.slug === slug);
   if (!x) return { title: "BJB" };
   const who = x.study.anon ? pick(x.study.alias, locale) : x.client;
-  return { title: [who, pick(x.title, locale)].filter(Boolean).join(": "), description: pick(x.study.lede, locale) || pick(x.outcome, locale) };
+  return { alternates: alts(locale, `/work/${slug}`), title: [who, pick(x.title, locale)].filter(Boolean).join(": "), description: pick(x.study.lede, locale) || pick(x.outcome, locale) };
 }
 
 function CaseBoard({ cs }: { cs: PublicShowcase }) {
-  return <Board name="case-study" mobile="mobile-case" props={{ cs }} mobileProps={{ cs }} />;
+  return <Board name="case-study" mobile="mobile-case" props={{ cs }} mobileProps={{ cs }} lazy />;
 }
 
 /** A showcase that is not on the site yet: only the team sees its page (Preview in the studio). */

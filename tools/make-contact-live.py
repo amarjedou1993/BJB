@@ -11,6 +11,9 @@ def rep(old, new, count=1):
         sys.exit("not found %d times: %s" % (count, old[:90]))
     src = src.replace(old, new)
 
+# two sections were both named "Contact": the form section gets its own name
+rep('<section id="contact" aria-label="Contact"', '<section id="contact" aria-label="Write to us"')
+
 INP = 'style="height: 52px; border-radius: 14px; border: 1px solid #D3D7D1; padding: 0 16px; font-size: 16px; font-weight: 400; background: #FFFFFF"'
 LBL = '<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">'
 FLAG = '<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg> '

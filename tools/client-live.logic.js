@@ -25,9 +25,9 @@ const ASPECTS = [['communication', 'Communication', 'msg'], ['design', 'Design q
 const STAR_T = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
 const AI_K = { done: ['check', '#1FA971', '#FFFFFF'], watch: ['clock', '#F2C45A', '#07140E'], next: ['eye', 'rgba(255,255,255,.14)', '#FFFFFF'] };
 const DOT = { online: '#1FA971', busy: '#E0A526', away: '#C7CCC5' };
-const GANTT_C = { done: ['#0D7A50', '#E4F4EC'], review: ['#E0A526', '#FBF1DA'], active: ['#0D5C3F', '#E6F0EA'], planned: ['#0D5C3F', '#F2F3EF'] };
+const GANTT_C = { done: ['#0D7A50', '#E4F4EC'], review: ['#C98A12', '#FBF1DA'], active: ['#0D5C3F', '#E6F0EA'], planned: ['#0D5C3F', '#F2F3EF'] };
 const MS_C = { done: ['#0D7A50', '#E4F4EC', '#0A5E3E'], review: ['#E0A526', '#FBF1DA', '#8A5E00'], active: ['#0D5C3F', '#E6F0EA', '#0D5C3F'], planned: ['#D3D7D1', '#F2F3EF', '#5B635E'] };
-const PAY_C = { paid: '#0D7A50', checking: '#0E5A8A', due: '#8A5E00', rejected: '#B4462F', none: '#8A928C' };
+const PAY_C = { paid: '#0D7A50', checking: '#0E5A8A', due: '#8A5E00', rejected: '#B4462F', none: '#5D5C75' };
 const INV_C = { due: ['#FBF1DA', '#8A5E00', 'DUE', '#C27A00'], checking: ['#E6F1F7', '#0E5A8A', 'CHECKING', '#0E5A8A'], paid: ['#E4F4EC', '#0A5E3E', 'PAID', '#0D7A50'], rejected: ['#FDECEC', '#B4462F', 'REJECTED', '#B4462F'] };
 const HEALTH_C = { ok: ['#E4F4EC', '#0A5E3E'], wait: ['#FBF1DA', '#8A5E00'], risk: ['#FDECEC', '#B4462F'] };
 
