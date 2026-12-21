@@ -2642,5 +2642,16 @@
  "Remembers what you chose in the cookie settings, so we do not ask again.": "Retient vos choix dans les réglages des cookies, pour ne pas vous redemander.",
  "12 months": "12 mois",
  "The cookies below are the ones the site needs to work, so they are always on. No advertising, no tracking across sites, and nothing is sold or shared. Visit statistics and preferences are only used if you accept them.": "Les cookies ci-dessous sont ceux dont le site a besoin pour fonctionner : ils sont donc toujours actifs. Pas de publicité, pas de suivi d’un site à l’autre, rien n’est vendu ni partagé. Les statistiques de visite et les préférences ne sont utilisées que si vous les acceptez.",
- "Visit statistics are counted without identifying you, and only if you accept them. You can change your choice at any time.": "Les visites sont comptées sans vous identifier, et seulement si vous l’acceptez. Vous pouvez changer d’avis à tout moment."
+ "Visit statistics are counted without identifying you, and only if you accept them. You can change your choice at any time.": "Les visites sont comptées sans vous identifier, et seulement si vous l’acceptez. Vous pouvez changer d’avis à tout moment.",
+ "{n} is {d} day late": "{n} a {d} jour de retard",
+ "{n} for {t} was due on {d}. It is 1 day late.": "{n} pour {t} était due le {d}. Elle a 1 jour de retard.",
+ "Invoiced and paid per month, last 6 months": "Facturé et encaissé par mois, sur les 6 derniers mois",
+ "MRU per month, last 6 months": "MRU par mois, 6 derniers mois",
+ "All clients": "Tous les clients",
+ "{n} clients": "{n} clients",
+ "See all {n} in the inbox": "Voir les {n} dans la boîte de réception",
+ "No paid invoice yet": "Aucune facture payée pour l’instant",
+ "No review on the home page yet. Feature an approved review to show it there.": "Aucun avis sur l’accueil pour l’instant. Mettez en avant un avis approuvé pour l’y afficher.",
+ "Review requests": "Demandes d’avis",
+ "No request sent in the last 30 days.": "Aucune demande envoyée ces 30 derniers jours."
 }

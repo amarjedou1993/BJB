@@ -188,10 +188,17 @@ export async function loadAdminSpace(viewer: Viewer) {
 
   // ---------------------------------------------------------------- numbers for "Today"
   const year = now.getUTCFullYear();
-  const months = Array.from({ length: 12 }, (_, m) => ({
-    inv: sum(inv.filter((i) => i.st !== "draft" && new Date(i.issuedOn).getUTCFullYear() === year && new Date(i.issuedOn).getUTCMonth() === m).map((i) => i.amount)),
-    paid: sum(inv.filter((i) => i.paidOn && new Date(i.paidOn).getUTCFullYear() === year && new Date(i.paidOn).getUTCMonth() === m).map((i) => i.amount)),
-  }));
+  // the last 12 months, oldest first: the last one is this month
+  const inMonth = (iso: string, y: number, m: number) => { const d = new Date(iso); return d.getUTCFullYear() === y && d.getUTCMonth() === m; };
+  const months = Array.from({ length: 12 }, (_, k) => {
+    const first = new Date(Date.UTC(year, now.getUTCMonth() - 11 + k, 1));
+    const y = first.getUTCFullYear(), m = first.getUTCMonth();
+    return {
+      y, m,
+      inv: sum(inv.filter((i) => i.st !== "draft" && inMonth(i.issuedOn, y, m)).map((i) => i.amount)),
+      paid: sum(inv.filter((i) => i.paidOn && inMonth(i.paidOn, y, m)).map((i) => i.amount)),
+    };
+  });
   const weekly = (dates: string[], n = 8) =>
     Array.from({ length: n }, (_, k) => {
       const end = now.getTime() - (n - 1 - k) * 7 * DAY;
