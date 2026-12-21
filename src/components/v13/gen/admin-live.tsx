@@ -631,13 +631,13 @@ class LiveAdmin extends SampleAdmin {
     const openSeries = Array.from({ length: 8 }, (_, k) => { const t = now.getTime() - (7 - k) * 7 * LDAY; return inv.filter((i) => new Date(i.issuedOn).getTime() <= t && (!i.paidOn || new Date(i.paidOn).getTime() > t) && i.st !== 'draft').reduce((a, i) => a + i.amount, 0); });
     const ICK = { lead: [IC.target, '#E4F4EC', '#29275F'], receipt: [IC.receipt, '#E6F1F7', '#0E5A8A'], late: [IC.flag, '#FDECEC', '#B4462F'], review: [IC.star, '#FBE9EA', '#B01D22'], msg: [IC.msg, '#F1ECFB', '#6B3FA0'], request: [IC.plus, '#E9E9F3', '#29275F'] };
     const needT = (it) => ({
-      lead: [tf('New lead with a fit of {f}', { f: it.l && it.l.fit }), (it.l && it.l.business) + ' · ' + it.from, 'Reply'],
-      receipt: [tf('Confirm a {m} receipt', { m: tx(LX.METHOD[it.i && it.i.receipt.method] || '') }), it.i && tf('{c}, {a} MRU', { c: it.i.client, a: this.money(it.i.amount) }), 'Confirm'],
-      late: [it.subj, it.i && it.i.client, 'Remind'],
-      review: [tf('Review from {n}', { n: it.from }), it.r && it.r.project, 'Review'],
-      msg: [tf('{n} wrote to you', { n: it.from }), it.subj, 'Answer'],
-      request: [tf('{n} sent a request', { n: it.from }), it.r && (it.r.client || it.r.project), 'Answer'],
-    })[it.kind];
+      lead: () => [tf('New lead with a fit of {f}', { f: it.l && it.l.fit }), (it.l && it.l.business) + ' · ' + it.from, 'Reply'],
+      receipt: () => [tf('Confirm a {m} receipt', { m: tx(LX.METHOD[it.i && it.i.receipt && it.i.receipt.method] || '') }), it.i && tf('{c}, {a} MRU', { c: it.i.client, a: this.money(it.i.amount) }), 'Confirm'],
+      late: () => [it.subj, it.i && it.i.client, 'Remind'],
+      review: () => [tf('Review from {n}', { n: it.from }), it.r && it.r.project, 'Review'],
+      msg: () => [tf('{n} wrote to you', { n: it.from }), it.subj, 'Answer'],
+      request: () => [tf('{n} sent a request', { n: it.from }), it.r && (it.r.client || it.r.project), 'Answer'],
+    })[it.kind]();
     const needs = needItems.slice(0, 4).map((it) => { const k = ICK[it.kind], tt = needT(it); return { icon: k[0], bg: k[1], fg: k[2], t: tt[0], s: tt[1] || '', cta: tx(tt[2]), cls: '', pick: () => this.open(it) }; });
     if (!needs.length) needs.push({ icon: IC.check, bg: '#E4F4EC', fg: '#0D7A50', t: tx('Nothing needs you right now'), s: tx('New leads, receipts and client messages show up here.'), cta: '', cls: 'done', pick: set({ view: 'inbox' }) });
     const HC = { ok: ['On track', '#E4F4EC', '#29275F', '#1FA971'], wait: ['Waiting', '#FBE9EA', '#A3191F', '#EF3B42'], risk: ['At risk', '#FDECEC', '#B4462F', '#E5484D'] };
