@@ -357,7 +357,7 @@ class Component extends SampleMobileAdmin {
     const d = this.d, out = [], tf = (a, b) => this.tf(a, b), tx = (a) => this.tx(a);
     (d.leads || []).filter((l) => l.status !== 'lost' && l.status !== 'won').forEach((l) => out.push({ key: 'lead:' + l.id, kind: 'lead', at: l.replies.length ? l.replies[l.replies.length - 1].at : l.at, t: tf('New lead: {b}', { b: l.business }), sub: tf('Fit {f} · {s}', { f: l.fit, s: tx(MX.LEAD_ST[l.status]) }), needs: l.status === 'new' && !l.replies.length, l }));
     (d.invoices || []).filter((i) => i.st === 'receipt' && i.receipt).forEach((i) => out.push({ key: 'rcpt:' + i.id, kind: 'receipt', at: i.receipt.at, t: tf('Receipt from {c}', { c: i.client }), sub: tf('{m} · {a} MRU · {n}', { m: tx(MX.METHOD[i.receipt.method] || i.receipt.method), a: this.money(i.amount - (i.paidPart || 0)), n: i.number }), needs: true, i }));
-    (d.invoices || []).filter((i) => i.st === 'late').forEach((i) => out.push({ key: 'late:' + i.id, kind: 'late', at: i.remindedAt || i.dueOn, t: tf('{n} is {d} days late', { n: i.number, d: this.days(i.dueOn, d.now) }), sub: tf('{c} · {a} MRU', { c: i.client, a: this.money(i.amount) }), needs: !i.remindedAt, i }));
+    (d.invoices || []).filter((i) => i.st === 'late').forEach((i) => out.push({ key: 'late:' + i.id, kind: 'late', at: i.remindedAt || i.dueOn, t: tf(this.days(i.dueOn, d.now) === 1 ? '{n} is {d} day late' : '{n} is {d} days late', { n: i.number, d: this.days(i.dueOn, d.now) }), sub: tf('{c} · {a} MRU', { c: i.client, a: this.money(i.amount) }), needs: !i.remindedAt, i }));
     (d.reviews || []).filter((r) => r.status === 'pending').forEach((r) => out.push({ key: 'review:' + r.id, kind: 'review', at: r.at, t: tf('Review from {n}', { n: r.name }), sub: '★'.repeat(r.stars) + ' · ' + r.project, needs: true, r }));
     (d.threads || []).filter((t) => t.needsReply).forEach((t) => out.push({ key: 'thread:' + t.id, kind: 'msg', at: t.lastAt, t: tf('{n} wrote to you', { n: t.from }), sub: t.subject, needs: true, th: t }));
     (d.requests || []).filter((r) => r.status === 'new').forEach((r) => out.push({ key: 'req:' + r.id, kind: 'request', at: r.at, t: tf('{n} sent a request', { n: r.by }), sub: tx(MX.REQ_K[r.kind] || r.kind) + ' · ' + (r.project || r.client), needs: true, r }));
@@ -410,7 +410,7 @@ class Component extends SampleMobileAdmin {
     const shown = live.filter((x) => !q || (x.t + ' ' + x.sub).toLowerCase().includes(q));
     const needs = live.filter((x) => x.needs);
     const x = all.find((it) => it.key === s.sel) || live.find((it) => it.kind === 'lead' && it.needs) || live.find((it) => it.kind === 'lead') || null;
-    const now = new Date(d.now), m = now.getUTCMonth();
+    const now = new Date(d.now), m = 11; // stats.months: the last 12 months, this one last
     const months = (d.stats && d.stats.months && d.stats.months.length) ? d.stats.months : Array.from({ length: 12 }, () => ({ inv: 0, paid: 0 }));
     const mmax = Math.max(1, ...months.map((mo) => mo.inv));
     const thisM = months[m].inv, prevM = m ? months[m - 1].inv : 0, delta = prevM ? Math.round(((thisM - prevM) / prevM) * 100) : null;

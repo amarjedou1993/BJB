@@ -2642,5 +2642,16 @@
  "Remembers what you chose in the cookie settings, so we do not ask again.": "يتذكّر اختياراتك في إعدادات ملفات تعريف الارتباط، فلا نسألك مجددًا.",
  "12 months": "12 شهرًا",
  "The cookies below are the ones the site needs to work, so they are always on. No advertising, no tracking across sites, and nothing is sold or shared. Visit statistics and preferences are only used if you accept them.": "ملفات تعريف الارتباط أدناه هي التي يحتاجها الموقع ليعمل، لذا فهي مفعّلة دائمًا. لا إعلانات ولا تتبّع عبر المواقع، ولا نبيع أو نشارك شيئًا. لا نستخدم إحصاءات الزيارات والتفضيلات إلا إذا قبلتها.",
- "Visit statistics are counted without identifying you, and only if you accept them. You can change your choice at any time.": "تُحصى الزيارات دون التعرّف عليك، وفقط إذا قبلت ذلك. يمكنك تغيير اختيارك في أي وقت."
+ "Visit statistics are counted without identifying you, and only if you accept them. You can change your choice at any time.": "تُحصى الزيارات دون التعرّف عليك، وفقط إذا قبلت ذلك. يمكنك تغيير اختيارك في أي وقت.",
+ "{n} is {d} day late": "{n} متأخرة بيوم واحد",
+ "{n} for {t} was due on {d}. It is 1 day late.": "كانت {n} الخاصة بـ {t} مستحقة في {d}. إنها متأخرة بيوم واحد.",
+ "Invoiced and paid per month, last 6 months": "المفوتر والمحصّل شهريًا خلال آخر 6 أشهر",
+ "MRU per month, last 6 months": "أوقية شهريًا، آخر 6 أشهر",
+ "All clients": "كل العملاء",
+ "{n} clients": "{n} عملاء",
+ "See all {n} in the inbox": "عرض الكل ({n}) في صندوق الوارد",
+ "No paid invoice yet": "لا توجد فاتورة مدفوعة بعد",
+ "No review on the home page yet. Feature an approved review to show it there.": "لا يوجد تقييم على الصفحة الرئيسية بعد. ميّز تقييمًا معتمدًا لعرضه هناك.",
+ "Review requests": "طلبات التقييم",
+ "No request sent in the last 30 days.": "لم يُرسل أي طلب خلال آخر 30 يومًا."
 }

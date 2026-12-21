@@ -26,7 +26,7 @@ class LiveAdmin extends SampleAdmin {
     this.state = {
       ...this.state, view: 'today', q: '', mf: 'all', sel: '', mk: 0, unreadOnly: false,
       busy: '', err: '', errK: '', draft: '', rep: {}, readL: [], unreadL: [], gone: [], flagL: {},
-      done: {}, rejOpen: false, rejNote: '', ltDraft: {}, invFilt: 'all',
+      done: {}, rejOpen: false, rejNote: '', ltDraft: {}, invFilt: 'all', invCl: 'all',
       sheet: false, nvP: '', nvM: '', nvT: '', nvA: '', nvD: '', nvErr: '',
     };
   }
@@ -78,7 +78,7 @@ class LiveAdmin extends SampleAdmin {
     const inv = d.invoices || [];
     (d.leads || []).filter((l) => l.status !== 'lost').forEach((l) => out.push({ key: 'lead:' + l.id, kind: 'lead', box: 'leads', at: l.replies.length ? l.replies[l.replies.length - 1].at : l.at, from: l.name, a: hashN(l.name) % 8, subj: l.business + ' · ' + this.tx(LX.KINDS[l.kinds[0]] || 'Project'), prev: l.idea, needs: l.status === 'new' && !l.replies.length, l }));
     inv.filter((i) => i.receipt && (i.st === 'receipt' || (i.receipt.status !== 'waiting' && this.daysBetween(i.receipt.at, d.now) < 14))).forEach((i) => out.push({ key: 'rcpt:' + i.id + ':' + i.receipt.id, kind: 'receipt', box: 'money', at: i.receipt.at, from: i.payer || i.client, a: hashN(i.payer) % 8, subj: this.tf('Receipt for {n}', { n: i.number }), prev: this.tf('{m} · {a} MRU · {c}', { m: this.tx(LX.METHOD[i.receipt.method] || i.receipt.method), a: this.money(i.amount), c: i.client }), needs: i.st === 'receipt', att: i.receipt.name, i }));
-    inv.filter((i) => i.st === 'late').forEach((i) => out.push({ key: 'late:' + i.id, kind: 'late', box: 'money', at: i.remindedAt || i.dueOn, from: i.client, a: hashN(i.client) % 8, subj: this.tf('{n} is {d} days late', { n: i.number, d: this.daysBetween(i.dueOn, d.now) }), prev: this.tf('{a} MRU · {t}', { a: this.money(i.amount), t: i.title }), needs: !i.remindedAt, i }));
+    inv.filter((i) => i.st === 'late').forEach((i) => out.push({ key: 'late:' + i.id, kind: 'late', box: 'money', at: i.remindedAt || i.dueOn, from: i.client, a: hashN(i.client) % 8, subj: this.tf(this.daysBetween(i.dueOn, d.now) === 1 ? '{n} is {d} day late' : '{n} is {d} days late', { n: i.number, d: this.daysBetween(i.dueOn, d.now) }), prev: this.tf('{a} MRU · {t}', { a: this.money(i.amount), t: i.title }), needs: !i.remindedAt, i }));
     (d.reviews || []).filter((r) => r.status === 'pending' || this.daysBetween(r.at, d.now) < 14).forEach((r) => out.push({ key: 'review:' + r.id, kind: 'review', box: 'clients', at: r.at, from: r.name, a: r.a, subj: this.tf('New review for {p}', { p: r.project }), prev: r.text, needs: r.status === 'pending', r }));
     (d.threads || []).forEach((t) => out.push({ key: 'thread:' + t.id, kind: 'msg', box: 'clients', at: t.lastAt, from: t.from, a: t.fromA, subj: t.subject, prev: t.prev, needs: t.needsReply, att: t.files.length ? t.files[0].name : '', t }));
     (d.requests || []).forEach((r) => out.push({ key: 'req:' + r.id, kind: 'request', box: 'clients', at: r.at, from: r.by, a: r.a, subj: this.tf('New request: {k}', { k: this.tx(LX.REQ_K[r.kind] || r.kind) }), prev: r.description, needs: r.status === 'new', r }));
@@ -199,7 +199,7 @@ class LiveAdmin extends SampleAdmin {
     const err = !s.nvP ? 'nvProject' : !s.nvT.trim() || s.nvT.trim().length < 2 ? 'title' : !amount || amount < 1000 ? 'amount' : amount > 100000000 ? 'amountMax' : !s.nvD ? 'due' : '';
     if (err) { this.setState({ err, errK: 'nv' }); return; }
     const r = await this.run('nv', () => this.act.createInvoice({ projectId: s.nvP, milestoneId: s.nvM || undefined, title: s.nvT.trim(), dueOn: s.nvD, lines: [{ title: s.nvT.trim(), amount }] }));
-    if (r) this.setState({ sheet: false, view: 'invoices', invFilt: 'all' });
+    if (r) this.setState({ sheet: false, view: 'invoices', invFilt: 'all', invCl: 'all' });
   }
   async signOut() {
     try { if (this.props.authClient) await this.props.authClient.signOut(); } catch (e) {}
@@ -235,15 +235,17 @@ class LiveAdmin extends SampleAdmin {
     const team = d.team || [];
 
     // ---------------------------------------------------------- today
-    const months = st.months && st.months.length ? st.months : Array.from({ length: 12 }, () => ({ inv: 0, paid: 0 }));
-    const m = now.getUTCMonth();
-    const mmax = Math.max(1, ...months.map((x2) => Math.max(x2.inv, x2.paid)));
-    const MN = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(this.loc(), { month: 'narrow', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, i, 15))));
+    const months = st.months && st.months.length ? st.months : Array.from({ length: 12 }, (_, k) => ({ m: (now.getUTCMonth() + 1 + k) % 12, inv: 0, paid: 0 }));
+    const m = months.length - 1;
+    const six = months.slice(-6);
+    const mmax = Math.max(1, ...six.map((x2) => Math.max(x2.inv, x2.paid)));
+    const MN = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(this.loc(), { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, i, 15))));
     const thisM = months[m].inv, prevM = m ? months[m - 1].inv : 0;
     const delta = prevM ? Math.round(((thisM - prevM) / prevM) * 100) : null;
     const monthName = this.date(now.toISOString(), { month: 'long' });
     const open = inv.filter((i) => ['due', 'late', 'receipt', 'rejected'].includes(this.invState(i)));
     const lateInv = inv.filter((i) => this.invState(i) === 'late');
+    const lateCl = lateInv.map((i) => i.client).filter((c, i2, a2) => a2.indexOf(c) === i2);
     const active = (d.projects || []).filter((p) => p.active);
     const spark = (vals) => { const vs = vals.length > 1 ? vals : [0, 0]; const max = Math.max(...vs), min = Math.min(...vs), stp = 90 / (vs.length - 1); return vs.map((val, i) => `${i ? 'L' : 'M'}${(i * stp).toFixed(1)} ${(30 - ((val - min) / (max - min || 1)) * 26).toFixed(1)}`).join(' '); };
     const openSeries = Array.from({ length: 8 }, (_, k) => { const t = now.getTime() - (7 - k) * 7 * LDAY; return inv.filter((i) => new Date(i.issuedOn).getTime() <= t && (!i.paidOn || new Date(i.paidOn).getTime() > t) && i.st !== 'draft').reduce((a, i) => a + i.amount, 0); });
@@ -289,7 +291,7 @@ class LiveAdmin extends SampleAdmin {
       const base2 = { from: x.from, day: this.day(x.at), subj: x.subj, av: AV(Math.max(0, x.a)), ai: x.a < 0, person: x.a >= 0, to: tx('To BJB Studio'), p2: '', sign: '' };
       if (x.kind === 'lead') { const l = x.l; return { ...base2, role: tf('{b} · brief from the site', { b: l.business }), p1: l.idea, sign: [l.name, l.business].join(', ') }; }
       if (x.kind === 'receipt') { const i = x.i; return { ...base2, role: i.client + ' · ' + i.project, p1: tf('{p} uploaded a {m} receipt for {n}, {a} MRU, from the client space.', { p: i.payerFull || i.payer, m: tx(LX.METHOD[i.receipt.method] || ''), n: i.number, a: this.money(i.amount) }) }; }
-      if (x.kind === 'late') { const i = x.i; return { ...base2, from: i.client, role: i.project, to: tx('To the team'), p1: tf('{n} for {t} was due on {d}. It is {k} days late.', { n: i.number, t: i.title, d: this.date(i.dueOn), k: this.daysBetween(i.dueOn, d.now) }) }; }
+      if (x.kind === 'late') { const i = x.i; return { ...base2, from: i.client, role: i.project, to: tx('To the team'), p1: tf(this.daysBetween(i.dueOn, d.now) === 1 ? '{n} for {t} was due on {d}. It is 1 day late.' : '{n} for {t} was due on {d}. It is {k} days late.', { n: i.number, t: i.title, d: this.date(i.dueOn), k: this.daysBetween(i.dueOn, d.now) }) }; }
       if (x.kind === 'review') { const r = x.r; return { ...base2, role: r.client + ' · ' + r.project, p1: tf('{n} posted a review from the client space.', { n: r.name }), p2: tx('Approve it to show it on the site, or feature it on the home page. They can withdraw it at any time.') }; }
       if (x.kind === 'msg') { const t = x.t; return { ...base2, role: t.client + ' · ' + t.project, p1: t.body, sign: t.author }; }
       if (x.kind === 'request') { const r = x.r; return { ...base2, role: [r.client, r.project].filter(Boolean).join(' · '), p1: r.description }; }
@@ -385,7 +387,7 @@ class LiveAdmin extends SampleAdmin {
     // ---------------------------------------------------------- invoices view
     const IS = { receipt: ['Receipt to check', '#E6F1F7', '#0E5A8A'], due: ['Due', '#FBF1DA', '#8A5E00'], paid: ['Paid', '#E4F4EC', '#0A5E3E'], late: ['Late', '#FDECEC', '#B4462F'], rejected: ['Receipt rejected', '#FDECEC', '#B4462F'], draft: ['Draft', '#F2F3EF', '#5B635E'] };
     const q = s.q.trim().toLowerCase();
-    const invRows = inv.map((i) => ({ i, stt: this.invState(i) })).filter(({ i, stt }) => (s.invFilt === 'all' || (s.invFilt === 'open' ? ['due', 'late', 'receipt', 'rejected'].includes(stt) : stt === s.invFilt)) && (!q || (i.number + ' ' + i.client + ' ' + i.title).toLowerCase().includes(q)));
+    const invRows = inv.map((i) => ({ i, stt: this.invState(i) })).filter(({ i, stt }) => (s.invCl === 'all' || i.client === s.invCl) && (s.invFilt === 'all' || (s.invFilt === 'open' ? ['due', 'late', 'receipt', 'rejected'].includes(stt) : stt === s.invFilt)) && (!q || (i.number + ' ' + i.client + ' ' + i.title).toLowerCase().includes(q)));
     const itemFor = (prefix, i) => all.find((it) => it.key.startsWith(prefix + i.id));
     const monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
     const inMonth = (iso) => iso && new Date(iso).getTime() >= monthStart;
@@ -431,8 +433,8 @@ class LiveAdmin extends SampleAdmin {
       unread: String(unread), ubd: unread ? 'inline-block' : 'none',
       // today
       today: this.date(d.now, { weekday: 'long', day: 'numeric', month: 'long' }), greet,
-      hero: { lbl: tf('Invoiced in {m}', { m: monthName }), total: this.money(thisM), aria: tf('Invoiced and paid per month in {y}', { y: now.getUTCFullYear() }), unit: tf('MRU per month, {y}', { y: now.getUTCFullYear() }), delta: delta === null ? '' : tf('{s}{d}% vs last month', { s: delta > 0 ? '+' : '', d: delta }), dd: delta === null ? 'none' : 'inline-flex', db: delta !== null && delta < 0 ? 'rgba(229,72,77,.16)' : 'rgba(62,220,151,.14)', dc: delta !== null && delta < 0 ? '#FF8A80' : '#3EDC97', di: IC.trend },
-      rev: months.map((mo, n) => ({ m: MN[n], ih: ((mo.inv / mmax) * 100).toFixed(1) + '%', ph: ((mo.paid / mmax) * 100).toFixed(1) + '%', d: (0.1 + n * 0.05).toFixed(2) + 's' })),
+      hero: { lbl: tf('Invoiced in {m}', { m: monthName }), total: this.money(thisM), aria: tx('Invoiced and paid per month, last 6 months'), unit: tx('MRU per month, last 6 months'), delta: delta === null ? '' : tf('{s}{d}% vs last month', { s: delta > 0 ? '+' : '', d: delta }), dd: delta === null ? 'none' : 'inline-flex', db: delta !== null && delta < 0 ? 'rgba(229,72,77,.16)' : 'rgba(62,220,151,.14)', dc: delta !== null && delta < 0 ? '#FF8A80' : '#3EDC97', di: IC.trend },
+      rev: six.map((mo, n) => ({ m: MN[mo.m], ih: ((mo.inv / mmax) * 100).toFixed(1) + '%', ph: ((mo.paid / mmax) * 100).toFixed(1) + '%', d: (0.1 + n * 0.05).toFixed(2) + 's' })),
       kpis: [
         [tx('Active projects'), String(active.length), tf('{n} at risk', { n: active.filter((p) => p.health === 'risk').length }), (d.projects || []).map(() => active.length), '#3EDC97', active.some((p) => p.health === 'risk') ? '#FF8A80' : '#3EDC97', 'today'],
         [tx('New leads, 30 days'), String(st.leads30 || 0), tf('{n} the month before', { n: st.leadsPrev30 || 0 }), lw, '#3EDC97', '#3EDC97', 'inbox'],
@@ -476,13 +478,17 @@ class LiveAdmin extends SampleAdmin {
       draftKey: (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.send(x); } },
       send: () => this.send(x), busyRp: busy('rp'), errRp: errOn('rp') || errOn('ld'), errT: this.errText(),
       // invoices
-      invKpis: [['Paid this month', this.kMoney(sumA(paidM)) + ' MRU', this.pl(paidM.length, '{n} invoice', '{n} invoices'), '#0D7A50'], ['Waiting for payment', this.kMoney(sumA(waitL)) + ' MRU', this.pl(waitL.length, '{n} invoice', '{n} invoices'), '#8A5E00'], ['Late', this.kMoney(sumA(lateInv)) + ' MRU', lateInv.length ? lateInv.map((i) => i.client).filter((c, i2, a2) => a2.indexOf(c) === i2).join(', ') : tx('Nothing late'), '#B4462F'], ['Average time to pay', this.pl(avgDays, '{n} day', '{n} days'), tf('Over {n} paid invoices', { n: payDays.length }), '#0D7A50']].map(([kk, val, dd, c]) => ({ k: tx(kk), v: val, d: dd, c })),
+      invKpis: [['Paid this month', this.kMoney(sumA(paidM)) + ' MRU', this.pl(paidM.length, '{n} invoice', '{n} invoices'), paidM.length ? '#0D7A50' : '#5D5C75'], ['Waiting for payment', this.kMoney(sumA(waitL)) + ' MRU', this.pl(waitL.length, '{n} invoice', '{n} invoices'), waitL.length ? '#8A5E00' : '#5D5C75'], ['Late', this.kMoney(sumA(lateInv)) + ' MRU', lateCl.length > 1 ? tf('{n} clients', { n: lateCl.length }) : lateCl[0] || tx('Nothing late'), lateInv.length ? '#B4462F' : '#5D5C75'], ['Average time to pay', payDays.length ? this.pl(avgDays, '{n} day', '{n} days') : '–', payDays.length ? tf('Over {n} paid invoices', { n: payDays.length }) : tx('No paid invoice yet'), '#5D5C75']].map(([kk, val, dd, c]) => ({ k: tx(kk), v: val, d: dd, c })),
       invH: tx('All invoices'),
       invFilters: [['all', 'All'], ['open', 'Due'], ['paid', 'Paid'], ['late', 'Late']].map(([kk, label]) => ({ label: tx(label), cls: s.invFilt === kk ? 'on' : '', pick: set({ invFilt: kk }) })),
+      invCl: s.invCl, onInvCl: (e) => this.setState({ invCl: e.target.value }),
+      invClients: [{ v: 'all', t: tx('All clients') }, ...inv.map((i) => i.client).filter((c, i2, a2) => c && a2.indexOf(c) === i2).sort().map((c) => ({ v: c, t: c }))],
+      needMore: needItems.length > 4, needMoreT: tf('See all {n} in the inbox', { n: needItems.length }), needAll: set({ view: 'inbox' }),
       invRows: invRows.map(({ i, stt }, n) => {
+        const lateD = stt === 'late' ? this.daysBetween(i.dueOn, d.now) : 0;
         const sty = IS[stt] || IS.due;
         const it = stt === 'receipt' ? itemFor('rcpt:', i) : stt === 'late' ? itemFor('late:', i) : null;
-        return { id: i.number, client: i.client, ini: ini(i.client), c: tileOf(i.client), what: i.title + (i.paidPart ? ' · ' + tf('{a} MRU paid', { a: this.money(i.paidPart) }) : ''), amt: this.money(i.amount), method: i.method ? tx(LX.METHOD[i.method] || i.method) : '', state: stt === 'due' ? tf('Due {d}', { d: this.date(i.dueOn, { day: 'numeric', month: 'short' }) }) : stt === 'late' ? this.lateL(i.dueOn) : tx(sty[0]), pb: sty[1], pf: sty[2], btn: tx(stt === 'receipt' ? 'Check' : 'Remind'), bc: stt === 'receipt' ? 'bp' : 'bo', cv: it ? 'visible' : 'hidden', ti: it ? '0' : '-1', confirm: () => it && this.open(it), d: (0.05 + Math.min(n, 12) * 0.04).toFixed(2) + 's' };
+        return { id: i.number, client: i.client, ini: ini(i.client), c: tileOf(i.client), what: i.title + (i.paidPart ? ' · ' + tf('{a} MRU paid', { a: this.money(i.paidPart) }) : ''), amt: this.money(i.amount), method: i.method ? tx(LX.METHOD[i.method] || i.method) : '—', mc: i.method ? '' : 'none', late: stt === 'late', lw: Math.min(100, Math.round((lateD / 30) * 100)) + '%', lateT: stt === 'late' ? this.lateL(i.dueOn) : '', state: stt === 'due' ? tf('Due {d}', { d: this.date(i.dueOn, { day: 'numeric', month: 'short' }) }) : stt === 'late' ? this.lateL(i.dueOn) : tx(sty[0]), pb: sty[1], pf: sty[2], btn: tx(stt === 'receipt' ? 'Check' : 'Remind'), bc: stt === 'receipt' ? 'bp' : 'bo', cv: it ? 'visible' : 'hidden', ti: it ? '0' : '-1', confirm: () => it && this.open(it), d: (0.05 + Math.min(n, 12) * 0.04).toFixed(2) + 's' };
       }),
       noInv: !invRows.length,
       donut, cashTotal: this.kMoney(tot), cashH: tf('Cash in {m}', { m: monthName }), cashS: '', methodsMix, noMix: !methodsMix.length,
